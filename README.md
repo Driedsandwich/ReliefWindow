@@ -41,6 +41,22 @@ The demo creates mode-0600 env files under ignored `.relief/` by default. The op
 
 To demonstrate the outage, run the demo with `--leave-expiring 120`, show the still-locked grant in the API, and stop the API. After the printed deadline, run `npm run keeper -- --new-wallet` from a checkout with the published [evidence/tokyo.json](evidence/tokyo.json). The keeper reads the donor addresses there and uses Testnet history and live objects to recover each owner and create sequence. It skips live grants until validated ledger time passes their deadlines. Run `npm run verify` afterwards to see the NGO total move from still locked to returned. [XRPL EscrowCancel](https://xrpl.org/docs/references/protocol/transactions/types/escrowcancel).
 
+## Record the demo video
+
+Install the repo dependencies and Playwright Chromium once. Use Node 22.18+ in the 22 series and make `ffmpeg` with `libx264` and `ffprobe` available on `PATH`.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run video
+```
+
+The recorder builds the UI, runs the synthetic Testnet demo with a 120-second NGO return window, and captures the donor tabs and validated ledger countdown first. It stops its API, checks that the health connection is refused, then runs the keeper with a fresh wallet and a directory containing only public evidence. It restarts the dashboard for the Pay and redirect replays. The edit changes one signed reading in a temporary copy.
+
+The recorder burns English captions into the film and saves the public evidence for `RELIEF_DATA_DIR=docs/demo_evidence npm run verify`. If a live step fails, the recorder shows the observed result and exits nonzero after exporting the available footage. [Full film](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Captions](docs/demo_captions.srt) · [Narration cues](docs/demo_narration.txt).
+
+To use a just-completed run, pass `npm run video -- --reuse PATH`. Here `PATH` is the run's data directory, with the matching `.relief` fixture wallets and the captured demo command output in `demo.log`. Start the recorder immediately after the demo exits to catch the expiry. `FFMPEG` and `FFPROBE` can point to specific binaries.
+
 ## UI
 
 ReliefWindow is a Vite and TypeScript dashboard for the synthetic Tokyo earthquake scenario. It reads public evidence through the existing API and submits the listed Testnet replays on request. The checked-in public evidence is enough to load the dashboard. Run `npm run demo` in the same environment to give **Try** and **Pay** access to matching Testnet fixture wallets. Pay replays use a 0.01 Testnet XRP escrow. The dashboard leaves the displayed relief grants alone.
