@@ -74,7 +74,7 @@ Use `npm run verify` to rebuild donor totals from validated Testnet history and 
 
 ## How it works
 
-The diagram follows one resident's grant from a block's approval to Pay or return. Notes mark the steps our app takes off the ledger. Weather top-ups are left out here and described below.
+The diagram follows a grant from a block's signed readings to Pay, or to its return if no one pays it before the return date. Notes that start with "Off the ledger" mark steps our app takes outside the ledger; the other notes show what the ledger enforces and what the verifier re-checks. Weather top-ups are left out here and described below.
 
 ```mermaid
 sequenceDiagram
@@ -97,10 +97,14 @@ sequenceDiagram
     Note over A: Off the ledger: pick each resident's<br/>earliest valid claim and the grant<br/>from rules.json
     D->>X: EscrowCreate, with memos linking<br/>the claim and evidence card
     Note over X,D: Recipient, amount and return date are now fixed
-    A->>X: Pay sends EscrowFinish,<br/>which has no recipient field
-    X-->>R: Grant delivered to the fixed recipient
-    K->>X: After the return date,<br/>EscrowCancel on an unpaid grant
-    X-->>D: Unpaid grant returns to the donor
+    alt Paid before the return date
+        A->>X: Pay sends EscrowFinish,<br/>which has no recipient field
+        Note over R,X: Any account may send EscrowFinish,<br/>including the resident
+        X-->>R: Grant delivered to the fixed recipient
+    else Not paid by the return date
+        K->>X: EscrowCancel after the return date
+        X-->>D: Grant returns to the donor
+    end
     V->>X: Read validated history
     Note over V: Re-check signatures, scores,<br/>claim links, amounts and donor totals
 ```
@@ -206,7 +210,7 @@ Refunds go to whoever created the escrow. Each donor creates its escrows from it
 - A shared record of grants for each household, so caps count earlier grants and grants from other donors.
 - Independent source operators, secure key storage and recovery, and a review of damage scoring and grant rules.
 - Multiple independent keepers, monitoring for overdue returns, and a budget for ledger fees and account reserves.
-- A worker, such as a scheduled job, that watches the ledger for validated approvals and claims and sends each next step. A grant is paid only when someone sends `EscrowFinish`, and [any account may send it](https://xrpl.org/docs/references/protocol/transactions/types/escrowfinish), so the worker never holds the money. An escrow cannot see a block's approval, so this link stays off the ledger and the public verifier checks it afterwards. In this demo our scripts send each step.
+- A worker, such as a scheduled job, that watches the ledger for validated approvals and claims, asks the issuer and each donor to sign their next step, and sends `EscrowFinish` itself. A grant is paid when someone sends `EscrowFinish`, and [any account may send it](https://xrpl.org/docs/references/protocol/transactions/types/escrowfinish), so the worker never holds the money. An escrow cannot see a block's approval, so the ledger does not enforce this link: the escrow's memos record it and the public verifier checks it afterwards. In this demo our scripts send each step.
 - A review of real asset and issuer support, security, operations and applicable compliance requirements before handling real funds.
 - Live weather data for the top-ups: a Wellbian Labs access credential, a paid purchase on Wellbian's terms, and a past or current date range whose readings Wellbian has verified. The sandbox flow above is already integrated and tested.
 
