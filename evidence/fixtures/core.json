@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 2,
+  "networkID": 1,
+  "addresses": {
+    "issuer": "rhMk53NxMFXfNq8HRDDhcFtZZwkTEAFFfu",
+    "authority": "ray757WAcSCsAKCzNXwm6xGQ7pfuj1tVWX",
+    "gate": "rnMeJbWfR4aXquRugJMLeCECEJe16ZWW2x",
+    "gov": "rHohWxyVwi7WUKHP9QpTBMRTMeHwqjz6tx",
+    "prefecture": "rkFeRdhc9HsWhnryznH6rnp2iZoxugJWi",
+    "ngo": "rnyg6XXTw2aFU8omPU6CRjHi3gmZeAqKxz",
+    "SHAKE": "rMk26jSAM4QdFjC9MMfBNiBCtV8YJ9MrXj",
+    "FRAGILITY": "r4iq7zqwoRXbUKopUWeWn1VdJF5uz6Rdg4",
+    "REPORTS": "rExf6tioKtqMMTGjhFh5oGHF8fggfWtYbx",
+    "resident1": "rDKqkhkHij6qzBLJuCvUEQSxsVkK1HAYXZ",
+    "resident2": "rExxudS3UR3QhgX6fCZB9yzedhb1PkBczN",
+    "outside": "rpCNVH3XaafAcqqiDC49PvZtWjuc9eLDWN",
+    "uncredentialed": "rhAhcaskNSVoyFusRe4hFsVUnTrhJojVZC",
+    "unaccepted": "r9WpMdNStKoXdMSJ4QuvACM5yfrsqtk3P9",
+    "expired": "r4TSfbT5YCfKmRhUa89yQXghZcD56zhawy",
+    "keeper": "rjbe2DPFj3qxWu73M8QpTQimUQoi8j6t4"
+  },
+  "startLedger": {
+    "index": 348264,
+    "hash": "3DDC616A1D3D9F3B7781F54E953D7DA5EAF1D6A45EAB5271D86C914D12D6B161",
+    "time": 850136521,
+    "iso": "2026-12-09T13:02:01.000Z"
+  },
+  "cards": [
+    {
+      "incident": "tokyo-earthquake-demo",
+      "cellId": "E000N000",
+      "cellSizeM": 50,
+      "inputs": [
+        {
+          "reading": {
+            "source": "SHAKE",
+            "cellId": "E000N000",
+            "value": 96,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "2C8BC083CAB800D047A2235D918B3A9765D8EB83E635688D5F26C4EEE6BB8F97"
+          },
+          "publicKey": "ED3D1308E6A2269F37311FA5FB4EA4AA4655DF71431D3B87C79CE33719359213F8",
+          "signature": "945D5CEDF28FDF4204A93989CB12DA7287A4CDBF3284307E570BF7B6BF5A2F1BE296B655F82730AE76CC27B39C8C665F536FA346A815638A199392A70288FA09",
+          "anchor": "712D8D2FCD085D87FADAA1CF352E16EB66D0B38C9176418BDF3B376A5571003D"
+        },
+        {
+          "reading": {
+            "source": "FRAGILITY",
+            "cellId": "E000N000",
+            "value": 80,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "AC63F38105069AFCA8B492EB622DC1963F1A0BD7951A737BD3EEF8A8428D5798"
+          },
+          "publicKey": "ED5607A7E0B7F3A885ACC95308C1CD76505F59D152FFD25763140C5739002B013C",
+          "signature": "38AA6A088EC90A8E1894DA9713E5AB2642F9864AD11D50A22D3C82CCB341A7583609119FEEE30F750E42DD1A2169A3D9320D633CE7BE39FF59619FBAD796A20D",
+          "anchor": "4F3047BBD51C0213132F378725C78E003AEAF5D2B99BB66496FA32E4A35D2841"
+        },
+        {
+          "reading": {
+            "source": "REPORTS",
+            "cellId": "E000N000",
+            "value": 76,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "65A070335C9CBCA01A1CE8B4A7C3C9C7F5B2EBCF2787CA531CFA03C07B2D9D9C"
+          },
+          "publicKey": "ED313E40AC457D645FEC0B43075C52343008B6A85E427A45F4437A408035D5D76F",
+          "signature": "88EE07CAECAF5ACA0190BC9B4DD8820CDD0EB280DD8AF71313CFDDBA40EB7B3ACF7688AFEBB414B679E76AE937760C02771B7BDFCA1FC8039CC8B2DF99434903",
+          "anchor": "3E7575859565DF2480D55C09DB35EAA1804B89E89909877093EA7DE7CFBB10E4"
+        }
+      ],
+      "weights": {
+        "SHAKE": 50,
+        "FRAGILITY": 30,
+        "REPORTS": 20
+      },
+      "scoreBps": 8720,
+      "decision": "approved",
+      "tier": "high",
+      "withoutSource": {
+        "SHAKE": {
+          "scoreBps": 7840,
+          "decision": "approved",
+          "tier": "medium"
+        },
+        "FRAGILITY": {
+          "scoreBps": 9028,
+          "decision": "approved",
+          "tier": "high"
+        },
+        "REPORTS": {
+          "scoreBps": 9000,
+          "decision": "approved",
+          "tier": "high"
+        }
+      }
+    },
+    {
+      "incident": "tokyo-earthquake-demo",
+      "cellId": "E001N000",
+      "cellSizeM": 50,
+      "inputs": [
+        {
+          "reading": {
+            "source": "SHAKE",
+            "cellId": "E001N000",
+            "value": 75,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "3506A25FCD1F431F37B9F81C228E90991D6D7DEA05B1C4B0D987715EBB0CE52F"
+          },
+          "publicKey": "ED3D1308E6A2269F37311FA5FB4EA4AA4655DF71431D3B87C79CE33719359213F8",
+          "signature": "E7D6852BCD00A5DFE4DC8C4D8E57E35531298D4276116AA4A28A536F7C9C771BE20351B7F52D75E5A7DF9E241AE030D123ADFB304EFB2E8C3AD9B4F5251D9809",
+          "anchor": "821EC611D17C75A69E2567DD25F0B11959E18911D500018EE26AB6C04D0AB3F8"
+        },
+        {
+          "reading": {
+            "source": "FRAGILITY",
+            "cellId": "E001N000",
+            "value": 67,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "658BFAE052F4A83B00C28FE0FF3BD8212FFC5AB0AF027805465E6284F9E215AE"
+          },
+          "publicKey": "ED5607A7E0B7F3A885ACC95308C1CD76505F59D152FFD25763140C5739002B013C",
+          "signature": "037024FE74CBCDB96DDDA95DBAD078C1396E4104C81DA11026B26441D0452E1A28B0D1B8E4EB52B7A3EAA5754C591C272EC0A101556F1D32D3BB5DC6DD2F1A05",
+          "anchor": "5D01D68223A27ADE60CDAE751F4CB31BC7FA5B32F77F01A6ECE43A7F55BE3DC6"
+        },
+        {
+          "reading": {
+            "source": "REPORTS",
+            "cellId": "E001N000",
+            "value": 64,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "BF5FDF5E31F751696C3871C19918631FC71D3E8D4B4F6ADF4DE94D82A1CF0BF3"
+          },
+          "publicKey": "ED313E40AC457D645FEC0B43075C52343008B6A85E427A45F4437A408035D5D76F",
+          "signature": "CE96F304433E590CE5CF13C29913C57EAA2024D7798E799A0A81B7264681DC3821C2C35E453D12B088B125ECD154B9DA70D6A51C895CE4EF580F2047D6F4DD0A",
+          "anchor": "AFC7B35693590AA9CB66C995C6667E37B367602D68E90FBE12F1B49A35948EF5"
+        }
+      ],
+      "weights": {
+        "SHAKE": 50,
+        "FRAGILITY": 30,
+        "REPORTS": 20
+      },
+      "scoreBps": 7040,
+      "decision": "approved",
+      "tier": "medium",
+      "withoutSource": {
+        "SHAKE": {
+          "scoreBps": 6580,
+          "decision": "approved",
+          "tier": "medium"
+        },
+        "FRAGILITY": {
+          "scoreBps": 7185,
+          "decision": "approved",
+          "tier": "medium"
+        },
+        "REPORTS": {
+          "scoreBps": 7200,
+          "decision": "approved",
+          "tier": "medium"
+        }
+      }
+    },
+    {
+      "incident": "tokyo-earthquake-demo",
+      "cellId": "E002N000",
+      "cellSizeM": 50,
+      "inputs": [
+        {
+          "reading": {
+            "source": "SHAKE",
+            "cellId": "E002N000",
+            "value": 40,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "E869DE2690D28A6F9FA48831834198A20F63B52F59860F7124DF3365EDAECEB6"
+          },
+          "publicKey": "ED3D1308E6A2269F37311FA5FB4EA4AA4655DF71431D3B87C79CE33719359213F8",
+          "signature": "A5327484419839A74D9B0049334D345D4D6154DCA075513524D417284167AD6E32FC45ECEDB98FB37716013ADFDB2E3F5078F9C4B201EFA46B468F127A6FE902",
+          "anchor": "BCE8C532DA0DF8ECEA0EC7198DE4A593760897BF8408933A9FD2EEAEB2904442"
+        },
+        {
+          "reading": {
+            "source": "FRAGILITY",
+            "cellId": "E002N000",
+            "value": 65,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "41A8E46A2C5C68CA8F68C67677531F777A5501634317458ACC6E05374F30EF4F"
+          },
+          "publicKey": "ED5607A7E0B7F3A885ACC95308C1CD76505F59D152FFD25763140C5739002B013C",
+          "signature": "1248B5DD5C05FD007CA82A46768E38BF928472135D48B1CDE886971127EEB513FFA7AD30CF5B2E15D3067A8C799D407847D068CFB61FEFC9DCB865FD9D82C306",
+          "anchor": "BAE4ADF70A72E17ED1B46F03B191E72F5B0E5C2A5B636151E643E48BD64749A1"
+        },
+        {
+          "reading": {
+            "source": "REPORTS",
+            "cellId": "E002N000",
+            "value": 45,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "4161AC564475AD1B545F898A6F056DDB4F0A024064BFC23A62B634FAEE83080E"
+          },
+          "publicKey": "ED313E40AC457D645FEC0B43075C52343008B6A85E427A45F4437A408035D5D76F",
+          "signature": "986FD9A9F2DE6CAB641F257CA9C45E9C4F091BE42D0A3625D5FB327945655FBB6CBBC0541790D64BF3FE8A526DF6F7F491C3D70CD134AC2CA863A5E806DF4C0C",
+          "anchor": "305F9EB6BFCEFD6A50635A56EA937781CCB4DE033EA33A770E5CF899356A3968"
+        }
+      ],
+      "weights": {
+        "SHAKE": 50,
+        "FRAGILITY": 30,
+        "REPORTS": 20
+      },
+      "scoreBps": 4850,
+      "decision": "withheld",
+      "tier": "low",
+      "withoutSource": {
+        "SHAKE": {
+          "scoreBps": 5700,
+          "decision": "withheld",
+          "tier": "low"
+        },
+        "FRAGILITY": {
+          "scoreBps": 4142,
+          "decision": "withheld",
+          "tier": "low"
+        },
+        "REPORTS": {
+          "scoreBps": 4937,
+          "decision": "withheld",
+          "tier": "low"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!src/
+!src/**
+!rules.json
+!ui/
+!ui/**
+ui/dist/
+!tsconfig.json

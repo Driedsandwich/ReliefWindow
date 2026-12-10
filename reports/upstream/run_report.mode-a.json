@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "mode": "A",
+  "startedAt": "2026-12-09T12:58:15.294Z",
+  "transactions": [],
+  "status": "skipped",
+  "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+  "reason": "Mode A skipped for this proof of concept. The full run uses the Mode B tUSD issuer.",
+  "completedAt": "2026-12-09T12:58:15.295Z"
+}

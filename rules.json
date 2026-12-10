@@ -1,0 +1,20 @@
+{
+  "gov": {
+    "id": "gov-v1",
+    "baseGrant": { "low": 30, "medium": 60, "high": 100 },
+    "householdCap": 180,
+    "repeatDisasterTopUp": 25
+  },
+  "prefecture": {
+    "id": "prefecture-v1",
+    "baseGrant": { "low": 20, "medium": 40, "high": 70 },
+    "householdCap": 100,
+    "repeatDisasterTopUp": 20
+  },
+  "ngo": {
+    "id": "ngo-v1",
+    "baseGrant": { "low": 15, "medium": 25, "high": 50 },
+    "householdCap": 60,
+    "repeatDisasterTopUp": 25
+  }
+}

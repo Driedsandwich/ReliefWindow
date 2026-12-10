@@ -1,0 +1,47 @@
+{
+  "name": "xrpl-relief",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "engines": {
+    "node": ">=22.18.0 <23"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p ui/tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "run-all": "node src/cli.ts run-all",
+    "attacks": "node src/cli.ts attacks",
+    "verify": "node src/cli.ts verify",
+    "demo": "node src/cli.ts demo",
+    "api": "node src/cli.ts api",
+    "roles": "node src/cli.ts roles",
+    "keeper": "node src/cli.ts keeper",
+    "vendor": "node src/cli.ts vendor",
+    "weather:setup": "node src/x402/setup.ts",
+    "weather:demo": "node src/x402/demo.ts",
+    "ui:dev": "vite --config ui/vite.config.ts",
+    "ui:build": "vite build --config ui/vite.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "bignumber.js": "11.1.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "ripple-keypairs": "3.1.0",
+    "x402-xrpl": "0.3.4",
+    "xrpl": "5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "~5.9.3",
+    "vite": "6.4.6"
+  },
+  "overrides": {
+    "x402-xrpl": {
+      "xrpl": "$xrpl"
+    }
+  }
+}

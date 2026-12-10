@@ -1,0 +1,210 @@
+import { randomUUID } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { loadEnvFile } from 'node:process';
+import { setup } from './accounts.ts';
+import { lockRun, writeJSON } from './local.ts';
+import type { Attack } from './attacks.ts';
+import { modeASkip, rlusdIssuer } from './currency.ts';
+import { runDemo } from './demo.ts';
+import type { PublicEvidence } from './demo.ts';
+import { configureWeatherMarket, weatherWallet } from './weather-market.ts';
+import { hostedFacilitator, startVendor } from './x402/server.ts';
+import type { FacilitatorCall } from './x402/server.ts';
+import { connectTestnet, Ledger, ReliefError, rpcError } from './ledger.ts';
+
+const command = process.argv[2];
+const data = resolve(process.env.RELIEF_DATA_DIR ?? '.');
+if (!['keeper', 'roles', 'verify'].includes(command ?? '') && existsSync(join(data, '.env'))) loadEnvFile(join(data, '.env'));
+const mode = process.env.CURRENCY_MODE ?? 'B';
+const evidencePath = join(data, 'evidence', 'tokyo.json');
+const reportPath = resolve(data, process.env.REPORT_FILE || (mode === 'A' ? 'demo_report.mode-a.json' : 'demo_report.json'));
+const attackPath = join(data, 'attacks_report.json');
+const replayFile = join(data, 'evidence', 'attack_attempts.json');
+const privateRoot = resolve(process.env.RELIEF_PRIVATE_DIR || join(data, '.relief'));
+const vendorFile = join(privateRoot, '.env.weather-vendor');
+const weatherOrigin = process.env.WEATHER_VENDOR_ORIGIN;
+const readEvidence = () => JSON.parse(readFileSync(evidencePath, 'utf8')) as PublicEvidence;
+const startedAt = new Date().toISOString();
+const ledgerTxs: Ledger['transactions'] = [];
+const attacks: Attack[] = [];
+const report: Record<string, unknown> = { schemaVersion: 2, mode, startedAt, transactions: ledgerTxs };
+const notes: string[] = [];
+const note = (line: string) => {
+  notes.push(line);
+  console.log(line);
+};
+
+async function main() {
+  if (command === 'api' || (command === 'attacks' && process.argv[3])) {
+    const { client } = await connectTestnet(note);
+    try {
+      const { runAttack, serveApi } = await import('./api.ts');
+      const config = { client, readEvidence, privateRoot, replayFile, attackFile: attackPath };
+      if (command === 'attacks') {
+        const { attackNames } = await import('./replay.ts');
+        const attack = attackNames.find((item) => item === process.argv[3]);
+        if (!attack) throw new ReliefError(`Choose an attack from ${attackNames.join(', ')}.`);
+        const { transaction, details } = await runAttack(config, attack);
+        console.log(`${attack} ${transaction.result} ${transaction.explorer}`);
+        if (details) console.log(JSON.stringify(details, null, 2));
+        return;
+      }
+      const host = process.env.API_HOST ?? '127.0.0.1';
+      const port = Number(process.env.API_PORT ?? 3000);
+      const server = await serveApi({ ...config, host, port, uiOrigin: process.env.UI_ORIGIN });
+      console.log(`Relief API listening on http://${host}:${port}.`);
+      await onShutdown();
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    } finally {
+      await client.disconnect();
+    }
+    return;
+  }
+  if (command === 'vendor') {
+    const { client } = await connectTestnet(note);
+    try {
+      const vendor = await startVendor({ wallet: weatherWallet(vendorFile), ledger: client, facilitator: hostedFacilitator(),
+        assets: ['RLUSD', 'XRP'], port: Number(process.env.WEATHER_PORT ?? 8080),
+        host: process.env.WEATHER_HOST, publicOrigin: weatherOrigin });
+      console.log(`Weather vendor online at ${vendor.origin}.`);
+      await onShutdown();
+      await vendor.close();
+    } finally {
+      await client.disconnect();
+    }
+    return;
+  }
+  if (command === 'keeper') {
+    if (process.argv.slice(3).join(' ') !== '--new-wallet') throw new ReliefError('Use keeper --new-wallet.');
+    const { addresses, startLedger } = readEvidence();
+    const { runKeeper } = await import('./keeper.ts');
+    const { client } = await connectTestnet(note);
+    try {
+      await runKeeper(client, addresses, startLedger.index);
+    } finally {
+      await client.disconnect();
+    }
+    return;
+  }
+  if (command === 'roles') {
+    const { auditRoles } = await import('./roles.ts');
+    const evidence = readEvidence();
+    const { client } = await connectTestnet();
+    try {
+      const audit = await auditRoles(client, evidence);
+      console.log(`Operator role audit at validated ledger ${audit.snapshot.index}`);
+      console.table(audit.rows);
+      for (const { role, ok, explanation } of audit.checks) console.log(ok ? `PASS ${role}` : `FAIL ${role}. ${explanation}`);
+      console.log(audit.custodyNote);
+      if (!audit.passed) throw new ReliefError('Operator role audit failed. See the failed checks above.');
+    } finally {
+      await client.disconnect();
+    }
+    return;
+  }
+  if (command === 'verify') {
+    const evidence = readEvidence();
+    const { verifyRun, printConservation } = await import('./verify.ts');
+    const { client } = await connectTestnet();
+    try {
+      const audit = await verifyRun(client, evidence);
+      if (process.argv[3] === '--block') {
+        const card = audit.blockCards.find(({ cellId }) => cellId === process.argv[4]);
+        if (!card) throw new ReliefError('Choose a block ID from the public evidence cards.');
+        console.log(JSON.stringify({ snapshot: audit.snapshot, ...card }, null, 2));
+      } else if (process.argv.includes('--json')) console.log(JSON.stringify(audit, null, 2));
+      else printConservation(audit);
+    } finally {
+      await client.disconnect();
+    }
+    return;
+  }
+  if (command !== 'demo' && command !== 'run-all' && command !== 'attacks') throw new ReliefError('Use demo, vendor, api, attacks, verify, roles, or keeper.');
+  if (mode === 'A') {
+    writeJSON(reportPath, { ...report, status: 'skipped', issuer: rlusdIssuer, reason: modeASkip, completedAt: new Date().toISOString() });
+    note(modeASkip);
+    return;
+  }
+  if (mode !== 'B') throw new ReliefError('CURRENCY_MODE must be A or B.');
+
+  const args = process.argv.slice(3);
+  const leaveExpiring = args.length ? Number(args[1]) : undefined;
+  if (args.length && (command !== 'demo' || args.length !== 2 || args[0] !== '--leave-expiring' ||
+      !Number.isSafeInteger(leaveExpiring) || leaveExpiring! < 30 || leaveExpiring! > 86_400)) {
+    throw new ReliefError('Use demo --leave-expiring SECONDS with a deadline from 30 to 86400 seconds.');
+  }
+  const unlock = lockRun(privateRoot);
+  try {
+    const { client, endpoint, serverVersion } = await connectTestnet(note);
+    let stopVendor: (() => Promise<void>) | undefined;
+    try {
+      Object.assign(report, { networkID: 1, endpoint, serverVersion, node: process.version, xrpl: '5.4.0', evidenceFile: 'evidence/tokyo.json' });
+      const ledger = new Ledger(client, ledgerTxs, note);
+      const state = resolve(process.env.RELIEF_STATE_DIR ?? join(privateRoot, 'runs', randomUUID()));
+      const { wallets, addresses, operator } = await setup(ledger, join(state, '.env.wallets'));
+      report.addresses = addresses;
+      const evidence = await runDemo(ledger, wallets, addresses, report, attacks, (value) => writeJSON(evidencePath, value), async () => {
+        const buyer = weatherWallet(join(state, '.env.weather-buyer'));
+        const wallet = weatherWallet(vendorFile);
+        const market = await configureWeatherMarket(ledger, buyer, wallet);
+        if (weatherOrigin) return { market, buyer, origin: weatherOrigin };
+        const vendorLedger = await connectTestnet();
+        stopVendor = () => vendorLedger.client.disconnect();
+        const facilitatorCalls: FacilitatorCall[] = [];
+        report.facilitatorCalls = facilitatorCalls;
+        const vendor = await startVendor({ wallet, ledger: vendorLedger.client, assets: ['RLUSD', 'XRP'],
+          facilitator: hostedFacilitator(facilitatorCalls) });
+        stopVendor = async () => {
+          await vendor.close();
+          await vendorLedger.client.disconnect();
+        };
+        return { market, buyer, origin: vendor.origin };
+      }, operator, leaveExpiring);
+      note('8. Verify the public evidence and donor conservation from the validated ledger');
+      const { verifyRun, printConservation } = await import('./verify.ts');
+      const audit = await verifyRun(client, evidence);
+      report.audit = audit;
+      printConservation(audit, note);
+      report.status = 'complete';
+    } finally {
+      try { await stopVendor?.(); } finally { await client.disconnect(); }
+    }
+  } catch (error) {
+    report.status = 'failed';
+    report.error = readableError(error);
+    throw error;
+  } finally {
+    const resultCounts: Record<string, number> = {};
+    for (const { result } of ledgerTxs) {
+      const code = result ?? 'unresolved';
+      resultCounts[code] = (resultCounts[code] ?? 0) + 1;
+    }
+    Object.assign(report, { completedAt: new Date().toISOString(), resultCounts, notes });
+    try {
+      writeJSON(reportPath, report);
+      writeJSON(attackPath, {
+        schemaVersion: 2, mode, networkID: 1, status: report.status, startedAt, completedAt: report.completedAt,
+        gate: (report.addresses as PublicEvidence['addresses'] | undefined)?.gate, attacks,
+      });
+    } finally {
+      unlock();
+    }
+  }
+}
+
+function onShutdown() {
+  return new Promise<void>((done) => {
+    process.once('SIGINT', done);
+    process.once('SIGTERM', done);
+  });
+}
+
+function readableError(error: unknown) {
+  return error instanceof ReliefError ? error.message : `Run failed${rpcError(error) ? ` (${rpcError(error)})` : ''}.`;
+}
+
+main().catch((error: unknown) => {
+  console.error(readableError(error));
+  process.exitCode = 1;
+});

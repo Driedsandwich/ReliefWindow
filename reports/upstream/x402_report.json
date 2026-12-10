@@ -1,0 +1,268 @@
+{
+  "startedAt": "2026-12-09T12:57:24.072Z",
+  "network": "xrpl:1",
+  "ledgerRpc": "wss://s.altnet.rippletest.net:51233",
+  "facilitator": "https://xrpl-facilitator-testnet.t54.ai",
+  "fallbackEnabled": true,
+  "field": {
+    "source": "WEATHER50",
+    "synthetic": true,
+    "seed": "WEATHER50-TOKYO-v1",
+    "observedAt": "2026-06-01T03:00:00.000Z",
+    "gridM": 50
+  },
+  "rule": {
+    "threshold": 0.6,
+    "margin": 0.05
+  },
+  "runs": [
+    {
+      "asset": "XRP",
+      "price": "100",
+      "decisions": [
+        {
+          "scenario": "clear",
+          "cellId": "tokyo-0-1",
+          "var": "temp",
+          "score": 0.38,
+          "decision": "not bought",
+          "reason": "score 0.38 is more than 0.05 below threshold 0.6"
+        },
+        {
+          "scenario": "near threshold",
+          "cellId": "tokyo-2-3",
+          "var": "rain",
+          "score": 0.62,
+          "decision": "bought",
+          "reason": "score 0.62 is within 0.05 of threshold 0.6",
+          "purchase": {
+            "reading": {
+              "cellId": "tokyo-2-3",
+              "gridM": 50,
+              "invoiceId": "dfbdc9f4-1614-470d-84b3-14580edf22f9",
+              "observedAt": "2026-06-01T03:00:00.000Z",
+              "paymentTxHash": "E140D274BD33DEFF0E2499F9379CADB84B7B7728D6FBAB95414C7140AD06CB96",
+              "source": "WEATHER50",
+              "unit": "mm/h",
+              "value": 1.17,
+              "var": "rain"
+            },
+            "proof": {
+              "mode": "t54-x402",
+              "signature": "10E824340823D8C70209D465E69A4712CF7B922A6821580AF745157F1A239B04DD5C3EA007751E09334A85B903645083929283B090DCA366B91552F04D9A4E0D",
+              "publicKey": "ED63AF866803ABE4C57DED075BF822152AD492925D3A27CEB9282CDFE2DC65D2B4",
+              "canonicalJson": "{\"cellId\":\"tokyo-2-3\",\"gridM\":50,\"invoiceId\":\"dfbdc9f4-1614-470d-84b3-14580edf22f9\",\"observedAt\":\"2026-06-01T03:00:00.000Z\",\"paymentTxHash\":\"E140D274BD33DEFF0E2499F9379CADB84B7B7728D6FBAB95414C7140AD06CB96\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":1.17,\"var\":\"rain\"}",
+              "paymentRequirements": {
+                "scheme": "exact",
+                "network": "xrpl:1",
+                "amount": "100",
+                "asset": "XRP",
+                "payTo": "rHbCutnMg7XC7PDxEQrAS24QfNBz1Vedag",
+                "maxTimeoutSeconds": 90,
+                "extra": {
+                  "invoiceId": "dfbdc9f4-1614-470d-84b3-14580edf22f9",
+                  "sourceTag": 804681468
+                }
+              },
+              "settlement": {
+                "success": true,
+                "transaction": "E140D274BD33DEFF0E2499F9379CADB84B7B7728D6FBAB95414C7140AD06CB96",
+                "network": "xrpl:1",
+                "payer": "rMDjo1HwpWogrAoLCZNjethczcw856f7So",
+                "extensions": {
+                  "t54Attestation": {
+                    "attestationNetwork": "xrpl:1",
+                    "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                    "environment": "rewards-testnet",
+                    "memoType": "urn:t54:xrpl:attestation:v2",
+                    "nonProduction": true,
+                    "paymentNetwork": "xrpl:1",
+                    "paymentTxHash": "E140D274BD33DEFF0E2499F9379CADB84B7B7728D6FBAB95414C7140AD06CB96",
+                    "status": "ready",
+                    "v": 2
+                  }
+                }
+              },
+              "payment": {
+                "network": "xrpl:1",
+                "hash": "E140D274BD33DEFF0E2499F9379CADB84B7B7728D6FBAB95414C7140AD06CB96",
+                "validated": true,
+                "result": "tesSUCCESS",
+                "ledgerIndex": 348187,
+                "payer": "rMDjo1HwpWogrAoLCZNjethczcw856f7So",
+                "destination": "rHbCutnMg7XC7PDxEQrAS24QfNBz1Vedag",
+                "deliveredAmount": "100",
+                "feeDrops": "12",
+                "sourceTag": 804681468,
+                "invoiceID": "4367913AE9B40266C044993D19D02EE7CE916F3E7E0279ED73854CC583FB486A",
+                "invoiceMemos": [
+                  {
+                    "Memo": {
+                      "MemoData": "64666264633966342D313631342D343730642D383462332D313435383065646632326639"
+                    }
+                  }
+                ],
+                "explorerUrl": "https://testnet.xrpl.org/transactions/E140D274BD33DEFF0E2499F9379CADB84B7B7728D6FBAB95414C7140AD06CB96"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "far above threshold",
+          "cellId": "tokyo-5-5",
+          "var": "wind",
+          "score": 0.91,
+          "decision": "not bought",
+          "reason": "score 0.91 is more than 0.05 above threshold 0.6"
+        }
+      ]
+    },
+    {
+      "asset": "RLUSD",
+      "price": "0.001",
+      "decisions": [
+        {
+          "scenario": "clear",
+          "cellId": "tokyo-0-1",
+          "var": "temp",
+          "score": 0.38,
+          "decision": "not bought",
+          "reason": "score 0.38 is more than 0.05 below threshold 0.6"
+        },
+        {
+          "scenario": "near threshold",
+          "cellId": "tokyo-2-3",
+          "var": "rain",
+          "score": 0.62,
+          "decision": "bought",
+          "reason": "score 0.62 is within 0.05 of threshold 0.6",
+          "purchase": {
+            "reading": {
+              "cellId": "tokyo-2-3",
+              "gridM": 50,
+              "invoiceId": "963fb02c-f8aa-4224-8fdf-a87d99ae9fc7",
+              "observedAt": "2026-06-01T03:00:00.000Z",
+              "paymentTxHash": "88316FC9AA28CE97BEA5CBAC7209FF990A17F4EEFFB29492D74425EC2035B9E9",
+              "source": "WEATHER50",
+              "unit": "mm/h",
+              "value": 1.17,
+              "var": "rain"
+            },
+            "proof": {
+              "mode": "t54-x402",
+              "signature": "F128BB35C4BDC1F169041451D2588798BED81A60A27B47852C43EE354838106C0E23CBA0236E52484E86A997323C08451E952E579DC3CD38995EEF7262E8910E",
+              "publicKey": "ED63AF866803ABE4C57DED075BF822152AD492925D3A27CEB9282CDFE2DC65D2B4",
+              "canonicalJson": "{\"cellId\":\"tokyo-2-3\",\"gridM\":50,\"invoiceId\":\"963fb02c-f8aa-4224-8fdf-a87d99ae9fc7\",\"observedAt\":\"2026-06-01T03:00:00.000Z\",\"paymentTxHash\":\"88316FC9AA28CE97BEA5CBAC7209FF990A17F4EEFFB29492D74425EC2035B9E9\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":1.17,\"var\":\"rain\"}",
+              "paymentRequirements": {
+                "scheme": "exact",
+                "network": "xrpl:1",
+                "amount": "0.001",
+                "asset": "524C555344000000000000000000000000000000",
+                "payTo": "rHbCutnMg7XC7PDxEQrAS24QfNBz1Vedag",
+                "maxTimeoutSeconds": 90,
+                "extra": {
+                  "invoiceId": "963fb02c-f8aa-4224-8fdf-a87d99ae9fc7",
+                  "sourceTag": 804681468,
+                  "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                }
+              },
+              "settlement": {
+                "success": true,
+                "transaction": "88316FC9AA28CE97BEA5CBAC7209FF990A17F4EEFFB29492D74425EC2035B9E9",
+                "network": "xrpl:1",
+                "payer": "rMDjo1HwpWogrAoLCZNjethczcw856f7So",
+                "extensions": {
+                  "t54Attestation": {
+                    "attestationNetwork": "xrpl:1",
+                    "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                    "environment": "rewards-testnet",
+                    "memoType": "urn:t54:xrpl:attestation:v2",
+                    "nonProduction": true,
+                    "paymentNetwork": "xrpl:1",
+                    "paymentTxHash": "88316FC9AA28CE97BEA5CBAC7209FF990A17F4EEFFB29492D74425EC2035B9E9",
+                    "status": "ready",
+                    "v": 2
+                  }
+                }
+              },
+              "payment": {
+                "network": "xrpl:1",
+                "hash": "88316FC9AA28CE97BEA5CBAC7209FF990A17F4EEFFB29492D74425EC2035B9E9",
+                "validated": true,
+                "result": "tesSUCCESS",
+                "ledgerIndex": 348189,
+                "payer": "rMDjo1HwpWogrAoLCZNjethczcw856f7So",
+                "destination": "rHbCutnMg7XC7PDxEQrAS24QfNBz1Vedag",
+                "deliveredAmount": {
+                  "currency": "524C555344000000000000000000000000000000",
+                  "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                  "value": "0.001"
+                },
+                "feeDrops": "12",
+                "sourceTag": 804681468,
+                "invoiceID": "C69B39C69FD934A0B60F9FC693015C05EFE32AC300F2E147BBA482223FA39432",
+                "invoiceMemos": [
+                  {
+                    "Memo": {
+                      "MemoData": "39363366623032632D663861612D343232342D386664662D613837643939616539666337"
+                    }
+                  }
+                ],
+                "explorerUrl": "https://testnet.xrpl.org/transactions/88316FC9AA28CE97BEA5CBAC7209FF990A17F4EEFFB29492D74425EC2035B9E9"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "far above threshold",
+          "cellId": "tokyo-5-5",
+          "var": "wind",
+          "score": 0.91,
+          "decision": "not bought",
+          "reason": "score 0.91 is more than 0.05 above threshold 0.6"
+        }
+      ]
+    }
+  ],
+  "facilitatorCalls": [
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/supported",
+      "status": 200,
+      "requestId": "778ea80868d347dd8f300548b4e3e954",
+      "response": "{\"kinds\":[{\"x402Version\":2,\"scheme\":\"exact\",\"network\":\"xrpl:1\"},{\"x402Version\":2,\"scheme\":\"upto\",\"network\":\"xrpl:1\"},{\"x402Version\":2,\"scheme\":\"batch-settlement\",\"network\":\"xrpl:1\",\"extra\":{\"binding\":\"xrpl-check-session\",\"version\":\"1\"}}],\"extensions\":[\"x402Secure\"],\"signers\":{\"xrpl:*\":[]}}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/verify",
+      "status": 200,
+      "requestId": "2ce437c1ce394368ab58cd3ca39338bb",
+      "response": "{\"isValid\":true,\"invalidReason\":null,\"payer\":\"rMDjo1HwpWogrAoLCZNjethczcw856f7So\"}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/settle",
+      "status": 200,
+      "requestId": "550f892556a4494597cbf9f947ab96b5",
+      "response": "{\"success\":true,\"transaction\":\"E140D274BD33DEFF0E2499F9379CADB84B7B7728D6FBAB95414C7140AD06CB96\",\"network\":\"xrpl:1\",\"payer\":\"rMDjo1HwpWogrAoLCZNjethczcw856f7So\",\"errorReason\":null,\"extensions\":{\"t54Attestation\":{\"attestationNetwork\":\"xrpl:1\",\"attestor\":\"r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax\",\"environment\":\"rewards-testnet\",\"memoType\":\"urn:t54:xrpl:attestation:v2\",\"nonProduction\":true,\"paymentNetwork\":\"xrpl:1\",\"paymentTxHash\":\"E140D274BD33DEFF0E2499F9379CADB84B7B7728D6FBAB95414C7140AD06CB96\",\"status\":\"ready\",\"v\":2}}}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/verify",
+      "status": 200,
+      "requestId": "971696aa1d3444fdacb1bafa7c13c419",
+      "response": "{\"isValid\":true,\"invalidReason\":null,\"payer\":\"rMDjo1HwpWogrAoLCZNjethczcw856f7So\"}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/settle",
+      "status": 200,
+      "requestId": "46a2dfffcf144d2b9d3e8f0dc9e1f029",
+      "response": "{\"success\":true,\"transaction\":\"88316FC9AA28CE97BEA5CBAC7209FF990A17F4EEFFB29492D74425EC2035B9E9\",\"network\":\"xrpl:1\",\"payer\":\"rMDjo1HwpWogrAoLCZNjethczcw856f7So\",\"errorReason\":null,\"extensions\":{\"t54Attestation\":{\"attestationNetwork\":\"xrpl:1\",\"attestor\":\"r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax\",\"environment\":\"rewards-testnet\",\"memoType\":\"urn:t54:xrpl:attestation:v2\",\"nonProduction\":true,\"paymentNetwork\":\"xrpl:1\",\"paymentTxHash\":\"88316FC9AA28CE97BEA5CBAC7209FF990A17F4EEFFB29492D74425EC2035B9E9\",\"status\":\"ready\",\"v\":2}}}"
+    }
+  ],
+  "vendor": "rHbCutnMg7XC7PDxEQrAS24QfNBz1Vedag",
+  "buyer": "rMDjo1HwpWogrAoLCZNjethczcw856f7So",
+  "rlusd": {
+    "buyerBalance": "0.1",
+    "vendorLimit": "100",
+    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+    "status": "ready"
+  },
+  "finishedAt": "2026-12-09T12:57:42.489Z"
+}

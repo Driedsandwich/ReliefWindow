@@ -1,0 +1,22 @@
+{
+  "name": "x402-weather",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "build": "tsc",
+    "setup": "node dist/setup.js",
+    "server": "node dist/server.js",
+    "demo": "node dist/demo.js"
+  },
+  "dependencies": {
+    "ripple-keypairs": "2.1.0",
+    "x402-xrpl": "0.3.4",
+    "xrpl": "4.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}
