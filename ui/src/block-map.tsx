@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { Copy } from './copy.ts';
-import type { Block } from './data.ts';
+import type { Block, PublicGrid } from './data.ts';
 
 function coordinate(label: string) {
   return Number(label.slice(1)) * ('WS'.includes(label[0]) ? -1 : 1);
@@ -10,23 +10,31 @@ function axis(value: number, positive: string, negative: string) {
   return `${value < 0 ? negative : positive}${String(Math.abs(value)).padStart(3, '0')}`;
 }
 
-export function BlockMap({ blocks, selected, choose, copy }: {
-  blocks: Block[]; selected: string; choose: (id: string) => void; copy: Copy;
+export function BlockMap({ blocks, publicGrid, selected, choose, copy }: {
+  blocks: Block[]; publicGrid?: PublicGrid; selected: string; choose: (id: string) => void; copy: Copy;
 }) {
   const pattern = useId();
+  const mapTitle = publicGrid ? copy.publicMapTitle : copy.mapTitle;
+  const byId = new Map(publicGrid?.map((cell) => [cell.cellId, cell]));
   const positions = blocks.flatMap((block) => {
+    const mesh = byId.get(block.cellId);
+    if (mesh) return [{ block, east: mesh.col, north: mesh.row }];
     const match = /^([EW]\d+)([NS]\d+)$/.exec(block.cellId);
     return match ? [{ block, east: coordinate(match[1]), north: coordinate(match[2]) }] : [];
   });
-  const minEast = Math.min(-1, ...positions.map(({ east }) => east));
-  const maxEast = Math.max(minEast + 4, ...positions.map(({ east }) => east));
-  const minNorth = Math.min(-2, ...positions.map(({ north }) => north));
-  const maxNorth = Math.max(2, ...positions.map(({ north }) => north));
+  const minEast = publicGrid ? 0 : Math.min(-1, ...positions.map(({ east }) => east));
+  const maxEast = publicGrid ? Math.max(...publicGrid.map(({ col }) => col)) : Math.max(minEast + 4, ...positions.map(({ east }) => east));
+  const minNorth = publicGrid ? 0 : Math.min(-2, ...positions.map(({ north }) => north));
+  const maxNorth = publicGrid ? Math.max(...publicGrid.map(({ row }) => row)) : Math.max(2, ...positions.map(({ north }) => north));
   const eastAxis = Array.from({ length: maxEast - minEast + 1 }, (_, i) => minEast + i);
   const northAxis = Array.from({ length: maxNorth - minNorth + 1 }, (_, i) => maxNorth - i);
   const size = 32;
   const width = eastAxis.length * size;
   const height = northAxis.length * size;
+  const selectedBlocks = new Set(blocks.map(({ cellId }) => cellId));
+  const scores = publicGrid?.flatMap(({ publicScore }) => publicScore === null ? [] : [publicScore]) ?? [];
+  const minimumScore = Math.min(...scores);
+  const scoreRange = Math.max(1, Math.max(...scores) - minimumScore);
 
   return <div className="map-band">
     <div className="resident-icon" aria-hidden="true">
@@ -40,18 +48,24 @@ export function BlockMap({ blocks, selected, choose, copy }: {
       </svg>
     </div>
     <div className="map-main">
-      <h3>{copy.mapTitle}</h3>
+      <h3>{mapTitle}</h3>
       <div className="map-plot">
         <div className="axis-north" style={{ gridTemplateRows: `repeat(${northAxis.length}, 1fr)` }} aria-hidden="true">
-          {northAxis.map((i) => <span key={i}>{axis(i, 'N', 'S')}</span>)}
+          {northAxis.map((i) => <span key={i}>{publicGrid ? i : axis(i, 'N', 'S')}</span>)}
         </div>
-        <svg viewBox={`0 0 ${width} ${height}`} aria-label={copy.mapTitle}>
+        <svg viewBox={`0 0 ${width} ${height}`} aria-label={mapTitle}>
           <defs>
             <pattern id={pattern} width="7" height="7" patternUnits="userSpaceOnUse">
               <path className="map-hatch" d="M-2 2 2-2M0 7 7 0M5 9 9 5" />
             </pattern>
           </defs>
           <rect className="map-base" width={width} height={height} />
+          {publicGrid?.filter(({ cellId }) => !selectedBlocks.has(cellId)).map(({ cellId, row, col, publicScore }) => (
+            <rect key={cellId} className="map-public-score" x={col * size} y={(maxNorth - row) * size}
+              width={size} height={size} fillOpacity={publicScore === null ? .035 : .08 + .22 * (publicScore - minimumScore) / scoreRange}>
+              <title>{cellId} · {copy.publicScore} {publicScore ?? '—'}</title>
+            </rect>
+          ))}
           <path className="map-grid" aria-hidden="true" d={[
             ...eastAxis.slice(1).map((_, i) => `M${(i + 1) * size} 0v${height}`),
             ...northAxis.slice(1).map((_, i) => `M0 ${(i + 1) * size}h${width}`),
@@ -77,7 +91,7 @@ export function BlockMap({ blocks, selected, choose, copy }: {
           })}
         </svg>
         <div className="axis-east" style={{ gridTemplateColumns: `repeat(${eastAxis.length}, 1fr)` }} aria-hidden="true">
-          {eastAxis.map((i) => <span key={i}>{axis(i, 'E', 'W')}</span>)}
+          {eastAxis.map((i) => <span key={i}>{publicGrid ? i : axis(i, 'E', 'W')}</span>)}
         </div>
       </div>
     </div>

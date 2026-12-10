@@ -1,4 +1,5 @@
 import type { TxRecord } from '../../src/ledger.ts';
+import type { tokyoGrid } from '../../src/damage.ts';
 import type { auditRoles } from '../../src/roles.ts';
 import type { trustLists } from '../../src/trust.ts';
 import type { verifyRun } from '../../src/verify.ts';
@@ -12,8 +13,10 @@ export type LedgerCheck = Trust['ledgerEnforced'][number];
 export type Attack = LedgerCheck['attack'];
 export type Donor = Audit['perDonor'][number]['role'];
 export type Block = Pick<BlockReceipt, 'cellId' | 'opened' | 'tier' | 'scoreBps' | 'approval'>;
+export type PublicGrid = typeof tokyoGrid;
 export type State = Pick<Audit, 'snapshot' | 'asset' | 'claims'> & {
   blocks: Block[];
+  publicGrid?: PublicGrid;
   donors: Audit['perDonor'];
   evidenceCards: BlockReceipt[];
 };

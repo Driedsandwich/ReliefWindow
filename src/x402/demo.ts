@@ -1,4 +1,5 @@
 import { writeFile } from 'node:fs/promises';
+import { getCellIds } from '../damage.ts';
 import { weatherOutcome, weatherPlans } from '../weather-policy.ts';
 import { createBuyer, decisionFor } from './buyer.ts';
 import { errorMessage, loadConfig, walletFromEnv } from './config.ts';
@@ -38,7 +39,7 @@ async function main() {
   if (useFixture && !useWellbian) throw new Error('--fixture requires --source wellbian');
   const sourceConfig = useWellbian ? wellbianSourceConfig() : undefined;
   if (useFixture && sourceConfig?.mode !== 'sandbox') throw new Error('--fixture requires Wellbian sandbox mode');
-  const plan = sourceConfig && weatherPlans('E000N000', true, sourceConfig.schedule.slots)[0];
+  const plan = sourceConfig && weatherPlans(getCellIds()[0], true, sourceConfig.schedule.slots)[0];
   const scenarios: readonly Scenario[] = plan
     ? (['first', 'second'] as const).map((slot) => ({
       scenario: 'near threshold', cellId: plan.cellId, var: plan.variable, score: plan.forecast, slot,

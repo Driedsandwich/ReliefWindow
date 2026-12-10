@@ -9,7 +9,8 @@ const sourceAt = (roles: Roles | undefined, account: string) =>
 
 function ClosedReason({ card, copy }: { card: BlockReceipt; copy: Copy }) {
   const { reason, scoreBps, cutoffBps, approvalAttempt, sourceQuorum } = card;
-  const why = reason === 'below-cutoff' ? copy.whyBelow(score(scoreBps), score(cutoffBps)) :
+  const whyBelow = card.tokyoData ? copy.publicWhyBelow : copy.whyBelow;
+  const why = reason === 'below-cutoff' ? whyBelow(score(scoreBps), score(cutoffBps)) :
     reason === 'single-source' && approvalAttempt ?
       copy.whySingle(score(scoreBps), score(cutoffBps), copy.sources[approvalAttempt.source],
         sourceQuorum.additionalSources.map((source) => copy.sources[source]).join(' / ')) :
@@ -21,7 +22,9 @@ function ClosedReason({ card, copy }: { card: BlockReceipt; copy: Copy }) {
 }
 
 function BlockEvidence({ card, roles, copy }: { card: BlockReceipt; roles?: Roles; copy: Copy }) {
-  const { cellId, scoreBps, cutoffBps, approval, approvalAttempt } = card;
+  const { cellId, scoreBps, cutoffBps, approval, approvalAttempt, tokyoData } = card;
+  const areas = tokyoData?.FRAGILITY.rawInput.areasByClass;
+  const share = areas && 100 * areas['1003'] / (areas['1001'] + areas['1002'] + areas['1003']);
   const signer = (source: Source) => copy.sources[source];
   const signers = approval?.signers.map((account) => {
     const source = sourceAt(roles, account);
@@ -33,8 +36,15 @@ function BlockEvidence({ card, roles, copy }: { card: BlockReceipt; roles?: Role
   return <div className="block-evidence">
     <div className="evidence-card">
       <h3>{copy.evidence} <span className="block-id">{cellId}</span></h3>
+      {tokyoData && <div className="public-inputs">
+        <dl>
+          <div><dt>{copy.intensity}</dt><dd>{tokyoData.SHAKE.rawInput.intensity.toFixed(3)}</dd></div>
+          <div><dt>{copy.footprintShare}</dt><dd>{share?.toFixed(2)}%</dd></div>
+        </dl>
+        <small>{copy.dataSources}</small>
+      </div>}
       <table>
-        <thead className="sr-only"><tr><th>{copy.evidence}</th><th>{copy.reading}</th><th>{copy.weighted}</th></tr></thead>
+        <thead className="sr-only"><tr><th>{copy.evidence}</th><th>{tokyoData ? copy.publicReading : copy.reading}</th><th>{copy.weighted}</th></tr></thead>
         <tbody>
           {card.inputs.map(({ reading, anchor, signature }) => <tr key={reading.source}>
             <th scope="row">
@@ -72,7 +82,7 @@ export function AppPanel({ state, roles, receipt, selected, choose, copy, lang, 
   return <section className="panel app-panel" aria-labelledby="app-title">
     <h2 className="panel-heading" id="app-title">{copy.appTitle}</h2>
     <div className="app-content">
-      <BlockMap blocks={state?.blocks ?? []} selected={selected} choose={choose} copy={copy}/>
+      <BlockMap blocks={state?.blocks ?? []} publicGrid={state?.publicGrid} selected={selected} choose={choose} copy={copy}/>
       {failed && <p className="read-error">{copy.unavailable} <button onClick={retry}>{copy.tryAgain}</button></p>}
       {receipt && !receipt.opened && <ClosedReason card={receipt} copy={copy}/>}
       <div className="app-proof">
@@ -131,7 +141,7 @@ export function Counter({ roles, receipt, copy, run, busy, payButton }: {
           </li>
         </ul>
         <div key={receipt?.cellId} className={`signing-flow ${opened ? 'approved' : ''}`}>
-          <div className="signed-arrow">{copy.signed}</div>
+          <div className="signed-arrow">{receipt?.tokyoData ? copy.publicSigned : copy.signed}</div>
           <div className="seal">
             <svg viewBox="0 0 102 125" aria-hidden="true">
               <path className="seal-ribbons" d="M21 68 8 112l14-4 9 12 19-39M80 68l14 44-14-4-9 12-20-39"/>

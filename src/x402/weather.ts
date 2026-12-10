@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { jsonCanonicalStringify } from 'x402-xrpl';
 import { deriveAddress, sign, verify } from 'ripple-keypairs';
 import type { Wallet } from 'xrpl';
+import { syntheticCellId } from '../damage.ts';
 import { isUtcHour, isWellbianVerdict, toUtcHour, type WellbianHour, type WellbianMode } from './wellbian.ts';
 
 export const FIELD_SEED = 'WEATHER50-TOKYO-v1';
@@ -76,7 +77,16 @@ export function readingMatchesSource(
 }
 
 export function isCell(cell: unknown): cell is string {
-  return typeof cell === 'string' && (/^tokyo-[0-5]-[0-5]$/.test(cell) || Object.hasOwn(reliefField, cell));
+  return typeof cell === 'string' && (/^tokyo-[0-5]-[0-5]$/.test(cell) || isReliefWeatherCell(cell));
+}
+
+function reliefWeatherRole(cellId: string) {
+  const role = syntheticCellId(cellId);
+  return role && Object.hasOwn(reliefField, role) ? role as keyof typeof reliefField : undefined;
+}
+
+export function isReliefWeatherCell(cell: unknown): boolean {
+  return typeof cell === 'string' && reliefWeatherRole(cell) !== undefined;
 }
 
 export function isWeatherVar(variable: unknown): variable is WeatherVar {
@@ -86,9 +96,10 @@ export function isWeatherVar(variable: unknown): variable is WeatherVar {
 export function makeReading(
   cellId: string, variable: WeatherVar, invoiceId: string, paymentTxHash: string, slot?: Slot,
 ): Reading {
-  if (Object.hasOwn(reliefField, cellId)) {
+  const role = reliefWeatherRole(cellId);
+  if (role) {
     if (!slot) throw new Error('Select a forecast observation time');
-    const field = reliefField[cellId as keyof typeof reliefField];
+    const field = reliefField[role];
     return {
       source: 'WEATHER50', cellId, var: variable, value: field[variable][slot === 'first' ? 0 : 1],
       unit: UNITS[variable], observedAt: SLOTS[slot], gridM: 50, invoiceId, paymentTxHash,

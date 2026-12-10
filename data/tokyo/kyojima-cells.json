@@ -1,0 +1,1244 @@
+{
+  "header": {
+    "datasets": {
+      "SHAKE": {
+        "id": "tokyo-2022-damage-estimate/tosin-toubu-chokka/50m",
+        "title": "Tokyo Metropolitan Government 2022 damage estimate, 都心東部直下地震, 50 m scenario seismic intensity",
+        "license": "CC BY (version unspecified in the source catalog)",
+        "attribution": "出典：東京都総務局『震度分布・液状化（令和4年度首都直下型地震等による東京の被害想定結果） 計測震度50mメッシュ別_都心東部直下地震』（https://www.opendata.metro.tokyo.lg.jp/soumu/2_keisokusinndo50m_tosinntoubutyokka.csv）を加工して作成（CC BY）"
+      },
+      "FRAGILITY": {
+        "id": "plateau-2025/13107-sumida/bldg/53394655",
+        "title": "PLATEAU 2025 Sumida-ku building model, mesh 53394655",
+        "license": "PDL 1.0 (CC BY 4.0 compatible) per the PLATEAU site policy where no separate rights notice applies",
+        "attribution": "出典：国土交通省 PLATEAUウェブサイト (https://www.mlit.go.jp/plateau/) を加工して作成"
+      }
+    }
+  },
+  "cells": [
+    {
+      "mesh_code": "533946550502",
+      "row": 0,
+      "col": 0,
+      "Y": 85705,
+      "X": 63702,
+      "sw_lat": 35.71041666666667,
+      "sw_lon": 139.81375,
+      "ne_lat": 35.71083333333333,
+      "ne_lon": 139.81437499999998,
+      "intensity_tosin_toubu_chokka": 6.438,
+      "buildings": {
+        "count": 3,
+        "footprint_area_m2": 183.6,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 3,
+            "footprint_area_m2": 183.6
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550503",
+      "row": 0,
+      "col": 1,
+      "Y": 85705,
+      "X": 63703,
+      "sw_lat": 35.71041666666667,
+      "sw_lon": 139.81437499999998,
+      "ne_lat": 35.71083333333333,
+      "ne_lon": 139.815,
+      "intensity_tosin_toubu_chokka": 6.43,
+      "buildings": {
+        "count": 8,
+        "footprint_area_m2": 623.0,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 2,
+            "footprint_area_m2": 418.0
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 4,
+            "footprint_area_m2": 160.8
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 44.3
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550504",
+      "row": 0,
+      "col": 2,
+      "Y": 85705,
+      "X": 63704,
+      "sw_lat": 35.71041666666667,
+      "sw_lon": 139.815,
+      "ne_lat": 35.71083333333333,
+      "ne_lon": 139.815625,
+      "intensity_tosin_toubu_chokka": 6.416,
+      "buildings": {
+        "count": 15,
+        "footprint_area_m2": 1113.7,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 8,
+            "footprint_area_m2": 841.0
+          },
+          "1002": {
+            "count": 5,
+            "footprint_area_m2": 185.6
+          },
+          "1003": {
+            "count": 2,
+            "footprint_area_m2": 87.1
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550505",
+      "row": 0,
+      "col": 3,
+      "Y": 85705,
+      "X": 63705,
+      "sw_lat": 35.71041666666667,
+      "sw_lon": 139.815625,
+      "ne_lat": 35.71083333333333,
+      "ne_lon": 139.81625,
+      "intensity_tosin_toubu_chokka": 6.397,
+      "buildings": {
+        "count": 20,
+        "footprint_area_m2": 1193.1,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 4,
+            "footprint_area_m2": 316.4
+          },
+          "1002": {
+            "count": 6,
+            "footprint_area_m2": 374.3
+          },
+          "1003": {
+            "count": 8,
+            "footprint_area_m2": 367.3
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 135.1
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550506",
+      "row": 0,
+      "col": 4,
+      "Y": 85705,
+      "X": 63706,
+      "sw_lat": 35.71041666666667,
+      "sw_lon": 139.81625,
+      "ne_lat": 35.71083333333333,
+      "ne_lon": 139.816875,
+      "intensity_tosin_toubu_chokka": 6.373,
+      "buildings": {
+        "count": 15,
+        "footprint_area_m2": 1299.6,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 9,
+            "footprint_area_m2": 1119.1
+          },
+          "1002": {
+            "count": 5,
+            "footprint_area_m2": 159.3
+          },
+          "1003": {
+            "count": 1,
+            "footprint_area_m2": 21.2
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550507",
+      "row": 0,
+      "col": 5,
+      "Y": 85705,
+      "X": 63707,
+      "sw_lat": 35.71041666666667,
+      "sw_lon": 139.816875,
+      "ne_lat": 35.71083333333333,
+      "ne_lon": 139.8175,
+      "intensity_tosin_toubu_chokka": 6.345,
+      "buildings": {
+        "count": 18,
+        "footprint_area_m2": 846.8,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 2,
+            "footprint_area_m2": 152.9
+          },
+          "1002": {
+            "count": 5,
+            "footprint_area_m2": 254.6
+          },
+          "1003": {
+            "count": 11,
+            "footprint_area_m2": 439.2
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550602",
+      "row": 1,
+      "col": 0,
+      "Y": 85706,
+      "X": 63702,
+      "sw_lat": 35.71083333333333,
+      "sw_lon": 139.81375,
+      "ne_lat": 35.71125,
+      "ne_lon": 139.81437499999998,
+      "intensity_tosin_toubu_chokka": 6.45,
+      "buildings": {
+        "count": 6,
+        "footprint_area_m2": 2778.4,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 2,
+            "footprint_area_m2": 2586.1
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 1,
+            "footprint_area_m2": 71.7
+          },
+          "1011": {
+            "count": 3,
+            "footprint_area_m2": 120.6
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550603",
+      "row": 1,
+      "col": 1,
+      "Y": 85706,
+      "X": 63703,
+      "sw_lat": 35.71083333333333,
+      "sw_lon": 139.81437499999998,
+      "ne_lat": 35.71125,
+      "ne_lon": 139.815,
+      "intensity_tosin_toubu_chokka": 6.445,
+      "buildings": {
+        "count": 15,
+        "footprint_area_m2": 1576.0,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 11,
+            "footprint_area_m2": 1329.8
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 4,
+            "footprint_area_m2": 246.3
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550604",
+      "row": 1,
+      "col": 2,
+      "Y": 85706,
+      "X": 63704,
+      "sw_lat": 35.71083333333333,
+      "sw_lon": 139.815,
+      "ne_lat": 35.71125,
+      "ne_lon": 139.815625,
+      "intensity_tosin_toubu_chokka": 6.433,
+      "buildings": {
+        "count": 11,
+        "footprint_area_m2": 619.5,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 4,
+            "footprint_area_m2": 356.6
+          },
+          "1002": {
+            "count": 1,
+            "footprint_area_m2": 22.2
+          },
+          "1003": {
+            "count": 4,
+            "footprint_area_m2": 193.7
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 47.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550605",
+      "row": 1,
+      "col": 3,
+      "Y": 85706,
+      "X": 63705,
+      "sw_lat": 35.71083333333333,
+      "sw_lon": 139.815625,
+      "ne_lat": 35.71125,
+      "ne_lon": 139.81625,
+      "intensity_tosin_toubu_chokka": 6.413,
+      "buildings": {
+        "count": 16,
+        "footprint_area_m2": 892.6,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 5,
+            "footprint_area_m2": 320.7
+          },
+          "1002": {
+            "count": 5,
+            "footprint_area_m2": 298.3
+          },
+          "1003": {
+            "count": 6,
+            "footprint_area_m2": 273.6
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550606",
+      "row": 1,
+      "col": 4,
+      "Y": 85706,
+      "X": 63706,
+      "sw_lat": 35.71083333333333,
+      "sw_lon": 139.81625,
+      "ne_lat": 35.71125,
+      "ne_lon": 139.816875,
+      "intensity_tosin_toubu_chokka": 6.385,
+      "buildings": {
+        "count": 14,
+        "footprint_area_m2": 1025.5,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 8,
+            "footprint_area_m2": 761.5
+          },
+          "1002": {
+            "count": 1,
+            "footprint_area_m2": 31.5
+          },
+          "1003": {
+            "count": 5,
+            "footprint_area_m2": 232.5
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550607",
+      "row": 1,
+      "col": 5,
+      "Y": 85706,
+      "X": 63707,
+      "sw_lat": 35.71083333333333,
+      "sw_lon": 139.816875,
+      "ne_lat": 35.71125,
+      "ne_lon": 139.8175,
+      "intensity_tosin_toubu_chokka": 6.35,
+      "buildings": {
+        "count": 16,
+        "footprint_area_m2": 1036.1,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 3,
+            "footprint_area_m2": 225.7
+          },
+          "1002": {
+            "count": 8,
+            "footprint_area_m2": 523.4
+          },
+          "1003": {
+            "count": 3,
+            "footprint_area_m2": 209.5
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 77.5
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550702",
+      "row": 2,
+      "col": 0,
+      "Y": 85707,
+      "X": 63702,
+      "sw_lat": 35.71125,
+      "sw_lon": 139.81375,
+      "ne_lat": 35.711666666666666,
+      "ne_lon": 139.81437499999998,
+      "intensity_tosin_toubu_chokka": 6.463,
+      "buildings": {
+        "count": 5,
+        "footprint_area_m2": 205.0,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 1,
+            "footprint_area_m2": 68.0
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1011": {
+            "count": 4,
+            "footprint_area_m2": 137.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550703",
+      "row": 2,
+      "col": 1,
+      "Y": 85707,
+      "X": 63703,
+      "sw_lat": 35.71125,
+      "sw_lon": 139.81437499999998,
+      "ne_lat": 35.711666666666666,
+      "ne_lon": 139.815,
+      "intensity_tosin_toubu_chokka": 6.463,
+      "buildings": {
+        "count": 17,
+        "footprint_area_m2": 1197.2,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 8,
+            "footprint_area_m2": 781.9
+          },
+          "1002": {
+            "count": 2,
+            "footprint_area_m2": 112.3
+          },
+          "1003": {
+            "count": 4,
+            "footprint_area_m2": 183.9
+          },
+          "1011": {
+            "count": 3,
+            "footprint_area_m2": 119.2
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550704",
+      "row": 2,
+      "col": 2,
+      "Y": 85707,
+      "X": 63704,
+      "sw_lat": 35.71125,
+      "sw_lon": 139.815,
+      "ne_lat": 35.711666666666666,
+      "ne_lon": 139.815625,
+      "intensity_tosin_toubu_chokka": 6.454,
+      "buildings": {
+        "count": 12,
+        "footprint_area_m2": 904.3,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 5,
+            "footprint_area_m2": 597.8
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 6,
+            "footprint_area_m2": 298.3
+          },
+          "1011": {
+            "count": 1,
+            "footprint_area_m2": 8.3
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550705",
+      "row": 2,
+      "col": 3,
+      "Y": 85707,
+      "X": 63705,
+      "sw_lat": 35.71125,
+      "sw_lon": 139.815625,
+      "ne_lat": 35.711666666666666,
+      "ne_lon": 139.81625,
+      "intensity_tosin_toubu_chokka": 6.433,
+      "buildings": {
+        "count": 17,
+        "footprint_area_m2": 1269.6,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 7,
+            "footprint_area_m2": 662.0
+          },
+          "1002": {
+            "count": 3,
+            "footprint_area_m2": 216.5
+          },
+          "1003": {
+            "count": 6,
+            "footprint_area_m2": 328.5
+          },
+          "1011": {
+            "count": 1,
+            "footprint_area_m2": 62.6
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550706",
+      "row": 2,
+      "col": 4,
+      "Y": 85707,
+      "X": 63706,
+      "sw_lat": 35.71125,
+      "sw_lon": 139.81625,
+      "ne_lat": 35.711666666666666,
+      "ne_lon": 139.816875,
+      "intensity_tosin_toubu_chokka": 6.402,
+      "buildings": {
+        "count": 12,
+        "footprint_area_m2": 1060.0,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 4,
+            "footprint_area_m2": 508.4
+          },
+          "1002": {
+            "count": 5,
+            "footprint_area_m2": 323.1
+          },
+          "1003": {
+            "count": 3,
+            "footprint_area_m2": 228.5
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550707",
+      "row": 2,
+      "col": 5,
+      "Y": 85707,
+      "X": 63707,
+      "sw_lat": 35.71125,
+      "sw_lon": 139.816875,
+      "ne_lat": 35.711666666666666,
+      "ne_lon": 139.8175,
+      "intensity_tosin_toubu_chokka": 6.36,
+      "buildings": {
+        "count": 19,
+        "footprint_area_m2": 1363.5,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 1,
+            "footprint_area_m2": 74.8
+          },
+          "1002": {
+            "count": 9,
+            "footprint_area_m2": 705.5
+          },
+          "1003": {
+            "count": 6,
+            "footprint_area_m2": 478.0
+          },
+          "1011": {
+            "count": 3,
+            "footprint_area_m2": 105.2
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550802",
+      "row": 3,
+      "col": 0,
+      "Y": 85708,
+      "X": 63702,
+      "sw_lat": 35.711666666666666,
+      "sw_lon": 139.81375,
+      "ne_lat": 35.71208333333333,
+      "ne_lon": 139.81437499999998,
+      "intensity_tosin_toubu_chokka": 6.478,
+      "buildings": {
+        "count": 3,
+        "footprint_area_m2": 133.8,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1011": {
+            "count": 3,
+            "footprint_area_m2": 133.8
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550803",
+      "row": 3,
+      "col": 1,
+      "Y": 85708,
+      "X": 63703,
+      "sw_lat": 35.711666666666666,
+      "sw_lon": 139.81437499999998,
+      "ne_lat": 35.71208333333333,
+      "ne_lon": 139.815,
+      "intensity_tosin_toubu_chokka": 6.483,
+      "buildings": {
+        "count": 6,
+        "footprint_area_m2": 280.4,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 2,
+            "footprint_area_m2": 137.8
+          },
+          "1002": {
+            "count": 1,
+            "footprint_area_m2": 90.8
+          },
+          "1003": {
+            "count": 1,
+            "footprint_area_m2": 33.1
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 18.7
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550804",
+      "row": 3,
+      "col": 2,
+      "Y": 85708,
+      "X": 63704,
+      "sw_lat": 35.711666666666666,
+      "sw_lon": 139.815,
+      "ne_lat": 35.71208333333333,
+      "ne_lon": 139.815625,
+      "intensity_tosin_toubu_chokka": 6.478,
+      "buildings": {
+        "count": 15,
+        "footprint_area_m2": 1285.1,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 5,
+            "footprint_area_m2": 629.6
+          },
+          "1002": {
+            "count": 1,
+            "footprint_area_m2": 48.0
+          },
+          "1003": {
+            "count": 7,
+            "footprint_area_m2": 322.6
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 284.9
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550805",
+      "row": 3,
+      "col": 3,
+      "Y": 85708,
+      "X": 63705,
+      "sw_lat": 35.711666666666666,
+      "sw_lon": 139.815625,
+      "ne_lat": 35.71208333333333,
+      "ne_lon": 139.81625,
+      "intensity_tosin_toubu_chokka": 6.459,
+      "buildings": {
+        "count": 6,
+        "footprint_area_m2": 636.1,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 3,
+            "footprint_area_m2": 535.4
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 1,
+            "footprint_area_m2": 56.5
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 44.2
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550806",
+      "row": 3,
+      "col": 4,
+      "Y": 85708,
+      "X": 63706,
+      "sw_lat": 35.711666666666666,
+      "sw_lon": 139.81625,
+      "ne_lat": 35.71208333333333,
+      "ne_lon": 139.816875,
+      "intensity_tosin_toubu_chokka": 6.422,
+      "buildings": {
+        "count": 15,
+        "footprint_area_m2": 1356.1,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 5,
+            "footprint_area_m2": 464.3
+          },
+          "1002": {
+            "count": 7,
+            "footprint_area_m2": 660.3
+          },
+          "1003": {
+            "count": 3,
+            "footprint_area_m2": 231.5
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550807",
+      "row": 3,
+      "col": 5,
+      "Y": 85708,
+      "X": 63707,
+      "sw_lat": 35.711666666666666,
+      "sw_lon": 139.816875,
+      "ne_lat": 35.71208333333333,
+      "ne_lon": 139.8175,
+      "intensity_tosin_toubu_chokka": 6.373,
+      "buildings": {
+        "count": 23,
+        "footprint_area_m2": 1378.8,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 1,
+            "footprint_area_m2": 36.1
+          },
+          "1002": {
+            "count": 11,
+            "footprint_area_m2": 608.1
+          },
+          "1003": {
+            "count": 11,
+            "footprint_area_m2": 734.6
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550902",
+      "row": 4,
+      "col": 0,
+      "Y": 85709,
+      "X": 63702,
+      "sw_lat": 35.71208333333333,
+      "sw_lon": 139.81375,
+      "ne_lat": 35.7125,
+      "ne_lon": 139.81437499999998,
+      "intensity_tosin_toubu_chokka": 6.493,
+      "buildings": {
+        "count": 4,
+        "footprint_area_m2": 128.7,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1011": {
+            "count": 4,
+            "footprint_area_m2": 128.7
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550903",
+      "row": 4,
+      "col": 1,
+      "Y": 85709,
+      "X": 63703,
+      "sw_lat": 35.71208333333333,
+      "sw_lon": 139.81437499999998,
+      "ne_lat": 35.7125,
+      "ne_lon": 139.815,
+      "intensity_tosin_toubu_chokka": 6.506,
+      "buildings": {
+        "count": 4,
+        "footprint_area_m2": 137.0,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 1,
+            "footprint_area_m2": 60.3
+          },
+          "1011": {
+            "count": 3,
+            "footprint_area_m2": 76.7
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550904",
+      "row": 4,
+      "col": 2,
+      "Y": 85709,
+      "X": 63704,
+      "sw_lat": 35.71208333333333,
+      "sw_lon": 139.815,
+      "ne_lat": 35.7125,
+      "ne_lon": 139.815625,
+      "intensity_tosin_toubu_chokka": 6.507,
+      "buildings": {
+        "count": 10,
+        "footprint_area_m2": 765.7,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 4,
+            "footprint_area_m2": 561.5
+          },
+          "1002": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1003": {
+            "count": 5,
+            "footprint_area_m2": 193.3
+          },
+          "1011": {
+            "count": 1,
+            "footprint_area_m2": 10.8
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550905",
+      "row": 4,
+      "col": 3,
+      "Y": 85709,
+      "X": 63705,
+      "sw_lat": 35.71208333333333,
+      "sw_lon": 139.815625,
+      "ne_lat": 35.7125,
+      "ne_lon": 139.81625,
+      "intensity_tosin_toubu_chokka": 6.491,
+      "buildings": {
+        "count": 17,
+        "footprint_area_m2": 1099.8,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 2,
+            "footprint_area_m2": 139.4
+          },
+          "1002": {
+            "count": 3,
+            "footprint_area_m2": 217.3
+          },
+          "1003": {
+            "count": 7,
+            "footprint_area_m2": 486.2
+          },
+          "1011": {
+            "count": 5,
+            "footprint_area_m2": 256.9
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550906",
+      "row": 4,
+      "col": 4,
+      "Y": 85709,
+      "X": 63706,
+      "sw_lat": 35.71208333333333,
+      "sw_lon": 139.81625,
+      "ne_lat": 35.7125,
+      "ne_lon": 139.816875,
+      "intensity_tosin_toubu_chokka": 6.45,
+      "buildings": {
+        "count": 11,
+        "footprint_area_m2": 925.9,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 1,
+            "footprint_area_m2": 259.6
+          },
+          "1002": {
+            "count": 4,
+            "footprint_area_m2": 265.8
+          },
+          "1003": {
+            "count": 4,
+            "footprint_area_m2": 310.8
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 89.8
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946550907",
+      "row": 4,
+      "col": 5,
+      "Y": 85709,
+      "X": 63707,
+      "sw_lat": 35.71208333333333,
+      "sw_lon": 139.816875,
+      "ne_lat": 35.7125,
+      "ne_lon": 139.8175,
+      "intensity_tosin_toubu_chokka": 6.395,
+      "buildings": {
+        "count": 12,
+        "footprint_area_m2": 720.5,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 1,
+            "footprint_area_m2": 85.5
+          },
+          "1002": {
+            "count": 3,
+            "footprint_area_m2": 197.4
+          },
+          "1003": {
+            "count": 8,
+            "footprint_area_m2": 437.6
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946551002",
+      "row": 5,
+      "col": 0,
+      "Y": 85710,
+      "X": 63702,
+      "sw_lat": 35.7125,
+      "sw_lon": 139.81375,
+      "ne_lat": 35.712916666666665,
+      "ne_lon": 139.81437499999998,
+      "intensity_tosin_toubu_chokka": 6.508,
+      "buildings": {
+        "count": 9,
+        "footprint_area_m2": 396.2,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 1,
+            "footprint_area_m2": 57.2
+          },
+          "1002": {
+            "count": 4,
+            "footprint_area_m2": 212.9
+          },
+          "1003": {
+            "count": 2,
+            "footprint_area_m2": 94.5
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 31.7
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946551003",
+      "row": 5,
+      "col": 1,
+      "Y": 85710,
+      "X": 63703,
+      "sw_lat": 35.7125,
+      "sw_lon": 139.81437499999998,
+      "ne_lat": 35.712916666666665,
+      "ne_lon": 139.815,
+      "intensity_tosin_toubu_chokka": 6.529,
+      "buildings": {
+        "count": 15,
+        "footprint_area_m2": 1068.3,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 3,
+            "footprint_area_m2": 264.1
+          },
+          "1002": {
+            "count": 3,
+            "footprint_area_m2": 201.3
+          },
+          "1003": {
+            "count": 9,
+            "footprint_area_m2": 603.0
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946551004",
+      "row": 5,
+      "col": 2,
+      "Y": 85710,
+      "X": 63704,
+      "sw_lat": 35.7125,
+      "sw_lon": 139.815,
+      "ne_lat": 35.712916666666665,
+      "ne_lon": 139.815625,
+      "intensity_tosin_toubu_chokka": 6.541,
+      "buildings": {
+        "count": 3,
+        "footprint_area_m2": 201.3,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1002": {
+            "count": 1,
+            "footprint_area_m2": 47.8
+          },
+          "1003": {
+            "count": 2,
+            "footprint_area_m2": 153.5
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946551005",
+      "row": 5,
+      "col": 3,
+      "Y": 85710,
+      "X": 63705,
+      "sw_lat": 35.7125,
+      "sw_lon": 139.815625,
+      "ne_lat": 35.712916666666665,
+      "ne_lon": 139.81625,
+      "intensity_tosin_toubu_chokka": 6.529,
+      "buildings": {
+        "count": 13,
+        "footprint_area_m2": 1024.1,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 4,
+            "footprint_area_m2": 445.3
+          },
+          "1002": {
+            "count": 4,
+            "footprint_area_m2": 319.9
+          },
+          "1003": {
+            "count": 5,
+            "footprint_area_m2": 258.8
+          },
+          "1011": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946551006",
+      "row": 5,
+      "col": 4,
+      "Y": 85710,
+      "X": 63706,
+      "sw_lat": 35.7125,
+      "sw_lon": 139.81625,
+      "ne_lat": 35.712916666666665,
+      "ne_lon": 139.816875,
+      "intensity_tosin_toubu_chokka": 6.483,
+      "buildings": {
+        "count": 11,
+        "footprint_area_m2": 858.3,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 3,
+            "footprint_area_m2": 384.5
+          },
+          "1002": {
+            "count": 3,
+            "footprint_area_m2": 251.7
+          },
+          "1003": {
+            "count": 3,
+            "footprint_area_m2": 187.3
+          },
+          "1011": {
+            "count": 2,
+            "footprint_area_m2": 34.7
+          }
+        }
+      }
+    },
+    {
+      "mesh_code": "533946551007",
+      "row": 5,
+      "col": 5,
+      "Y": 85710,
+      "X": 63707,
+      "sw_lat": 35.7125,
+      "sw_lon": 139.816875,
+      "ne_lat": 35.712916666666665,
+      "ne_lon": 139.8175,
+      "intensity_tosin_toubu_chokka": 6.422,
+      "buildings": {
+        "count": 13,
+        "footprint_area_m2": 940.8,
+        "by_fireproof_class": {
+          "1001": {
+            "count": 2,
+            "footprint_area_m2": 330.4
+          },
+          "1002": {
+            "count": 10,
+            "footprint_area_m2": 591.9
+          },
+          "1003": {
+            "count": 0,
+            "footprint_area_m2": 0.0
+          },
+          "1011": {
+            "count": 1,
+            "footprint_area_m2": 18.4
+          }
+        }
+      }
+    }
+  ]
+}

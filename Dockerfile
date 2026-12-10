@@ -11,6 +11,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 COPY src/ ./src/
+COPY data/tokyo/ ./data/tokyo/
 COPY rules.json ./
 COPY --from=ui-build /app/ui/dist ./ui/dist
 ENV RELIEF_DATA_DIR=/data

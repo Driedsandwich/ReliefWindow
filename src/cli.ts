@@ -6,6 +6,7 @@ import { setup } from './accounts.ts';
 import { lockRun, writeJSON } from './local.ts';
 import type { Attack } from './attacks.ts';
 import { modeASkip, rlusdIssuer } from './currency.ts';
+import { damageSource } from './damage.ts';
 import { runDemo } from './demo.ts';
 import type { PublicEvidence } from './demo.ts';
 import { configureWeatherMarket, weatherWallet } from './weather-market.ts';
@@ -110,7 +111,12 @@ async function main() {
   }
   if (command === 'verify') {
     const evidence = readEvidence();
-    const { verifyRun, printConservation } = await import('./verify.ts');
+    const { verifyRun, printConservation, verifyEvidenceCards } = await import('./verify.ts');
+    if (process.argv[3] === '--offline') {
+      const { rebuiltCards } = verifyEvidenceCards(evidence);
+      console.log(`Verified ${rebuiltCards.size} signed evidence cards offline. Ledger checks require Testnet.`);
+      return;
+    }
     const { client } = await connectTestnet();
     try {
       const audit = await verifyRun(client, evidence);
@@ -132,6 +138,7 @@ async function main() {
     return;
   }
   if (mode !== 'B') throw new ReliefError('CURRENCY_MODE must be A or B.');
+  damageSource();
 
   const args = process.argv.slice(3);
   const leaveExpiring = args.length ? Number(args[1]) : undefined;

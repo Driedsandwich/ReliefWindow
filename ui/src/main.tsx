@@ -172,7 +172,7 @@ function App() {
   return <div className="page">
     <header className="masthead">
       <div className="brand">{copy.product}</div>
-      <div className="context">{copy.context}</div>
+      <div className="context">{data.state?.publicGrid ? copy.publicContext : copy.context}</div>
       <div className="language-control segments" role="group" aria-label={copy.language}>
         {languages.map((option) => <button key={option} type="button" aria-pressed={language === option}
           lang={option} onClick={() => setLanguage(option)}>{copy.languages[option]}</button>)}

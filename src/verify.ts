@@ -5,8 +5,9 @@ import { donors, sources } from './accounts.ts';
 import { blockReceipts, verifySingleSourceAttempt } from './blocks.ts';
 import { assetFor } from './currency.ts';
 import type { Asset } from './currency.ts';
+import { getCellIds } from './damage.ts';
 import type { PublicEvidence } from './demo.ts';
-import { buildCard, cellIds, evidenceHash } from './evidence.ts';
+import { buildCard, evidenceHash } from './evidence.ts';
 import { claimCell, gateInfo, paymentClaim, residentType } from './eligibility.ts';
 import type { Claim } from './eligibility.ts';
 import { grantAmount, weatherGrantAmount } from './escrow.ts';
@@ -45,17 +46,33 @@ function objectValue(fields: Record<string, unknown>, escrow: Escrow, asset: Ass
   return value;
 }
 
+export function verifyEvidenceCards(evidence: PublicEvidence) {
+  const { addresses, cards, damageSource } = evidence;
+  const tokyo = damageSource === 'tokyo-open-data';
+  const cellIds = getCellIds(tokyo ? damageSource : 'synthetic');
+  requireState(evidence.schemaVersion === 2 && evidence.networkID === 1 &&
+    (tokyo || damageSource === undefined) &&
+    cards.length === (!tokyo && !addresses.operator ? cellIds.length - 1 : cellIds.length) &&
+    new Set(cards.map(({ cellId }) => cellId)).size === cards.length, 'Invalid public evidence file.');
+  const rebuiltCards = new Map(cards.map(({ weather, ...card }) => {
+    requireState(cellIds.includes(card.cellId), `Unknown cell ${card.cellId}.`);
+    const rebuilt = buildCard(card.cellId, card.inputs, addresses);
+    const hash = evidenceHash(rebuilt);
+    requireState(hash === evidenceHash(card), `Evidence card mismatch for ${card.cellId}.`);
+    return [card.cellId, { card: rebuilt, hash }] as const;
+  }));
+  const single = verifySingleSourceAttempt(evidence);
+  requireState(!tokyo || single?.cellId === cellIds[3], 'The single-source receipt must identify the fourth Tokyo cell.');
+  return { rebuiltCards, single };
+}
+
 export async function verifyRun(client: Client, evidence: PublicEvidence) {
   const { addresses, startLedger, cards, weatherMarket } = evidence;
+  const { rebuiltCards, single } = verifyEvidenceCards(evidence);
   const marketAccounts = weatherMarket ? [weatherMarket.buyer, weatherMarket.vendor] : [];
   requireState(!weatherMarket || (['RLUSD', 'XRP'].includes(weatherMarket.asset) &&
     weatherMarket.buyer !== weatherMarket.vendor &&
     (weatherMarket.wellbian === undefined || isWellbianSchedule(weatherMarket.wellbian))), 'Invalid weather market.');
-  requireState(evidence.schemaVersion === 2 && evidence.networkID === 1 &&
-    cards.length === (addresses.operator ? cellIds.length : cellIds.length - 1) &&
-    new Set(cards.map(({ cellId }) => cellId)).size === cards.length,
-    'Invalid public evidence file.');
-  const single = verifySingleSourceAttempt(evidence);
   const snapshot = await ledgerHead(client);
   const { result: origin } = await client.request({ command: 'ledger', ledger_index: startLedger.index, api_version: 2 });
   requireState(origin.ledger_hash === startLedger.hash, 'Evidence points to a different Testnet ledger.');
@@ -84,12 +101,8 @@ export async function verifyRun(client: Client, evidence: PublicEvidence) {
   const byHash = new Map(events.map((event) => [event.hash, event]));
   const usedWeatherPayments = new Set<string>();
   const liveApprovals = gateObjects.filter((object) => object.LedgerEntryType === 'DepositPreauth');
-  const cardDetails = new Map(await Promise.all(cards.map(async ({ weather, ...card }) => {
-    const cellId = cellIds.find((id) => id === card.cellId);
-    requireState(cellId, `Unknown cell ${card.cellId}.`);
-    const rebuilt = buildCard(card.cellId, card.inputs, addresses);
-    const hash = evidenceHash(rebuilt);
-    requireState(hash === evidenceHash(card), `Evidence card mismatch for ${card.cellId}.`);
+  const cardDetails = new Map(await Promise.all(cards.map(async ({ weather, cellId }) => {
+    const { card, hash } = rebuiltCards.get(cellId)!;
     for (const { reading, publicKey, anchor } of card.inputs) {
       const event = byHash.get(anchor);
       requireState(event?.meta.TransactionResult === 'tesSUCCESS' && event.transaction.TransactionType === 'AccountSet' &&
@@ -103,7 +116,7 @@ export async function verifyRun(client: Client, evidence: PublicEvidence) {
       ? await auditWeather(client, weatherMarket, weather, cellId, opened, byHash, order, usedWeatherPayments)
       : undefined;
     const expectsTopUp = weatherPlans(cellId, opened).some(({ forecastExposure }) => forecastExposure);
-    return [card.cellId, { card: rebuilt, hash, weatherAudit, expectsTopUp }] as const;
+    return [cellId, { card, hash, weatherAudit, expectsTopUp }] as const;
   })));
   const escrows = new Map<string, Escrow>();
   const disbursements = new Set<string>();

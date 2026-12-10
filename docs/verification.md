@@ -1,5 +1,7 @@
 # ReliefWindow verification
 
+> Recorded on the earlier synthetic-data run (Testnet ledgers 3644xx). The committed run now uses Tokyo open data; see the README sections Testnet evidence and Data, and run `npm run verify`.
+
 ## Tier status
 
 | Tier | Status | Result |

@@ -2,7 +2,7 @@ import { jsonCanonicalStringify } from 'x402-xrpl';
 import type { Client, Wallet } from 'xrpl';
 import { finishEscrow, oracleCondition, type EscrowRef } from './escrow.ts';
 import { evidenceHash, memo } from './evidence.ts';
-import type { CellId } from './evidence.ts';
+import { syntheticCellId } from './damage.ts';
 import { Ledger, ReliefError, txLink, type TxRecord } from './ledger.ts';
 import type { Event } from './trail.ts';
 import { decodeMemos } from './trail.ts';
@@ -37,10 +37,12 @@ export type WeatherEvidence = {
 const crosses = (variable: Variable, value: number) => variable === 'rain'
   ? value >= thresholds.rain.threshold : value <= thresholds.temp.threshold;
 
-export function weatherPlans(cellId: CellId, opened: boolean, observationSlots: ObservationSlots = SLOTS) {
+export function weatherPlans(cellId: string, opened: boolean, observationSlots: ObservationSlots = SLOTS) {
+  const role = syntheticCellId(cellId);
+  if (!role) throw new ReliefError(`Unknown weather plan cell ${cellId}.`);
   return (Object.keys(thresholds) as Variable[]).map((variable) => {
     const { threshold, margin, direction } = thresholds[variable];
-    const forecast = forecasts[cellId][variable];
+    const forecast = forecasts[role][variable];
     const valueOfInformation = decisionFor(forecast, threshold, margin);
     return {
       cellId, variable, forecast, unit: UNITS[variable], threshold, margin, direction,
@@ -71,7 +73,7 @@ export function weatherOutcome(plan: Plan, readings: readonly (Reading | Wellbia
   return crossings === 2 ? 'confirmed' : crossings === 1 ? 'disagreement' : 'below exposure';
 }
 
-export function plannedWeather(cellId: CellId, opened: boolean, observationSlots?: ObservationSlots): WeatherEvidence {
+export function plannedWeather(cellId: string, opened: boolean, observationSlots?: ObservationSlots): WeatherEvidence {
   return { checks: weatherPlans(cellId, opened, observationSlots)
     .map((plan) => ({ plan, readings: [], outcome: weatherOutcome(plan, []) })) };
 }
@@ -134,7 +136,7 @@ export const weatherAnchorMemos = (cellId: string, checks: WeatherEvidence['chec
   [memo('weather_cell', cellId), memo('weather_evidence_sha256', evidenceHash(checks))];
 
 export async function auditWeather(
-  client: Client, market: WeatherMarket, weather: WeatherEvidence, cellId: CellId, opened: boolean,
+  client: Client, market: WeatherMarket, weather: WeatherEvidence, cellId: string, opened: boolean,
   byHash: Map<string, Event>, order: Map<string, number>, used: Set<string>,
 ) {
   const reject = () => new ReliefError(`Invalid weather evidence for ${cellId}.`);

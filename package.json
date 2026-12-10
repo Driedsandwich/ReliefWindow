@@ -10,6 +10,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit && tsc -p ui/tsconfig.json",
     "test": "node --test test/*.test.ts",
+    "blocks:public": "node src/public-block.ts",
     "run-all": "node src/cli.ts run-all",
     "attacks": "node src/cli.ts attacks",
     "verify": "node src/cli.ts verify",

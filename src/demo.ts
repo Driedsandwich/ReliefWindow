@@ -4,7 +4,8 @@ import { attackEscrow, expectCode, recordAttack } from './attacks.ts';
 import type { Attack, OpenEscrow } from './attacks.ts';
 import { configureCurrency } from './currency.ts';
 import type { Asset } from './currency.ts';
-import { anchorEvidence, cellIds, evidenceHash } from './evidence.ts';
+import { damageSource, getCellIds } from './damage.ts';
+import { anchorEvidence, evidenceHash } from './evidence.ts';
 import type { EvidenceCard } from './evidence.ts';
 import { approveCell, claimCell, configureGate, firstClaim, gateInfo, issueResidence, retireResidence, submitClaim } from './eligibility.ts';
 import { createAllocation, finishEscrow, planAllocation, revertExpired } from './escrow.ts';
@@ -20,6 +21,7 @@ import { rippleTimeToISOTime, type Wallet } from 'xrpl';
 
 export type PublicEvidence = {
   schemaVersion: 2; networkID: 1; addresses: Addresses;
+  damageSource?: 'tokyo-open-data';
   startLedger: { index: number; hash: string }; cards: (EvidenceCard & { weather?: WeatherEvidence })[];
   weatherMarket?: WeatherMarket;
   submittedAttempts?: TxRecord[];
@@ -67,21 +69,23 @@ export async function runDemo(
   operator: Wallet, leaveExpiring?: number, wellbian?: WellbianSchedule,
 ) {
   const { authority, gate } = wallets;
-  const [high, medium, withheld, singleSource] = cellIds;
+  const source = damageSource();
+  const [high, medium, withheld, singleSource] = getCellIds(source);
   const startLedger = await ledgerHead(ledger.client);
   ledger.note('1. Sign and anchor the three earthquake sources for each block');
   const [currency, structuralCards] = await Promise.all([
     configureCurrency(ledger, wallets, 'B'),
-    anchorEvidence(ledger, wallets, addresses),
+    anchorEvidence(ledger, wallets, addresses, source),
     configureGate(ledger, wallets),
   ]);
   if (currency.status !== 'ready') throw new ReliefError('Mode B currency setup failed.');
   const { asset } = currency;
   const cards = structuralCards.map((card) => ({
-    ...card, weather: plannedWeather(cellIds.find((id) => id === card.cellId)!,
+    ...card, weather: plannedWeather(card.cellId,
       card.decision === 'approved' && card.cellId !== singleSource, wellbian?.slots),
   }));
   const evidence: PublicEvidence = { schemaVersion: 2, networkID: 1, addresses, startLedger, cards };
+  if (source === 'tokyo-open-data') evidence.damageSource = source;
   const publish = () => {
     evidence.submittedAttempts = ledger.transactions.filter((tx) => !tx.validated && tx.result !== null);
     publishEvidence(evidence);

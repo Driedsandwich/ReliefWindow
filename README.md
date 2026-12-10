@@ -4,7 +4,7 @@
 
 Address, amount and return date are fixed when the donor seals it.
 
-ReliefWindow is a relief payout demo for a simulated Tokyo earthquake on the XRP Ledger (XRPL), a public record of transactions. Testnet is its free practice network and uses no real money. A payment database operator can change the recipient later, while XRPL holds the money with the recipient, amount and return date fixed for anyone to check.
+ReliefWindow is a relief payout demo for a Tokyo earthquake scenario on the XRP Ledger (XRPL), a public record of transactions. Testnet is its free practice network and uses no real money. A payment database operator can change the recipient later, while XRPL holds the money with the recipient, amount and return date fixed for anyone to check.
 
 ## Why we never hold the money
 
@@ -12,7 +12,7 @@ In a disaster, whoever holds the money gets suspected, targeted, or knocked offl
 
 ## Why an urban earthquake
 
-Damage in a city earthquake varies from street to street. One street can be badly hit while the next is fine. No single source sees it all. Three independent sources each sign a score for every block, a 50 m square of the city. They cover ground shaking (`SHAKE`), how easily buildings are damaged (`FRAGILITY`), and residents' reports (`REPORTS`). Two of the three sources must sign the approval before a block opens for claims.
+Damage in a city earthquake varies from street to street. One street can be badly hit while the next is fine. No single source sees it all. Three independent sources each sign a score for every block, a nominal 50 m cell of the city. They cover ground shaking (`SHAKE`), the share of building footprint without a fire-resistance rating (`FRAGILITY`), and residents' reports (`REPORTS`). Two of the three sources must sign the approval before a block opens for claims. In the committed run, shaking comes from the Tokyo government's published damage estimate and building fire resistance from Japan's PLATEAU city model, for a 300 m area in Kyojima, Sumida City. Resident reports are synthetic. [Data](#data)
 
 ## The four required parts
 
@@ -20,10 +20,10 @@ The hackathon organisers require all four parts below.
 
 | Required part | How it works | Where to check |
 | --- | --- | --- |
-| Damage evidence and identity | A **gate account** is the ledger account that receives claims and controls which blocks can claim. It takes two source signatures to approve a block. An **XRPL Credential** is a record on the ledger that links a resident's wallet to a block. | The Testnet server rejected a single signature on submission with `tefBAD_QUORUM`. That attempt never entered a ledger. A valid credential for a closed block was refused on ledger **364445** with `tecNO_PERMISSION`. [Attack report](attacks_report.json) |
-| Rule-based payout | Donors use [published grant rules](rules.json) and lock funds in **escrow**, which holds the grant on the ledger for a fixed recipient. The demo uses **tUSD**, a labelled test token. Pay sends an `EscrowFinish` instruction to release the grant. | Pay delivered **100 tUSD** to the fixed recipient on ledger **364474**. The operator's tUSD balance stayed at zero. [Pay result and balances](attacks_report.json) |
+| Damage evidence and identity | A **gate account** is the ledger account that receives claims and controls which blocks can claim. It takes two source signatures to approve a block. An **XRPL Credential** is a record on the ledger that links a resident's wallet to a block. | The Testnet server rejected a single signature on submission with `tefBAD_QUORUM`. That attempt never entered a ledger. A valid credential for a closed block was refused on ledger **368113** with `tecNO_PERMISSION`. [Attack report](attacks_report.json) |
+| Rule-based payout | Donors use [published grant rules](rules.json) and lock funds in **escrow**, which holds the grant on the ledger for a fixed recipient. The demo uses **tUSD**, a labelled test token. Pay sends an `EscrowFinish` instruction to release the grant. | Pay delivered **100 tUSD** to the fixed recipient on ledger **368140**. The operator's tUSD balance stayed at zero. [Pay result and balances](attacks_report.json) |
 | One escrow per donor, with memos | Government, Prefecture and NGO (a non-governmental organisation) each own their own escrows. The demo creates separate escrows for individual grants, so a donor can have several. Each creation has memos, which are transaction notes that link to the donor rule, claim and signed evidence. | See the donor and grant breakdown under `audit.perDonor` and the memo fields in the creation code. [Donor breakdown](demo_report.json) · [Escrow creation](src/escrow.ts) |
-| Expiry and return | The donor sets the return date in `CancelAfter`. A **keeper** is any funded wallet that submits `EscrowCancel` after expiry to return the grant to the donor. It can be a wallet outside our team. The demo log calls one keeper “bystander”. | An early cancellation was refused on ledger **364470** with `tecNO_PERMISSION`. After expiry, a keeper returned **60 tUSD** to the Government donor on ledger **364534** with `tesSUCCESS`. [Early cancellation](attacks_report.json) · [Government return](demo_report.json) |
+| Expiry and return | The donor sets the return date in `CancelAfter`. A **keeper** is any funded wallet that submits `EscrowCancel` after expiry to return the grant to the donor. It can be a wallet outside our team. The demo log calls one keeper “bystander”. | An early cancellation was refused on ledger **368136** with `tecNO_PERMISSION`. After expiry, a keeper returned **60 tUSD** to the Government donor on ledger **368200** with `tesSUCCESS`. [Early cancellation](attacks_report.json) · [Government return](demo_report.json) |
 
 ## Run it
 
@@ -87,18 +87,18 @@ Run `docker compose up --build api` and open `http://127.0.0.1:3000`. With a loc
 
 ## Testnet evidence
 
-The committed run started on 10 December 2026 and took 9 minutes 23 seconds. It recorded **92 attempts**, of which **90** appeared in validated ledgers. Of those, **82** were `tesSUCCESS` and **8** recorded a refusal with a `tec` result. The other two attempts were rejected at submission and never entered a ledger. [Transactions](demo_report.json) · [Result counts](demo_report.json)
+The committed run started on 10 December 2026 and took 8 minutes 36 seconds. It recorded **91 attempts**, of which **89** appeared in validated ledgers. Of those, **81** were `tesSUCCESS` and **8** recorded a refusal with a `tec` result. The other two attempts were rejected at submission and never entered a ledger. [Transactions](demo_report.json) · [Result counts](demo_report.json)
 
 | What the demo tried | Result | Where it happened |
 | --- | --- | --- |
 | `single-source-approval` — open a block with one source signature | `tefBAD_QUORUM` | Testnet server at submission |
-| `ineligible-claimant` — claim with a valid credential for a closed block | `tecNO_PERMISSION` | Validated ledger 364445 |
-| `duplicate-claim` — reuse the credential after the issuer deleted it on ledger 364447 | `tecBAD_CREDENTIALS` | Validated ledger 364453 |
-| `early-cancellation` — cancel before the return date | `tecNO_PERMISSION` | Validated ledger 364470 |
+| `ineligible-claimant` — claim with a valid credential for a closed block | `tecNO_PERMISSION` | Validated ledger 368113 |
+| `duplicate-claim` — reuse the credential after the issuer deleted it on ledger 368115 | `tecBAD_CREDENTIALS` | Validated ledger 368121 |
+| `early-cancellation` — cancel before the return date | `tecNO_PERMISSION` | Validated ledger 368136 |
 | `redirect-escrow` — add a recipient to an escrow finish request | `invalidTransaction` | Testnet server at submission |
-| `wrong-escrow-owner` — finish using the wrong owner address | `tecNO_TARGET` | Validated ledger 364472 |
-| `operator-finish` — send Pay for the fixed recipient | `tesSUCCESS` | Validated ledger 364474 |
-| `weather-missing-preimage` — release a top-up without its secret | `tecCRYPTOCONDITION_ERROR` | Validated ledger 364492 |
+| `wrong-escrow-owner` — finish using the wrong owner address | `tecNO_TARGET` | Validated ledger 368138 |
+| `operator-finish` — send Pay for the fixed recipient | `tesSUCCESS` | Validated ledger 368140 |
+| `weather-missing-preimage` — release a top-up without its secret | `tecCRYPTOCONDITION_ERROR` | Validated ledger 368158 |
 
 The [attack report](attacks_report.json) records whether each result was validated and links to the transactions that were. Under `claimTests`, the [demo report](demo_report.json) also shows refusals for a missing credential (`tecNO_PERMISSION`), an unaccepted credential (`tecBAD_CREDENTIALS`) and an expired credential (`tecEXPIRED`).
 
@@ -112,6 +112,23 @@ For each donor, the verifier checks that the amount locked equals the amount pai
 
 In the separate run recorded for the video, the API was stopped and the health check got a refused connection. A fresh keeper wallet returned **50 tUSD** to the NGO with a successful `EscrowCancel`. The video shows this run. [Demo video](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Captions](docs/demo_captions.srt) · [Public evidence](docs/demo_evidence/)
 
+## Data
+
+`DAMAGE_SOURCE=tokyo-open-data` is the default for new demo runs. `SHAKE` uses the Tokyo Metropolitan Government's 2022 damage estimate for an M7.3 earthquake directly beneath eastern central Tokyo (都心東部直下地震), published per 50 m mesh. It is a scenario estimate, not a record of a real earthquake. `FRAGILITY` uses the fire-resistance classes of Sumida City buildings in PLATEAU, the national 3D city model published by Japan's Ministry of Land, Infrastructure, Transport and Tourism (MLIT). We do not treat it as a measure of wooden or structurally weak buildings. Resident reports, residents and their credentials are synthetic. Weather is synthetic by default and uses Wellbian when `WEATHER_SOURCE=wellbian` is set.
+
+- **SHAKE** subtracts 4.5 from the JMA scenario intensity, divides by 2, clamps the result to 0–1, then multiplies by 100 and rounds to the nearest integer.
+- **FRAGILITY** is the rounded percentage of building footprint without a fire-resistance rating, using class 1003 area over the combined area of classes 1001–1003 and requiring at least five buildings in those classes for selection.
+
+Within this 300 m area the scenario shaking differs little (JMA 6.35 to 6.54). The blocks differ mostly by building stock. The points and block scores are our own calculation from these public values; neither the Tokyo government nor MLIT scored these blocks.
+
+The 12-digit mesh code starts with an 8-digit JIS X 0410 third-level mesh, then adds two digits each for row and column (00–19, a 1/20 split in each direction). Rows run south to north and columns west to east, an orientation inferred from intensity smoothness across mesh borders. Public runs use the mesh code as the block ID throughout. The resulting `RES:` credential type is 16 bytes and fits XRPL's 64-byte limit.
+
+The data is bundled locally. Use `DAMAGE_SOURCE=synthetic` to generate the original demo, or `DAMAGE_SOURCE=synthetic npm run verify -- --offline` to check the committed run’s signed cards without Testnet. The full verifier also checks ledger anchors, claims and settlement. [Data and derivation](docs/DATA.md)
+
+出典：東京都総務局『震度分布・液状化（令和4年度首都直下型地震等による東京の被害想定結果） 計測震度50mメッシュ別_都心東部直下地震』（https://www.opendata.metro.tokyo.lg.jp/soumu/2_keisokusinndo50m_tosinntoubutyokka.csv）を加工して作成。Licensed under CC BY 4.0 International (https://creativecommons.org/licenses/by/4.0/), Tokyo Metropolitan Government.
+
+出典：国土交通省 PLATEAUウェブサイト (https://www.mlit.go.jp/plateau/) を加工して作成。PLATEAU data is offered under terms compatible with CC BY 4.0; copyright in the 3D city models belongs to the local governments concerned.
+
 ## Assumptions and threat model
 
 ### What you still have to trust
@@ -123,7 +140,7 @@ In the separate run recorded for the video, the API was stopped and the health c
 - The weather vendor reports honestly. Our weather buyer process creates and holds the preimage, and keeps it secret until both readings confirm exposure. A dishonest buyer could release a top-up without two agreeing readings. The ledger checks for the secret when the top-up is released, and the verifier checks that each release came after two confirmed paid readings were anchored. Base grants carry no secret, and the verifier rejects any base grant that has one.
 - A funded keeper must submit the return after expiry. The operator and the API can be offline when this happens.
 
-Refunds go to whoever created the escrow. Each donor creates its escrows from its own wallet, so an expired grant returns to that donor, not to the operator; the Government's 60 tUSD came back on ledger **364534**. The demo creates separate wallets for these roles, including the donor wallets, in one test environment, and our scripts sign for them. The public role audit checks how those accounts are configured and used. Real independence would depend on who controls their keys. [Role audit code](src/roles.ts)
+Refunds go to whoever created the escrow. Each donor creates its escrows from its own wallet, so an expired grant returns to that donor, not to the operator; the Government's 60 tUSD came back on ledger **368200**. The demo creates separate wallets for these roles, including the donor wallets, in one test environment, and our scripts sign for them. The public role audit checks how those accounts are configured and used. Real independence would depend on who controls their keys. [Role audit code](src/roles.ts)
 
 ## What production would need
 
@@ -149,4 +166,4 @@ The local dashboard uses the same server. The routes are in [src/api.ts](src/api
 
 ## Limits
 
-The Tokyo earthquake, resident data and weather readings are simulated. The demo does no real identity checks and uses no real government IDs or real funds. The tUSD token is for Testnet only. Live verification and replays depend on Testnet availability and retained ledger history. The committed JSON reports can be read offline.
+The earthquake is the Tokyo government's scenario estimate, not a real event. Resident data is synthetic. Weather readings are simulated by default. The demo does no real identity checks and uses no real government IDs or real funds. The tUSD token is for Testnet only. Live verification and replays depend on Testnet availability and retained ledger history. The committed JSON reports can be read offline.

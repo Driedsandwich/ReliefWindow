@@ -3,6 +3,9 @@
 !package-lock.json
 !src/
 !src/**
+!data/
+!data/tokyo/
+!data/tokyo/kyojima-cells.json
 !rules.json
 !ui/
 !ui/**

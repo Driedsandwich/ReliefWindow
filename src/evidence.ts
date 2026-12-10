@@ -2,6 +2,8 @@ import { deriveAddress, sign, verify } from 'ripple-keypairs';
 import type { Wallet } from 'xrpl';
 import { sources } from './accounts.ts';
 import type { Addresses, Wallets } from './accounts.ts';
+import { approvalCutoffBps, cells, getCellIds, highTierBps, tokyoRole, weights } from './damage.ts';
+import type { DamageSource } from './damage.ts';
 import { hashReport } from './escrow.ts';
 import { hex, Ledger, ReliefError } from './ledger.ts';
 
@@ -13,18 +15,9 @@ type AnchoredReading = SignedReading & { anchor: string };
 export const incident = 'tokyo-earthquake-demo';
 export const observedAt = '2026-12-09T12:00:00.000Z';
 export const unit = 'normalized points';
-export const weights = { SHAKE: 50, FRAGILITY: 30, REPORTS: 20 } as const;
-// East/north cell indexes on a 50 m local grid from the Tokyo Station origin.
-export const cells = {
-  'E000N000': { SHAKE: 96, FRAGILITY: 80, REPORTS: 76 },
-  'E001N000': { SHAKE: 75, FRAGILITY: 67, REPORTS: 64 },
-  'E002N000': { SHAKE: 40, FRAGILITY: 65, REPORTS: 45 },
-  'E003N000': { SHAKE: 71, FRAGILITY: 63, REPORTS: 58 },
-} as const;
-export type CellId = keyof typeof cells;
-export const cellIds = Object.keys(cells) as CellId[];
+export { approvalCutoffBps, cells, cellIds, weights } from './damage.ts';
 
-// Sorted object keys, UTF-8, no whitespace. Inputs use only JSON values and integer numbers.
+// Sorted object keys, UTF-8, no whitespace. Numbers use JSON.stringify's representation.
 export function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
   if (value && typeof value === 'object') {
@@ -37,25 +30,36 @@ export function canonical(value: unknown): string {
 export const evidenceHash = (value: unknown) => hashReport(canonical(value));
 export const memo = (type: string, data: string) => ({ Memo: { MemoType: hex(type), MemoData: hex(data) } });
 
-export function signedReading(cellId: CellId, source: Source, wallet: Wallet): SignedReading {
-  const value = cells[cellId][source];
-  const inputHash = evidenceHash({ incident, cellId, source, fixture: 'synthetic-v1', value, observedAt });
+function tokyoInputHash(
+  details: NonNullable<ReturnType<typeof tokyoRole>>['details'],
+  { cellId, source, value, observedAt }: Pick<Reading, 'cellId' | 'source' | 'value' | 'observedAt'>,
+) {
+  const { meshCode, ruleVersion } = details;
+  return evidenceHash({ incident, cellId, source, meshCode, ruleVersion, ...details[source], value, observedAt });
+}
+
+export function signedReading(cellId: string, source: Source, wallet: Wallet): SignedReading {
+  const role = tokyoRole(cellId);
+  const points = role?.points ?? (Object.hasOwn(cells, cellId) ? cells[cellId as keyof typeof cells] : undefined);
+  if (!points) throw new ReliefError(`Unknown cell ${cellId}.`);
+  const value = points[source];
+  const inputHash = role ? tokyoInputHash(role.details, { cellId, source, value, observedAt }) :
+    evidenceHash({ incident, cellId, source, fixture: 'synthetic-v1', value, observedAt });
   const reading = { source, cellId, value, unit, observedAt, inputHash };
   return { reading, publicKey: wallet.publicKey, signature: sign(hex(canonical(reading)), wallet.privateKey) };
 }
 
-export const approvalCutoffBps = 6000;
-
-function outcome(scoreBps: number) {
+export function outcome(scoreBps: number) {
   return {
     scoreBps,
     decision: scoreBps >= approvalCutoffBps ? 'approved' as const : 'withheld' as const,
-    tier: scoreBps >= 8000 ? 'high' as const : scoreBps >= approvalCutoffBps ? 'medium' as const : 'low' as const,
+    tier: scoreBps >= highTierBps ? 'high' as const : scoreBps >= approvalCutoffBps ? 'medium' as const : 'low' as const,
   };
 }
 
 export function buildCard(cellId: string, inputs: AnchoredReading[], addresses: Addresses) {
   if (inputs.length !== sources.length) throw new ReliefError(`Missing readings for ${cellId}.`);
+  const role = tokyoRole(cellId);
   const ordered = sources.map((source) => {
     const input = inputs.find(({ reading }) => reading.source === source);
     if (!input || input.reading.cellId !== cellId || input.reading.unit !== unit ||
@@ -64,6 +68,10 @@ export function buildCard(cellId: string, inputs: AnchoredReading[], addresses: 
       deriveAddress(input.publicKey) !== addresses[source] ||
       !verify(hex(canonical(input.reading)), input.signature, input.publicKey)) {
       throw new ReliefError(`Invalid ${source} reading for ${cellId}.`);
+    }
+    if (role && (input.reading.value !== role.points[source] ||
+        input.reading.inputHash !== tokyoInputHash(role.details, input.reading))) {
+      throw new ReliefError(`Tokyo ${source} input mismatch for ${cellId}.`);
     }
     return input;
   });
@@ -74,14 +82,15 @@ export function buildCard(cellId: string, inputs: AnchoredReading[], addresses: 
     withoutSource: Object.fromEntries(sources.map((source, i) => [
       source, outcome(Math.floor((scoreBps - contributions[i]) * 100 / (100 - weights[source]))),
     ])),
+    ...(role ? { tokyoData: structuredClone(role.details) } : {}),
   };
 }
 
 export type EvidenceCard = ReturnType<typeof buildCard>;
 
-export async function anchorEvidence(ledger: Ledger, wallets: Wallets, addresses: Addresses) {
+export async function anchorEvidence(ledger: Ledger, wallets: Wallets, addresses: Addresses, damage?: DamageSource) {
   const cards = [];
-  for (const cellId of cellIds) {
+  for (const cellId of getCellIds(damage)) {
     const inputs = await Promise.all(sources.map(async (source) => {
       const wallet = wallets[source];
       const input = signedReading(cellId, source, wallet);

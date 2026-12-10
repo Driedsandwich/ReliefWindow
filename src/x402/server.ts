@@ -14,7 +14,7 @@ import {
   assertPaymentTerms, connectTestnet, FACILITATOR, NETWORK, paymentTerms, QUOTE_SECONDS,
   verifyLedger, type Asset,
 } from './ledger.ts';
-import { canonicalReading, isCell, isSlot, isWeatherVar, makeReading, signReading } from './weather.ts';
+import { canonicalReading, isCell, isReliefWeatherCell, isSlot, isWeatherVar, makeReading, signReading } from './weather.ts';
 import { wellbianModeLabel } from './wellbian.ts';
 import { prepareWellbianSource, wellbianSourceConfig, type WellbianSource } from './wellbian-source.ts';
 
@@ -147,7 +147,7 @@ export async function startVendor(options: {
       const cell = url.searchParams.get('cell');
       const variable = url.searchParams.get('var');
       const slot = url.searchParams.get('slot');
-      const reliefCell = cell?.startsWith('E');
+      const reliefCell = isReliefWeatherCell(cell);
       if (!isCell(cell) || !isWeatherVar(variable) || (reliefCell ? !isSlot(slot) : slot !== null) ||
           [...url.searchParams].length !== (reliefCell ? 3 : 2)) {
         return reply(res, 400, { error: 'Use a known cell and weather variable, with a first or second slot for relief cells' });

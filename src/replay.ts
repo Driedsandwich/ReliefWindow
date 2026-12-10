@@ -2,9 +2,9 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadOperator, loadWallets } from './accounts.ts';
 import { operatorFinish } from './attacks.ts';
+import { cellIds, getCellIds } from './damage.ts';
 import type { PublicEvidence } from './demo.ts';
 import { approveCell, submitClaim } from './eligibility.ts';
-import { cellIds } from './evidence.ts';
 import { oracleCondition } from './escrow.ts';
 import { Ledger, ledgerHead, ReliefError, waitPast } from './ledger.ts';
 import type { EscrowFinish } from 'xrpl';
@@ -34,8 +34,11 @@ export async function replayAttack(ledger: Ledger, privateRoot: string, evidence
   const { wallets, dir } = findWallets(privateRoot, evidence.addresses.gate);
   const { gate, authority, outside, keeper } = wallets;
   switch (name) {
-    case 'single-source-approval':
-      return approveCell(ledger, wallets, evidence.singleSourceAttempt?.cellId ?? cellIds[2], [wallets.SHAKE]);
+    case 'single-source-approval': {
+      const cellId = evidence.singleSourceAttempt?.cellId ??
+        (evidence.damageSource ? getCellIds(evidence.damageSource)[3] : cellIds[2]);
+      return approveCell(ledger, wallets, cellId, [wallets.SHAKE]);
+    }
     case 'ineligible-claimant': {
       const id = evidence.attackCredentials?.outside;
       if (!id) throw new ReplayUnavailable('The demo has yet to issue the outside residence credential.');

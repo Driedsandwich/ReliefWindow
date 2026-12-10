@@ -5,6 +5,7 @@ import { rippleTimeToISOTime, type Client } from 'xrpl';
 import type { Attack } from './attacks.ts';
 import { attackCheck } from './attack-results.ts';
 import type { PublicEvidence } from './demo.ts';
+import { tokyoGrid } from './damage.ts';
 import { Ledger, ledgerHead, ReliefError, type TxRecord } from './ledger.ts';
 import { lockRun, RunBusy, writeJSON } from './local.ts';
 import { attackNames, replayAttack, ReplayUnavailable, type AttackName } from './replay.ts';
@@ -95,7 +96,9 @@ export async function serveApi(config: Config) {
           cellId: card.cellId, tier: card.tier, scoreBps: card.scoreBps,
           opened: Object.hasOwn(approvedCells, card.cellId), approval: approvedCells[card.cellId],
         }));
-        return reply(200, { snapshot, asset, gate, blocks, evidenceCards: blockCards, donors: perDonor, claims, claimAttempts });
+        return reply(200, { snapshot, asset, gate, blocks, evidenceCards: blockCards, donors: perDonor, claims, claimAttempts,
+          ...(evidence.damageSource === 'tokyo-open-data' ? { publicGrid: tokyoGrid } : {}),
+        });
       }
       if (req.method === 'GET' && url.pathname.startsWith('/block/')) {
         const evidence = config.readEvidence();
