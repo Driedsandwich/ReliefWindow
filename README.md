@@ -4,7 +4,7 @@
 
 Address, amount and return date are fixed when the donor seals it.
 
-[Demo video (4 min)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4)
+[Demo video (4 min)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Pitch slides (PDF)](docs/pitch/ReliefWindow_pitch_16x9.pdf) ([4:3](docs/pitch/ReliefWindow_pitch_4x3.pdf))
 
 ReliefWindow is a relief payout demo for a Tokyo earthquake scenario on the XRP Ledger (XRPL), a public record of transactions. Testnet is its free practice network and uses no real money. A payment database operator can change the recipient later, while XRPL holds the money with the recipient, amount and return date fixed for anyone to check.
 
