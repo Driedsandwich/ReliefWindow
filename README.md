@@ -134,7 +134,7 @@ The repository holds four separate Testnet runs, each with its own evidence.
 
 | Run | Token | What it shows | Evidence |
 | --- | --- | --- | --- |
-| Committed run, 10 December 2026 | tUSD | All tables and ledger numbers in this section. The NGO's 50 tUSD was paid out, so nothing returned to it. | [Demo report](demo_report.json) · [Attack report](attacks_report.json) |
+| Committed run, 10 December 2026 | tUSD | All tables and ledger numbers in this section, except the RLUSD and forged escrow checks below. The NGO's 50 tUSD was paid out, so nothing returned to it. | [Demo report](demo_report.json) · [Attack report](attacks_report.json) |
 | Video run | tUSD | The API is stopped and a fresh keeper returns the NGO's 50 tUSD after expiry. | [Public evidence](docs/demo_evidence/) |
 | RLUSD run | Testnet RLUSD | One release and one return of 10 RLUSD each. | [RLUSD evidence](docs/rlusd/) |
 | Forged escrow run | tUSD | A donor locks a grant for someone with no valid claim, and the verifier rejects the whole run. | [Forged escrow check](#forged-escrow-check) |
@@ -170,7 +170,7 @@ A separate XRPL Testnet run bought **25 RLUSD** from the XRP/RLUSD AMM (the ledg
 
 ### Forged escrow check
 
-The ledger cannot stop a donor wallet from locking funds for someone else, so we tested what the public verifier does when that happens. A separate Testnet run repeated the full demo, and the verifier accepted it. The Government wallet then locked **100 tUSD** for the resident whose block stayed closed, copying the memos of its real grant to an eligible resident. The ledger accepted this [forged escrow](https://testnet.xrpl.org/transactions/A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8) on ledger **381285** with `tesSUCCESS`. Run again on the same history, the verifier rejected the whole audit: the escrow "lacks a preceding eligible claim and evidence card". After expiry, a keeper returned the 100 tUSD to the Government on ledger **381304**. [Forge script](docs/forge/forge.ts) · [Forge report](docs/forge/run/forge_report.json) · [Verifier output](docs/forge/verification.txt) · re-check with `RELIEF_DATA_DIR=docs/forge/run npm run verify`, which should fail with the same message
+The ledger cannot stop a donor wallet from locking funds for someone else, so we tested what the public verifier does when that happens. A separate Testnet run repeated the full demo, and the verifier accepted it. The Government wallet then locked **100 tUSD** for the resident whose block stayed closed and whose claim the gate had refused on ledger **381189**, copying the memos of its real grant to an eligible resident. The ledger accepted this [forged escrow](https://testnet.xrpl.org/transactions/A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8) on ledger **381285** with `tesSUCCESS`. Run again on the same history, the verifier rejected the whole audit: the escrow "lacks a preceding eligible claim and evidence card". After expiry, a keeper returned the 100 tUSD to the Government on ledger **381304**. [Forge script](docs/forge/forge.ts) · [Forge report](docs/forge/run/forge_report.json) · [Verifier output](docs/forge/verification.txt) · re-check with `RELIEF_DATA_DIR=docs/forge/run npm run verify`, which should fail with the same message
 
 ## Data
 
@@ -215,7 +215,7 @@ Refunds go to whoever created the escrow. Each donor creates its escrows from it
 - A shared record of grants for each household, so caps count earlier grants and grants from other donors.
 - Independent source operators, secure key storage and recovery, and a review of damage scoring and grant rules.
 - Multiple independent keepers, monitoring for overdue returns, and a budget for ledger fees and account reserves.
-- A worker, such as a scheduled job, that watches the ledger for validated approvals and claims, asks the issuer and each donor to sign their next step, and sends `EscrowFinish` itself. A grant is paid when someone sends `EscrowFinish`, and [any account may send it](https://xrpl.org/docs/references/protocol/transactions/types/escrowfinish), so the worker never holds the money. An escrow cannot see a block's approval, so the ledger does not enforce this link: the escrow's memos record it and the public verifier checks it afterwards. In this demo our scripts send each step.
+- A worker, such as a scheduled job, that watches the ledger for validated approvals and claims, asks the issuer and each donor to sign their next step, and sends `EscrowFinish` itself. Only an `EscrowFinish` pays out a grant, and [any account may send it](https://xrpl.org/docs/references/protocol/transactions/types/escrowfinish), so the worker never holds the money. An escrow cannot see a block's approval, so the ledger does not enforce this link: the escrow's memos record it and the public verifier checks it afterwards. In this demo our scripts send each step.
 - A review of real asset and issuer support, security, operations and applicable compliance requirements before handling real funds.
 - Live weather data for the top-ups: a Wellbian Labs access credential, a paid purchase on Wellbian's terms, and a past or current date range whose readings Wellbian has verified. The sandbox flow above is already integrated and tested.
 
