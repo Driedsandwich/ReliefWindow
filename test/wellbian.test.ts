@@ -156,7 +156,7 @@ test('Wellbian rejects malformed JSON and malformed quote, claim, or download da
 test('Wellbian live mode without an explicit payment hash refuses before fetching', async () => {
   const { calls, fetchImpl } = responder();
   await assert.rejects(buyHours({ ...options, mode: 'live', token: 'fixture-c', fetchImpl }),
-    /requires an explicit USDT payment hash/);
+    /requires an explicit payment transaction hash/);
   assert.equal(calls.length, 0);
 });
 

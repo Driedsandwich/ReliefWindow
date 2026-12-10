@@ -39,7 +39,7 @@ export function isWellbianVerdict(value: unknown): value is Verdict {
 }
 
 export function wellbianModeLabel(mode: WellbianMode): string {
-  return mode === 'sandbox' ? 'mode: sandbox, no payment, synthetic values' : 'mode: live, Wellbian paid separately in USDT';
+  return mode === 'sandbox' ? 'mode: sandbox, no payment, synthetic values' : 'mode: live, Wellbian paid separately';
 }
 
 export function wellbianOptionsFromEnv() {
@@ -198,7 +198,7 @@ export function createWellbianClient({
 }
 
 function requireLivePaymentHash(txHash?: string) {
-  if (!txHash || !HASH.test(txHash)) throw new Error('Live Wellbian requires an explicit USDT payment hash on its network');
+  if (!txHash || !HASH.test(txHash)) throw new Error('Live Wellbian requires an explicit payment transaction hash');
   return txHash;
 }
 
