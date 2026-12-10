@@ -1,380 +1,489 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { rippleTimeToISOTime } from 'xrpl';
-import { ledgerHead, waitPast } from '../../src/ledger.ts';
-import { highlight, redact, terminal } from './capture.mjs';
+import { ledgerHead } from '../../src/ledger.ts';
+import { redact, terminal, updateTerminal } from './capture.mjs';
 
+const testnet = /^https:\/\/testnet\.xrpl\.org\/transactions\/[0-9a-f]{64}$/i;
 const row = (name) => `[data-case="${name}"]`;
-const dashboardOptions = { waitUntil: 'domcontentloaded', timeout: 14000 };
-const publicURL = /^https:\/\/testnet\.xrpl\.org\/transactions\/[0-9a-f]{64}$/i;
+const scene = (seconds, caption, voice = '') => ({ seconds, caption, voice });
+const requireProof = (condition, message) => {
+  if (!condition) throw new Error(message);
+};
+const findLine = (output, test) => output.split('\n').find(test);
+const matched = (transaction, result, validated = true) =>
+  transaction?.result === result && transaction.validated === validated &&
+  (validated ? Number.isInteger(transaction.ledgerIndex) : transaction.ledgerIndex == null);
+
+export const order = [
+  'hook', 'orientation', 'sources', 'closed', 'credential', 'press', 'pay', 'grant',
+  'redirect-try', 'redirect', 'repeat', 'gov', 'prefecture', 'ngo', 'offline',
+  'expiry', 'keeper', 'verify', 'tamper', 'docker', 'closing', 'failure',
+];
+export const short = [
+  { id: 'hook', seconds: 8 },
+  { id: 'press', seconds: 7, voice: 'The operator presses Pay on the Testnet fixture.' },
+  { id: 'pay', seconds: 9 },
+  { id: 'redirect-try', seconds: 6, voice: 'Now try adding a different recipient.' },
+  { id: 'redirect', seconds: 10 },
+  { id: 'expiry', seconds: 9, offset: 9, voice: 'Watch the validated clock pass the return date.' },
+  { id: 'keeper', seconds: 11 },
+];
 
 export async function openDashboard(take, api) {
-  if (!api?.origin) return undefined;
+  requireProof(api.origin, 'The dashboard API did not start.');
   const { page } = take;
-  const response = page.waitForResponse((item) => new URL(item.url()).pathname === '/state', { timeout: 24000 })
-    .then((item) => item.ok() ? item.json() : undefined).catch(() => undefined);
-  await page.goto(api.origin + '/?lang=en', dashboardOptions);
-  await page.locator('.hero h1').waitFor({ timeout: 8000 });
-  const state = await response;
-  if (state) await page.locator('.map-cell').first().waitFor({ timeout: 8000 });
-  return state;
+  const state = page.waitForResponse((response) =>
+    new URL(response.url()).pathname === '/state', { timeout: 22000 })
+    .then((response) => response.ok() ? response.json() : undefined)
+    .catch(() => undefined);
+  await page.goto(api.origin + '/?lang=en', { waitUntil: 'domcontentloaded', timeout: 14000 });
+  const data = await state;
+  requireProof(data, 'The dashboard state request did not return verified data.');
+  await page.locator('.map-cell').first().waitFor({ timeout: 6000 });
+  await page.locator(row('duplicate-claim')).waitFor({ timeout: 6000 });
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  return data;
 }
 
-async function callout(page, lines) {
-  await page.evaluate((lines) => {
-    let proof = document.querySelector('#relief-video-proof');
-    if (!proof && lines.length) {
-      proof = document.createElement('aside');
-      proof.id = 'relief-video-proof';
-      Object.assign(proof.style, {
-        position: 'fixed', top: '70px', left: '7%', right: '7%', zIndex: '9000',
-        background: '#092337', color: 'white', border: '2px solid #446e90',
-        padding: '20px 32px', borderRadius: '12px', textAlign: 'center', pointerEvents: 'none',
-        boxShadow: '0 12px 36px #08172360', whiteSpace: 'pre-line',
-        font: '650 26px/1.45 system-ui, sans-serif',
-      });
-      document.documentElement.append(proof);
-    }
-    if (proof) {
-      proof.hidden = !lines.length;
+async function panel(take, selector, heading, lines = []) {
+  const metrics = await take.page.evaluate(({ selector, heading, lines }) => {
+    window.restoreFilmPanel?.();
+    document.querySelector('#film-panel-style')?.remove();
+    document.querySelector('#film-panel-backdrop')?.remove();
+    const target = document.querySelector(selector);
+    if (!target) throw new Error(`Missing dashboard panel ${selector}.`);
+    window.scrollTo(0, 0);
+    const changed = new Map();
+    const set = (element, styles) => {
+      if (!changed.has(element)) changed.set(element, element.getAttribute('style'));
+      Object.assign(element.style, styles);
+    };
+    window.restoreFilmPanel = () => {
+      for (const [element, old] of changed) {
+        if (old === null) element.removeAttribute('style');
+        else element.setAttribute('style', old);
+      }
+    };
+    const backdrop = document.createElement('div');
+    backdrop.id = 'film-panel-backdrop';
+    document.documentElement.append(backdrop);
+    const style = document.createElement('style');
+    style.id = 'film-panel-style';
+    style.textContent = `
+      #film-panel-backdrop{position:fixed;inset:0;z-index:5;pointer-events:none;
+        background:radial-gradient(ellipse at top right,#163850,#0a1d2c 57%,#071521);
+        color:#edf8ff;font-family:system-ui,sans-serif}
+      #film-panel-backdrop header{display:flex;justify-content:space-between;padding:54px 115px 0;
+        color:#a2d7f8;font-size:41px;font-weight:720}
+      #film-panel-backdrop h2{font-size:61px;line-height:1.1;margin:17px 115px 0;letter-spacing:-1.3px}
+      #film-panel-backdrop pre{position:absolute;bottom:181px;left:115px;right:115px;margin:0;
+        padding:23px 32px;background:#081620;border:2px solid #42637c;border-radius:15px;
+        color:#edf8ff;font:500 40px/1.24 "DejaVu Sans Mono",monospace;white-space:pre-wrap}
+      .evidence-card[data-film-panel] .without-scores{display:none}
+      .donor-strip[data-film-panel]{grid-template-columns:1fr;gap:12px}
+      .donor-strip[data-film-panel] .donor-choice{width:fit-content}
+      .donor-strip[data-film-panel] .donor-totals div:first-child{border-inline-start:0}
+      .donor-strip[data-film-panel] :is(h2,button,dt,small){font-size:23px}
+      [data-film-panel] button[aria-busy="true"],[data-film-panel] button[aria-disabled="true"]{
+        outline:3px solid #277ba7;outline-offset:2px}
+      [data-film-pointer]{position:fixed;width:41px;height:41px;border:4px solid #ffe898;
+        box-shadow:0 0 0 4px #152638;z-index:40;pointer-events:none;border-radius:50%;background:#14283d50}
+    `;
+    document.head.append(style);
+    const header = document.createElement('header');
+    header.textContent = 'ReliefWindow · XRPL Testnet';
+    const title = document.createElement('h2');
+    title.textContent = heading;
+    backdrop.append(header, title);
+    let proof;
+    if (lines.length) {
+      proof = document.createElement('pre');
       proof.textContent = lines.join('\n');
+      backdrop.append(proof);
     }
-  }, lines.map(redact));
-}
+    const oldRestore = window.restoreFilmPanel;
+    window.restoreFilmPanel = () => {
+      oldRestore();
+      target.removeAttribute('data-film-panel');
+    };
+    target.setAttribute('data-film-panel', '');
+    // Isolate the live element while keeping its React click handlers and styles.
+    const width = selector === '.donor-strip' ? 790 : selector === '.pay-mechanism' ? 550 : 680;
+    set(target, {
+      position: 'fixed', top: '0px', left: '0px', width: width + 'px', maxWidth: 'none',
+      margin: '0px', zIndex: '6', padding: '18px 24px', borderRadius: '11px',
+      background: target.classList.contains('replayed') ? 'var(--info)' : 'var(--surface)',
+      boxShadow: '0 12px 38px #0009', transformOrigin: 'top left',
+    });
 
-function findLine(output, test) {
-  return output.split('\n').find(test);
-}
-
-function cleaned(output) {
-  return output.trim().split('\n').filter((line) =>
-    line.trim() && !line.startsWith('> ') && !line.startsWith('WebSocket on port')).join('\n');
-}
-
-async function fallback(film, take, id, seconds, caption, result) {
-  await terminal(take, 'Testnet run output', result.prompt,
-    cleaned(result.output).split('\n').slice(-9).join('\n'), `exit ${result.code}`);
-  await film.shot(take, id, seconds, caption);
-}
-
-export async function donorsAndDeadline(film, take, run, state, report, client, demo) {
-  for (const [id, name, seconds] of [
-    ['government', 'Government', 12], ['prefecture', 'Prefecture', 13], ['ngo', 'NGO', 15],
-  ]) {
-    if (!state) {
-      await fallback(film, take, id, seconds, `The ${name} donor tab was unavailable during this run.`, demo);
-      continue;
+    const text = new Set();
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const parent = node.parentElement;
+      if (node.textContent.trim() && !parent.closest('.sr-only') && parent.getClientRects().length) text.add(parent);
     }
-    await take.page.getByRole('button', { name, exact: true }).click();
-    await highlight(take.page, '.donor-strip');
-    const rain = demo.output.split('\n').filter((line) => /^weather x402 .* rain .*tesSUCCESS/.test(line));
-    const released = findLine(demo.output, (line) => /^release weather top-up .* tesSUCCESS/.test(line));
-    const weatherProof = id === 'prefecture' && released && rain.length === 2;
-    if (weatherProof) {
-      const values = rain.map((line) => line.match(/bought ([\d.]+ mm\/h)/)?.[1]).filter(Boolean);
-      await callout(take.page, [`Two paid rain readings · ${values.join(' and ')}`, released.split(' https:')[0]]);
+    const sizes = [...text].map((element) => [element, parseFloat(getComputedStyle(element).fontSize)]);
+    for (const [element, size] of sizes) {
+      if (size < 20) set(element, { fontSize: '20px' });
     }
-    await film.shot(take, id, seconds, {
-      government: 'The Government tab shows how its own escrows settled.',
-      prefecture: weatherProof
-        ? 'The Prefecture paid a conditional top-up after two paid rain readings confirmed the forecast.'
-        : 'The Prefecture tab includes the relief grants and weather top-ups.',
-      ngo: 'The NGO tab tracks locked, paid, returned, and still-locked funds.',
-    }[id]);
-    await callout(take.page, []);
-  }
+    const top = 209;
+    const bottom = proof ? proof.getBoundingClientRect().top - 25 : 891;
+    const scale = Math.min(1650 / width, (bottom - top) / target.offsetHeight, 2.8);
+    const left = (1920 - width * scale) / 2;
+    const y = top + (bottom - top - target.offsetHeight * scale) / 2;
+    set(target, { transform: `translate(${left}px,${y}px) scale(${scale})` });
+    return {
+      minimum: Math.min(...sizes.map(([element]) => parseFloat(getComputedStyle(element).fontSize))) * scale,
+      left, right: left + width * scale, top: y, bottom: y + target.offsetHeight * scale,
+    };
+  }, { selector, heading: redact(heading), lines: lines.map(redact) });
+  requireProof(metrics.minimum >= 40 && metrics.left >= 0 && metrics.right <= 1920 &&
+    metrics.top >= 190 && metrics.bottom <= 900, `Panel fit failed for ${selector} (${JSON.stringify(metrics)}).`);
+  return metrics.minimum.toFixed(1);
+}
 
-  const grant = report?.leftExpiring;
-  if (!grant || !client) {
-    run.issue('Expiry countdown unavailable: missing a live Testnet connection or NGO escrow deadline.');
-    await fallback(film, take, 'deadline', 20, 'This run did not produce a live NGO countdown.', demo);
-    return;
-  }
-  const matchingEscrow = state?.donors.find(({ role }) => role === 'ngo')?.escrows.find(({ hash }) => hash === grant.hash);
-  let head = await ledgerHead(client);
-  if (head.time >= grant.cancelAfter || matchingEscrow?.state !== 'stillLocked') {
-    run.issue('The dashboard did not show the NGO escrow still locked before expiry.');
-  }
+async function orientation(take) {
+  await take.page.evaluate(() => {
+    const root = document.querySelector('#root');
+    const scale = Math.min(1, 930 / root.scrollHeight);
+    root.style.transform = `translateX(${(1920 - 1920 * scale) / 2}px) scale(${scale})`;
+    root.style.transformOrigin = 'top left';
+    window.scrollTo(0, 0);
+    window.restoreFilmPanel = () => { root.style.removeProperty('transform'); root.style.removeProperty('transform-origin'); };
+  });
+}
 
-  const expiry = rippleTimeToISOTime(grant.cancelAfter);
-  const update = async () => {
-    const remaining = Math.max(0, grant.cancelAfter - head.time);
-    const lines = [
-      `NGO escrow · ${grant.value} tUSD · return date ${expiry}`,
-      `Validated ledger ${head.index} · ${head.iso} · ${remaining} seconds to return date`,
-    ];
-    if (state) await callout(take.page, lines);
-    else await terminal(take, 'Validated ledger countdown', '', lines.join('\n'));
-  };
-  await update();
-  // Keep the final seconds in the video. Wait against ledger time, including when it stalls.
-  const deadline = Date.now() + 180000;
-  while (head.time < grant.cancelAfter - 17 && Date.now() < deadline) {
-    await sleep(1400);
-    head = await ledgerHead(client);
-    await update();
+export async function titleShots(film, take, dashboard) {
+  const headline = await dashboard.page.locator('.hero h1').innerText();
+  await terminal(take, headline, { headline: true });
+  await film.shot(take, 'hook', scene(10, 'Who gets paid is fixed before Pay.',
+    'This is Relief Window. The operator can trigger a payout, and the escrow already names who receives it.'));
+  await orientation(dashboard);
+  await film.shot(dashboard, 'orientation', scene(5, 'ReliefWindow dashboard',
+    'Here is the dashboard at a glance.'));
+  return headline;
+}
+
+export async function eligibilityScenes(film, run, take, notes, report, attacks, state) {
+  const { page } = take;
+  const duplicate = attacks.find(({ attack }) => attack === 'duplicate claim');
+  const approval = report.approvals?.find(({ cellId }) => cellId === state.blocks.find(({ opened }) => opened)?.cellId);
+  const approved = report.transactions.find(({ hash }) => hash === approval?.tx);
+  requireProof(approval?.signers.length === 2 && matched(approved, 'tesSUCCESS'), 'No validated two-source approval for the selected block.');
+  await page.locator('.evidence-signers a').nth(1).waitFor({ timeout: 5000 });
+  run.note(`Sources panel: minimum ${await panel(take, '.evidence-card', 'Two of three sources approve the block',
+    [`DepositPreauth · tesSUCCESS · validated ledger ${approved.ledgerIndex}`])} px.`);
+  await film.shot(take, 'sources', scene(17, 'Two of three source keys must sign.\nThe block also has to meet the score cutoff.',
+    'Look at the three signed readings, then the two names on the approval. The donor agent checks the score, and Testnet requires two source keys to open that block.'));
+
+  await page.evaluate(() => window.restoreFilmPanel?.());
+  const closed = state.evidenceCards.find(({ reason }) => reason === 'below-cutoff');
+  requireProof(closed, 'No below-cutoff block in the verified dashboard.');
+  await page.locator(`.map-cell[data-cell="${closed.cellId}"]`).click({ timeout: 5000 });
+  await page.locator('.why-closed').waitFor({ timeout: 5000 });
+  run.note(`Closed block panel: minimum ${await panel(take, '.why-closed', 'A block stays closed', [`Block ${closed.cellId}`])} px.`);
+  await film.shot(take, 'closed', scene(13, 'This block scored below the cutoff.',
+    'Compare the score with the cutoff. Claim Gate stays closed for this block, so a residence credential alone cannot qualify its claim.'));
+
+  const claim = report.transactions.find(({ hash }) => hash === duplicate?.details?.firstClaim);
+  const issued = report.transactions.find(({ label, type }) =>
+    type === 'CredentialCreate' && label.endsWith(` to ${claim?.account}`));
+  const accepted = report.transactions.find(({ type, account }) => type === 'CredentialAccept' && account === claim?.account);
+  const outside = attacks.find(({ attack }) => attack === 'ineligible claimant')?.transaction;
+  requireProof([issued, accepted, claim].every((tx) => matched(tx, 'tesSUCCESS')) && matched(outside, 'tecNO_PERMISSION'),
+    'The issued credential, first claim, or closed-block refusal could not be verified.');
+  await terminal(notes, 'Residence Credential → eligible claim', { lines: [
+    `CredentialCreate   tesSUCCESS          ledger ${issued.ledgerIndex}`,
+    `CredentialAccept   tesSUCCESS          ledger ${accepted.ledgerIndex}`,
+    `ClaimGate payment  tesSUCCESS          ledger ${claim.ledgerIndex}`,
+    '',
+    `Closed-block claim tecNO_PERMISSION    ledger ${outside.ledgerIndex}`,
+  ] });
+  await film.shot(notes, 'credential', scene(16, 'The eligible resident accepts a Credential\nand submits a claim to ClaimGate.',
+    'The issuer creates a residence credential and the resident accepts it before claiming. The closed block’s claim was refused on a validated ledger.'));
+
+  const deletion = report.transactions.find(({ hash }) => hash === duplicate.details.credentialDelete?.hash);
+  requireProof(deletion?.type === 'CredentialDelete' && matched(deletion, 'tesSUCCESS') &&
+    matched(duplicate.transaction, 'tecBAD_CREDENTIALS') && deletion.ledgerIndex <= duplicate.transaction.ledgerIndex,
+  'No validated issuer deletion and second-claim refusal were found.');
+  await terminal(notes, 'After the first claim', { lines: [
+    `Issuer: CredentialDelete → tesSUCCESS`,
+    `Validated ledger ${deletion.ledgerIndex}`,
+    '',
+    `Second claim → ${duplicate.transaction.result}`,
+    `Validated ledger ${duplicate.transaction.ledgerIndex}`,
+  ] });
+  await film.shot(notes, 'repeat', scene(15, 'The issuer deletes the used Credential.\nThe ledger refuses the second claim.',
+    'Watch the order of events. The issuer retires the credential after the first claim. The second claim reaches a validated ledger and fails the credential check.'));
+  run.note(`Repeat claim: CredentialDelete tesSUCCESS ledger ${deletion.ledgerIndex}; tecBAD_CREDENTIALS ledger ${duplicate.transaction.ledgerIndex}.`);
+  return { claim, claimHash: claim.hash };
+}
+
+const names = { gov: 'Government', prefecture: 'Prefecture', ngo: 'NGO' };
+const donorVoices = {
+  gov: 'The government tab shows its own grant. The memo ties this escrow to the donor rule and the resident’s claim.',
+  prefecture: 'The prefecture creates its own escrow for the same claim. Its amount comes from the prefecture’s rule.',
+  ngo: 'The NGO holds the third base grant. Notice that it is still locked here. This is the grant we will return.',
+};
+const hashHint = (hash) => `${hash.slice(0, 12)}…${hash.slice(-8)}`;
+
+export async function donorScenes(film, run, take, state, report, claimHash) {
+  const grants = state.donors.map(({ role, escrows }) => {
+    const matches = escrows.filter(({ claim, weatherPlanHash }) => claim === claimHash && !weatherPlanHash);
+    requireProof(matches.length === 1, `Expected one base escrow from the ${names[role]} for the first claim.`);
+    const [grant] = matches;
+    const receipt = report.transactions.find(({ hash }) => hash === grant.hash);
+    requireProof(matched(receipt, 'tesSUCCESS') && report.escrows.some(({ hash }) => hash === grant.hash),
+      `Missing report proof for the ${names[role]} escrow.`);
+    return { role, grant, receipt };
+  });
+  requireProof(grants.length === 3 && grants.find(({ role }) => role === 'ngo')?.grant.state === 'stillLocked' &&
+    grants.find(({ role }) => role === 'ngo').grant.hash === report.leftExpiring?.hash,
+  'The NGO tab did not show the intended grant with funds still locked.');
+  // These fields come from the same run's verifier, which decodes and checks the on-ledger memos.
+  for (const { role, grant, receipt } of grants) {
+    const button = take.page.locator('.donor-strip').getByRole('button', { name: names[role], exact: true });
+    await take.page.evaluate(() => { window.restoreFilmPanel?.(); document.querySelector('#film-panel-backdrop')?.remove(); });
+    await button.click();
+    await button.waitFor({ state: 'visible' });
+    requireProof(await button.getAttribute('aria-pressed') === 'true', `The ${names[role]} tab was not selected.`);
+    const size = await panel(take, '.donor-strip', `${names[role]} · ${grant.amount} ${state.asset.name} base grant`, [
+      `EscrowCreate · ledger ${receipt.ledgerIndex} · ${hashHint(grant.hash)}`,
+      `donor_rule_id       ${grant.ruleId}`,
+      `severity_tier       ${grant.tier}`,
+      `evidence_card_hash  ${hashHint(grant.evidenceCardHash)}`,
+      `claim_tx            ${hashHint(grant.claim)}`,
+    ]);
+    await film.shot(take, role, scene(11, `${names[role]} · one base escrow for this claim`, donorVoices[role]));
+    run.note(`${names[role]} escrow ${grant.hash}: ${grant.amount} ${state.asset.name}, ledger ${receipt.ledgerIndex}, ${grant.state}; panel minimum ${size} px.`);
   }
-  const alreadyExpired = head.time >= grant.cancelAfter;
-  await film.shot(take, 'deadline', 20, alreadyExpired
-    ? 'The validated ledger had reached the NGO return date when recording began.'
-    : 'The countdown uses the latest validated XRPL close time.', {
-    hold: alreadyExpired ? 2 : 20,
+}
+
+async function clickReplay(film, take, id, selector, controls, cue) {
+  const { page } = take;
+  const target = page.locator(selector);
+  let pending;
+  await film.shot(take, id, cue, {
+    hold: 5.2,
     action: async () => {
-      if (alreadyExpired) return;
-      const end = Date.now() + 19300;
-      while (Date.now() + 1000 < end) {
-        await sleep(1000);
-        head = await ledgerHead(client);
-        await update();
-        if (head.time > grant.cancelAfter) break;
+      pending = page.waitForResponse((response) => response.request().method() === 'POST' &&
+        new URL(response.url()).pathname === `/attack/${controls}`, { timeout: 78000 })
+        .then(async (response) => ({ status: response.status(), ...await response.json() }))
+        .catch((error) => ({ error: error.message }));
+      const box = await target.boundingBox();
+      if (!box) throw new Error('The live replay control was not visible.');
+      await page.evaluate(({ x, y, width, height }) => {
+        const pointer = document.createElement('i');
+        pointer.setAttribute('data-film-pointer', '');
+        pointer.style.left = `${x + width / 2 - 20}px`;
+        pointer.style.top = `${y + height / 2 - 20}px`;
+        document.documentElement.append(pointer);
+      }, box);
+      try {
+        await target.hover();
+        await sleep(700);
+        await target.click({ timeout: 5000 });
+        await sleep(900);
+      } finally {
+        await page.locator('[data-film-pointer]').evaluate((pointer) => pointer.remove());
       }
     },
   });
-  await waitPast(client, grant.cancelAfter);
+  const result = await pending;
+  requireProof(result.transaction, redact(`Dashboard ${controls} request: ${result.status ?? 'failed'} ${String(result.error).split('\n')[0]}`));
+  const wording = await page.locator(`${row(controls)}.replayed h3`).innerText({ timeout: 6000 });
+  requireProof(wording === result.check?.outcome?.en, `The ${controls} result did not match the dashboard label.`);
+  return result;
 }
 
-export async function keeperScenes(film, take, run, api, grant, evidence) {
-  const outage = await run.outage(api);
-  const confirmed = outage?.endsWith('ECONNREFUSED');
-  await terminal(take, confirmed ? 'Site offline' : 'API availability', '', outage ?? 'The Relief API did not start.',
-    api?.job ? `npm run api · exit ${api.job.code}` : '');
-  await film.shot(take, 'offline', 10, confirmed
-    ? 'The site is offline and its health endpoint refuses the connection.'
-    : 'The recording could not confirm a live site before shutdown.');
-  let receipt;
-  let result;
-  if (evidence && grant && (!api?.origin || confirmed)) {
-    result = await run.launch(['run', 'keeper', '--', '--new-wallet'], run.keeperData).done;
-    const returnLine = findLine(result.output, (line) => line.includes(`to donor ${evidence.addresses.ngo} `));
-    const line = findLine(result.output, (line) => line.startsWith('keeper EscrowCancel tesSUCCESS '));
-    const explorer = line?.split(/\s+/).at(-1);
-    const details = findLine(result.output, (line) => line.startsWith('EscrowCreate ') && line.includes(explorer));
-    if (result.code === 0 && returnLine && explorer && publicURL.test(explorer) && details?.includes(grant.hash)) {
-      receipt = { explorer, returnLine };
-    }
-    await terminal(take, 'Independent keeper', result.prompt, cleaned(result.output), `exit ${result.code}`);
-  } else {
-    await terminal(take, 'Independent keeper', '', evidence && grant
-      ? 'The outage check did not confirm a refused API connection.'
-      : 'This run did not publish a matching NGO escrow.');
-  }
-  if (!receipt) run.issue('The fresh keeper did not record a successful return of this run’s NGO escrow.');
-  await film.shot(take, 'keeper', 17, receipt
-    ? `A fresh Testnet wallet returned ${grant.value} tUSD to the NGO with tesSUCCESS.`
-    : 'The keeper did not confirm the intended NGO return.');
-  return receipt;
+export async function payoutScenes(film, run, take, notes, attacks, claim) {
+  const pay = await run.retry('dashboard Pay', async (attempt) => {
+    const suffix = attempt === 1 ? '' : '-retry';
+    const size = await panel(take, '.pay-mechanism', 'The operator presses Pay');
+    run.note(`Pay panel: minimum ${size} px.`);
+    const result = await clickReplay(film, take, 'press' + suffix, '.pay-button', 'operator-finish',
+      scene(11, 'Pay releases the Testnet fixture\nto its preset recipient.', 'The operator presses Pay on a small XRP test escrow. The button only releases it. The recipient is already set.'));
+    requireProof(matched(result.transaction, 'tesSUCCESS') && result.details?.resident, 'Pay did not validate with tesSUCCESS and a fixed recipient.');
+    if (suffix) film.shots.set('press', film.shots.get('press' + suffix));
+    return result;
+  });
+  run.note(`Dashboard Pay: ${pay.check.outcome.en}, ${pay.result}, validated ledger ${pay.transaction.ledgerIndex}.`);
+  run.note(`Pay result panel: minimum ${await panel(take, row('operator-finish'), 'Pay result', [
+    `Recipient ${pay.details.resident}`,
+    `Validated balance ${pay.details.residentBefore} → ${pay.details.residentAfter} XRP drops`,
+  ])} px.`);
+  await film.shot(take, 'pay', scene(15, 'The fixed recipient receives the payout.',
+    'The result is validated. The balance that goes up belongs to the preset recipient.'));
+
+  const payEvidence = attacks.find(({ attack }) => attack === 'operator submits valid finish');
+  const detail = payEvidence?.details;
+  requireProof(matched(payEvidence?.transaction, 'tesSUCCESS') && detail?.resident === claim.account && detail.unit === 'tUSD',
+    'No validated tUSD grant payout to the first resident in the run report.');
+  await terminal(notes, 'Relief grant payout', { lines: [
+    `Fixed resident     ${detail.resident}`,
+    `EscrowFinish       tesSUCCESS · ledger ${payEvidence.transaction.ledgerIndex}`,
+    `Resident balance   ${detail.residentBefore} → ${detail.residentAfter} ${detail.unit}`,
+    `Operator balance   ${detail.operatorBefore} → ${detail.operatorAfter} ${detail.unit}`,
+  ] });
+  await film.shot(notes, 'grant', scene(15, `The rule-based grant paid ${detail.amount} ${detail.unit}\nto the fixed resident.`,
+    'The full relief run shows the same control with a donor grant. Compare the resident’s token balance before and after the finish, and the operator’s balance alongside it.'));
+
+  const redirect = await run.retry('dashboard redirect', async (attempt) => {
+    const suffix = attempt === 1 ? '' : '-retry';
+    const size = await panel(take, row('redirect-escrow'), 'Try replacing the recipient');
+    run.note(`Redirect control panel: minimum ${size} px.`);
+    const result = await clickReplay(film, take, 'redirect-try' + suffix, `${row('redirect-escrow')} button`, 'redirect-escrow',
+      scene(9, 'The operator tries a different recipient.', 'Now try adding a different recipient to the escrow finish request.'));
+    requireProof(matched(result.transaction, 'invalidTransaction', false), `Redirect returned ${result.result}; expected invalidTransaction at submission.`);
+    if (suffix) film.shots.set('redirect-try', film.shots.get('redirect-try' + suffix));
+    return result;
+  });
+  run.note(`Dashboard redirect: ${redirect.check.outcome.en}, ${redirect.result}, validated=false, ledger=none.`);
+  run.note(`Redirect result panel: minimum ${await panel(take, row('redirect-escrow'), 'Redirect result')} px.`);
+  await film.shot(take, 'redirect', scene(14, 'The server rejected it at submission.\nIt never entered a ledger.',
+    'The server rejects the extra recipient field. Look for the result code and the dashboard’s “not in any ledger” label.'));
 }
 
-export async function explorerScene(film, run, receipt, client) {
-  const take = await film.take();
-  let rendered = false;
-  if (receipt) {
+export async function expiryScenes(film, run, take, api, grant, connect) {
+  const outage = await run.retry('API shutdown check', async () => {
+    const observed = await run.outage(api);
+    requireProof(observed?.endsWith('ECONNREFUSED'), 'The API health connection was not refused after shutdown.');
+    return observed;
+  });
+  await terminal(take, 'Relief API stopped', { lines: [outage.replace(' → ', '\n→ ')] });
+  await film.shot(take, 'offline', scene(9, 'The API is stopped before the return date.',
+    'The health request now fails to connect. The website can stay offline for the rest of the return.'));
+
+  await run.retry('live validated-ledger countdown', async (attempt) => {
+    const { client } = await connect();
     try {
-      const response = await take.page.goto(receipt.explorer, { waitUntil: 'domcontentloaded', timeout: 16000 });
-      // Wait for the transaction details to render after the explorer shell responds.
-      if (response?.ok()) {
-        await take.page.getByText('EscrowCancel', { exact: true }).first().waitFor({ timeout: 12000 });
-        rendered = true;
-        run.note(`Explorer rendered EscrowCancel: ${receipt.explorer}`);
+      let head = await ledgerHead(client);
+      requireProof(head.time <= grant.cancelAfter, 'The initial validated ledger was already past the NGO return date.');
+      const heading = 'NGO expiry · API offline';
+      const deadline = rippleTimeToISOTime(grant.cancelAfter);
+      const view = () => ({
+        lines: [
+          `Escrow locked:      ${grant.value} tUSD`,
+          `CancelAfter:        ${deadline}`,
+          `Validated ledger:   ${head.index}`,
+          `Validated close:    ${head.iso}`,
+        ],
+        status: head.time > grant.cancelAfter ? 'Past CancelAfter · return can proceed' :
+          `${Math.max(0, grant.cancelAfter - head.time)} s to CancelAfter · waiting for a validated close`,
+      });
+      const until = Date.now() + 180000;
+      while (head.time < grant.cancelAfter - 12 && Date.now() < until) {
+        await sleep(1300);
+        head = await ledgerHead(client);
       }
-    } catch (error) {
-      run.note(`Explorer browser result: ${String(error.message).split('\n')[0]}`);
+      requireProof(head.time <= grant.cancelAfter && head.time >= grant.cancelAfter - 12, 'Could not reach the final live countdown before expiry.');
+      await terminal(take, heading, view());
+      run.note(`Live expiry before: ledger ${head.index}; validated close ${head.iso}; CancelAfter ${deadline}.`);
+      const id = attempt === 1 ? 'expiry' : 'expiry-retry';
+      await film.shot(take, id, scene(18, 'Watch validated ledger time pass CancelAfter.',
+        'The timer comes from validated Testnet closes. The escrow becomes returnable once a validated close passes the donor’s deadline.'), {
+        action: async () => {
+          const end = Date.now() + 39000;
+          while (head.time <= grant.cancelAfter && Date.now() < end) {
+            await sleep(1000);
+            const next = await ledgerHead(client);
+            if (next.index === head.index) continue;
+            head = next;
+            await updateTerminal(take, heading, view());
+          }
+          requireProof(head.time > grant.cancelAfter, 'Validated Testnet time did not pass the NGO return date.');
+          await sleep(1800);
+        },
+      });
+      if (attempt > 1) film.shots.set('expiry', film.shots.get(id));
+      run.note(`Live expiry after: ledger ${head.index}; validated close ${head.iso}; CancelAfter ${deadline}.`);
+    } finally {
+      await client.disconnect();
     }
-  }
-  if (!rendered) {
-    if (receipt) {
-      run.issue('The public explorer did not render the keeper transaction in Chromium.');
-      const hash = receipt.explorer.split('/').at(-1);
-      let lines = [receipt.explorer, receipt.returnLine];
-      try {
-        const { result } = await client.request({ command: 'tx', transaction: hash, api_version: 2 });
-        lines = [
-          receipt.explorer,
-          `Validated: ${result.validated}   Ledger: ${result.ledger_index}`,
-          `${result.tx_json.TransactionType}   ${result.meta.TransactionResult}`,
-          `Submitter: ${result.tx_json.Account}`,
-          `Donor: ${result.tx_json.Owner}`,
-        ];
-        run.note(lines.join('\n'));
-      } catch (error) {
-        run.note(`Direct Testnet transaction lookup: ${error.message}`);
-      }
-      await terminal(take, 'Keeper transaction · Testnet RPC', '', lines.join('\n'));
-    } else {
-      await terminal(take, 'Keeper transaction', '', 'No matching validated return was captured.');
+  });
+}
+
+export async function keeperScene(film, run, take, grant, evidence, connect) {
+  let submission;
+  const receipt = await run.retry('fresh-wallet NGO return', async () => {
+    // If validation lookup fails after a successful cancellation, retry the lookup for the same transaction.
+    if (!submission) {
+      const result = await run.launch(['run', 'keeper', '--', '--new-wallet'], run.keeperData).done;
+      const creation = findLine(result.output, (line) => line.startsWith('EscrowCreate ') && line.includes(grant.hash));
+      const explorer = creation?.split(' EscrowCancel ')[1];
+      requireProof(result.code === 0 && testnet.test(explorer ?? ''), run.commandFailure(result, 'No successful keeper return of the NGO grant.'));
+      const fresh = findLine(result.output, (line) => line.startsWith('Keeper submitter '))?.split(' ')[2];
+      const paid = findLine(result.output, (line) => line.startsWith(`Submitted by ${fresh}; returned ${grant.value} tUSD to donor ${evidence.addresses.ngo} `));
+      const funded = findLine(result.output, (line) => line.startsWith('faucet independent keeper tesSUCCESS '));
+      requireProof(fresh && paid && funded && !Object.values(evidence.addresses).includes(fresh),
+        'Keeper output did not confirm a freshly funded wallet returning the same NGO grant.');
+      submission = { explorer, hash: explorer.split('/').at(-1), fresh, prompt: result.prompt };
     }
-  }
-  await film.shot(take, 'explorer', 13, rendered
-    ? 'The public explorer shows the validated EscrowCancel.'
-    : receipt ? 'The Testnet receipt shows the keeper return while the explorer view is unavailable.'
-      : 'This run has no matching keeper return to open in the explorer.');
-  await film.finish(take);
-}
-
-async function beginReplay(page, name, selector) {
-  const response = page.waitForResponse((item) =>
-    item.request().method() === 'POST' && new URL(item.url()).pathname === `/attack/${name}`, { timeout: 75000 })
-    .then(async (item) => ({ ...(await item.json()), status: item.status() }))
-    .catch((error) => ({ error: error.message }));
-  await highlight(page, selector);
-  const target = selector === '.pay-button' ? page.locator(selector) : page.locator(selector).getByRole('button', { name: /^Try/ });
-  await target.hover({ timeout: 6000 });
-  await sleep(350);
-  await target.click({ timeout: 6000 });
-  return { response };
-}
-
-async function startSafely(page, name, selector) {
-  try { return await beginReplay(page, name, selector); }
-  catch (error) { return { response: Promise.resolve({ error: error.message }) }; }
-}
-
-async function replayStatus(page, name, outcome, run) {
-  const selector = row(name);
-  if (outcome.transaction) {
-    const wording = await page.locator(`${selector}.replayed h3`).innerText({ timeout: 4500 }).catch(() => undefined);
-    if (!wording) run.issue(`Dashboard did not render the ${name} result returned by the API.`);
-    run.note(`Dashboard ${name}: ${wording} · ${outcome.result} · validated=${outcome.transaction.validated} · ${outcome.transaction.explorer}`);
-    return wording;
-  }
-  run.issue(`Dashboard ${name}: ${outcome.status ?? 'request failed'} ${String(outcome.error).split('\n')[0]}`);
-  return undefined;
-}
-
-export async function dashboardScenes(film, run, api, demo, attacks) {
-  const take = await film.take();
-  const { page } = take;
-  const state = await openDashboard(take, api).catch((error) => {
-    run.issue(`Dashboard browser result: ${String(error.message).split('\n')[0]}`);
-    return undefined;
+    const { explorer, hash, fresh, prompt } = submission;
+    const { client } = await connect();
+    try {
+      const { result: tx } = await client.request({ command: 'tx', transaction: hash, api_version: 2 });
+      requireProof(tx.validated && tx.tx_json.TransactionType === 'EscrowCancel' && tx.tx_json.Account === fresh &&
+        tx.tx_json.Owner === evidence.addresses.ngo && tx.tx_json.OfferSequence === grant.sequence &&
+        tx.meta.TransactionResult === 'tesSUCCESS', 'The keeper receipt did not match the validated NGO cancellation.');
+      run.note(`Keeper receipt: EscrowCancel tesSUCCESS, validated ledger ${tx.ledger_index}, ${explorer}`);
+      return { prompt, fresh, ledgerIndex: tx.ledger_index };
+    } finally {
+      await client.disconnect();
+    }
   });
-  if (!(await page.locator('.hero h1').isVisible())) await terminal(take, 'ReliefWindow', demo.prompt, cleaned(demo.output).split('\n').slice(-8).join('\n'));
-  await film.shot(take, 'hook-pay', 4, 'We can press Pay.');
-  await film.shot(take, 'hook-recipient', 4, "We can't change who gets paid.");
-  await film.shot(take, 'motive', 9, 'In a disaster, whoever holds the money gets suspected, targeted, or knocked offline - us included.');
-  await film.shot(take, 'custody', 3, 'So we never hold it.');
-  const ready = state && await page.locator(row('ineligible-claimant')).waitFor({ timeout: 12000 })
-    .then(() => true, () => false);
-
-  if (!ready) {
-    run.issue('Dashboard proof or replay controls were unavailable.');
-    for (const [id, seconds, caption] of [
-      ['map', 8, 'The 50 m block map did not load during this run.'],
-      ['sources', 7, 'The signed reading receipts were unavailable.'],
-      ['closed', 7, 'The closed-block receipt was unavailable.'],
-      ['refusal', 8, 'The dashboard did not capture an ineligible claim result.'],
-      ['press', 9, 'The dashboard Pay control could not be exercised.'],
-      ['pay', 10, 'The dashboard did not capture a Pay result.'],
-      ['resident', 10, 'The recording could not show the verified payout here.'],
-      ['redirect-try', 12, 'The dashboard redirect control could not be exercised.'],
-      ['redirect', 9, 'The dashboard did not capture a redirect result.'],
-      ['trust', 12, 'The deployment relies on honest sources, correct residence credentials, and independent keys.'],
-    ]) await fallback(film, take, id, seconds, caption, demo);
-    await film.finish(take);
-    return;
-  }
-
-  await highlight(page, '.map-band');
-  await film.shot(take, 'map', 8, 'Each square represents a 50 m block in this synthetic Tokyo earthquake scenario.');
-  await highlight(page, '.evidence-card');
-  await film.shot(take, 'sources', 7, 'Shake, Fragility, and Reports sign their readings, and two of the three approve a block that meets the cutoff.');
-  const closed = page.locator('.map-cell[data-open="false"]').first();
-  await closed.click();
-  await highlight(page, '.why-closed');
-  await film.shot(take, 'closed', 7, 'This receipt explains why the selected block stayed closed.');
-  await highlight(page, row('ineligible-claimant'));
-  const refusalRow = page.locator(row('ineligible-claimant'));
-  const refusalExplorer = await refusalRow.locator('a.explorer').getAttribute('href', { timeout: 4500 }).catch(() => '');
-  const refused = state.claimAttempts.find(({ explorer, result }) =>
-    explorer === refusalExplorer && result === 'tecNO_PERMISSION');
-  const actualRefusal = attacks.find(({ transaction }) => transaction.explorer === refusalExplorer)?.transaction;
-  const refusalProof = refused ?? actualRefusal;
-  if (refusalProof?.result === 'tecNO_PERMISSION' && (refusalProof.validated || refusalProof.ledgerIndex)) {
-    const hash = refusalProof.hash;
-    await callout(page, [`Validated ledger ${refusalProof.ledgerIndex} · tecNO_PERMISSION`, `Transaction ${hash}`]);
-    run.note(`Dashboard ineligible claimant: tecNO_PERMISSION at ledger ${refusalProof.ledgerIndex} · ${hash}`);
-    await film.shot(take, 'refusal', 8, 'An ineligible resident’s claim was refused in a validated Testnet ledger.');
-  } else {
-    run.issue('No validated ineligible claim refusal was available to the dashboard recording.');
-    await film.shot(take, 'refusal', 8, 'This recording could not confirm a validated ineligible claim refusal.');
-  }
-  await callout(page, []);
-
-  await page.locator('.map-cell[data-open="true"]').first().click();
-  await highlight(page, '.pay-button');
-  let pay;
-  await film.shot(take, 'press', 9, 'The operator presses Pay on the dashboard’s 0.01 Testnet XRP fixture.', {
-    hold: 3.2, action: async () => { pay = await startSafely(page, 'operator-finish', '.pay-button'); },
-  });
-  const payout = await pay.response;
-  const paidLabel = await replayStatus(page, 'operator-finish', payout, run);
-  const paid = paidLabel && payout.result === 'tesSUCCESS' && payout.transaction?.validated;
-  if (!paid) run.issue('The live Pay replay did not produce a validated tesSUCCESS.');
-  await highlight(page, row('operator-finish'));
-  if (paid && payout.details) {
-    await callout(page, [
-      `Validated ledger ${payout.transaction.ledgerIndex} · ${payout.details.amount} XRP drops to ${payout.details.resident}`,
-      `Operator fee · ${payout.details.feeDrops} XRP drops`,
-    ]);
-  }
-  await film.shot(take, 'pay', 10, paid
-    ? `The dashboard reports “${paidLabel}.”` : 'The dashboard recording did not confirm a validated Pay result.');
-
-  const actualPay = attacks.find(({ attack, transaction }) =>
-    attack === 'operator submits valid finish' && transaction.result === 'tesSUCCESS' && transaction.validated);
-  const detail = actualPay?.details;
-  const evidenceTake = await film.take();
-  await terminal(evidenceTake, 'Relief grant · fixed resident', demo.prompt, detail ? [
-    findLine(demo.output, (line) => line.includes(actualPay.transaction.hash)) ?? actualPay.transaction.explorer,
-    '',
-    `Resident ${detail.resident}`,
-    `Validated balance · ${detail.residentBefore} → ${detail.residentAfter} ${detail.unit}`,
-    `Operator balance · ${detail.operatorBefore} → ${detail.operatorAfter} ${detail.unit}`,
-    `Operator fee · ${detail.feeDrops} XRP drops`,
-  ].join('\n') : cleaned(demo.output).split('\n').slice(-8).join('\n'));
-  await film.shot(evidenceTake, 'resident', 10, detail
-    ? `The same run’s relief escrow delivered ${detail.amount} ${detail.unit} to its fixed resident.`
-    : 'The run did not capture a successful tUSD payout to show here.');
-  await film.finish(evidenceTake);
-
-  await callout(page, []);
-  let redirect;
-  await film.shot(take, 'redirect-try', 12, 'The operator tries to change the payment destination.', {
-    hold: 3.2, action: async () => { redirect = await startSafely(page, 'redirect-escrow', row('redirect-escrow')); },
-  });
-  const outcome = await redirect.response;
-  const wording = await replayStatus(page, 'redirect-escrow', outcome, run);
-  const rejected = wording && outcome.transaction && ['invalidTransaction', 'temMALFORMED', 'temINVALID'].includes(outcome.result);
-  if (!rejected) run.issue('The live redirect replay did not produce the expected submit rejection.');
-  if (rejected) await callout(page, [`${outcome.result} · ${outcome.transaction.validated ? 'Validated' : 'Submit only'}`]);
-  await film.shot(take, 'redirect', 9, rejected
-    ? `“${wording}” is the dashboard label for the ${outcome.result} rejection at submission.`
-    : 'The redirect replay did not capture the expected submit rejection.');
-  await callout(page, []);
-  await highlight(page, '.trust-card');
-  await film.shot(take, 'trust', 12, 'The system still relies on honest sources, correct credentials, donors following the rules, and a trusted weather vendor.');
-  await film.finish(take);
+  await terminal(take, 'A new wallet returns the NGO grant', { prompt: receipt.prompt, lines: [
+    `New wallet  ${receipt.fresh}`,
+    `NGO donor   ${evidence.addresses.ngo}`,
+    `EscrowCancel  tesSUCCESS · ledger ${receipt.ledgerIndex}`,
+    `Returned ${grant.value} tUSD to the NGO · API offline`,
+  ] });
+  await film.shot(take, 'keeper', scene(16, `A new wallet returns ${grant.value} tUSD\nto the NGO with the API offline.`,
+    'A newly funded wallet submits the cancellation. The validated result sends the grant back to the NGO that created it.'));
 }
 
-export async function verifyScenes(film, run, clean, changed, edit) {
-  const take = await film.take();
-  await terminal(take, 'Check it yourself', clean.prompt, cleaned(clean.output), `exit ${clean.code}`);
-  const verified = clean.code === 0 && clean.output.includes('Verified at ledger ');
-  if (!verified) run.issue('The public verifier did not pass on the run’s evidence.');
-  await film.shot(take, 'verify', 12, verified
-    ? 'The public verifier rebuilds the donor totals from validated Testnet history.'
-    : 'The public verifier did not pass on this run’s evidence.');
-  await terminal(take, 'Change one signed score', '', edit ?? 'There was no published score to change.');
-  await film.shot(take, 'edit', 9, edit
-    ? 'One source score changes in a copy of the public evidence.'
-    : 'There was no published source score available to change.');
-  const rejected = changed?.code !== 0 && /signature|Invalid (SHAKE|FRAGILITY|REPORTS) reading/i.test(changed?.output ?? '');
-  if (!rejected) run.issue('A signed-reading verification failure was not confirmed.');
-  await terminal(take, 'Verify the edited copy', changed?.prompt ?? '',
-    changed ? cleaned(changed.output) : 'The tampered copy was unavailable.', changed ? `exit ${changed.code}` : '');
-  await film.shot(take, 'reject', 9, rejected
-    ? 'The same verifier rejects the changed score because its signature no longer matches.'
-    : 'This run did not confirm a signed-score verification failure.');
-  await terminal(take, 'Docker: one command', 'docker compose run --build demo');
-  await film.shot(take, 'docker', 8, 'Run the Testnet demo with one Docker Compose command.');
-  await film.finish(take);
+export async function verifyScenes(film, run, take, edited) {
+  const clean = await run.retry('public verification', async () => {
+    const result = await run.launch(['run', 'verify'], run.keeperData).done;
+    const line = findLine(result.output, (line) => line.startsWith('Verified at ledger '));
+    requireProof(result.code === 0 && line, run.commandFailure(result, 'The public verifier did not pass.'));
+    return { ...result, line };
+  });
+  const output = clean.output.split('\n');
+  const table = output.findIndex((line) => line.startsWith('Donor '));
+  await terminal(take, 'Public verification passes', { prompt: clean.prompt, lines: [
+    ...clean.line.split(/ (?=Approved blocks|\d+ validated claims)/),
+    '', ...output.slice(table, table + 4),
+  ], status: 'exit 0' });
+  await film.shot(take, 'verify', scene(15, 'npm run verify passes on the published evidence.',
+    'Anyone can run this check. It rebuilds the ledger history and reports how much each donor paid, got back, or still has locked.'));
+
+  const changed = await run.retry('changed signed reading verification', async () => {
+    const result = await run.launch(['run', 'verify'], edited.data).done;
+    const error = findLine(result.output, (line) => /Invalid (SHAKE|FRAGILITY|REPORTS) reading|signature/i.test(line));
+    requireProof(result.code !== 0 && error, run.commandFailure(result, 'The verifier did not reject the changed reading signature.'));
+    return { ...result, error };
+  });
+  await terminal(take, 'Change one signed reading', { prompt: changed.prompt,
+    lines: [edited.change, changed.error], status: `exit ${changed.code}` });
+  await film.shot(take, 'tamper', scene(15, 'Change one signed reading and verification fails.',
+    'Here we change one reading in a copy of the evidence and run the same check. The original signature no longer matches that value.'));
+}
+
+export async function endScenes(film, take, headline) {
+  await terminal(take, 'Run the demo with Docker Compose', { prompt: 'docker compose run --build demo' });
+  await film.shot(take, 'docker', scene(9, 'Use this command from the repository checkout.',
+    'From the repository checkout, this Compose command builds and starts the Testnet demo.'));
+  await terminal(take, headline, { headline: true });
+  await film.shot(take, 'closing', scene(9, 'The donor fixes the payout and the return date.',
+    'The escrow fixes who gets paid. After the deadline, a fresh wallet can return the grant even with the site offline.'));
+}
+
+export async function failureScene(film, take, error) {
+  await terminal(take, 'Testnet recording stopped', { lines: [
+    String(error.message).split('\n')[0].slice(0, 260),
+  ] });
+  await film.shot(take, 'failure', scene(16, 'This step stopped the recording.',
+    'Here is the result that stopped this recording.'));
 }

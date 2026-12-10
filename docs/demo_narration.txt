@@ -1,25 +1,21 @@
-00:00:00.000  We can press Pay.
-00:00:04.000  We can't change who gets paid.
-00:00:08.000  In a disaster, whoever holds the money gets suspected, targeted, or knocked offline - us included.
-00:00:17.000  So we never hold it.
-00:00:20.000  Each square represents a 50 m block in this synthetic Tokyo earthquake scenario.
-00:00:28.000  Shake, Fragility, and Reports sign their readings, and two source wallets approve an eligible block.
-00:00:35.000  This receipt explains why the selected block stayed closed.
-00:00:42.000  An ineligible resident’s claim was refused in a validated Testnet ledger.
-00:00:50.000  The operator presses Pay on the dashboard’s 0.01 Testnet XRP fixture.
-00:00:59.000  The dashboard reports “Paid only to the fixed recipient.”
-00:01:09.000  The same run’s relief escrow delivered 100 tUSD to its fixed resident.
-00:01:19.000  The operator tries to change the payment destination.
-00:01:31.000  “Refused by the ledger” is the dashboard label for the invalidTransaction rejection at submission.
-00:01:40.000  The Government tab shows how its own escrows settled.
-00:01:52.000  The Prefecture paid a conditional top-up after two paid rain readings confirmed the forecast.
-00:02:05.000  The NGO tab tracks locked, paid, returned, and still-locked funds.
-00:02:20.000  The countdown uses the latest validated XRPL close time.
-00:02:40.000  The site is offline and its health endpoint refuses the connection.
-00:02:50.000  A fresh Testnet wallet returned 50 tUSD to the NGO with tesSUCCESS.
-00:03:07.000  The public explorer shows the validated EscrowCancel.
-00:03:20.000  The public verifier rebuilds the donor totals from validated Testnet history.
-00:03:32.000  One source score changes in a copy of the public evidence.
-00:03:41.000  The same verifier rejects the changed score because its signature no longer matches.
-00:03:50.000  The system still relies on honest sources, correct credentials, donors following the rules, and a trusted weather vendor.
-00:04:02.000  Run the Testnet demo with one Docker Compose command.
+00:00:00.550  This is Relief Window. The operator can trigger a payout, and the escrow already names who receives it.
+00:00:10.550  Here is the dashboard at a glance.
+00:00:15.550  Look at the three signed readings, then the two names on the approval. The donor agent checks the score, and Testnet requires two source keys to open that block.
+00:00:32.550  Compare the score with the cutoff. Claim Gate stays closed for this block, so a residence credential alone cannot qualify its claim.
+00:00:45.550  The issuer creates a residence credential and the resident accepts it before claiming. The closed block’s claim was refused on a validated ledger.
+00:01:01.550  The operator presses Pay on a small XRP test escrow. The button only releases it. The recipient is already set.
+00:01:12.550  The result is validated. The balance that goes up belongs to the preset recipient.
+00:01:27.550  The full relief run shows the same control with a donor grant. Compare the resident’s token balance before and after the finish, and the operator’s balance alongside it.
+00:01:42.550  Now try adding a different recipient to the escrow finish request.
+00:01:51.550  The server rejects the extra recipient field. Look for the result code and the dashboard’s “not in any ledger” label.
+00:02:05.550  Watch the order of events. The issuer retires the credential after the first claim. The second claim reaches a validated ledger and fails the credential check.
+00:02:20.550  The government tab shows its own grant. The memo ties this escrow to the donor rule and the resident’s claim.
+00:02:31.550  The prefecture creates its own escrow for the same claim. Its amount comes from the prefecture’s rule.
+00:02:42.550  The NGO holds the third base grant. Notice that it is still locked here. This is the grant we will return.
+00:02:53.550  The health request now fails to connect. The website can stay offline for the rest of the return.
+00:03:02.550  The timer comes from validated Testnet closes. The escrow becomes returnable once a validated close passes the donor’s deadline.
+00:03:20.550  A newly funded wallet submits the cancellation. The validated result sends the grant back to the NGO that created it.
+00:03:36.550  Anyone can run this check. It rebuilds the ledger history and reports how much each donor paid, got back, or still has locked.
+00:03:51.550  Here we change one reading in a copy of the evidence and run the same check. The original signature no longer matches that value.
+00:04:06.550  From the repository checkout, this Compose command builds and starts the Testnet demo.
+00:04:15.550  The escrow fixes who gets paid. After the deadline, a fresh wallet can return the grant even with the site offline.

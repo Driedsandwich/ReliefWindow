@@ -20,7 +20,6 @@ export class Run {
     this.root = root;
     this.data = data;
     this.log = log;
-    this.issues = [];
     this.running = new Set();
     this.writes = Promise.resolve();
   }
@@ -31,10 +30,22 @@ export class Run {
     this.writes = this.writes.then(() => appendFile(this.log, safe + '\n'));
   }
 
-  issue(line) {
-    const safe = redact(line);
-    this.issues.push(safe);
-    this.note(safe);
+  async retry(step, action) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        return await action(attempt);
+      } catch (error) {
+        const reason = redact(error.message).split('\n')[0];
+        this.note(`${step} attempt ${attempt}/2 failed: ${reason}`);
+        if (attempt === 2) throw new Error(`${step}: ${reason}`, { cause: error });
+      }
+    }
+  }
+
+  commandFailure(result, fallback) {
+    const detail = result.output.split('\n').findLast((line) =>
+      /^(?:Testnet faucet|No Testnet endpoint|Run failed|Keeper encountered|Could not cancel|.*: expected validated)/.test(line));
+    return detail ?? `${fallback} (exit ${result.code})`;
   }
 
   launch(args, data = this.data, extra = {}) {
@@ -42,7 +53,7 @@ export class Run {
     this.note(`$ ${prompt}`);
     const child = spawn(npm, args, {
       cwd: this.root, detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...appEnv, RELIEF_DATA_DIR: data, RELIEF_PRIVATE_DIR: join(data, '.relief'), ...extra },
+      env: { ...appEnv, RELIEF_DATA_DIR: data, RELIEF_PRIVATE_DIR: join(data, 'private'), ...extra },
     });
     const result = { child, prompt, output: '', code: undefined };
     this.running.add(result);
@@ -118,21 +129,10 @@ export class Run {
       .then((response) => `HTTP ${response.status}`, (error) => error.cause?.code ?? error.name);
     const line = `GET ${api.origin}/health → ${observed}`;
     this.note(line);
-    if (observed !== 'ECONNREFUSED') this.issue('Could not confirm an offline API with a refused connection.');
     return line;
   }
 
-  async reuse() {
-    const report = await readJSON(join(this.data, 'demo_report.json'));
-    const age = Date.now() - Date.parse(report.completedAt);
-    if (!Number.isFinite(age) || age < -1000 || age > 5 * 60_000 || report.networkID !== 1 || report.mode !== 'B') {
-      throw new Error('Reuse requires a Mode B Testnet run completed within the past five minutes.');
-    }
-    const output = redact(await readFile(join(this.data, 'demo.log'), 'utf8'));
-    this.note('Reused freshly captured Mode B Testnet command output.');
-    this.note(output.trim());
-    return { prompt: 'npm run demo -- --leave-expiring 120', code: report.status === 'complete' ? 0 : 1, output };
-  }
+
 }
 
 export async function tamperCopy(evidence, work) {
