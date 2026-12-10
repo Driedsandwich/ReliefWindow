@@ -50,7 +50,7 @@ export async function attackEscrow(
     OfferSequence: escrow.sequence, Destination: operator.address,
   };
   const malformed = await ledger.attempt('attack EscrowFinish with a replacement Destination', operator, redirect);
-  recordAttack(attacks, 'redirect escrow by supplying Destination', malformed, 'Testnet rejected the signed request with the extra field.');
+  recordAttack(attacks, 'redirect escrow by supplying Destination', malformed, 'The rippled submit RPC rejected the signed EscrowFinish because its format does not allow Destination.');
   expectCode(malformed, 'invalidTransaction', 'temMALFORMED', 'temINVALID');
 
   const wrong = await ledger.attempt('attack EscrowFinish with the wrong Owner', operator, {

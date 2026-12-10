@@ -4,7 +4,7 @@ import { sources } from './accounts.ts';
 import type { PublicEvidence } from './demo.ts';
 import { residentType } from './eligibility.ts';
 import { approvalCutoffBps } from './evidence.ts';
-import { ReliefError, txLink } from './ledger.ts';
+import { ReliefError } from './ledger.ts';
 
 export function verifySingleSourceAttempt(evidence: PublicEvidence) {
   const attempt = evidence.singleSourceAttempt;
@@ -31,7 +31,7 @@ export function verifySingleSourceAttempt(evidence: PublicEvidence) {
       transaction.lastLedger === tx.LastLedgerSequence && transaction.result === 'tefBAD_QUORUM' &&
       transaction.submitCode === 'tefBAD_QUORUM' && transaction.validated === false) {
       return { cellId, source, account: signer.Account, signedTransaction, hash: transaction.hash,
-        explorer: txLink(transaction.hash), result: transaction.result, validated: false };
+        result: transaction.result, validated: false };
     }
   } catch {
     // Malformed receipts get the same error as inconsistent receipts.

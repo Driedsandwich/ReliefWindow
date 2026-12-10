@@ -21,7 +21,7 @@ export type TxRecord = {
   type: string;
   account: string;
   hash: string;
-  explorer: string;
+  explorer: string | null;
   submittedAt: string | null;
   observedAt?: string;
   elapsedMs?: number;
@@ -174,7 +174,7 @@ export class Ledger {
     beforeSubmit?.({ hash: signed.hash, sequence, lastLedger });
     const start = Date.now();
     const record: TxRecord = {
-      label, type: tx.TransactionType, account: tx.Account, hash: signed.hash, explorer: txLink(signed.hash),
+      label, type: tx.TransactionType, account: tx.Account, hash: signed.hash, explorer: null,
       submittedAt: new Date(start).toISOString(), validated: false, result: null, lastLedger,
     };
     this.transactions.push(record);
@@ -197,6 +197,7 @@ export class Ledger {
             meta = lookup.meta;
             record.result = meta.TransactionResult;
             record.validated = true;
+            record.explorer = txLink(record.hash);
             record.ledgerIndex = lookup.ledger_index;
             record.ledgerCloseTime = lookup.close_time_iso;
             break;
@@ -209,7 +210,7 @@ export class Ledger {
     } finally {
       record.observedAt = new Date().toISOString();
       record.elapsedMs = Date.now() - start;
-      this.note(`${label} ${record.result ?? 'validation unknown'} ${record.explorer}`);
+      this.note(`${label} ${record.result ?? 'validation unknown'} ${record.explorer ?? record.hash}`);
     }
     return { ...record, sequence, lastLedger, meta, feeDrops: tx.Fee };
   }

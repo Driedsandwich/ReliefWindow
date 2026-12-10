@@ -79,7 +79,7 @@ function TimeRibbon({ state, ribbon, copy, failed, retry }: {
             {transactions.map((tx, i) => <td key={i}>{tx?.result ? <code>{tx.result}</code> : '—'}</td>)}
           </tr>
           <tr><th scope="row">{copy.txHash}</th>
-            {transactions.map((tx, i) => <td key={i}>{tx ? <Explorer href={tx.explorer} copy={copy}
+            {transactions.map((tx, i) => <td key={i}>{tx?.validated && tx.explorer ? <Explorer href={tx.explorer} copy={copy}
               title={tx.hash} >{tx.hash.slice(0, 8)}</Explorer> : '—'}</td>)}
           </tr>
         </tbody>
@@ -154,9 +154,9 @@ function App() {
     setLatest(undefined);
     setReplayError(undefined);
     try {
-      const { transaction, result } = await request<Replay>(`/attack/${attack}`, { method: 'POST' });
+      const { check } = await request<Replay>(`/attack/${attack}`, { method: 'POST' });
       setResults((previous) => ({
-        ...previous, [attack]: { attack, result, txLink: transaction.explorer, validated: transaction.validated },
+        ...previous, [attack]: check,
       }));
       setLatest(attack);
     } catch (error) {
@@ -195,7 +195,7 @@ function App() {
           copy={copy} lang={language} trust={data.trust} failed={Boolean(readErrors.state || readErrors.roles)}
           loading={!data.state && !readErrors.state} retry={retry}/>
         <Counter roles={data.roles} receipt={receipt} copy={copy} run={replay} busy={pending} payButton={payButton}/>
-        <LedgerPanel trust={data.trust} results={results} returnLink={thirdPartyReturn(data.state)?.settlement?.explorer}
+        <LedgerPanel trust={data.trust} results={results} settlement={thirdPartyReturn(data.state)?.settlement}
           copy={copy} lang={language} run={replay} pending={pending} latest={latest}
           replayError={replayError && { attack: replayError.attack, text: copy[replayError.kind] }}
           failed={Boolean(readErrors.trust)} retry={retry}/>

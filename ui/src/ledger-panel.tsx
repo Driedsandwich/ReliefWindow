@@ -11,47 +11,42 @@ export function Explorer({ href, copy, children, title }: {
   </a>;
 }
 
-function outcome(check: LedgerCheck, copy: Copy, fixture = false) {
-  const { attack, result, validated } = check;
-  if (!result) return copy.noResult;
-  if (result === 'tesSUCCESS' && validated) {
-    if (attack === 'operator-finish') return fixture ? copy.paidFixture : copy.paidFixed;
-    return copy.accepted;
-  }
-  if (/^(tec|tef|tel|tem)|^invalidTransaction$/.test(result)) return copy.refused;
-  return copy.recorded;
-}
-
-export function LedgerPanel({ trust, results, returnLink, copy, lang, run, pending, latest, replayError,
+export function LedgerPanel({ trust, results, settlement, copy, lang, run, pending, latest, replayError,
   failed, retry }: {
-  trust?: Trust; results: Partial<Record<Attack, LedgerCheck>>; returnLink?: string; copy: Copy; lang: Language;
+  trust?: Trust; results: Partial<Record<Attack, LedgerCheck>>; settlement?: { explorer: string; ledgerIndex: number }; copy: Copy; lang: Language;
   run: (attack: Attack) => void; pending?: Attack; latest?: Attack; replayError?: { attack: Attack; text: string };
   failed: boolean; retry: () => void;
 }) {
   const checks = [...(trust?.ledgerEnforced ?? [])].sort((a, b) => attackOrder.indexOf(a.attack) - attackOrder.indexOf(b.attack));
   const keeper = <li className="ledger-row keeper-row" key="keeper">
     <div>
-      <h3>{returnLink ? copy.returned : copy.keeperPending}</h3>
-      <div className="row-detail">{copy.returnedCase}{returnLink && <> <i/> <code>tesSUCCESS</code></>}</div>
+      <h3>{settlement ? copy.returned : copy.keeperPending}</h3>
+      <div className="row-detail">
+        <span>{copy.returnedCase}</span>
+        {settlement && <span className="transaction-result"><code>tesSUCCESS</code>
+          <small className="result-location">{`${copy.rowLedger} ${settlement.ledgerIndex}`}</small></span>}
+      </div>
     </div>
-    {returnLink && <Explorer href={returnLink} copy={copy}/>}
+    {settlement && <Explorer href={settlement.explorer} copy={copy}/>}
   </li>;
   return <section className="panel ledger-panel" aria-labelledby="ledger-title" id="ledger-panel">
     <h2 className="panel-heading" id="ledger-title">{copy.ledger}</h2>
     {failed && <p className="read-error">{copy.unavailable} <button onClick={retry}>{copy.tryAgain}</button></p>}
     <ul className="ledger-rows">
       {checks.map((item) => {
-        const { attack, result, txLink, validated } = results[item.attack] ?? item;
-        const check = { attack, result, txLink, validated };
+        const { attack, result, txLink, validated, ledgerIndex, outcome, replay } = results[item.attack] ?? item;
         const busy = pending === attack;
-        const fixture = attack === 'operator-finish' && Boolean(results[attack]);
+        const fixture = attack === 'operator-finish' && replay;
         return <li className={`ledger-row ${latest === attack ? 'replayed' : ''}`} key={attack} data-case={attack}>
           <div className="row-text">
-            <h3>{outcome(check, copy, fixture)}</h3>
+            <h3>{outcome[lang]}</h3>
             <div className="row-detail">
               <span>{fixture ? copy.fixture : copy.cases[attack]}</span>
-              {result && <><i/><code title={validated === false ? copy.submitOnly : undefined}>{result}</code></>}
-              {validated === false && <span className="sr-only">{copy.submitOnly}</span>}
+              {result && <span className="transaction-result">
+                <code>{result}</code>
+                {validated && ledgerIndex !== null && <small className="result-location">{`${copy.rowLedger} ${ledgerIndex}`}</small>}
+                {validated === false && <small className="result-location">{copy.notInLedger}</small>}
+              </span>}
             </div>
           </div>
           <div className="row-actions">
@@ -59,7 +54,7 @@ export function LedgerPanel({ trust, results, returnLink, copy, lang, run, pendi
               aria-disabled={Boolean(pending)} aria-busy={busy}>
               {busy && <span className="spinner" aria-hidden="true"/>}{copy.replay}
             </button>
-            {txLink && <Explorer href={txLink} copy={copy}/>}
+            {validated && txLink && <Explorer href={txLink} copy={copy}/>}
           </div>
           {replayError?.attack === attack && <p className="replay-error" role="alert">{replayError.text}</p>}
         </li>;
@@ -71,6 +66,6 @@ export function LedgerPanel({ trust, results, returnLink, copy, lang, run, pendi
       <ul>{trust?.stillTrusted.map((item) => <li key={item}>{policyText(item, lang)}</li>)}</ul>
     </aside>
     <span className="sr-only" role="status">{pending ? `${copy.submitting} · ${copy.cases[pending]}` :
-      latest && results[latest] ? `${copy.latest} · ${outcome(results[latest], copy, latest === 'operator-finish')} · ${results[latest]?.result}` : ''}</span>
+      latest && results[latest] ? `${copy.latest} · ${results[latest]?.outcome[lang]} · ${results[latest]?.result}` : ''}</span>
   </section>;
 }

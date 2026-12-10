@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { rippleTimeToISOTime, type Client } from 'xrpl';
 import type { Attack } from './attacks.ts';
+import { attackCheck } from './attack-results.ts';
 import type { PublicEvidence } from './demo.ts';
 import { Ledger, ledgerHead, ReliefError, type TxRecord } from './ledger.ts';
 import { lockRun, RunBusy, writeJSON } from './local.ts';
@@ -41,7 +42,10 @@ export async function runAttack(config: Pick<Config, 'client' | 'readEvidence' |
     const previous = readForGate<Replays>(config.replayFile, gate);
     const attempts = [...(previous?.attempts ?? []), ...ledger.transactions.filter((tx) => !tx.validated)];
     writeJSON(config.replayFile, { gate, attempts: attempts.slice(-100), results: { ...previous?.results, [name]: transaction } });
-    return { attack: name, transaction, result: transaction.result, details: 'details' in outcome ? outcome.details : undefined };
+    return {
+      attack: name, transaction, result: transaction.result, check: attackCheck(name, transaction, true),
+      details: 'details' in outcome ? outcome.details : undefined,
+    };
   } finally {
     unlock();
   }
@@ -58,7 +62,7 @@ async function ribbon(config: Config, evidence: PublicEvidence, limit: number) {
     ledgerCloseTime: typeof transaction.date === 'number' ? rippleTimeToISOTime(transaction.date) : undefined,
   }));
   const byHash = new Map([
-    ...[...submittedAttempts, ...(readForGate<Replays>(config.replayFile, addresses.gate)?.attempts ?? [])].map((tx) => [tx.hash, tx] as const),
+    ...[...submittedAttempts, ...(readForGate<Replays>(config.replayFile, addresses.gate)?.attempts ?? [])].map((tx) => [tx.hash, { ...tx, explorer: null }] as const),
     ...transactions.map((tx) => [tx.hash, tx] as const),
   ]);
   const time = (tx: TxRecord) => tx.ledgerCloseTime ?? tx.submittedAt ?? '';

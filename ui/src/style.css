@@ -348,7 +348,7 @@ main { padding: .3rem .6rem .32rem; display: grid; gap: .36rem; }
 .ledger-rows { margin-inline: .66rem; }
 .ledger-row {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .2rem .45rem;
-  min-height: 2.44rem; padding: .17rem .18rem .19rem;
+  min-height: 2.44rem; padding: .15rem .18rem .15rem;
   border-bottom: 1px solid var(--line-soft);
 }
 .ledger-row h3 { font-size: 1.008rem; font-weight: 820; letter-spacing: -.033em; line-height: 1.14; }
@@ -356,18 +356,22 @@ main { padding: .3rem .6rem .32rem; display: grid; gap: .36rem; }
   display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .36rem; margin-top: .12rem;
   color: var(--muted); font-size: .77rem; font-weight: 580; line-height: 1.14;
 }
-.row-detail i { height: .74em; border-inline-start: 1px solid var(--line); }
+.transaction-result {
+  display: inline-flex; align-items: baseline; gap: .36rem; white-space: nowrap;
+  border-inline-start: 1px solid var(--line); padding-inline-start: .36rem;
+}
+.result-location { font-size: .94em; white-space: nowrap; }
 .row-detail code { font-size: .98em; font-weight: 700; color: var(--text); }
-.row-actions { display: grid; grid-template-columns: auto 5.78rem; gap: .35rem; align-items: center; }
+.row-actions { display: grid; grid-template-columns: auto auto; gap: .35rem; align-items: center; }
 .row-actions button { grid-column: 1; grid-row: 1; justify-self: end; }
 .row-actions a { grid-column: 2; grid-row: 1; }
 .row-actions button {
   display: inline-flex; align-items: center; justify-content: center; gap: .34rem;
-  padding: .16rem .35rem .2rem; min-width: 3.17rem; min-height: 1.77rem; font-size: .9rem; line-height: 1.12;
+  padding: .16rem .35rem .2rem; min-width: 2.4rem; min-height: max(24px, 1.55rem); font-size: .9rem; line-height: 1.12;
 }
 .hero-sub button:hover, .row-actions button:hover, .pay-button:hover { box-shadow: inset 0 0 0 2px var(--on-band); }
 button[aria-disabled="true"] { cursor: wait; }
-.ledger-row .explorer { font-size: .72rem; font-weight: 660; line-height: 1.15; }
+.ledger-row .explorer { font-size: .72rem; font-weight: 660; line-height: 1.15; white-space: nowrap; }
 .keeper-row > .explorer { max-width: 6rem; }
 .ledger-row.replayed { background: var(--info); box-shadow: inset .17rem 0 var(--focus); }
 .replay-error { grid-column: 1 / -1; color: var(--alert); font-size: .81rem; font-weight: 680; }
@@ -437,12 +441,14 @@ button[aria-disabled="true"] { cursor: wait; }
 .ribbon tbody th { text-align: left; padding-left: .42rem; background: var(--info); }
 .ribbon tbody a, .ribbon tbody code { font-family: ui-monospace, monospace; font-size: .86rem; font-weight: 650; }
 
+:root:lang(ja) { line-break: strict; word-break: auto-phrase; }
+:lang(ja) :is(.motive, .why-closed p, .trust-card li, .software li, .ledger-row h3) { text-wrap: balance; }
 :lang(ja) .hero h1 { font-size: 2.82rem; letter-spacing: -.061em; }
 :lang(ja) .hero-sub p { font-size: 1.41rem; letter-spacing: -.04em; }
 :lang(ja) .motive { font-size: 1rem; }
 :lang(ja) .ledger-panel .panel-heading { font-size: 1.06rem; }
-:lang(ja) .row-actions { grid-template-columns: auto 6.65rem; }
-:lang(ja) .keeper-row > .explorer { max-width: 6.65rem; }
+:lang(ja) .row-actions button { white-space: nowrap; }
+:lang(ja) .keeper-row > .explorer { width: 4.1rem; }
 :lang(ja) .fixed-recipient { font-size: 1.13rem; }
 :lang(ja) .push-label { font-style: normal; }
 

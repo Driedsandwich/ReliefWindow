@@ -58,7 +58,7 @@ function BlockEvidence({ card, roles, copy }: { card: BlockReceipt; roles?: Role
       <div className="evidence-signers">
         <strong>{approvalAttempt ? copy.attemptSigner : copy.signers}</strong>
         <span>{signers?.length ? signers : approvalAttempt ?
-          <a href={approvalAttempt.explorer} target="_blank" rel="noreferrer">{signer(approvalAttempt.source)} ↗</a> :
+          <span>{signer(approvalAttempt.source)}</span> :
           copy.noSigners}</span>
       </div>
     </div>

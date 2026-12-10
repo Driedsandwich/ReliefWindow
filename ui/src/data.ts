@@ -18,14 +18,14 @@ export type State = Pick<Audit, 'snapshot' | 'asset' | 'claims'> & {
   evidenceCards: BlockReceipt[];
 };
 export type Ribbon = { snapshot: Audit['snapshot']; transactions: TxRecord[] };
-export type Replay = { attack: Attack; result: string; transaction: TxRecord };
+export type Replay = { check: LedgerCheck };
 
 export const sources = ['SHAKE', 'FRAGILITY', 'REPORTS'] as const;
 export const donors = ['gov', 'prefecture', 'ngo'] as const;
 export const totals = ['locked', 'paid', 'returned', 'stillLocked'] as const;
 export const attackOrder: Attack[] = [
   'single-source-approval', 'ineligible-claimant', 'operator-finish', 'early-cancellation',
-  'redirect-escrow', 'wrong-escrow-owner', 'weather-missing-preimage',
+  'redirect-escrow', 'wrong-escrow-owner', 'weather-missing-preimage', 'duplicate-claim',
 ];
 
 export class RequestError extends Error {

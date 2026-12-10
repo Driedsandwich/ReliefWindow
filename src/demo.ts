@@ -6,7 +6,7 @@ import { configureCurrency } from './currency.ts';
 import type { Asset } from './currency.ts';
 import { anchorEvidence, cellIds, evidenceHash } from './evidence.ts';
 import type { EvidenceCard } from './evidence.ts';
-import { approveCell, claimCell, configureGate, firstClaim, gateInfo, issueResidence, submitClaim } from './eligibility.ts';
+import { approveCell, claimCell, configureGate, firstClaim, gateInfo, issueResidence, retireResidence, submitClaim } from './eligibility.ts';
 import { createAllocation, finishEscrow, planAllocation, revertExpired } from './escrow.ts';
 import { accountHistory, Ledger, ledgerHead, ReliefError, waitPast } from './ledger.ts';
 import type { TxRecord } from './ledger.ts';
@@ -95,7 +95,7 @@ export async function runDemo(
     expectCode(approval, 'tesSUCCESS');
   }
   const { signedTransaction, ...single } = await approveCell(ledger, wallets, singleSource, [wallets.SHAKE]);
-  recordAttack(attacks, 'single source approval', single, 'Testnet rejected one source signature against quorum 2.');
+  recordAttack(attacks, 'single source approval', single, 'The rippled submit RPC rejected the multisigned approval. The signature weight was 1 and the quorum was 2.');
   expectCode(single, 'tefBAD_QUORUM');
   evidence.singleSourceAttempt = { cellId: singleSource, signedTransaction, transaction: attacks.at(-1)!.transaction };
   report.gate = await gateInfo(ledger.client, addresses.gate, (await ledgerHead(ledger.client)).index);
@@ -121,6 +121,8 @@ export async function runDemo(
   recordAttack(attacks, 'ineligible claimant', outside, 'Ledger rejected a valid credential for a non-approved cell.');
   expectCode(first, 'tesSUCCESS');
   expectCode(second, 'tesSUCCESS');
+  const retired = await retireResidence(ledger, authority, first.account, high, firstID);
+  await retireResidence(ledger, authority, second.account, medium, secondID);
   expectCode(outside, 'tecNO_PERMISSION');
   expectCode(noCred, 'tecNO_PERMISSION');
   expectCode(unaccepted, 'tecBAD_CREDENTIALS');
@@ -132,20 +134,12 @@ export async function runDemo(
   ]));
 
   const duplicate = await submitClaim(ledger, gate.address, wallets.resident1, 'attack second claim by same resident', firstID);
-  if (duplicate.result === 'tesSUCCESS' && duplicate.validated) {
-    try {
-      await disburseClaim(ledger, evidence, asset, wallets, duplicate, donors);
-      throw new ReliefError('The donor agent accepted a second claim.');
-    } catch (error) {
-      if (!(error instanceof ClaimAlreadyUsed)) throw error;
-      recordAttack(attacks, 'duplicate claim', duplicate, `Ledger accepted the second payment. Donor agent rejected it. ${error.message}`, {
-        firstClaim: first.hash, duplicateClaim: duplicate.hash,
-      });
-      ledger.note('The duplicate payment validated. Donors use only the first eligible claim.');
-    }
-  } else {
-    recordAttack(attacks, 'duplicate claim', duplicate, 'Testnet rejected the second payment.');
-  }
+  expectCode(duplicate, 'tecBAD_CREDENTIALS');
+  recordAttack(attacks, 'duplicate claim', duplicate, 'XRPL rejected the repeat claim after the issuer deleted its credential.', {
+    credentialID: firstID,
+    firstClaim: first.hash,
+    credentialDelete: { hash: retired.hash, ledgerIndex: retired.ledgerIndex, explorer: retired.explorer },
+  });
 
   publish();
   const { market, buyer: weatherBuyer, origin } = await openMarket();

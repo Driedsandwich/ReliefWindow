@@ -4,6 +4,8 @@
 
 This Testnet demo uses synthetic Tokyo earthquake data and 50 m weather readings. Mode B grants and weather top-ups use tUSD issued with **Allow Trust Line Locking**. The weather buyer prefers Testnet RLUSD issued by `rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG`.
 
+The [verification report](docs/verification.md) lists each dashboard outcome, the Testnet evidence, and the browser and build checks.
+
 ## Run
 
 Use Node.js 22.18+ in the Node 22 series.
@@ -18,7 +20,9 @@ Run the Compose job from the same directory.
 docker compose run --build demo
 ```
 
-The demo funds fresh Testnet wallets, prints each phase and transaction link, waits for the validated ledger to pass escrow expiry, and writes [demo_report.json](demo_report.json), [attacks_report.json](attacks_report.json), and the live [evidence cards](evidence/tokyo.json). Allow several minutes. Compose starts the vendor service automatically. The local Node command starts a loopback vendor with its own Testnet connection.
+If the container cannot write the folder (`EACCES`), run `LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --build demo`.
+
+The demo funds fresh Testnet wallets, prints phase and transaction results, waits for the validated ledger to pass escrow expiry, and writes [demo_report.json](demo_report.json), [attacks_report.json](attacks_report.json), and the live [evidence cards](evidence/tokyo.json). Allow several minutes. Compose starts the vendor service automatically. The local Node command starts a loopback vendor with its own Testnet connection.
 
 | Command | Behavior |
 | --- | --- |
@@ -33,7 +37,7 @@ The demo funds fresh Testnet wallets, prints each phase and transaction link, wa
 
 The Compose equivalents are `docker compose run --build verify`, `docker compose up --build api`, and `docker compose run --build attacks`. For one Compose attack, use `docker compose run attacks node src/cli.ts attacks single-source-approval`.
 
-The demo creates mode-0600 env files under ignored `.relief/` by default. The operator wallet has its own `.env.operator` file. Set `RELIEF_PRIVATE_DIR` for a private location and keep it available to replay attacks against that run. The verifier, keeper, and role audit work with public evidence and a Testnet connection. The trust endpoint also uses the public attack report and recorded replay results. Copy [`.env.example`](.env.example) to `.env` for local configuration if needed. A new demo replaces the current evidence and reports. Keep copies to compare runs. Mode A remains the original core skip and writes `demo_report.mode-a.json`.
+The demo creates mode-0600 env files under ignored `.relief/` by default. The operator wallet has its own `.env.operator` file. Set `RELIEF_PRIVATE_DIR` for a private location and keep it available to replay attacks against that run. The verifier, keeper, and role audit work with public evidence and a Testnet connection. The trust endpoint also uses the public attack report and recorded replay results. Use a local `.env` for configuration if needed. A new demo replaces the current evidence and reports. Keep copies to compare runs. Mode A remains the original core skip and writes `demo_report.mode-a.json`.
 
 To demonstrate the outage, run the demo with `--leave-expiring 120`, show the still-locked grant in the API, and stop the API. After the printed deadline, run `npm run keeper -- --new-wallet` from a checkout with the published [evidence/tokyo.json](evidence/tokyo.json). The keeper reads the donor addresses there and uses Testnet history and live objects to recover each owner and create sequence. It skips live grants until validated ledger time passes their deadlines. Run `npm run verify` afterwards to see the NGO total move from still locked to returned. [XRPL EscrowCancel](https://xrpl.org/docs/references/protocol/transactions/types/escrowcancel).
 
@@ -45,18 +49,16 @@ Install dependencies with `npm ci`. For development, start `npm run api` in one 
 
 For the static build, run `npm run ui:build` and then `npm run api`. The API serves the build at <http://127.0.0.1:3000/>. With Docker, use `docker compose up --build ui` and open the same address. The `ui` and `api` Compose services are two names for the same API and static UI, so start one of them per host port. To provision the matching demo wallets with Compose, run `docker compose run --build demo` from this directory.
 
-The default view is navy with the counter at the center. Use `?theme=dark` or `?theme=ink` for the alternative palettes, `?layout=m1` for a wider ledger panel, and `?lang=ja` to open in Japanese. The language buttons work in every view. The ribbon shows example milestones from validated history. It uses the first opened block for the source, gate, and claim steps. The final cell links to a recorded escrow return. Submit-only results may have a transaction hash even if the explorer has no validated entry.
+The default view is navy with the counter at the center. Use `?theme=dark` or `?theme=ink` for the alternative palettes, `?layout=m1` for a wider ledger panel, and `?lang=ja` to open in Japanese. The language buttons work in every view. The ribbon shows example milestones from validated history. It uses the first opened block for the source, gate, and claim steps. The final cell links to a recorded escrow return. In the right panel, each validated result shows its ledger number and an explorer link. Submit-only results show “not in any ledger” in place of the link.
 
-[Playwright screenshots](docs/screens/) include the navy dashboard, a closed block, a live replay, Japanese, dark, ink, and the 1280 × 800 view.
-
-Headless Chromium exercised the map, donor switch, command copying, language switch, themes, static serving, and Vite proxy against the live API. The default dashboard fit in 1600 × 1000 and 1280 × 800. The replay screenshot uses a fresh demo and shows the validated [ineligible claim refusal](https://testnet.xrpl.org/transactions/923A836498934B5DA943F50D57E42487FB609BE66240F958A3DDD88471E59599). The separate [Pay replay](https://testnet.xrpl.org/transactions/BC18695908F13A475088A41B0469A341A54E6F3AE23258654ABBD3963DC75052) validated with `tesSUCCESS`. The public verifier rejected a copy of the saved evidence with an altered score. All seven core tests, both TypeScript checks, the clean UI build, and Compose configuration validation passed. The local Docker socket denied access for a container run.
+The [Playwright screenshots](docs/screens/) show the default dashboard at 1600 × 1000 and 1280 × 800, a closed block, a live Testnet replay, Japanese at both sizes, and the dark and ink palettes. The [verification report](docs/verification.md) gives the replay result and each palette’s measured contrast.
 
 ## Four layers
 
 | Layer | Inputs and operation | Public output |
 | --- | --- | --- |
 | Structural assessment | SHAKE, FRAGILITY, and REPORTS sign their own readings. The weights are 50%, 30%, and 20%. The approval and high-tier cutoffs are 6,000 and 8,000 basis points. | Four 50 m cards with signed readings, ledger anchors, scores, tiers, and leave-one-source-out scores. |
-| ClaimGate | The authority issues a residence credential for a block. DepositAuth uses issuer/type preauthorization signed by any two of three source wallets. An eligible resident submits a one-drop XRP claim. | Two opened blocks and two closed receipts, plus claim outcomes and the earliest eligible claim per resident. |
+| ClaimGate | The authority issues a residence credential for a block. DepositAuth uses issuer/type preauthorization signed by any two of three source wallets. An eligible resident submits a one-drop XRP claim. | Two opened blocks and two closed receipts, plus claim outcomes and credential retirements after the first validated claims. |
 | Donor settlement | The government, prefecture, and NGO lock base grants under [rules.json](rules.json). Each escrow points to a resident, their validated claim, and the structural evidence hash. | Ledger histories of grant creation, payment, expiry, and return. |
 | Weather exposure | The prefecture locks a separate 20 tUSD conditional escrow for each eligible claimant with a hazardous forecast. The x402 buyer checks two readings at distinct fixture times for each near-threshold variable. | Weather decisions, signed readings, payment tx hashes, an evidence anchor, and conditional escrow settlement. |
 
@@ -73,19 +75,25 @@ Each card distinguishes the score decision from the live gate state. All four ca
 | `E002N000` | 4,850 / 6,000 | Below cutoff. The application needs new readings that meet the cutoff before it requests any pair's approval. |
 | `E003N000` | 6,600 / 6,000 | SHAKE signed a one-source approval attempt. FRAGILITY or REPORTS could supply the second signature for a new submission. |
 
-`npm run verify -- --block E003N000` verifies the public reading signatures and anchors, the signed approval attempt, and the block’s live preauthorization state. The recorded `tefBAD_QUORUM` is an RPC response. The verifier checks that the request has one valid source signature and no validated transaction with that hash.
+`npm run verify -- --block E003N000` verifies the public reading signatures and anchors, the signed approval attempt, and the block’s live preauthorization state. During `submit`, rippled compares the weight of the one valid signature (1) with the ClaimGate quorum (2) and returns `tefBAD_QUORUM`. The verifier checks the signature and confirms that the attempt has no validated transaction with that hash. [rippled multisign check](https://github.com/XRPLF/rippled/blob/release/3.5.x/src/libxrpl/tx/Transactor.cpp#L1303-L1308).
 
 ## Enforcement
 
 | Policy | Enforced by XRPL | Enforced by the application |
 | --- | --- | --- |
 | Opening a block | ClaimGate's master key is disabled. Two source signatures are required for credential preauthorization. | Recompute the earthquake score from the three source signatures and anchors before requesting approval. |
-| Residence and claim | DepositAuth checks the attached credential, its acceptance and expiry, and the preauthorized issuer/type. | The mock authority assigns residence. Donors recognize exactly one delivered drop with one credential and accept the earliest eligible claim. |
+| Residence and claim | DepositAuth checks the attached credential, its acceptance and expiry, and the preauthorized issuer/type. After `CredentialDelete` validates, reusing the removed credential fails with `tecBAD_CREDENTIALS`. | The mock authority assigns residence and retires the credential after the first validated claim. Donors check that a claim delivered one drop with one credential and use the earliest valid claim while deletion is pending. |
 | Base grant | Escrow fixes the destination and amount and enforces the ledger time bounds. | Apply donor tier and cap rules and bind the escrow to a validated claim and evidence hash. |
 | Weather top-up | The tUSD escrow commits to PREIMAGE-SHA-256. A finish requires a matching fulfillment before expiry. | Buy within the margin, verify both t54 payments and signatures, and anchor the weather evidence before the buyer submits the fulfillment. |
 | Expiry and conservation | A valid cancel returns the escrowed amount to the original donor. | The bystander waits for validated ledger time. The verifier reconciles successful creates and deletions with live escrow objects and checks `locked = paid + returned + still locked`. |
 
 The public verifier replays transaction order, checks the source anchors and asset, validates the weather payments against the same Testnet history, and requires each paid top-up's evidence anchor to precede its finish. The escrow create must precede the weather purchases. The proof includes invoices, hashes, public keys, and signatures. [Deposit authorization](https://xrpl.org/docs/concepts/accounts/depositauth) · [Credentials](https://xrpl.org/docs/concepts/decentralized-storage/credentials) · [EscrowCreate](https://xrpl.org/docs/references/protocol/transactions/types/escrowcreate).
+
+### Repeat claims
+
+The residence authority submits a `CredentialDelete` after the first eligible Payment validates. The demo checks that the deletion’s validated metadata identifies the same credential, then retries the one-drop Payment. XRPL records the failed retry with `tecBAD_CREDENTIALS`. The [attack report](attacks_report.json) records the first claim, retirement, and retry. Run `node docs/check-claim-proof.mjs` to check all three directly on Testnet.
+
+The authority is trusted to retire the credential promptly and leave it retired. A new issuance can authorize later claims again, and a payment submitted while deletion is pending can still validate. Donors keep the earliest-claim check for that interval and for earlier evidence. [CredentialDelete](https://xrpl.org/docs/references/protocol/transactions/types/credentialdelete).
 
 ## HTTP API
 
@@ -94,9 +102,9 @@ The public verifier replays transaction order, checks the source anchors and ass
 | `GET /state` | Pinned validated ledger snapshot, opened blocks, evidence cards, donor totals and escrows, accepted claims, and claim attempts. |
 | `GET /block/:id` | Verified receipt for an open or closed block, including quorum options and a public verifier command. |
 | `GET /roles` | Validated snapshot, role table and checks. A failed audit returns HTTP 409 with the failed checks. |
-| `GET /trust` | The UI's `ledgerEnforced`, `appEnforced`, and `stillTrusted` lists. Ledger entries include the last actual result, its explorer link, and validation status. |
-| `GET /tx?limit=50` | Up to 100 recent scenario transactions, including the validated result codes and explorer links. Recorded submit-only attempts carry `validated: false`. |
-| `POST /attack/<name>` | Submits one named Testnet attack and returns its actual result, hash, validation status, and explorer link. The operator-finish replay includes pinned balance snapshots and the fee. Use a name from the table below. |
+| `GET /trust` | The UI's `ledgerEnforced`, `appEnforced`, and `stillTrusted` lists. Results include English and Japanese outcome labels, validation status, and a ledger number and explorer link when validated. |
+| `GET /tx?limit=50` | Up to 100 recent scenario transactions, including the validated result codes and explorer links. Recorded submit-only attempts carry `validated: false` and a hash. |
+| `POST /attack/<name>` | Submits one named Testnet attack and returns its actual result, hash and validation status, plus a ledger number and explorer link when validated. The operator-finish replay includes pinned balance snapshots and the fee. Use a name from the table below. |
 
 The GET routes reconstruct data from XRPL and the public evidence files. Set `UI_ORIGIN` to the UI origin for browser calls across ports. POST needs the private wallets from a local demo and uses the same lock as the runner. Escrow replays use a small Testnet XRP fixture outside the relief grants, so they can run after the tUSD escrows have settled. The demo itself exercises the attacks using the real tUSD escrows.
 
@@ -111,17 +119,23 @@ A real deployment needs independently run sources and weather products, verified
 
 The original module notes and reports are archived under [reports/upstream](reports/upstream).
 
-## Recorded Mode B outage run
+## Current Testnet evidence
 
-On December 10, 2026, `npm run demo -- --leave-expiring 120` completed in 9 minutes 14 seconds on Node v22.23.5. The verifier pinned ledger **363062** and saw two open blocks and **50 tUSD** still locked for the NGO. The run recorded **89** transactions and attempts, **87** of which reached validated ledgers. [Demo report](demo_report.json) · [Attack results and balance snapshots](attacks_report.json) · [Public evidence](evidence/tokyo.json).
+On December 10, 2026, the updated Mode B demo recorded 92 transaction attempts. Of those, 90 reached validated ledgers. At ledger **364534**, the verifier found two eligible claims and reconciled all 360 tUSD as 280 paid and 80 returned.
+
+The residence authority’s deletion at ledger **364447** removed the credential used by the first claim. The repeat Payment reached ledger **364453** with `tecBAD_CREDENTIALS`. [First claim](https://testnet.xrpl.org/transactions/B5A4FE636514D8ECC17AA788893E7EF38CF5140A8270645FB073533171A5E1ED) · [CredentialDelete](https://testnet.xrpl.org/transactions/C451370231873841A102DDEECBD522F4F7DBECE5BC0AC482E853F37945988628) · [Repeat claim](https://testnet.xrpl.org/transactions/8A9CB64F108F1EAA05DA82FD9F9C9F8B805019F894B8585C38822DD274B730B0).
+
+## Earlier Mode B outage run
+
+On December 10, 2026, `npm run demo -- --leave-expiring 120` completed in 9 minutes 14 seconds on Node v22.23.5. The verifier pinned ledger **363062** and saw two open blocks and **50 tUSD** still locked for the NGO. The run recorded **89** transactions and attempts, **87** of which reached validated ledgers.
 
 | API name | Testnet result | Observation |
 | --- | --- | --- |
-| `single-source-approval` | [`tefBAD_QUORUM`](https://testnet.xrpl.org/transactions/BD47BBAC358028A4A0B2DE1105151023C9D4181473C3A5344132EB1AD1AB8D09) | One SHAKE signature on E003N000 fell short of quorum. |
+| `single-source-approval` | `tefBAD_QUORUM` (submit only) | The rippled submit check found one SHAKE signature on E003N000, short of quorum. |
 | `ineligible-claimant` | [`tecNO_PERMISSION`](https://testnet.xrpl.org/transactions/FB03F04B907CC72ACDAB725369945B15B94E32FCA9490136DB2884391B1E78BE) | The below-cutoff block had no credential preauthorization. |
 | `duplicate-claim` | [`tesSUCCESS`](https://testnet.xrpl.org/transactions/D803C1C3EEE97B459529E9C929FBEBC1DE84756DE28E193C427ED8E1E2716567) | The second claim payment validated. The donor agent used the first eligible claim. |
 | `early-cancellation` | [`tecNO_PERMISSION`](https://testnet.xrpl.org/transactions/C85235FBAF63FE7C88E654A6A21DE2166D40D91CE40EC86BFC59789B71FD21D6) | The government escrow was still within its deadline. |
-| `redirect-escrow` | [`invalidTransaction`](https://testnet.xrpl.org/transactions/CEEC32395197670BFCC0083FF122BD5FC83E4AD71A4140BFC2E515EF3EB6DCE4) | The submit RPC rejected the extra destination field. |
+| `redirect-escrow` | `invalidTransaction` (submit only) | rippled rejected the signed blob during decoding because `EscrowFinish` has no `Destination` field. |
 | `wrong-escrow-owner` | [`tecNO_TARGET`](https://testnet.xrpl.org/transactions/E828E0B7F027380749FDE3695864ABAD09F9C6C8579F710E293962D4E4D02297) | The wrong owner and sequence identified no escrow. |
 | `operator-finish` | [`tesSUCCESS`](https://testnet.xrpl.org/transactions/CF22EEDA4B63C28D995997E23895A40A48200F970FFF693D7985CA4DFF2B77A4) | The operator paid 12 XRP drops in fees. The resident received 100 tUSD. |
 | `weather-missing-preimage` | [`tecCRYPTOCONDITION_ERROR`](https://testnet.xrpl.org/transactions/C415B05DF8926997C4299FE6B19011C61F19581A9E3A3E1F754B696B90A9FF93) | The operator submitted without the weather fulfillment. |
@@ -182,11 +196,11 @@ The buyer obtained [0.1 Testnet RLUSD](https://testnet.xrpl.org/transactions/111
 
 | API name | Testnet result | Observed behavior |
 | --- | --- | --- |
-| `single-source-approval` | [`tefBAD_QUORUM`](https://testnet.xrpl.org/transactions/000CB8D9B410C781C4C7C71DE8B86DE6E92713BD02A0A1DC70D29B4F9D4A73E4) | One source signature fell short of the required quorum. |
+| `single-source-approval` | `tefBAD_QUORUM` (submit only) | The rippled submit check found one source signature, short of quorum. |
 | `ineligible-claimant` | [`tecNO_PERMISSION`](https://testnet.xrpl.org/transactions/9C04CA6AB82961217DA58C288AF8A540FFA13BCDF09EE545ECF013525C43BCF2) | A credential for the withheld block failed ClaimGate authorization. |
 | `duplicate-claim` | [`tesSUCCESS`](https://testnet.xrpl.org/transactions/97B9FF54D73D7EE50EF7F813987BAA366ECBCD5B44F29AA5291697863079E832) | The second payment validated. The donor agent used the first claim and issued one set of grants. |
 | `early-cancellation` | [`tecNO_PERMISSION`](https://testnet.xrpl.org/transactions/B5E82A60002A68446628325C3102EF042D17947678EFA56A9DB56DCF36EE8B6F) | XRPL required the expiry time to pass. |
-| `redirect-escrow` | [`invalidTransaction`](https://testnet.xrpl.org/transactions/54718C0C081FD1FE77CF04F7077F6C16B948C9B6FC88763D1EDAFD5479AA5898) | The submit RPC rejected the unsupported destination field. |
+| `redirect-escrow` | `invalidTransaction` (submit only) | rippled rejected the signed blob during decoding because `EscrowFinish` has no `Destination` field. |
 | `wrong-escrow-owner` | [`tecNO_TARGET`](https://testnet.xrpl.org/transactions/4B2CE9D49AFF7F5563DCB7FCDD104F7F983E5DAFFCB90775C87C15EAB7CED1B5) | The wrong owner and sequence pair had no matching escrow. |
 | `operator-finish` | [`tesSUCCESS`](https://testnet.xrpl.org/transactions/8EDC59CFBAB4C25DC1629C4B5CB0F819E323A1320CE543E00F2BCEC3DA19FE09) | The operator submitted the finish and the fixed resident received all 100 tUSD. |
 | `weather-missing-preimage` | [`tecCRYPTOCONDITION_ERROR`](https://testnet.xrpl.org/transactions/BC8702BB0B9F944EE67F34FA69D974B60BBDB653AA079912DAE518B5130DFF26) | The weather escrow required the matching condition fulfillment. |

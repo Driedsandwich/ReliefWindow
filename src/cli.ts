@@ -46,7 +46,7 @@ async function main() {
         const attack = attackNames.find((item) => item === process.argv[3]);
         if (!attack) throw new ReliefError(`Choose an attack from ${attackNames.join(', ')}.`);
         const { transaction, details } = await runAttack(config, attack);
-        console.log(`${attack} ${transaction.result} ${transaction.explorer}`);
+        console.log(`${attack} ${transaction.result} ${transaction.explorer ?? transaction.hash}`);
         if (details) console.log(JSON.stringify(details, null, 2));
         return;
       }

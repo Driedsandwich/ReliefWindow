@@ -27,6 +27,17 @@ export async function issueResidence(
   return created[0].LedgerIndex;
 }
 
+export async function retireResidence(ledger: Ledger, authority: Wallet, resident: string, cellId: string, credentialID: string) {
+  const deletion = await ledger.submit(`retire RES:${cellId} after the first claim`, authority, {
+    TransactionType: 'CredentialDelete', Account: authority.address, Subject: resident, CredentialType: residentType(cellId),
+  });
+  if (!deletion.meta.AffectedNodes.some((node) => 'DeletedNode' in node &&
+    node.DeletedNode.LedgerEntryType === 'Credential' && node.DeletedNode.LedgerIndex === credentialID)) {
+    throw new ReliefError('CredentialDelete did not remove the claim credential.');
+  }
+  return deletion;
+}
+
 export async function configureGate(ledger: Ledger, wallets: Wallets) {
   const gate = wallets.gate;
   await ledger.submit('ClaimGate enable DepositAuth', gate, {

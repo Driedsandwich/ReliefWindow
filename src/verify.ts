@@ -19,7 +19,7 @@ type Escrow = {
   amount: string; claim: string; ruleId: string; tier: string; evidenceCardHash: string;
   finishAfter: number; cancelAfter: number; condition?: string; weatherPlanHash?: string;
   state: 'paid' | 'returned' | 'stillLocked';
-  settlement?: { hash: string; explorer: string; submittedBy: string };
+  settlement?: { hash: string; explorer: string; ledgerIndex: number; submittedBy: string };
 };
 
 function requireState(condition: unknown, message: string): asserts condition {
@@ -203,7 +203,7 @@ export async function verifyRun(client: Client, evidence: PublicEvidence) {
       requireState(deleted.length === 1, `Settlement ${hash} lacks the matching deleted object.`);
       const value = objectValue(deleted[0].FinalFields, escrow, asset);
       escrow.state = tx.TransactionType === 'EscrowFinish' ? 'paid' : 'returned';
-      escrow.settlement = { hash, explorer, submittedBy: tx.Account };
+      escrow.settlement = { hash, explorer, ledgerIndex, submittedBy: tx.Account };
       const totals = activity.get(escrow.owner)!;
       totals[escrow.state] = totals[escrow.state].plus(value);
     }
