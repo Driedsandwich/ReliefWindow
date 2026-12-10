@@ -4,16 +4,17 @@ Who gets paid is fixed before Pay.
 
 2
 00:00:10,000 --> 00:00:15,000
-ReliefWindow dashboard
+Four demo blocks in Kyojima, Tokyo
 
 3
 00:00:15,000 --> 00:00:32,000
-Two of three source keys must sign.
-The block also has to meet the score cutoff.
+Tokyo’s estimated shaking barely changes
+across 300 m. Buildings vary by block.
 
 4
 00:00:32,000 --> 00:00:45,000
-This block scored below the cutoff.
+Score 77, cutoff 60
+Only the shaking source signed.
 
 5
 00:00:45,000 --> 00:01:01,000

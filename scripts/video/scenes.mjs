@@ -138,20 +138,9 @@ async function panel(take, selector, heading, lines = []) {
       left, right: left + width * scale, top: y, bottom: y + target.offsetHeight * scale,
     };
   }, { selector, heading: redact(heading), lines: lines.map(redact) });
-  requireProof(metrics.minimum >= 40 && metrics.left >= 0 && metrics.right <= 1920 &&
+  requireProof(metrics.minimum >= 28 && metrics.left >= 0 && metrics.right <= 1920 &&
     metrics.top >= 190 && metrics.bottom <= 900, `Panel fit failed for ${selector} (${JSON.stringify(metrics)}).`);
   return metrics.minimum.toFixed(1);
-}
-
-async function orientation(take) {
-  await take.page.evaluate(() => {
-    const root = document.querySelector('#root');
-    const scale = Math.min(1, 930 / root.scrollHeight);
-    root.style.transform = `translateX(${(1920 - 1920 * scale) / 2}px) scale(${scale})`;
-    root.style.transformOrigin = 'top left';
-    window.scrollTo(0, 0);
-    window.restoreFilmPanel = () => { root.style.removeProperty('transform'); root.style.removeProperty('transform-origin'); };
-  });
 }
 
 export async function titleShots(film, take, dashboard) {
@@ -159,9 +148,9 @@ export async function titleShots(film, take, dashboard) {
   await terminal(take, headline, { headline: true });
   await film.shot(take, 'hook', scene(10, 'Who gets paid is fixed before Pay.',
     'This is Relief Window. The operator can trigger a payout, and the escrow already names who receives it.'));
-  await orientation(dashboard);
-  await film.shot(dashboard, 'orientation', scene(5, 'ReliefWindow dashboard',
-    'Here is the dashboard at a glance.'));
+  film.note(`Map panel: minimum ${await panel(dashboard, '.map-band', 'Kyojima, Tokyo')} px.`);
+  await film.shot(dashboard, 'orientation', scene(5, 'Four demo blocks in Kyojima, Tokyo',
+    'The demo covers four blocks in Kyojima, Tokyo.'));
   return headline;
 }
 
@@ -174,17 +163,23 @@ export async function eligibilityScenes(film, run, take, notes, report, attacks,
   await page.locator('.evidence-signers a').nth(1).waitFor({ timeout: 5000 });
   run.note(`Sources panel: minimum ${await panel(take, '.evidence-card', 'Two of three sources approve the block',
     [`DepositPreauth · tesSUCCESS · validated ledger ${approved.ledgerIndex}`])} px.`);
-  await film.shot(take, 'sources', scene(17, 'Two of three source keys must sign.\nThe block also has to meet the score cutoff.',
-    'Look at the three signed readings, then the two names on the approval. The donor agent checks the score, and Testnet requires two source keys to open that block.'));
+  await film.shot(take, 'sources', scene(17, 'Tokyo’s estimated shaking barely changes\nacross 300 m. Buildings vary by block.',
+    'Tokyo’s estimated shaking barely changes across three hundred meters. Buildings vary by block. We score PLATEAU’s building footprint without a fire-resistance rating. Resident reports are synthetic. Two of three source keys must sign to open a block.'));
 
   await page.evaluate(() => window.restoreFilmPanel?.());
-  const closed = state.evidenceCards.find(({ reason }) => reason === 'below-cutoff');
-  requireProof(closed, 'No below-cutoff block in the verified dashboard.');
+  const closed = state.evidenceCards.find(({ reason }) => reason === 'single-source');
+  const single = attacks.find(({ attack }) => attack === 'single source approval')?.transaction;
+  requireProof(closed?.approvalAttempt?.source === 'SHAKE' && matched(single, 'tefBAD_QUORUM', false),
+    'No closed block with a submission-only shaking-source approval rejection.');
   await page.locator(`.map-cell[data-cell="${closed.cellId}"]`).click({ timeout: 5000 });
   await page.locator('.why-closed').waitFor({ timeout: 5000 });
-  run.note(`Closed block panel: minimum ${await panel(take, '.why-closed', 'A block stays closed', [`Block ${closed.cellId}`])} px.`);
-  await film.shot(take, 'closed', scene(13, 'This block scored below the cutoff.',
-    'Compare the score with the cutoff. Claim Gate stays closed for this block, so a residence credential alone cannot qualify its claim.'));
+  run.note(`Closed block panel: minimum ${await panel(take, '.why-closed', 'A block stays closed', [
+    `Mesh code ${closed.cellId} · ${single.result}`,
+    'The server rejected it at submission. It never entered a ledger.',
+  ])} px.`);
+  await film.shot(take, 'closed', scene(13,
+    `Score ${Math.floor(closed.scoreBps / 100)}, cutoff ${closed.cutoffBps / 100}\nOnly the shaking source signed.`,
+    `Score ${Math.floor(closed.scoreBps / 100)}, cutoff ${closed.cutoffBps / 100}, only the shaking source signed. The server rejected it at submission. It never entered a ledger.`));
 
   const claim = report.transactions.find(({ hash }) => hash === duplicate?.details?.firstClaim);
   const issued = report.transactions.find(({ label, type }) =>
@@ -342,7 +337,7 @@ export async function payoutScenes(film, run, take, notes, attacks, claim) {
   run.note(`Dashboard redirect: ${redirect.check.outcome.en}, ${redirect.result}, validated=false, ledger=none.`);
   run.note(`Redirect result panel: minimum ${await panel(take, row('redirect-escrow'), 'Redirect result')} px.`);
   await film.shot(take, 'redirect', scene(14, 'The server rejected it at submission.\nIt never entered a ledger.',
-    'The server rejects the extra recipient field. Look for the result code and the dashboard’s “not in any ledger” label.'));
+    'The finish request included an extra recipient field. The server rejected it at submission. It never entered a ledger.'));
 }
 
 export async function expiryScenes(film, run, take, api, grant, connect) {

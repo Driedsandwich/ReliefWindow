@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import { attackCheck } from '../src/attack-results.ts';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const origin = process.env.DASHBOARD_URL ?? 'http://127.0.0.1:3000';
 const screenshotDir = process.argv.includes('--screenshots') ? resolve('docs/screens') : null;
 const live = process.argv.includes('--live-replays');
+const committedReplays = process.argv.includes('--committed-replays');
 const axePath = process.env.AXE_SCRIPT;
+assert(!(live && committedReplays), 'Choose one replay source.');
 
 function japaneseLines() {
   const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー、。「」（）]/u;
@@ -40,7 +44,8 @@ function japaneseLines() {
       const content = line.trim();
       if (!content) continue;
       lines++;
-      if (/^[ー、。」）]|[「（]$/u.test(content) || [...segmenter.segment(content)].length <= 2) {
+      const orphan = [...segmenter.segment(content)].length <= 2 && content !== text.trim();
+      if (/^[ー、。」）]|[「（]$/u.test(content) || orphan) {
         findings.push({ parent: parent.className || parent.tagName, text, line: content });
       }
     }
@@ -97,6 +102,16 @@ const sizes = [
   { width: 1280, height: 800, en: '07-default-1280x800.png', ja: '08-japanese-1280x800.png' },
 ];
 let failures = 0;
+let committed;
+
+async function newPage(options) {
+  const page = await browser.newPage(options);
+  if (committed) {
+    await page.route((url) => url.origin === origin && committed.has(url.pathname), (route) =>
+      route.fulfill({ json: committed.get(new URL(route.request().url()).pathname) }));
+  }
+  return page;
+}
 
 async function open(page, params = '') {
   await page.goto(origin + '/' + params);
@@ -124,6 +139,24 @@ async function inspectJapanese(page, scenario) {
   console.log(`JA ${width}×${height} ${scenario} | ${nodes} nodes | ${lines} lines | ${findings.length} violations`);
   findings.forEach((item) => console.log(JSON.stringify(item)));
   failures += findings.length;
+  if (width === 1280 && await page.locator('.public-inputs').count()) {
+    const inputs = await page.locator('.evidence-card').evaluate((card) => {
+      const box = card.getBoundingClientRect();
+      return [...card.querySelectorAll('h3 .block-id, .public-inputs dt, .public-inputs dd, .public-inputs small')]
+        .map((element) => {
+          const range = new Range();
+          range.selectNodeContents(element);
+          const clipped = [...range.getClientRects()].some((rect) =>
+            rect.left < box.left || rect.right > box.right || rect.top < box.top || rect.bottom > box.bottom ||
+            rect.right > innerWidth || rect.bottom > innerHeight);
+          return { text: element.textContent, clipped };
+        });
+    });
+    assert.equal(inputs.length, 6);
+    assert.match(inputs[0].text, /^\d{12}$/);
+    assert(inputs.every(({ clipped }) => !clipped), JSON.stringify(inputs));
+    console.log(`JA public inputs ${scenario} | 0 clipped | ${inputs.map(({ text }) => text).join(' | ')}`);
+  }
 }
 
 async function assertResult(page, result) {
@@ -166,14 +199,42 @@ try {
     assert.equal(Boolean(item.txLink), item.validated);
     assert.equal(Number.isInteger(item.ledgerIndex), item.validated);
   }
+  const stateResponse = await fetch(origin + '/state');
+  assert.equal(stateResponse.status, 200);
+  const state = await stateResponse.json();
+  const { blocks, evidenceCards } = state;
+  const closed = evidenceCards.find(({ reason }) => reason === 'single-source');
+  assert(closed, 'Expected a block closed for lack of quorum.');
+  let attempts;
+  if (committedReplays) {
+    const read = async (name) => JSON.parse(await readFile(new URL(`../${name}`, import.meta.url), 'utf8'));
+    const [report, attacks, evidence, rolesResponse] = await Promise.all([
+      read('demo_report.json'), read('attacks_report.json'), read('evidence/tokyo.json'), fetch(origin + '/roles'),
+    ]);
+    assert.equal(attacks.gate, evidence.addresses.gate);
+    assert.equal(report.addresses.gate, evidence.addresses.gate);
+    assert.equal(rolesResponse.status, 200);
+    const roles = await rolesResponse.json();
+    assert.equal(roles.operator, evidence.addresses.operator);
+    const anchors = (cards) => cards.map(({ cellId, inputs }) => [cellId, ...inputs.map(({ anchor }) => anchor)]);
+    assert.deepEqual(anchors(state.evidenceCards), anchors(report.audit.blockCards));
+    const { snapshot, perDonor, claims, claimAttempts, blockCards } = report.audit;
+    committed = new Map([
+      ['/state', { ...state, snapshot, donors: perDonor, claims, claimAttempts, evidenceCards: blockCards }],
+      ['/trust', trust], ['/roles', roles], ['/tx', { snapshot, transactions: report.transactions }],
+      ...blockCards.map((card) => [`/block/${card.cellId}`, { snapshot, ...card }]),
+    ]);
+    attempts = attacks.attacks;
+    console.log(`Committed dashboard snapshot ${snapshot.index} | ${report.startedAt}`);
+  }
 
   for (const size of sizes) {
-    const page = await browser.newPage({ viewport: { width: size.width, height: size.height }, reducedMotion: 'reduce' });
+    const page = await newPage({ viewport: { width: size.width, height: size.height }, reducedMotion: 'reduce' });
     await open(page);
     for (const result of trust.ledgerEnforced) await assertResult(page, result);
     await capture(page, size.en);
     if (size.width === 1600) {
-      await page.locator('[data-cell="E003N000"]').click();
+      await page.locator(`[data-cell="${closed.cellId}"]`).click();
       await page.locator('.why-closed').waitFor();
       assert.equal(await page.locator('.evidence-signers a').count(), 0);
       await capture(page, '02-closed-block.png');
@@ -183,7 +244,8 @@ try {
     for (const result of trust.ledgerEnforced) await assertResult(page, result);
     await inspectJapanese(page, 'default');
     await capture(page, size.ja);
-    for (const id of ['E001N000', 'E002N000', 'E003N000']) {
+    const selected = await page.locator('.map-cell[aria-pressed="true"]').getAttribute('data-cell');
+    for (const { cellId: id } of blocks.filter(({ cellId }) => cellId !== selected)) {
       await page.locator(`[data-cell="${id}"]`).click();
       await page.locator(`.evidence-card h3:has-text("${id}")`).waitFor();
       await inspectJapanese(page, id);
@@ -192,7 +254,7 @@ try {
     await page.close();
   }
 
-  const contrastPage = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+  const contrastPage = await newPage({ viewport: { width: 1600, height: 1000 } });
   for (const theme of ['navy', 'dark', 'ink']) {
     for (const lang of ['en', 'ja']) {
       await open(contrastPage, `?theme=${theme}&lang=${lang}`);
@@ -215,6 +277,25 @@ try {
     }
   }
   await contrastPage.close();
+  if (committedReplays) {
+    const page = await newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'reduce' });
+    const cases = [
+      ['single-source-approval', 'single source approval', 'tefBAD_QUORUM'],
+      ['redirect-escrow', 'redirect escrow by supplying Destination', 'invalidTransaction'],
+    ];
+    await page.route(`${origin}/attack/**`, async (route) => {
+      const attack = new URL(route.request().url()).pathname.split('/').at(-1);
+      const [, label, result] = cases.find(([name]) => name === attack);
+      const { transaction } = attempts.find(({ attack: name }) => name === label);
+      assert.equal(transaction.result, result);
+      assert.equal(transaction.validated, false);
+      await route.fulfill({ json: { attack, result, transaction, check: attackCheck(attack, transaction, true) } });
+    });
+    await open(page);
+    for (const [attack] of cases) await replay(page, attack);
+    await capture(page, '03-try-result.png');
+    await page.close();
+  }
   if (live) {
     const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'reduce' });
     await open(page);

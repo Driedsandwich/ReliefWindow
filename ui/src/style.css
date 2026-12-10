@@ -197,6 +197,13 @@ main { padding: .3rem .6rem .32rem; display: grid; gap: .36rem; }
 }
 .why-closed h3, .software h3 { font-size: 1rem; font-weight: 810; line-height: 1.12; letter-spacing: -.018em; }
 .why-closed p { margin-top: .16rem; font-size: .83rem; line-height: 1.21; }
+.map-band[data-public] { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: .65rem; }
+.map-band[data-public] .resident-icon { display: none; }
+.map-band[data-public] .map-plot { grid-template-columns: .85rem minmax(0, 7.5rem); }
+.map-band[data-public] .map-legend { grid-template-columns: 1fr 1fr; gap: .4rem; padding-top: .1rem; }
+.map-band[data-public] .map-legend li:last-child { grid-column: 1 / -1; }
+.map-summary .why-closed { margin-top: .6rem; }
+.map-summary .why-closed::before { left: .6rem; }
 .evidence-card { border: 1px solid var(--line); border-radius: .48rem; overflow: hidden; }
 .evidence-card h3 {
   color: var(--on-band); background: var(--band-alt);
@@ -448,6 +455,7 @@ button[aria-disabled="true"] { cursor: wait; }
 
 :root:lang(ja) { line-break: strict; word-break: auto-phrase; }
 :lang(ja) :is(.motive, .why-closed p, .trust-card li, .software li, .ledger-row h3) { text-wrap: balance; }
+:lang(ja) .public-inputs dt { text-wrap: balance; }
 :lang(ja) .hero h1 { font-size: 2.82rem; letter-spacing: -.061em; }
 :lang(ja) .hero-sub p { font-size: 1.41rem; letter-spacing: -.04em; }
 :lang(ja) .motive { font-size: 1rem; }

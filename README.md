@@ -4,6 +4,8 @@
 
 Address, amount and return date are fixed when the donor seals it.
 
+[Demo video (4 min)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4)
+
 ReliefWindow is a relief payout demo for a Tokyo earthquake scenario on the XRP Ledger (XRPL), a public record of transactions. Testnet is its free practice network and uses no real money. A payment database operator can change the recipient later, while XRPL holds the money with the recipient, amount and return date fixed for anyone to check.
 
 ## Why we never hold the money
@@ -35,7 +37,7 @@ From the repo root, run the command below with Docker Compose and an internet co
 docker compose run --build demo
 ```
 
-The demo funds fresh wallets on Testnet. It needs no existing wallet or `.env` file. On Linux, if the container cannot write to the folder (`EACCES`), run `LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --build demo`. A new run replaces the local [demo report](demo_report.json), [attack report](attacks_report.json) and [public evidence](evidence/tokyo.json).
+The demo funds fresh wallets on Testnet. It needs no existing wallet or `.env` file. On Linux, if the container cannot write to the folder (`EACCES`), run `LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --build demo`. With Colima on macOS, keep the clone inside your home folder, which is the only folder Colima shares by default. A new run replaces the local [demo report](demo_report.json), [attack report](attacks_report.json) and [public evidence](evidence/tokyo.json).
 
 ### npm
 
@@ -110,7 +112,7 @@ The [attack report](attacks_report.json) records whether each result was validat
 
 For each donor, the verifier checks that the amount locked equals the amount paid, returned and still locked added together. The buyer settled four weather readings through t54. Both rain readings confirmed exposure, so the resident received a **20 tUSD** top-up. The cold readings disagreed, so a keeper returned that **20 tUSD** top-up to the Prefecture after expiry. [Donor totals](demo_report.json) · [Weather readings and returns](demo_report.json)
 
-In the separate run recorded for the video, the API was stopped and the health check got a refused connection. A fresh keeper wallet returned **50 tUSD** to the NGO with a successful `EscrowCancel`. The video shows this run. [Demo video](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Captions](docs/demo_captions.srt) · [Public evidence](docs/demo_evidence/)
+In the separate Tokyo open data run recorded for the video, the API was stopped and the health check got a refused connection. A fresh keeper wallet returned **50 tUSD** to the NGO with a successful `EscrowCancel`. The video shows this run. [Demo video](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Captions](docs/demo_captions.srt) · [Public evidence](docs/demo_evidence/)
 
 ## Data
 

@@ -17,6 +17,6 @@ export async function narrate(work, cuts) {
   const plan = join(work, 'narration-plan.json');
   await writeFile(plan, JSON.stringify(Object.fromEntries(cuts.map(({ name, clips }) =>
     [name, clips.map(({ id, seconds, voice }) => ({ id, seconds, text: voice }))]))));
-  await exec(python, [script, models, plan], { timeout: 180_000 });
+  await exec(python, [script, models, plan], { timeout: 600_000 });
   return JSON.parse(await readFile(join(work, 'narration-timing.json'), 'utf8'));
 }

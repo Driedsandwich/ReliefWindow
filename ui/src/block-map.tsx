@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import type { Copy } from './copy.ts';
 import type { Block, PublicGrid } from './data.ts';
 
@@ -10,8 +10,8 @@ function axis(value: number, positive: string, negative: string) {
   return `${value < 0 ? negative : positive}${String(Math.abs(value)).padStart(3, '0')}`;
 }
 
-export function BlockMap({ blocks, publicGrid, selected, choose, copy }: {
-  blocks: Block[]; publicGrid?: PublicGrid; selected: string; choose: (id: string) => void; copy: Copy;
+export function BlockMap({ blocks, publicGrid, selected, choose, copy, notice }: {
+  blocks: Block[]; publicGrid?: PublicGrid; selected: string; choose: (id: string) => void; copy: Copy; notice?: ReactNode;
 }) {
   const pattern = useId();
   const mapTitle = publicGrid ? copy.publicMapTitle : copy.mapTitle;
@@ -36,7 +36,7 @@ export function BlockMap({ blocks, publicGrid, selected, choose, copy }: {
   const minimumScore = Math.min(...scores);
   const scoreRange = Math.max(1, Math.max(...scores) - minimumScore);
 
-  return <div className="map-band">
+  return <div className="map-band" data-public={publicGrid ? '' : undefined}>
     <div className="resident-icon" aria-hidden="true">
       <svg viewBox="0 0 80 86" fill="none">
         <path d="M4 83Q6 62 27 57h26q21 5 23 26Z" className="icon-jacket"/>
@@ -95,10 +95,13 @@ export function BlockMap({ blocks, publicGrid, selected, choose, copy }: {
         </div>
       </div>
     </div>
-    <ul className="map-legend">
-      <li><i className="legend-open"/><div><strong>{copy.open}</strong><br/>{copy.openHelp}</div></li>
-      <li><i className="legend-closed"/><div><strong>{copy.closed}</strong><br/>{copy.closedHelp}</div></li>
-      <li><i className="legend-selected"/><div><strong>{copy.selected}</strong><br/><span className="block-id">{selected || '—'}</span></div></li>
-    </ul>
+    <div className="map-summary">
+      <ul className="map-legend">
+        <li><i className="legend-open"/><div><strong>{copy.open}</strong><br/>{copy.openHelp}</div></li>
+        <li><i className="legend-closed"/><div><strong>{copy.closed}</strong><br/>{copy.closedHelp}</div></li>
+        <li><i className="legend-selected"/><div><strong>{copy.selected}</strong><br/><span className="block-id">{selected || '—'}</span></div></li>
+      </ul>
+      {notice}
+    </div>
   </div>;
 }

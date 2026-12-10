@@ -1,13 +1,13 @@
 00:00:00.550  This is Relief Window. The operator can trigger a payout, and the escrow already names who receives it.
-00:00:10.550  Here is the dashboard at a glance.
-00:00:15.550  Look at the three signed readings, then the two names on the approval. The donor agent checks the score, and Testnet requires two source keys to open that block.
-00:00:32.550  Compare the score with the cutoff. Claim Gate stays closed for this block, so a residence credential alone cannot qualify its claim.
+00:00:10.550  The demo covers four blocks in Kyojima, Tokyo.
+00:00:15.550  Tokyo’s estimated shaking barely changes across three hundred meters. Buildings vary by block. We score PLATEAU’s building footprint without a fire-resistance rating. Resident reports are synthetic. Two of three source keys must sign to open a block.
+00:00:32.550  Score 77, cutoff 60, only the shaking source signed. The server rejected it at submission. It never entered a ledger.
 00:00:45.550  The issuer creates a residence credential and the resident accepts it before claiming. The closed block’s claim was refused on a validated ledger.
 00:01:01.550  The operator presses Pay on a small XRP test escrow. The button only releases it. The recipient is already set.
 00:01:12.550  The result is validated. The balance that goes up belongs to the preset recipient.
 00:01:27.550  The full relief run shows the same control with a donor grant. Compare the resident’s token balance before and after the finish, and the operator’s balance alongside it.
 00:01:42.550  Now try adding a different recipient to the escrow finish request.
-00:01:51.550  The server rejects the extra recipient field. Look for the result code and the dashboard’s “not in any ledger” label.
+00:01:51.550  The finish request included an extra recipient field. The server rejected it at submission. It never entered a ledger.
 00:02:05.550  Watch the order of events. The issuer retires the credential after the first claim. The second claim reaches a validated ledger and fails the credential check.
 00:02:20.550  The government tab shows its own grant. The memo ties this escrow to the donor rule and the resident’s claim.
 00:02:31.550  The prefecture creates its own escrow for the same claim. Its amount comes from the prefecture’s rule.

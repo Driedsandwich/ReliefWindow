@@ -6,7 +6,10 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { redact } from './capture.mjs';
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const appEnv = { ...process.env, CURRENCY_MODE: 'B', WEATHER_HOST: '127.0.0.1', WEATHER_PORT: '0' };
+const appEnv = {
+  ...process.env, CURRENCY_MODE: 'B', DAMAGE_SOURCE: 'tokyo-open-data',
+  WEATHER_SOURCE: 'synthetic', WEATHER_HOST: '127.0.0.1', WEATHER_PORT: '0',
+};
 for (const key of ['RELIEF_DATA_DIR', 'RELIEF_PRIVATE_DIR', 'RELIEF_STATE_DIR', 'REPORT_FILE', 'WEATHER_VENDOR_ORIGIN', 'UI_ORIGIN']) {
   delete appEnv[key];
 }

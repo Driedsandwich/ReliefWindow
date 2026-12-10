@@ -79,12 +79,14 @@ export function AppPanel({ state, roles, receipt, selected, choose, copy, lang, 
   state?: State; roles?: Roles; receipt?: BlockReceipt; selected: string; choose: (id: string) => void;
   copy: Copy; lang: Language; trust?: Trust; loading: boolean; failed: boolean; retry: () => void;
 }) {
+  const closedReason = receipt && !receipt.opened ? <ClosedReason card={receipt} copy={copy}/> : undefined;
   return <section className="panel app-panel" aria-labelledby="app-title">
     <h2 className="panel-heading" id="app-title">{copy.appTitle}</h2>
     <div className="app-content">
-      <BlockMap blocks={state?.blocks ?? []} publicGrid={state?.publicGrid} selected={selected} choose={choose} copy={copy}/>
+      <BlockMap blocks={state?.blocks ?? []} publicGrid={state?.publicGrid} selected={selected} choose={choose} copy={copy}
+        notice={state?.publicGrid ? closedReason : undefined}/>
       {failed && <p className="read-error">{copy.unavailable} <button onClick={retry}>{copy.tryAgain}</button></p>}
-      {receipt && !receipt.opened && <ClosedReason card={receipt} copy={copy}/>}
+      {!state?.publicGrid && closedReason}
       <div className="app-proof">
         {receipt ? <BlockEvidence card={receipt} roles={roles} copy={copy}/> :
           <p className="read-status" role="status">{loading ? copy.loading : !failed && copy.noBlocks}</p>}
