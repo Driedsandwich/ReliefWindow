@@ -128,6 +128,7 @@ The demo creates separate wallets for these roles in one test environment. The p
 - Independent source operators, secure key storage and recovery, and a review of damage scoring and grant rules.
 - Multiple independent keepers, monitoring for overdue returns, and a budget for ledger fees and account reserves.
 - A review of real asset and issuer support, security, operations and applicable compliance requirements before handling real funds.
+- Real weather data for the top-ups. We tried the public sandbox of the Wellbian Labs weather market (weathermarket.io), which returns hourly temperature, rain and wind per city with a verification flag for each value. The demo uses synthetic readings for each 50 m block; a production vendor would sign readings from a real source like this before selling them over x402.
 
 ## HTTP API
 
