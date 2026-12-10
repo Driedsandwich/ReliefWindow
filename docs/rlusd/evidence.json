@@ -1,0 +1,195 @@
+{
+  "run": "x240_rlusd_1",
+  "network": "XRPL Testnet",
+  "networkId": 1,
+  "endpoint": "wss://s.altnet.rippletest.net:51233/",
+  "faucet": "https://faucet.altnet.rippletest.net/accounts",
+  "asset": {
+    "currency": "524C555344000000000000000000000000000000",
+    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+  },
+  "startedAt": "2026-12-10T11:14:23.578Z",
+  "status": "done",
+  "addresses": {
+    "donor": "rDik4HAD1yAU9Z2k51xLR1Zvkpn44tL1eZ",
+    "resident": "rhjgHXi9fn1YZqpxiqseEq1CmRuRXwimiF",
+    "operator": "rnJYv5fpjg6smNdoYHVKbkhHAUHreNsCwF",
+    "keeper": "rwjcs2PjSSnjmpQuWBrHp4Cndfe6PjXTZM"
+  },
+  "transactions": [
+    {
+      "label": "faucet donor",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "356B9B06303F83D54D0FB2AC39EC9DEE09FCAE1E9356B3BC9895798CC2C6F5D9",
+      "ledgerIndex": 372285,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/356B9B06303F83D54D0FB2AC39EC9DEE09FCAE1E9356B3BC9895798CC2C6F5D9"
+    },
+    {
+      "label": "faucet resident",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "252254415846C75C3D075D613F6ECDD08E9F48D923B3119B65BAC9FC1478F0C2",
+      "ledgerIndex": 372292,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/252254415846C75C3D075D613F6ECDD08E9F48D923B3119B65BAC9FC1478F0C2"
+    },
+    {
+      "label": "faucet operator",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "076FD88AA6414D29EC9AD8902440793CD8F912F5858005F15AFF05B448423997",
+      "ledgerIndex": 372299,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/076FD88AA6414D29EC9AD8902440793CD8F912F5858005F15AFF05B448423997"
+    },
+    {
+      "label": "faucet keeper",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "E247C02F4C19A20C5E1C5B9EA751A6D4380F56988215D3931031FB5B97D1A381",
+      "ledgerIndex": 372305,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/E247C02F4C19A20C5E1C5B9EA751A6D4380F56988215D3931031FB5B97D1A381"
+    },
+    {
+      "label": "trust donor",
+      "type": "TrustSet",
+      "account": "rDik4HAD1yAU9Z2k51xLR1Zvkpn44tL1eZ",
+      "hash": "788B17223246A47BA03920F6454CFAF015F86718EEFB829B0A09678655BC601E",
+      "ledgerIndex": 372308,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/788B17223246A47BA03920F6454CFAF015F86718EEFB829B0A09678655BC601E"
+    },
+    {
+      "label": "trust resident",
+      "type": "TrustSet",
+      "account": "rhjgHXi9fn1YZqpxiqseEq1CmRuRXwimiF",
+      "hash": "3D91F60886920CBF41C57C1B05D1BBE88B8997448E625E890A040173A553ED3C",
+      "ledgerIndex": 372310,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/3D91F60886920CBF41C57C1B05D1BBE88B8997448E625E890A040173A553ED3C"
+    },
+    {
+      "label": "buy RLUSD",
+      "type": "OfferCreate",
+      "account": "rDik4HAD1yAU9Z2k51xLR1Zvkpn44tL1eZ",
+      "hash": "0284826E3F3148B5532455ED82FC02E700C9C34AAAA2ADBC965AA3DD63065FE2",
+      "ledgerIndex": 372311,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/0284826E3F3148B5532455ED82FC02E700C9C34AAAA2ADBC965AA3DD63065FE2"
+    },
+    {
+      "label": "A create",
+      "type": "EscrowCreate",
+      "account": "rDik4HAD1yAU9Z2k51xLR1Zvkpn44tL1eZ",
+      "hash": "E7995C0E135FC4D2693AC069E4B822E65CA286E01D24D94A524BF1663323AE54",
+      "ledgerIndex": 372313,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/E7995C0E135FC4D2693AC069E4B822E65CA286E01D24D94A524BF1663323AE54"
+    },
+    {
+      "label": "A finish",
+      "type": "EscrowFinish",
+      "account": "rnJYv5fpjg6smNdoYHVKbkhHAUHreNsCwF",
+      "hash": "FA2258C38CB32CBE1ECFBD0F350325BB77423F04D149FFB7548EA1E1A21C6E98",
+      "ledgerIndex": 372317,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/FA2258C38CB32CBE1ECFBD0F350325BB77423F04D149FFB7548EA1E1A21C6E98"
+    },
+    {
+      "label": "B create",
+      "type": "EscrowCreate",
+      "account": "rDik4HAD1yAU9Z2k51xLR1Zvkpn44tL1eZ",
+      "hash": "98554F126AC1F8AE29C0C1EA24700F280E3A36FA34D3A4AB0CFD01A63C603186",
+      "ledgerIndex": 372319,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/98554F126AC1F8AE29C0C1EA24700F280E3A36FA34D3A4AB0CFD01A63C603186"
+    },
+    {
+      "label": "B cancel",
+      "type": "EscrowCancel",
+      "account": "rwjcs2PjSSnjmpQuWBrHp4Cndfe6PjXTZM",
+      "hash": "761BE31EED09CB908E9FECA7157D44C9B21BD52393A85FE256DC94AF8EE58FA1",
+      "ledgerIndex": 372348,
+      "engineResult": "tesSUCCESS",
+      "validated": true,
+      "explorer": "https://testnet.xrpl.org/transactions/761BE31EED09CB908E9FECA7157D44C9B21BD52393A85FE256DC94AF8EE58FA1"
+    }
+  ],
+  "balances": {
+    "donorAfterSwap": {
+      "role": "donor",
+      "account": "rDik4HAD1yAU9Z2k51xLR1Zvkpn44tL1eZ",
+      "ledgerIndex": 372311,
+      "value": "25"
+    },
+    "residentBeforeFinish": {
+      "role": "resident",
+      "account": "rhjgHXi9fn1YZqpxiqseEq1CmRuRXwimiF",
+      "ledgerIndex": 372315,
+      "value": "0"
+    },
+    "operatorBeforeFinish": {
+      "role": "operator",
+      "account": "rnJYv5fpjg6smNdoYHVKbkhHAUHreNsCwF",
+      "ledgerIndex": 372315,
+      "value": "0"
+    },
+    "residentAfterFinish": {
+      "role": "resident",
+      "account": "rhjgHXi9fn1YZqpxiqseEq1CmRuRXwimiF",
+      "ledgerIndex": 372317,
+      "value": "10"
+    },
+    "operatorAfterFinish": {
+      "role": "operator",
+      "account": "rnJYv5fpjg6smNdoYHVKbkhHAUHreNsCwF",
+      "ledgerIndex": 372317,
+      "value": "0"
+    },
+    "donorBeforeLock": {
+      "role": "donor",
+      "account": "rDik4HAD1yAU9Z2k51xLR1Zvkpn44tL1eZ",
+      "ledgerIndex": 372317,
+      "value": "15"
+    },
+    "donorAfterLock": {
+      "role": "donor",
+      "account": "rDik4HAD1yAU9Z2k51xLR1Zvkpn44tL1eZ",
+      "ledgerIndex": 372319,
+      "value": "5"
+    },
+    "donorAfterReturn": {
+      "role": "donor",
+      "account": "rDik4HAD1yAU9Z2k51xLR1Zvkpn44tL1eZ",
+      "ledgerIndex": 372348,
+      "value": "15"
+    }
+  },
+  "preflight": {
+    "ledgerIndex": 372283,
+    "ledgerHash": "2D8DA66E8F81F41CC2400C98B3E2CE42C1E1B65457CA1A6B21CB4A52B86811BD",
+    "closeTime": 850216462,
+    "parentCloseTime": 850216461,
+    "issuerFlags": 3248095232,
+    "allowTrustLineLocking": true,
+    "ammAccount": "rKK1ptBR793sX97BS6Ri1osefpPfwGR3Cf",
+    "ammXrpDrops": "1038667808436",
+    "ammRlusd": "962771.7274283128",
+    "tradingFee": 0,
+    "xrpToRlusdBookEmpty": true
+  },
+  "endedAt": "2026-12-10T11:17:54.824Z"
+}

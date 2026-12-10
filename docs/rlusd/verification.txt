@@ -1,0 +1,6 @@
+PASS 11 validated transactions, all tesSUCCESS (including 4 faucet payments and 2 trust lines)
+PASS Donor acquired 25 RLUSD from the XRP/RLUSD AMM
+PASS Escrow A: operator finished 10 RLUSD; resident 0 -> 10, operator 0 -> 0
+PASS Escrow B: keeper canceled 10 RLUSD after expiry; donor 15 -> 5 -> 15 (81s from creation ledger close to expiry)
+PASS 8 historical RLUSD balance snapshots matched
+Exit code 0
