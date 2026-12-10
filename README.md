@@ -130,13 +130,14 @@ Run `docker compose up --build api` and open `http://127.0.0.1:3000`. With a loc
 
 ## Testnet evidence
 
-The repository holds three separate Testnet runs, each with its own evidence.
+The repository holds four separate Testnet runs, each with its own evidence.
 
 | Run | Token | What it shows | Evidence |
 | --- | --- | --- | --- |
 | Committed run, 10 December 2026 | tUSD | All tables and ledger numbers in this section. The NGO's 50 tUSD was paid out, so nothing returned to it. | [Demo report](demo_report.json) · [Attack report](attacks_report.json) |
 | Video run | tUSD | The API is stopped and a fresh keeper returns the NGO's 50 tUSD after expiry. | [Public evidence](docs/demo_evidence/) |
 | RLUSD run | Testnet RLUSD | One release and one return of 10 RLUSD each. | [RLUSD evidence](docs/rlusd/) |
+| Forged escrow run | tUSD | A donor locks a grant for someone with no valid claim, and the verifier rejects the whole run. | [Forged escrow check](#forged-escrow-check) |
 
 The committed run started on 10 December 2026 and took 8 minutes 36 seconds. It recorded **91 attempts**, of which **89** appeared in validated ledgers. Of those, **81** were `tesSUCCESS` and **8** recorded a refusal with a `tec` result. The other two attempts were rejected at submission and never entered a ledger. [Transactions](demo_report.json) · [Result counts](demo_report.json)
 
@@ -166,6 +167,10 @@ The video run is a separate run, also on the Tokyo open data. In it, the API was
 ### Testnet RLUSD in escrow
 
 A separate XRPL Testnet run bought **25 RLUSD** from the XRP/RLUSD AMM (the ledger's built-in exchange pool) and locked **10 RLUSD** in each of two escrows. An operator wallet released one to the resident with `EscrowFinish`, and the operator's RLUSD balance stayed at zero. After expiry, a keeper wallet returned the other to the donor with `EscrowCancel`. All 11 transactions, including four faucet payments (free Testnet funding) and two trust lines (the permission a wallet gives before it can hold a token), were `tesSUCCESS` in validated ledgers. The committed ReliefWindow run above still uses tUSD. [Scripts, evidence and check output](docs/rlusd/) · re-check with `node docs/rlusd/verify.mjs`
+
+### Forged escrow check
+
+The ledger cannot stop a donor wallet from locking funds for someone else, so we tested what the public verifier does when that happens. A separate Testnet run repeated the full demo, and the verifier accepted it. The Government wallet then locked **100 tUSD** for the resident whose block stayed closed, copying the memos of its real grant to an eligible resident. The ledger accepted this [forged escrow](https://testnet.xrpl.org/transactions/A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8) on ledger **381285** with `tesSUCCESS`. Run again on the same history, the verifier rejected the whole audit: the escrow "lacks a preceding eligible claim and evidence card". After expiry, a keeper returned the 100 tUSD to the Government on ledger **381304**. [Forge script](docs/forge/forge.ts) · [Forge report](docs/forge/run/forge_report.json) · [Verifier output](docs/forge/verification.txt) · re-check with `RELIEF_DATA_DIR=docs/forge/run npm run verify`, which should fail with the same message
 
 ## Data
 
@@ -197,7 +202,7 @@ The core promise needs no trust in us: once a donor locks a grant, its recipient
 - The public verifier checks the signatures and recomputes the scores. It has no direct way to observe damage. You trust that the source teams report honestly and keep their keys separate. Two dishonest sources acting together could open a block in the gate account.
 - The ledger refuses a claim from a block the gate has not approved, but an escrow cannot see that approval. The link from approval to claim to escrow is checked by the public verifier after the fact, not by the ledger when the escrow is created. The two-of-three approval controls the gate account, not the money.
 - The ledger refused the repeat claim because the deletion had already validated. While deletion is pending, the app holds repeat claims off-chain. You trust that the issuer gives credentials to the right residents and deletes each used credential right after the first valid claim. A still-valid or newly issued credential can allow another claim.
-- Once an escrow is locked, the operator cannot change the recipient. Each donor escrow must carry memos that link it to the resident's earliest validated claim from an approved block, the matching evidence card, the tier and the rule amount. If any escrow fails this check, the public verifier rejects the whole audit. Inside the app, our software picks who gets each grant. For each donor it takes a resident's earliest valid claim and applies the published tiers and caps, off-ledger. The recipient is fixed only when the donor's wallet creates the escrow, and the ledger cannot stop a donor wallet from locking funds for someone else. The verifier cannot judge which eligible residents should be paid first when money runs short.
+- Once an escrow is locked, the operator cannot change the recipient. Each donor escrow must carry memos that link it to the resident's earliest validated claim from an approved block, the matching evidence card, the tier and the rule amount. If any escrow fails this check, the public verifier rejects the whole audit; a [forged escrow check](#forged-escrow-check) on Testnet showed this. Inside the app, our software picks who gets each grant. For each donor it takes a resident's earliest valid claim and applies the published tiers and caps, off-ledger. The recipient is fixed only when the donor's wallet creates the escrow, and the ledger cannot stop a donor wallet from locking funds for someone else. The verifier cannot judge which eligible residents should be paid first when money runs short.
 - The ledger checks for the secret when the top-up is released, and the verifier checks that each release came after two confirmed paid readings were anchored. Base grants carry no secret, and the verifier rejects any base grant that has one. You trust that the weather vendor reports honestly. Our weather buyer process creates and holds the preimage, and keeps it secret until both readings confirm exposure. A dishonest buyer could release a top-up without two agreeing readings.
 - A funded keeper must submit the return after expiry. The operator and the API can be offline when this happens.
 - Issued tokens also depend on their issuer. Under XRPL's token escrow rules, if the issuer deep-freezes the recipient's trust line, which blocks it from sending or receiving the token, Pay fails (`tecFROZEN`) but the grant can still return after expiry. Clawback, the issuer taking tokens back from a holder, cannot reach tokens while they sit in escrow. Our tUSD issuer is a separate demo account, not the operator, and it has not enabled clawback. The same issuer rules apply to RLUSD. [XLS-85 token escrow](https://github.com/XRPLF/XRPL-Standards/blob/master/XLS-0085-token-escrow/README.md)
@@ -247,4 +252,4 @@ The recorder builds the dashboard and runs a fresh Testnet demo with an NGO gran
 
 ## Limits
 
-The earthquake is the Tokyo government's scenario estimate, not a real event. Resident data is synthetic. Weather readings are simulated by default. The demo does no real identity checks and uses no real government IDs or real funds. The tUSD token is for Testnet only. Live verification and replays depend on Testnet availability and retained ledger history. The committed JSON reports can be read offline. We have not made a live Wellbian purchase, and we have not run a test that forges an escrow for someone else.
+The earthquake is the Tokyo government's scenario estimate, not a real event. Resident data is synthetic. Weather readings are simulated by default. The demo does no real identity checks and uses no real government IDs or real funds. The tUSD token is for Testnet only. Live verification and replays depend on Testnet availability and retained ledger history. The committed JSON reports can be read offline. We have not made a live Wellbian purchase.

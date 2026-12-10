@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "networkID": 1,
+  "startedAt": "2026-12-10T19:10:45.053Z",
+  "completedAt": "2026-12-10T19:11:54.196Z",
+  "before": {
+    "result": "accepted",
+    "blockCards": 4,
+    "escrows": 7
+  },
+  "copiedFrom": {
+    "hash": "717EF3FCE5B945848F156351E7C2F0FDE0243BE4629F2220F65C17DBCEC09B03",
+    "explorer": "https://testnet.xrpl.org/transactions/717EF3FCE5B945848F156351E7C2F0FDE0243BE4629F2220F65C17DBCEC09B03",
+    "destinationRole": "resident1",
+    "memos": {
+      "donor_rule_id": "gov-v1",
+      "severity_tier": "high",
+      "evidence_card_hash": "09FFCF824049E68CD0FCAEEECF78ACE28F4E3298383945B03F4912F51E29608B",
+      "claim_tx": "4FB1BDA8F835E9A996F57B1CEB49B25AAEACD5B85E21F9F3E9D4478822A9F879"
+    }
+  },
+  "forged": {
+    "hash": "A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8",
+    "explorer": "https://testnet.xrpl.org/transactions/A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8",
+    "ledgerIndex": 381285,
+    "result": "tesSUCCESS",
+    "owner": "r4GM5rPh6dgdazQ9D3vQpttyDNb2VbisDC",
+    "destination": "rMpdxwn3BLKcEC6ubwcN8Nz9q8nqcg2i7M",
+    "destinationRole": "outside",
+    "amount": {
+      "currency": "7455534400000000000000000000000000000000",
+      "issuer": "rpJedm4VXYQ9G6BkNnSs535rehuXfsj7TP",
+      "value": "100"
+    }
+  },
+  "after": {
+    "result": "rejected",
+    "message": "Escrow A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8 lacks a preceding eligible claim and evidence card."
+  },
+  "returned": {
+    "hash": "7AE9A7CCFA19A4A664225B61196811F89BBC00B0496520D96EF76C657D61C0F6",
+    "before": "300",
+    "after": "400",
+    "returned": "100",
+    "beforeLedger": 381302,
+    "afterLedger": 381304,
+    "expiryRippleTime": 850245102,
+    "submittedBy": "rLKzRxT68r9KkmAp3sRzBnWuj1cat2as44"
+  },
+  "transactions": [
+    {
+      "label": "forge escrow for the closed-block resident with copied memos",
+      "type": "EscrowCreate",
+      "account": "r4GM5rPh6dgdazQ9D3vQpttyDNb2VbisDC",
+      "hash": "A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8",
+      "explorer": "https://testnet.xrpl.org/transactions/A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8",
+      "submittedAt": "2026-12-10T19:10:49.307Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 381303,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 381285,
+      "ledgerCloseTime": "2026-12-10T19:10:51Z",
+      "observedAt": "2026-12-10T19:10:53.807Z",
+      "elapsedMs": 4500
+    },
+    {
+      "label": "cancel expired forged escrow",
+      "type": "EscrowCancel",
+      "account": "rLKzRxT68r9KkmAp3sRzBnWuj1cat2as44",
+      "hash": "7AE9A7CCFA19A4A664225B61196811F89BBC00B0496520D96EF76C657D61C0F6",
+      "explorer": "https://testnet.xrpl.org/transactions/7AE9A7CCFA19A4A664225B61196811F89BBC00B0496520D96EF76C657D61C0F6",
+      "submittedAt": "2026-12-10T19:11:49.560Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 381322,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 381304,
+      "ledgerCloseTime": "2026-12-10T19:11:52Z",
+      "observedAt": "2026-12-10T19:11:54.050Z",
+      "elapsedMs": 4490
+    }
+  ],
+  "notes": [
+    "WebSocket on port 51234 did not connect. Using the documented Testnet WebSocket port 51233.",
+    "Connected to wss://s.altnet.rippletest.net:51233 (network ID 1).",
+    "1. Verify the demo run before the forgery",
+    "Verifier accepted the run: 4 block cards, 7 escrows.",
+    "2. Copy the memos of the Government's real grant to the first resident",
+    "3. The Government wallet locks the same grant for the resident whose block stayed closed",
+    "forge escrow for the closed-block resident with copied memos tesSUCCESS https://testnet.xrpl.org/transactions/A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8",
+    "4. Verify the same run again",
+    "Verifier rejected the run: Escrow A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8 lacks a preceding eligible claim and evidence card.",
+    "5. After expiry, a keeper returns the forged grant to the Government",
+    "cancel expired forged escrow tesSUCCESS https://testnet.xrpl.org/transactions/7AE9A7CCFA19A4A664225B61196811F89BBC00B0496520D96EF76C657D61C0F6",
+    "Keeper returned 100 tUSD to the Government at ledger 381304."
+  ]
+}

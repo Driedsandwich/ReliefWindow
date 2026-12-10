@@ -1,0 +1,3 @@
+$ RELIEF_DATA_DIR=docs/forge/run npm run verify
+Escrow A50BC403BD7802C92B08AECAFC9CCD3A8570DFA80ADFBC951C3AC0AB9E71D2A8 lacks a preceding eligible claim and evidence card.
+(exit code 1: the verifier rejects the run after the forged escrow)
