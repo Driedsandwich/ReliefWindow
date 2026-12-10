@@ -155,13 +155,13 @@ test('Wellbian rejects malformed JSON and malformed quote, claim, or download da
 
 test('Wellbian live mode without an explicit payment hash refuses before fetching', async () => {
   const { calls, fetchImpl } = responder();
-  await assert.rejects(buyHours({ ...options, mode: 'live', token: 'fixture-credential', fetchImpl }),
+  await assert.rejects(buyHours({ ...options, mode: 'live', token: 'fixture-c', fetchImpl }),
     /requires an explicit USDT payment hash/);
   assert.equal(calls.length, 0);
 });
 
 test('Wellbian live mode passes the explicit hash to claim and sends the credential only on download', async () => {
-  const token = 'fixture-credential';
+  const token = 'fixture-c';
   const txHash = `0x${'a'.repeat(64)}`;
   const { calls, fetchImpl } = responder(...fixtures);
   const result = await buyHours({
@@ -177,7 +177,7 @@ test('Wellbian live mode passes the explicit hash to claim and sends the credent
 
 test('Wellbian refuses a cross-origin download URL before sending the live credential', async () => {
   const { calls, fetchImpl } = responder(quote, { ...claim, downloadUrl: 'https://other.example/download' });
-  await assert.rejects(buyHours({ ...options, mode: 'live', token: 'fixture-credential',
+  await assert.rejects(buyHours({ ...options, mode: 'live', token: 'fixture-c',
     txHash: `0x${'a'.repeat(64)}`, fetchImpl }), /Invalid Wellbian endpoint URL/);
   assert.equal(calls.length, 2);
 });
