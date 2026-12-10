@@ -42,7 +42,7 @@ export const messages = {
     signed: 'Signed readings',
     quorum: '2-of-3',
     approval: 'approval',
-    operator: 'Operator: no key',
+    operator: 'Operator: no approval key',
     audited: 'Roles audit passed',
     auditFailed: 'Roles audit failed',
     pay: 'Pay',
