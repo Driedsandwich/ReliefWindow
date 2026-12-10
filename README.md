@@ -1,12 +1,52 @@
-# XRPL earthquake relief
+# ReliefWindow
 
-> The operator can press Pay to release a grant to its fixed resident. If the site goes offline, a stranger can return an expired grant to its donor directly on XRPL Testnet.
+**We can press Pay. We can't change who gets paid.**
 
-This Testnet demo uses synthetic Tokyo earthquake data and 50 m weather readings. Mode B grants and weather top-ups use tUSD issued with **Allow Trust Line Locking**. The weather buyer prefers Testnet RLUSD issued by `rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG`.
+Address, amount and return date are fixed when the donor seals it.
 
-The [verification report](docs/verification.md) lists each dashboard outcome, the Testnet evidence, and the browser and build checks.
+ReliefWindow is a disaster-relief payout demo for a synthetic Tokyo earthquake on XRPL Testnet.
 
-## Run
+## Why the operator says this
+
+In a disaster, whoever holds the money gets suspected, targeted, or knocked offline - us included. So we never hold it. Donors lock a fixed amount for a fixed resident with a fixed return date. Our operator can press Pay after the checks pass, but cannot redirect the money.
+
+## The four required parts
+
+| Required part | XRPL feature used | What we proved on Testnet |
+|---|---|---|
+| 1. Damage evidence plus identity | XRPL Credentials and a 2-of-3 multi-signature list on each block's gate account (three independent sources; the operator holds no key) | One source alone: `tefBAD_QUORUM` - the Testnet server rejected it on submit, so it never entered a ledger. Ineligible resident: `tecNO_PERMISSION`, validated ledger 364445. Repeat claim after the issuer deleted the used credential: `tecBAD_CREDENTIALS`, validated ledger 364453. |
+| 2. Rule-based payout | XRPL Escrow; a labelled test token (`tUSD`, Allow Trust Line Locking) by default; Testnet RLUSD supported | Operator presses Pay: `tesSUCCESS`, validated ledger 364474 - only the fixed resident is paid. Trying to name a new recipient: `invalidTransaction` - an escrow finish has no recipient field, the server rejected it at submission, and it never entered a ledger. |
+| 3. One escrow per donor, with memos | Separate escrows with memos for Government, Prefecture and NGO | Finishing an escrow that belongs to someone else: `tecNO_TARGET`, validated ledger 364472. `npm run verify` rebuilds all three donors' totals from the ledger alone. |
+| 4. Expiry and return | `CancelAfter` and `EscrowCancel` | Cancelling early: `tecNO_PERMISSION`, validated ledger 364470. After the return date, a brand-new wallet returned the grant to the NGO with our API switched off: `tesSUCCESS`, validated ledger 364534. |
+
+Every row comes from [attacks_report.json](attacks_report.json) and can be re-run with the Try buttons in the dashboard.
+
+## Run it
+
+```bash
+docker compose run --build demo
+```
+
+One command, no keys needed: it funds fresh Testnet wallets and takes about ten minutes.
+
+## What you still have to trust
+
+- The three sources report honestly and keep separate keys.
+- The credential issuer gives credentials to the right residents and deletes each one right after it is used.
+- Donors follow the published grant rules.
+- The weather vendor reports honestly, and the buyer keeps the top-up key until two paid readings agree.
+
+## What our software does, not the ledger
+
+- Checks each block's score against the cutoff before the sources sign.
+- Applies grant limits, and holds a repeat claim while the used credential is being deleted.
+- Checks the two paid weather readings before releasing a top-up.
+
+## Limits
+
+Testnet only and synthetic data only. Weather never decides earthquake damage; it only adds a top-up after the quake.
+
+## Run options
 
 Use Node.js 22.18+ in the Node 22 series.
 
@@ -134,6 +174,15 @@ The GET routes reconstruct data from XRPL and the public evidence files. Set `UI
 A real deployment needs independently run sources and weather products, verified residency and consent, separate keys and issuance controls, durable private fulfillment custody, idempotent recovery for payments and escrows, audit history retention, a funded keeper, and a policy for appeals, data retention, and outages.
 
 The original module notes and reports are archived under [reports/upstream](reports/upstream).
+
+## What production would need
+
+- **A real credential issuer.** A public body or an organisation it appoints would check residents and issue, then delete, the XRPL Credentials. This demo uses synthetic residents and no personal data, and nothing personal goes on the ledger.
+- **Real, independent sources.** Each signing source (for example seismic intensity, building fragility, citizen reports) would be run by a different organisation with its own key in managed key storage, so that no single party, including us, can open a block.
+- **Mainnet money and compliance.** Mainnet RLUSD or another issued currency, with the issuer's and the payer's legal and compliance checks.
+- **Always-on keepers.** Several independent keepers watching return dates, so expired grants go back to donors even if every operator is offline.
+- **Scale and fees.** One escrow per resident per donor costs ledger reserves; a city-scale rollout needs a reserve budget and batching plan.
+- **Review.** A security review of the gate accounts, signer lists and keeper scripts, and a legal review of escrowed public relief funds.
 
 ## Current Testnet evidence
 
