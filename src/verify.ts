@@ -13,6 +13,7 @@ import { grantAmount, weatherGrantAmount } from './escrow.ts';
 import { accountObjects, ledgerHead, ReliefError } from './ledger.ts';
 import { decodeMemos, escrowKey, readEvents } from './trail.ts';
 import { auditWeather, weatherPlans } from './weather-policy.ts';
+import { isWellbianSchedule } from './x402/weather.ts';
 
 type Escrow = {
   index: string; hash: string; explorer: string; owner: string; destination: string;
@@ -48,7 +49,8 @@ export async function verifyRun(client: Client, evidence: PublicEvidence) {
   const { addresses, startLedger, cards, weatherMarket } = evidence;
   const marketAccounts = weatherMarket ? [weatherMarket.buyer, weatherMarket.vendor] : [];
   requireState(!weatherMarket || (['RLUSD', 'XRP'].includes(weatherMarket.asset) &&
-    weatherMarket.buyer !== weatherMarket.vendor), 'Invalid weather market.');
+    weatherMarket.buyer !== weatherMarket.vendor &&
+    (weatherMarket.wellbian === undefined || isWellbianSchedule(weatherMarket.wellbian))), 'Invalid weather market.');
   requireState(evidence.schemaVersion === 2 && evidence.networkID === 1 &&
     cards.length === (addresses.operator ? cellIds.length : cellIds.length - 1) &&
     new Set(cards.map(({ cellId }) => cellId)).size === cards.length,

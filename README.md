@@ -75,6 +75,8 @@ The recorder builds the dashboard and runs a fresh Testnet demo with an NGO gran
 
 A **preimage** is the secret value that unlocks a conditional top-up escrow. The weather buyer releases it only when both paid readings confirm the forecast hazard. If the readings disagree, the buyer holds it back and a keeper can return the top-up after expiry. [Weather policy](src/weather-policy.ts) · [Committed weather results](demo_report.json)
 
+**Wellbian Labs weather source (optional).** Wellbian Labs runs a weather data market. Set `WEATHER_SOURCE=wellbian` to have our x402 weather vendor read hourly Tokyo data from Wellbian's weather market through its quote, claim and download flow. The vendor signs Wellbian's city-level value together with its upstream metadata, so every block in the same city and hour gets the same value. A reading then counts toward a top-up only when Wellbian's verification flag for that metric is true and the value meets the hazard threshold, and release still needs two paid readings. Today this runs against Wellbian's public sandbox: its values are synthetic, and its claim step takes a placeholder transaction hash, so nothing is paid to Wellbian. The XRPL x402 payments go to our own weather vendor, not to Wellbian. Live access needs an access credential and a USDT payment on Wellbian's own network. The recorded Testnet run uses our synthetic per-block weather field. To inspect one sandbox hour, run `npm run weather:wellbian -- --from 2026-12-01 --to 2026-12-02 --hour 2026-12-01T03:00:00Z --var rain`; add `--fixture` to use the captured responses offline. [Wellbian client](src/x402/wellbian.ts) · [Tests](test/wellbian.test.ts)
+
 ## The dashboard
 
 Run `docker compose up --build api` and open `http://127.0.0.1:3000`. With a local npm install, run `npm run ui:build && npm run api` and open the same address. [Screenshot](docs/screens/01-default-navy.png)
@@ -129,7 +131,7 @@ Refunds go to whoever created the escrow. Each donor creates its escrows from it
 - Independent source operators, secure key storage and recovery, and a review of damage scoring and grant rules.
 - Multiple independent keepers, monitoring for overdue returns, and a budget for ledger fees and account reserves.
 - A review of real asset and issuer support, security, operations and applicable compliance requirements before handling real funds.
-- Real weather data for the top-ups. We tried the public sandbox of the Wellbian Labs weather market (weathermarket.io), which returns hourly temperature, rain and wind per city with a verification flag for each value. The demo uses synthetic readings for each 50 m block; a production vendor would sign readings from a real source like this before selling them over x402.
+- Live weather data for the top-ups: a Wellbian Labs access credential, a USDT payment on Wellbian's network, and a past or current date range whose readings Wellbian has verified. The sandbox flow above is already integrated and tested.
 
 ## HTTP API
 

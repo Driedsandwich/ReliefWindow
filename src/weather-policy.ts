@@ -8,7 +8,11 @@ import type { Event } from './trail.ts';
 import { decodeMemos } from './trail.ts';
 import { createBuyer, decisionFor } from './x402/buyer.ts';
 import { NETWORK, paymentTerms, verifyLedger } from './x402/ledger.ts';
-import { canonicalReading, SLOTS, UNITS, verifyReading, type Slot } from './x402/weather.ts';
+import {
+  canonicalReading, readingMatchesSource, SLOTS, UNITS, verifyReading,
+  type ObservationSlots, type Reading, type Slot, type WeatherVar, type WellbianReading,
+} from './x402/weather.ts';
+import { wellbianModeLabel } from './x402/wellbian.ts';
 import type { WeatherMarket } from './weather-market.ts';
 
 const thresholds = {
@@ -26,14 +30,14 @@ type Variable = keyof typeof thresholds;
 type Plan = ReturnType<typeof weatherPlans>[number];
 type Purchase = Awaited<ReturnType<ReturnType<typeof createBuyer>['buyReading']>>;
 export type WeatherEvidence = {
-  checks: { plan: Plan; readings: Purchase[]; outcome: ReturnType<typeof outcome> }[];
+  checks: { plan: Plan; readings: Purchase[]; outcome: ReturnType<typeof weatherOutcome> }[];
   anchor?: string;
 };
 
 const crosses = (variable: Variable, value: number) => variable === 'rain'
   ? value >= thresholds.rain.threshold : value <= thresholds.temp.threshold;
 
-export function weatherPlans(cellId: CellId, opened: boolean) {
+export function weatherPlans(cellId: CellId, opened: boolean, observationSlots: ObservationSlots = SLOTS) {
   return (Object.keys(thresholds) as Variable[]).map((variable) => {
     const { threshold, margin, direction } = thresholds[variable];
     const forecast = forecasts[cellId][variable];
@@ -43,22 +47,33 @@ export function weatherPlans(cellId: CellId, opened: boolean) {
       forecastExposure: opened && crosses(variable, forecast),
       buy: opened && valueOfInformation.eligible,
       reason: opened ? valueOfInformation.reason.replace('score', 'forecast') : 'ClaimGate withheld this block',
-      slots: SLOTS,
+      slots: observationSlots,
     };
   });
 }
 
-function outcome(plan: Plan, purchases: Purchase[]) {
+export function readingConfirmsHazard(reading: {
+  var: WeatherVar; value: number; upstream?: { metricVerified: boolean };
+}): boolean {
+  const { var: variable, value, upstream } = reading;
+  return (variable === 'rain' || variable === 'temp') && (!upstream || upstream.metricVerified === true) &&
+    crosses(variable, value);
+}
+
+export function weatherOutcome(plan: Plan, readings: readonly (Reading | WellbianReading)[]) {
   if (!plan.buy) return 'not bought';
-  if (purchases.length !== slots.length ||
-      new Set(purchases.map(({ reading }) => reading.invoiceId)).size !== slots.length ||
-      new Set(purchases.map(({ reading }) => reading.paymentTxHash)).size !== slots.length) return 'unconfirmed';
-  const crossings = purchases.filter(({ reading }) => crosses(plan.variable, reading.value)).length;
+  if (readings.length !== slots.length ||
+      new Set(readings.map(({ invoiceId }) => invoiceId)).size !== slots.length ||
+      new Set(readings.map(({ paymentTxHash }) => paymentTxHash)).size !== slots.length ||
+      readings.some((reading) => reading.var !== plan.variable ||
+        ('upstream' in reading && reading.upstream?.metricVerified !== true))) return 'unconfirmed';
+  const crossings = readings.filter(readingConfirmsHazard).length;
   return crossings === 2 ? 'confirmed' : crossings === 1 ? 'disagreement' : 'below exposure';
 }
 
-export function plannedWeather(cellId: CellId, opened: boolean): WeatherEvidence {
-  return { checks: weatherPlans(cellId, opened).map((plan) => ({ plan, readings: [], outcome: outcome(plan, []) })) };
+export function plannedWeather(cellId: CellId, opened: boolean, observationSlots?: ObservationSlots): WeatherEvidence {
+  return { checks: weatherPlans(cellId, opened, observationSlots)
+    .map((plan) => ({ plan, readings: [], outcome: weatherOutcome(plan, []) })) };
 }
 
 export async function collectWeather(
@@ -89,7 +104,9 @@ export async function collectWeather(
             ledgerIndex: payment.ledgerIndex, ledgerCloseTime: payment.ledgerCloseTime,
           });
           readings.push(purchase);
-          ledger.note(`${label}: bought ${purchase.reading.value} ${plan.unit} via ${mode}, ${payment.result} ${tx.explorer}`);
+          const upstream = 'upstream' in purchase.reading ? purchase.reading.upstream : undefined;
+          const source = upstream ? ` to the ReliefWindow vendor; value from Wellbian Labs (${wellbianModeLabel(upstream.mode)})` : '';
+          ledger.note(`${label}: bought ${purchase.reading.value} ${plan.unit} via ${mode}, ${payment.result} ${tx.explorer}${source}`);
         } catch (error) {
           if (tx) {
             const result = await ledger.lookup(tx.hash).catch(() => undefined);
@@ -108,7 +125,7 @@ export async function collectWeather(
         }
       }
     }
-    checks.push({ plan, readings, outcome: outcome(plan, readings) });
+    checks.push({ plan, readings, outcome: weatherOutcome(plan, readings.map(({ reading }) => reading)) });
   }
   return checks;
 }
@@ -121,7 +138,7 @@ export async function auditWeather(
   byHash: Map<string, Event>, order: Map<string, number>, used: Set<string>,
 ) {
   const reject = () => new ReliefError(`Invalid weather evidence for ${cellId}.`);
-  const plans = weatherPlans(cellId, opened);
+  const plans = weatherPlans(cellId, opened, market.wellbian?.slots);
   if (!Array.isArray(weather?.checks) || weather.checks.length !== plans.length) throw reject();
   const anchor = weather.anchor ? byHash.get(weather.anchor) : undefined;
   if (weather.anchor && (!anchor || anchor.transaction.TransactionType !== 'AccountSet' ||
@@ -132,7 +149,8 @@ export async function auditWeather(
   let confirmed = false;
   for (const [i, { plan, readings, outcome: declared }] of weather.checks.entries()) {
     if (evidenceHash(plan) !== evidenceHash(plans[i]) || !Array.isArray(readings) ||
-        readings.length > (plan.buy ? slots.length : 0) || declared !== outcome(plan, readings)) throw reject();
+        readings.length > (plan.buy ? slots.length : 0) ||
+        declared !== weatherOutcome(plan, readings.map(({ reading }) => reading))) throw reject();
     confirmed ||= plan.forecastExposure && declared === 'confirmed';
     for (const [slot, { proof, reading }] of readings.entries()) {
       const { invoiceId, paymentTxHash } = reading;
@@ -143,7 +161,7 @@ export async function auditWeather(
           used.has(paymentTxHash) || used.has(invoiceId) ||
           reading.source !== 'WEATHER50' || reading.cellId !== cellId || reading.gridM !== 50 ||
           reading.var !== plan.variable || reading.unit !== plan.unit ||
-          reading.observedAt !== SLOTS[slots[slot]] || !Number.isFinite(reading.value) ||
+          !readingMatchesSource(reading, slots[slot], market.wellbian) || !Number.isFinite(reading.value) ||
           !/^[0-9a-f-]{36}$/.test(invoiceId) || proof.mode !== 't54-x402' ||
           !settlement.success || settlement.network !== NETWORK || settlement.transaction !== paymentTxHash ||
           (settlement.payer && settlement.payer !== market.buyer) ||

@@ -5,8 +5,9 @@ import { fundTestnetWallet, writePrivate } from './accounts.ts';
 import { amount, assetFor, balance } from './currency.ts';
 import { Ledger, ReliefError } from './ledger.ts';
 import { PRICES, type Asset } from './x402/ledger.ts';
+import type { WellbianSchedule } from './x402/weather.ts';
 
-export type WeatherMarket = { buyer: string; vendor: string; asset: Asset };
+export type WeatherMarket = { buyer: string; vendor: string; asset: Asset; wellbian?: WellbianSchedule };
 
 export function weatherWallet(file: string) {
   try {

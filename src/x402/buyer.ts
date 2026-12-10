@@ -9,7 +9,8 @@ import {
 } from './ledger.ts';
 import { FALLBACK_HEADER, PUBLIC_KEY_HEADER, SIGNATURE_HEADER } from './server.ts';
 import {
-  canonicalReading, isCell, isWeatherVar, SLOTS, UNITS, verifyReading, type Reading, type Slot, type WeatherVar,
+  canonicalReading, isCell, isWeatherVar, readingMatchesSource, UNITS, verifyReading,
+  type Reading, type Slot, type WeatherVar, type WellbianReading, type WellbianSchedule,
 } from './weather.ts';
 
 export function decisionFor(score: number, threshold: number, margin: number) {
@@ -32,6 +33,7 @@ export function createBuyer(options: {
   ledger: Client;
   asset?: Asset;
   allowFallback?: boolean;
+  wellbian?: WellbianSchedule;
 }) {
   const { origin, wallet, vendorAddress, ledger } = options;
   const asset = options.asset ?? 'XRP';
@@ -112,11 +114,11 @@ export function createBuyer(options: {
     if (!publicKey || !signature || !verifyReading(body, publicKey, signature, vendorAddress)) {
       throw new Error('Invalid signature or vendor public key');
     }
-    const reading = JSON.parse(body) as Reading;
-    if (!reading || Object.keys(reading).length !== 9 || canonicalReading(reading) !== body ||
+    const reading = JSON.parse(body) as Reading | WellbianReading;
+    if (!reading || Object.keys(reading).length !== (options.wellbian ? 10 : 9) || canonicalReading(reading) !== body ||
         reading.source !== 'WEATHER50' || reading.cellId !== cellId || reading.var !== variable ||
         reading.unit !== UNITS[variable] || !Number.isFinite(reading.value) ||
-        !Number.isFinite(Date.parse(reading.observedAt)) || (slot && reading.observedAt !== SLOTS[slot]) || reading.gridM !== 50 ||
+        !Number.isFinite(Date.parse(reading.observedAt)) || !readingMatchesSource(reading, slot, options.wellbian) || reading.gridM !== 50 ||
         reading.invoiceId !== prepared.invoiceId || reading.paymentTxHash !== prepared.hash) {
       throw new Error('Signed reading does not match the paid request');
     }

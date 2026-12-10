@@ -15,6 +15,7 @@ import { collectWeather, plannedWeather, weatherAnchorMemos, weatherCustody, typ
 import type { WeatherMarket } from './weather-market.ts';
 import { createBuyer } from './x402/buyer.ts';
 import { FACILITATOR } from './x402/ledger.ts';
+import type { WellbianSchedule } from './x402/weather.ts';
 import { rippleTimeToISOTime, type Wallet } from 'xrpl';
 
 export type PublicEvidence = {
@@ -63,7 +64,7 @@ export async function runDemo(
   ledger: Ledger, wallets: Wallets, addresses: Addresses, report: Record<string, unknown>,
   attacks: Attack[], publishEvidence: (evidence: PublicEvidence) => void,
   openMarket: () => Promise<{ market: WeatherMarket; buyer: Wallet; origin: string }>,
-  operator: Wallet, leaveExpiring?: number,
+  operator: Wallet, leaveExpiring?: number, wellbian?: WellbianSchedule,
 ) {
   const { authority, gate } = wallets;
   const [high, medium, withheld, singleSource] = cellIds;
@@ -77,7 +78,8 @@ export async function runDemo(
   if (currency.status !== 'ready') throw new ReliefError('Mode B currency setup failed.');
   const { asset } = currency;
   const cards = structuralCards.map((card) => ({
-    ...card, weather: plannedWeather(cellIds.find((id) => id === card.cellId)!, card.decision === 'approved' && card.cellId !== singleSource),
+    ...card, weather: plannedWeather(cellIds.find((id) => id === card.cellId)!,
+      card.decision === 'approved' && card.cellId !== singleSource, wellbian?.slots),
   }));
   const evidence: PublicEvidence = { schemaVersion: 2, networkID: 1, addresses, startLedger, cards };
   const publish = () => {
@@ -142,8 +144,10 @@ export async function runDemo(
   });
 
   publish();
-  const { market, buyer: weatherBuyer, origin } = await openMarket();
-  const buyer = createBuyer({ origin, wallet: weatherBuyer, vendorAddress: market.vendor, ledger: ledger.client, asset: market.asset });
+  const { market: accounts, buyer: weatherBuyer, origin } = await openMarket();
+  const market = wellbian ? { ...accounts, wellbian } : accounts;
+  const buyer = createBuyer({ origin, wallet: weatherBuyer, vendorAddress: market.vendor, ledger: ledger.client,
+    asset: market.asset, wellbian });
   evidence.weatherMarket = market;
   report.weatherMarket = market;
   publish();
@@ -217,7 +221,8 @@ export async function runDemo(
   }
   report.weather = weatherResults;
   report.weatherReturns = [];
-  ledger.note('7. Wait for expiry and have the bystander return the disputed top-up and unclaimed base grant');
+  ledger.note(wellbian ? '7. Wait for expiry and have the bystander return unconfirmed top-ups and the unclaimed base grant' :
+    '7. Wait for expiry and have the bystander return the disputed top-up and unclaimed base grant');
   for (const escrow of expiring) {
     const returned = await revertExpired(ledger, escrow, wallets.keeper);
     if (returned.returned !== String(escrow.value)) throw new ReliefError('Weather cancellation returned an unexpected amount.');
@@ -235,8 +240,8 @@ export async function runDemo(
     ledger.note(`Left ${grant.value} tUSD locked by the NGO until ${rippleTimeToISOTime(grant.cancelAfter)}. Run npm run keeper -- --new-wallet after expiry.`);
   }
   publish();
-  if (released !== 1 || expiring.length !== 1 || !weatherResults.some(({ checks }) =>
-    checks.some(({ outcome }) => outcome === 'disagreement'))) {
+  if (!wellbian && (released !== 1 || expiring.length !== 1 || !weatherResults.some(({ checks }) =>
+    checks.some(({ outcome }) => outcome === 'disagreement')))) {
     throw new ReliefError('The scripted weather scenario needs one confirmed pair and one disagreement.');
   }
   return evidence;

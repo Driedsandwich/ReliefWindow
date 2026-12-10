@@ -11,6 +11,8 @@ import type { PublicEvidence } from './demo.ts';
 import { configureWeatherMarket, weatherWallet } from './weather-market.ts';
 import { hostedFacilitator, startVendor } from './x402/server.ts';
 import type { FacilitatorCall } from './x402/server.ts';
+import { wellbianModeLabel } from './x402/wellbian.ts';
+import { prepareWellbianSource, wellbianSourceConfig } from './x402/wellbian-source.ts';
 import { connectTestnet, Ledger, ReliefError, rpcError } from './ledger.ts';
 
 const command = process.argv[2];
@@ -62,12 +64,15 @@ async function main() {
     return;
   }
   if (command === 'vendor') {
+    const config = getWellbianConfig();
+    const wellbian = config && await loadWellbianSource(config);
     const { client } = await connectTestnet(note);
     try {
       const vendor = await startVendor({ wallet: weatherWallet(vendorFile), ledger: client, facilitator: hostedFacilitator(),
         assets: ['RLUSD', 'XRP'], port: Number(process.env.WEATHER_PORT ?? 8080),
-        host: process.env.WEATHER_HOST, publicOrigin: weatherOrigin });
+        host: process.env.WEATHER_HOST, publicOrigin: weatherOrigin, wellbian });
       console.log(`Weather vendor online at ${vendor.origin}.`);
+      if (vendor.wellbian) console.log(wellbianModeLabel(vendor.wellbian.mode));
       await onShutdown();
       await vendor.close();
     } finally {
@@ -134,6 +139,8 @@ async function main() {
       !Number.isSafeInteger(leaveExpiring) || leaveExpiring! < 30 || leaveExpiring! > 86_400)) {
     throw new ReliefError('Use demo --leave-expiring SECONDS with a deadline from 30 to 86400 seconds.');
   }
+  const sourceConfig = getWellbianConfig();
+  const wellbian = sourceConfig && !weatherOrigin ? await loadWellbianSource(sourceConfig) : undefined;
   const unlock = lockRun(privateRoot);
   try {
     const { client, endpoint, serverVersion } = await connectTestnet(note);
@@ -154,13 +161,13 @@ async function main() {
         const facilitatorCalls: FacilitatorCall[] = [];
         report.facilitatorCalls = facilitatorCalls;
         const vendor = await startVendor({ wallet, ledger: vendorLedger.client, assets: ['RLUSD', 'XRP'],
-          facilitator: hostedFacilitator(facilitatorCalls) });
+          facilitator: hostedFacilitator(facilitatorCalls), wellbian });
         stopVendor = async () => {
           await vendor.close();
           await vendorLedger.client.disconnect();
         };
         return { market, buyer, origin: vendor.origin };
-      }, operator, leaveExpiring);
+      }, operator, leaveExpiring, sourceConfig?.schedule);
       note('8. Verify the public evidence and donor conservation from the validated ledger');
       const { verifyRun, printConservation } = await import('./verify.ts');
       const audit = await verifyRun(client, evidence);
@@ -190,6 +197,23 @@ async function main() {
     } finally {
       unlock();
     }
+  }
+}
+
+function getWellbianConfig() {
+  if (process.env.WEATHER_SOURCE !== 'wellbian') return;
+  try {
+    return wellbianSourceConfig();
+  } catch (error) {
+    throw new ReliefError(error instanceof Error ? error.message : 'Invalid Wellbian source configuration');
+  }
+}
+
+async function loadWellbianSource(config: ReturnType<typeof wellbianSourceConfig>) {
+  try {
+    return await prepareWellbianSource(config);
+  } catch (error) {
+    throw new ReliefError(error instanceof Error ? error.message : 'Unable to load Wellbian weather');
   }
 }
 

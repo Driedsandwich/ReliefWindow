@@ -20,6 +20,7 @@
     "vendor": "node src/cli.ts vendor",
     "weather:setup": "node src/x402/setup.ts",
     "weather:demo": "node src/x402/demo.ts",
+    "weather:wellbian": "node src/x402/wellbian-cli.ts",
     "ui:dev": "vite --config ui/vite.config.ts",
     "ui:build": "vite build --config ui/vite.config.ts",
     "video": "node scripts/video/record.mjs"

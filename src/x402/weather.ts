@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { jsonCanonicalStringify } from 'x402-xrpl';
 import { deriveAddress, sign, verify } from 'ripple-keypairs';
 import type { Wallet } from 'xrpl';
+import { isUtcHour, isWellbianVerdict, toUtcHour, type WellbianHour, type WellbianMode } from './wellbian.ts';
 
 export const FIELD_SEED = 'WEATHER50-TOKYO-v1';
 export const OBSERVED_AT = '2026-06-01T03:00:00.000Z';
@@ -10,6 +11,7 @@ export const SLOTS = {
   second: '2026-12-09T13:00:00.000Z',
 } as const;
 export type Slot = keyof typeof SLOTS;
+export type ObservationSlots = Readonly<Record<Slot, string>>;
 const reliefField = {
   E000N000: { rain: [12, 11.5], temp: [8, 8.5], wind: [2, 2] },
   E001N000: { rain: [3, 3.5], temp: [1.4, 2.8], wind: [2, 3] },
@@ -33,6 +35,44 @@ export interface Reading {
   gridM: 50;
   invoiceId: string;
   paymentTxHash: string;
+}
+
+export interface WellbianSchedule {
+  mode: WellbianMode;
+  slots: ObservationSlots;
+}
+
+export interface WellbianReading extends Reading {
+  upstream: {
+    provider: 'wellbian-labs';
+    mode: WellbianMode;
+    purchaseId: string;
+    hourUtc: string;
+    verdict: WellbianHour['verdict'];
+    metricVerified: boolean;
+  };
+}
+
+export function isWellbianSchedule(value: unknown): value is WellbianSchedule {
+  const schedule = value as Partial<WellbianSchedule> | null | undefined;
+  return !!schedule && (schedule.mode === 'sandbox' || schedule.mode === 'live') &&
+    isUtcHour(schedule.slots?.first) && isUtcHour(schedule.slots?.second) &&
+    toUtcHour(schedule.slots.first) < toUtcHour(schedule.slots.second);
+}
+
+export function readingMatchesSource(
+  reading: Reading | WellbianReading, slot?: Slot, wellbian?: WellbianSchedule,
+): boolean {
+  if (!wellbian) {
+    return !Object.hasOwn(reading, 'upstream') && (!slot || reading.observedAt === SLOTS[slot]);
+  }
+  const upstream = (reading as WellbianReading).upstream;
+  return !!upstream && Object.keys(upstream).length === 6 &&
+    upstream.provider === 'wellbian-labs' && upstream.mode === wellbian.mode &&
+    typeof upstream.purchaseId === 'string' && upstream.purchaseId.trim().length > 0 &&
+    isUtcHour(upstream.hourUtc) && toUtcHour(upstream.hourUtc) === reading.observedAt &&
+    reading.observedAt === toUtcHour(wellbian.slots[slot ?? 'first']) &&
+    isWellbianVerdict(upstream.verdict) && typeof upstream.metricVerified === 'boolean';
 }
 
 export function isCell(cell: unknown): cell is string {
@@ -71,7 +111,7 @@ export function makeReading(
   };
 }
 
-export function canonicalReading(reading: Reading): string {
+export function canonicalReading(reading: Reading | WellbianReading): string {
   return jsonCanonicalStringify(reading);
 }
 

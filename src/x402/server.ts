@@ -15,6 +15,8 @@ import {
   verifyLedger, type Asset,
 } from './ledger.ts';
 import { canonicalReading, isCell, isSlot, isWeatherVar, makeReading, signReading } from './weather.ts';
+import { wellbianModeLabel } from './wellbian.ts';
+import { prepareWellbianSource, wellbianSourceConfig, type WellbianSource } from './wellbian-source.ts';
 
 export const PUBLIC_KEY_HEADER = 'WEATHER50-PUBLIC-KEY';
 export const SIGNATURE_HEADER = 'WEATHER50-SIGNATURE';
@@ -71,8 +73,11 @@ export async function startVendor(options: {
   port?: number;
   host?: string;
   publicOrigin?: string;
+  wellbian?: WellbianSource;
 }) {
   const { wallet, ledger, facilitator } = options;
+  const wellbian = options.wellbian ?? (process.env.WEATHER_SOURCE === 'wellbian'
+    ? await prepareWellbianSource(wellbianSourceConfig()) : undefined);
   const invoices = new Map<string, Invoice>();
   let origin: string;
 
@@ -120,8 +125,11 @@ export async function startVendor(options: {
     const cell = url.searchParams.get('cell');
     const variable = url.searchParams.get('var');
     if (!isCell(cell) || !isWeatherVar(variable)) throw new Error('Invalid invoice resource');
-    const slot = url.searchParams.get('slot');
-    const body = canonicalReading(makeReading(cell, variable, invoiceId, hash, isSlot(slot) ? slot : undefined));
+    const rawSlot = url.searchParams.get('slot');
+    const slot = isSlot(rawSlot) ? rawSlot : undefined;
+    const body = canonicalReading(wellbian
+      ? wellbian.read(cell, variable, invoiceId, hash, slot)
+      : makeReading(cell, variable, invoiceId, hash, slot));
     return { body, signature: signReading(body, wallet), settlement, fallbackError };
   }
 
@@ -155,7 +163,9 @@ export async function startVendor(options: {
         const quote = {
           x402Version: 2,
           error: 'Payment required for one WEATHER50 reading',
-          resource: { url: url.href, description: 'Synthetic Tokyo weather reading', mimeType: 'application/json' },
+          resource: { url: url.href, description: wellbian
+            ? `ReliefWindow vendor reading built from Wellbian Labs Tokyo city data (${wellbianModeLabel(wellbian.schedule.mode)})`
+            : 'Synthetic Tokyo weather reading', mimeType: 'application/json' },
           accepts: options.assets.map((asset) => paymentTerms(asset, wallet.address, invoiceId)),
         };
         invoices.set(invoiceId, { quote, expiresAt: now + QUOTE_SECONDS * 1000 });
@@ -222,6 +232,7 @@ export async function startVendor(options: {
   origin = options.publicOrigin ?? `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   return {
     origin,
+    ...(wellbian ? { wellbian: wellbian.schedule } : {}),
     close: () => new Promise<void>((resolve, reject) => {
       server.close((error) => error ? reject(error) : resolve());
     }),
@@ -237,6 +248,7 @@ async function main(): Promise<void> {
     const assets: Asset[] = process.argv.includes('--with-rlusd') ? ['XRP', 'RLUSD'] : ['XRP'];
     const vendor = await startVendor({ wallet, ledger, facilitator, assets, port: 8080 });
     console.log(`WEATHER50 serving ${vendor.origin}/reading, pay-to ${wallet.address}`);
+    if (vendor.wellbian) console.log(wellbianModeLabel(vendor.wellbian.mode));
     await new Promise<void>((resolve) => {
       const stop = () => {
         process.removeListener('SIGTERM', stop);
