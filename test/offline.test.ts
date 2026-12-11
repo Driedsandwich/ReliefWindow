@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { encode, decode, hashes, Wallet, type Payment } from 'xrpl';
-import { checkPresignedClaim, presignedFee } from '../src/offline.ts';
+import { checkPresignedClaim, presignedFee, requiresOfflineClaim } from '../src/offline.ts';
 
 const resident = Wallet.generate();
 const gate = Wallet.generate().address;
@@ -32,4 +32,17 @@ test('a claim with a ledger deadline or without the Ticket is rejected', () => {
   assert.throws(() => checkPresignedClaim({ ...item, signedClaim: late.tx_blob, claimHash: late.hash }), /ledger deadline/);
   const plain = resident.sign({ ...claim, Sequence: 5, TicketSequence: undefined } as Payment);
   assert.throws(() => checkPresignedClaim({ ...item, signedClaim: plain.tx_blob, claimHash: plain.hash }), /does not use the Ticket/);
+});
+
+test('a claim re-signed with another key for the same account is rejected', () => {
+  const other = Wallet.generate();
+  const forged = other.sign(claim);
+  assert.equal((decode(forged.tx_blob) as Record<string, unknown>).Account, resident.address);
+  assert.throws(() => checkPresignedClaim({ ...item, signedClaim: forged.tx_blob, claimHash: forged.hash }), /not the resident account's key/);
+});
+
+test('a report that relayed a pre-signed claim must keep its record', () => {
+  assert.equal(requiresOfflineClaim({ transactions: [{ label: 'claim second eligible resident in approved cell (pre-signed on a Ticket, sent by a shelter helper)' }] }), true);
+  assert.equal(requiresOfflineClaim({ transactions: [{ label: 'claim eligible resident in approved cell' }] }), false);
+  assert.equal(requiresOfflineClaim(undefined), false);
 });

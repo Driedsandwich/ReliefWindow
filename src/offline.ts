@@ -1,10 +1,12 @@
-import { decode, hashes, verifySignature, type Client, type Payment, type TransactionMetadata, type Wallet } from 'xrpl';
+import { decode, deriveAddress, hashes, verifySignature, type Client, type Payment, type TransactionMetadata, type Wallet } from 'xrpl';
 import { Ledger, ReliefError } from './ledger.ts';
 
 // OFFLINE_CLAIM=1 (off by default). Before the resident loses network, their wallet creates one Ticket and
 // signs a claim that uses it. A Ticket stands in for the next sequence number, and the claim has no
-// LastLedgerSequence, so the signed claim stays valid until it is sent. Anyone holding the signed bytes, such as
-// a shelter helper, can send them; changing them breaks the resident's signature. In the demo our script plays the helper.
+// LastLedgerSequence, so the signed claim has no ledger deadline. It can still fail when sent, for example before
+// the block is approved, and a failed claim that reaches the ledger uses up the Ticket. Anyone holding the signed
+// bytes, such as a shelter helper, can send them; changing them breaks the resident's signature. In the demo our
+// script plays the helper.
 
 export const presignedFee = '20';
 
@@ -50,6 +52,10 @@ export function checkPresignedClaim(item: Pick<Presigned, 'resident' | 'gate' | 
   if (tx.Sequence !== 0 || tx.TicketSequence !== item.ticketSequence) problems.push('does not use the Ticket');
   if ('LastLedgerSequence' in tx) problems.push('has a ledger deadline');
   if (typeof tx.TxnSignature !== 'string' || !tx.TxnSignature || !verifySignature(item.signedClaim)) problems.push('the resident signature does not verify');
+  // The demo residents have no regular key, so the signing key must be the resident account's own key.
+  if (typeof tx.SigningPubKey !== 'string' || !tx.SigningPubKey || deriveAddress(tx.SigningPubKey) !== item.resident) {
+    problems.push("the signing key is not the resident account's key");
+  }
   if (problems.length) throw new ReliefError(`Pre-signed claim check failed: ${problems.join('; ')}.`);
   return tx;
 }
@@ -58,6 +64,13 @@ export type OfflineClaimReport = Presigned & {
   relay: { hash: string; result: string | null; ledgerIndex?: number; note: string };
   helper: string;
   pay?: { hash: string; submittedBy: string; ledgerIndex: number; owner: string };
+};
+
+// A report from an OFFLINE_CLAIM run carries the relayed claim in its transaction list; such a report must keep its
+// offlineClaim section, so removing that section cannot skip these checks.
+export function requiresOfflineClaim(report: unknown) {
+  const rows = (report as { transactions?: { label?: unknown }[] } | undefined)?.transactions ?? [];
+  return rows.some((row) => typeof row?.label === 'string' && row.label.includes('pre-signed on a Ticket'));
 };
 
 type Tx = { tx_json?: Record<string, unknown>; meta?: TransactionMetadata | string; validated?: boolean; ledger_index?: number; hash?: string };
@@ -74,7 +87,9 @@ async function validatedTx(client: Client, hash: string) {
 // Checks one run's pre-signed claim against validated Testnet history. Returns lines for the console.
 export async function verifyOfflineClaim(client: Client, item: OfflineClaimReport, roleAddresses: readonly string[]) {
   checkPresignedClaim(item);
+  if (!item.pay || !item.relay) throw new ReliefError('The pre-signed claim record lacks its relay or Pay.');
   const ticket = await validatedTx(client, item.ticketCreate.hash);
+  if (ticket.ledgerIndex !== item.ticketCreate.ledgerIndex) throw new ReliefError('The recorded Ticket ledger does not match Testnet.');
   if (ticket.tx.TransactionType !== 'TicketCreate' || ticket.tx.Account !== item.resident) {
     throw new ReliefError('The Ticket was not created by the resident.');
   }
@@ -83,6 +98,9 @@ export async function verifyOfflineClaim(client: Client, item: OfflineClaimRepor
   if (!made) throw new ReliefError('The Ticket in the signed claim was not created by that TicketCreate.');
   const claim = await validatedTx(client, item.claimHash);
   if (claim.ledgerIndex <= ticket.ledgerIndex) throw new ReliefError('The claim validated before its Ticket.');
+  if (item.relay.hash !== item.claimHash || item.relay.result !== 'tesSUCCESS' || item.relay.ledgerIndex !== claim.ledgerIndex) {
+    throw new ReliefError('The recorded relay does not match the validated claim.');
+  }
   const rows: unknown[] = [];
   let marker: unknown;
   do {
@@ -103,10 +121,16 @@ export async function verifyOfflineClaim(client: Client, item: OfflineClaimRepor
     `Pre-signed claim: the resident created Ticket ${item.ticketSequence} on ledger ${ticket.ledgerIndex}, signed a claim on it with no ledger deadline, and after that its wallet sent nothing else.`,
     `The committed signed bytes hash to ${item.claimHash}, which validated as tesSUCCESS on ledger ${claim.ledgerIndex}.`,
   ];
-  if (item.pay) {
+  {
     const pay = await validatedTx(client, item.pay.hash);
-    if (pay.tx.TransactionType !== 'EscrowFinish' || pay.tx.Account !== item.helper || item.helper === item.resident ||
-      roleAddresses.includes(item.helper)) throw new ReliefError('The helper Pay was not sent by a wallet outside the demo roles.');
+    if (pay.tx.TransactionType !== 'EscrowFinish' || pay.tx.Account !== item.helper || item.pay.submittedBy !== item.helper ||
+      item.helper === item.resident || roleAddresses.includes(item.helper)) {
+      throw new ReliefError('The helper Pay was not sent by a wallet outside the demo roles.');
+    }
+    if (pay.ledgerIndex !== item.pay.ledgerIndex || pay.tx.Owner !== item.pay.owner) throw new ReliefError('The recorded Pay does not match Testnet.');
+    const closed = pay.meta.AffectedNodes.some((node) => 'DeletedNode' in node && node.DeletedNode.LedgerEntryType === 'Escrow' &&
+      node.DeletedNode.FinalFields?.Account === item.pay?.owner && node.DeletedNode.FinalFields?.Destination === item.resident);
+    if (!closed) throw new ReliefError("The helper Pay did not close an escrow for the resident.");
     const helperRoot = pay.meta.AffectedNodes.flatMap((node) => 'ModifiedNode' in node && node.ModifiedNode.LedgerEntryType === 'AccountRoot' &&
       node.ModifiedNode.FinalFields?.Account === item.helper ? [node.ModifiedNode] : []);
     const spent = helperRoot.length === 1 ? BigInt(String(helperRoot[0].PreviousFields?.Balance)) - BigInt(String(helperRoot[0].FinalFields?.Balance)) : -1n;

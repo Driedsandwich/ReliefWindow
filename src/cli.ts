@@ -136,7 +136,10 @@ async function main() {
     if (process.argv[3] === '--offline') {
       const { rebuiltCards } = verifyEvidenceCards(evidence);
       console.log(`Verified ${rebuiltCards.size} signed evidence cards offline. Ledger checks require Testnet.`);
-      const offlineItem = existsSync(reportPath) ? (readReport(false) as { offlineClaim?: unknown } | undefined)?.offlineClaim : undefined;
+      const offlineReport = existsSync(reportPath) ? readReport(false) : undefined;
+      const offlineItem = (offlineReport as { offlineClaim?: unknown } | undefined)?.offlineClaim;
+      const { requiresOfflineClaim } = await import('./offline.ts');
+      if (!offlineItem && requiresOfflineClaim(offlineReport)) throw new ReliefError('This run relayed a pre-signed claim, but its record is missing.');
       if (offlineItem) {
         const { checkPresignedClaim } = await import('./offline.ts');
         const tx = checkPresignedClaim(offlineItem as never);
@@ -155,6 +158,8 @@ async function main() {
       }
       let offlineLines: string[] = [];
       const offlineItem = (written as { offlineClaim?: unknown } | undefined)?.offlineClaim;
+      const { requiresOfflineClaim } = await import('./offline.ts');
+      if (!offlineItem && requiresOfflineClaim(written)) throw new ReliefError('This run relayed a pre-signed claim, but its record is missing.');
       if (offlineItem) {
         const { verifyOfflineClaim } = await import('./offline.ts');
         offlineLines = await verifyOfflineClaim(client, offlineItem as never,
