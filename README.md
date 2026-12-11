@@ -192,7 +192,7 @@ The data is bundled locally. Use `DAMAGE_SOURCE=synthetic` to generate the earli
 
 ### Wellbian weather source
 
-Our weather vendor signs Wellbian's city-level value together with its upstream metadata, so every block in the same city and hour gets the same value. A reading then counts toward a top-up only when Wellbian's verification flag for that metric is true and the value meets the hazard threshold, and release still needs two separate paid readings. Today this runs against Wellbian's public sandbox: its values are synthetic, and its claim step takes a placeholder transaction hash, so nothing is paid to Wellbian. The XRPL x402 payments go to our own weather vendor, not to Wellbian. Live access needs an access credential from Wellbian. The sandbox prices its quotes in USDT (a US dollar stablecoin), while Wellbian's site says purchases settle in XRP on the XRP Ledger. The recorded Testnet run uses our synthetic per-block weather field. To inspect one sandbox hour, run `npm run weather:wellbian -- --from 2026-12-01 --to 2026-12-02 --hour 2026-12-01T03:00:00Z --var rain`; add `--fixture` to use the captured responses offline.
+Our weather vendor signs Wellbian's city-level value together with its upstream metadata, so every block in the same city and hour gets the same value. A reading then counts toward a top-up only when Wellbian's verification flag for that metric is true and the value meets the hazard threshold, and release still needs two separate paid readings. Today this runs against Wellbian's public sandbox: its values are synthetic, and its claim step takes a placeholder transaction hash, so nothing is paid to Wellbian. The XRPL x402 payments go to our own weather vendor, not to Wellbian. Live access needs an access credential from Wellbian. The sandbox's `priceUsdt` field is a US dollar list price, not a USDT payment: Wellbian confirmed that live purchases are paid in XRP on the XRP Ledger mainnet, and that Testnet payments are not accepted. The recorded Testnet run uses our synthetic per-block weather field. To inspect one sandbox hour, run `npm run weather:wellbian -- --from 2026-12-01 --to 2026-12-02 --hour 2026-12-01T03:00:00Z --var rain`; add `--fixture` to use the captured responses offline.
 
 ## Assumptions and threat model
 
@@ -213,6 +213,7 @@ Refunds go to whoever created the escrow. Each donor creates its escrows from it
 ## What production would need
 
 - An accountable credential issuer, a way for residents to correct mistakes or appeal, including residents of blocks that score below the cutoff, and privacy safeguards for residence data.
+- A way for residents to claim during a disaster, such as wallets set up in advance, help from shelter staff, claims sent once networks return, recovery for lost phones and a way to spend the grant. The demo has no resident app; its dashboard is for operators and reviewers.
 - A shared record of grants for each household, so caps count earlier grants and grants from other donors.
 - Independent source operators, secure key storage and recovery, and a review of damage scoring and grant rules.
 - Multiple independent keepers, monitoring for overdue returns, and a budget for ledger fees and account reserves.
