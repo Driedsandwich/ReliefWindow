@@ -84,6 +84,28 @@ async function validatedTx(client: Client, hash: string) {
   return { tx: result.tx_json ?? {}, meta, ledgerIndex: result.ledger_index };
 }
 
+// Finds, from validated ledger history, every successful claim that reached the gate account on a Ticket.
+// The online verifier uses this instead of the report's labels to decide whether a pre-signed claim record is required.
+export async function ticketClaimsAtGate(client: Client, gate: string) {
+  const found: string[] = [];
+  let marker: unknown;
+  do {
+    const { result: page } = await client.request({
+      command: 'account_tx', account: gate, ledger_index_min: -1, ledger_index_max: -1, forward: true, limit: 200,
+      ...(marker === undefined ? {} : { marker }),
+    });
+    for (const row of page.transactions as unknown as Tx[]) {
+      const tx = row.tx_json; const meta = typeof row.meta === 'object' ? row.meta : undefined;
+      // Claims carry a credential; the Testnet faucet also funds accounts from Tickets, without one.
+      if (row.validated && tx?.TransactionType === 'Payment' && tx.Destination === gate && typeof tx.TicketSequence === 'number' &&
+        Array.isArray(tx.CredentialIDs) && tx.CredentialIDs.length > 0 &&
+        meta?.TransactionResult === 'tesSUCCESS' && row.hash) found.push(row.hash);
+    }
+    marker = page.marker;
+  } while (marker !== undefined);
+  return found;
+}
+
 // Checks one run's pre-signed claim against validated Testnet history. Returns lines for the console.
 export async function verifyOfflineClaim(client: Client, item: OfflineClaimReport, roleAddresses: readonly string[]) {
   checkPresignedClaim(item);

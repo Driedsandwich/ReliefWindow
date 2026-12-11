@@ -158,8 +158,16 @@ async function main() {
       }
       let offlineLines: string[] = [];
       const offlineItem = (written as { offlineClaim?: unknown } | undefined)?.offlineClaim;
-      const { requiresOfflineClaim } = await import('./offline.ts');
+      const { requiresOfflineClaim, ticketClaimsAtGate } = await import('./offline.ts');
       if (!offlineItem && requiresOfflineClaim(written)) throw new ReliefError('This run relayed a pre-signed claim, but its record is missing.');
+      const gateAddress = (evidence.addresses as Record<string, unknown>).gate;
+      if (typeof gateAddress === 'string') {
+        const onTickets = await ticketClaimsAtGate(client, gateAddress);
+        const recorded = (offlineItem as { claimHash?: unknown } | undefined)?.claimHash;
+        if (onTickets.some((hash) => hash !== recorded)) {
+          throw new ReliefError('A claim sent on a Ticket reached the gate account, but the run has no matching pre-signed claim record.');
+        }
+      }
       if (offlineItem) {
         const { verifyOfflineClaim } = await import('./offline.ts');
         offlineLines = await verifyOfflineClaim(client, offlineItem as never,
