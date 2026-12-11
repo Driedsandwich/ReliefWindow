@@ -53,6 +53,17 @@
   body.nopanel .title { max-width:640px; }
   body.nopanel .src { right:28px; }
   body.clean .title, body.clean .legend, body.clean .src { display:none; }
+  @media (max-width: 760px) {
+    html, body { height:auto; overflow:auto; }
+    body { display:flex; flex-direction:column; }
+    .title { position:static; order:0; max-width:none; padding:16px 16px 6px; }
+    .title h1 { font-size:23px; }
+    .title p { font-size:14px; }
+    canvas { position:relative; inset:auto; order:1; flex:none; height:50vh; touch-action:pan-y; }
+    .legend { position:static; order:2; max-width:none; margin:4px 12px 0; }
+    .panel { position:static; order:3; width:auto; margin:10px 12px; }
+    .src { position:static; order:4; padding:4px 16px 18px; }
+  }
 </style>
 </head>
 <body>
@@ -165,20 +176,22 @@ function resize() {
   DPR = Math.min(2, window.devicePixelRatio || 1);
   W = cv.clientWidth; H = cv.clientHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-  const panelW = document.body.classList.contains('nopanel') ? 0 : 400;
+  const narrow = window.matchMedia('(max-width: 760px)').matches;
+  const panelW = document.body.classList.contains('nopanel') || narrow ? 0 : 400;
   const clean = document.body.classList.contains('clean');
-  const availW = W - panelW - 40, availH = H - (clean ? 40 : 210);
+  const availW = W - panelW - 40, availH = H - (clean || narrow ? 40 : 210);
   S = Math.min(availW / 430, availH / 300);
   OX = 20 + availW / 2 + (panelW ? 10 : 0);
-  OY = (clean ? 20 : 150) + availH * 0.66;
-  if (clean) {
+  OY = (clean || narrow ? 20 : 150) + availH * 0.66;
+  if (clean || narrow) {
     S = 1; OX = 0; OY = 0;
     const pts = [];
     for (const [x, y] of [[ext[0], ext[1]], [ext[2], ext[1]], [ext[2], ext[3]], [ext[0], ext[3]]]) for (const z of [0, 95]) pts.push(P(x, y, z));
     const minX = Math.min(...pts.map((p) => p[0])), maxX = Math.max(...pts.map((p) => p[0]));
     const minY = Math.min(...pts.map((p) => p[1])), maxY = Math.max(...pts.map((p) => p[1]));
-    S = Math.min((W - 30) / (maxX - minX), (H - 30) / (maxY - minY));
-    OX = W / 2 - S * (minX + maxX) / 2; OY = H / 2 - S * (minY + maxY) / 2;
+    const top = clean ? 0 : 56;
+    S = Math.min((W - 30) / (maxX - minX), (H - 30 - top) / (maxY - minY));
+    OX = W / 2 - S * (minX + maxX) / 2; OY = (H + top) / 2 - S * (minY + maxY) / 2;
   }
 }
 function P(x, y, z) {
@@ -278,7 +291,7 @@ function drawLabel(b, sx, sy) {
   const w1 = ctx.measureText(t1).width;
   ctx.font = `600 ${12.5}px system-ui, -apple-system, "Hiragino Sans", sans-serif`;
   const w2 = ctx.measureText(t2).width;
-  const w = Math.max(w1, w2) + 22, h = 46, x = sx - w / 2, y = sy - h - 16;
+  const w = Math.max(w1, w2) + 22, h = 46, x = Math.max(6, Math.min(W - w - 6, sx - w / 2)), y = sy - h - 16;
   ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, y + h); ctx.stroke();
   ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
