@@ -4,7 +4,9 @@
 
 Once a donor locks a grant, its recipient, amount and return date are fixed.
 
-[Demo video (4 min)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Pitch slides (PDF)](docs/pitch/ReliefWindow_pitch_16x9.pdf) ([4:3](docs/pitch/ReliefWindow_pitch_4x3.pdf))
+[Demo video (4 min)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Pitch slides (PDF)](docs/pitch/ReliefWindow_pitch_16x9.pdf) ([4:3](docs/pitch/ReliefWindow_pitch_4x3.pdf)) · [日本語の案内](README.ja.md)
+
+[![CI](https://github.com/Driedsandwich/ReliefWindow/actions/workflows/ci.yml/badge.svg)](https://github.com/Driedsandwich/ReliefWindow/actions/workflows/ci.yml)
 
 ReliefWindow is a relief payout demo for a Tokyo earthquake scenario on the XRP Ledger (XRPL), a public record of transactions. It runs on XRPL Testnet, the free practice network, with no real money, and settles grants in Testnet RLUSD, the Testnet version of Ripple's US dollar stablecoin. Each grant waits in an **escrow**, a ledger record that holds the money for one fixed recipient until it is paid or returned. Unlike a recipient field in a private payment database, an escrow's recipient, amount and return date sit fixed on the public ledger, where anyone can check them.
 
@@ -73,7 +75,7 @@ npm run verify
 
 The demo settles every grant in Testnet RLUSD. Each donor opens a trust line to RLUSD's Testnet issuer and buys the RLUSD it needs from the XRP/RLUSD AMM with faucet XRP. [How the demo gets RLUSD](#testnet-rlusd)
 
-`npm run verify` rebuilds donor totals from validated Testnet history and checks the signed evidence. On a fresh clone it checks the committed RLUSD run, so you can run it without running a new demo. `npm run roles` checks the operator's role against the public ledger. Both commands use the public evidence and a Testnet connection.
+`npm test` runs 45 tests with no network; GitHub Actions runs them and the typecheck on every push. `npm run verify` rebuilds donor totals from validated Testnet history and checks the signed evidence. On a fresh clone it checks the committed RLUSD run, so you can run it without running a new demo. `npm run roles` checks the operator's role against the public ledger. Both commands use the public evidence and a Testnet connection.
 
 - `CURRENCY_MODE=B npm run demo` runs the same flow with tUSD, our own labelled test token.
 - `REPEAT_EVENT=1 npm run demo` adds the [second-event phase](#second-event-run).
