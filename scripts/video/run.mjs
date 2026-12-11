@@ -6,8 +6,11 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { redact } from './capture.mjs';
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const currencyMode = process.env.CURRENCY_MODE ?? 'B';
+if (!['A', 'B'].includes(currencyMode)) throw new Error('CURRENCY_MODE must be A or B.');
+// Every process the recorder starts (demo, api, keeper, verify) gets the same mode; the demo starts its weather vendor itself.
 const appEnv = {
-  ...process.env, CURRENCY_MODE: 'B', DAMAGE_SOURCE: 'tokyo-open-data',
+  ...process.env, CURRENCY_MODE: currencyMode, DAMAGE_SOURCE: 'tokyo-open-data',
   WEATHER_SOURCE: 'synthetic', WEATHER_HOST: '127.0.0.1', WEATHER_PORT: '0',
 };
 for (const key of ['RELIEF_DATA_DIR', 'RELIEF_PRIVATE_DIR', 'RELIEF_STATE_DIR', 'REPORT_FILE', 'WEATHER_VENDOR_ORIGIN', 'UI_ORIGIN']) {

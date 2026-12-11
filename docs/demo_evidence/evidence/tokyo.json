@@ -2,29 +2,29 @@
   "schemaVersion": 2,
   "networkID": 1,
   "addresses": {
-    "issuer": "rBMnevic5rWjxRgd9JeAjktdcLUkvRCpns",
-    "authority": "rUxKXT2YKRDo3Qcj3uTSqe7TbmPLDdT7B5",
-    "gate": "rUR7YLnVNbcidtq5NGEWu8kHYnjoH5MLy6",
-    "gov": "rJMqZFYeuZiy81HdLdqTneAwyH6tNpSvbF",
-    "prefecture": "rU9PQU8gFbRb2DMpPVANMyJcA39oxDKgU1",
-    "ngo": "rnsu7xGViqvtTU2cTBdjgYTsqX4kZvYqS9",
-    "SHAKE": "rDrBJ2sAepr4tiiFgP5RK3n27GqDSnBep1",
-    "FRAGILITY": "rH1bmCggPbmfejMxJMyNY7zXc9jhbBh3BZ",
-    "REPORTS": "r4EFVEtqwsXkD7YZtMvTGUp6KYLPGb4Cxc",
-    "resident1": "r9Jc91invsGMmzqJsjAdJSd9tL27kbLxKd",
-    "resident2": "rs1i8r642Xv9yhNYit8AAjyj5RBNyYUjMV",
-    "outside": "rBWKovi2vM1wPvgWnCpC5kKiQHeuJNtCLB",
-    "uncredentialed": "r3bwCjeASsKwsFkFce17y1PR9am9KcB33n",
-    "unaccepted": "rs7tJH6nkMneBxy3ZCJih9cJExCDinSiZN",
-    "expired": "rvRUx8DizNRE4phL2g56ZKQ36yb3qsKDs",
-    "keeper": "rPcFt5ZknjUXYN1vpSvcJuoZePYTQZANq8",
-    "operator": "rMi3nhz6WYXWcEWXM6AV1KXHnQcsaXx3uh"
+    "issuer": "rnd3sta9zjPQ96jxMr7UvUqpYrtfEUQcpi",
+    "authority": "rPTqq2pbLE62iWsH5WMP2EvG6VyjrStBz9",
+    "gate": "rE8vjx11eHVtkRNYkbBZS4W9dMqL2HZVrc",
+    "gov": "rybaR4q9Kba7nfCi9egpY7Ytj8tX5soHM",
+    "prefecture": "rsRmS9LPiLCKNVD16SLFHzZMy1Brf6shTU",
+    "ngo": "r9AgzEP6cxZjr4AcZFPy48apQ3ZMbUzPWT",
+    "SHAKE": "rD2vH9y4sdCq6ty7NcPYGH7Zd5CgQggwn5",
+    "FRAGILITY": "rNDHPske1aBv3Wm6BCijmLr4SSExKzXyWi",
+    "REPORTS": "rPpZib1rhYVQY26WgHxXwn2e18EbLEKE6f",
+    "resident1": "rGtDKA8jcNRetatoa38GticCt61sg7RqBV",
+    "resident2": "rpVhGvAfoFcANzoxXeZYT6dCGZ47xe9nW6",
+    "outside": "r3WGfFCQJy5cLTRC4swzFtXVqYDMX68AwU",
+    "uncredentialed": "rUbfUzvWV6qWFfh5yyPQAB9QdX8fFALiWM",
+    "unaccepted": "rsoS21j8wgYxcQUGXeQsETVavxaXjUbZAp",
+    "expired": "rLrxRyLgkErn723GM8nW3RtfemHTHhF461",
+    "keeper": "rsWGnBn3vBHp73wLQdUXip1MbqkMbQBvPL",
+    "operator": "rN3A3dW9A7PZtBHBNZexJP4Zn6CUEnVG9g"
   },
   "startLedger": {
-    "index": 368331,
-    "hash": "C7D6266676AF6FD318986F789A8A0FF217289DE4C1310BDA44BD921AA1370579",
-    "time": 850203512,
-    "iso": "2026-12-10T07:38:32.000Z"
+    "index": 392267,
+    "hash": "DF6B4D0BA4169E68FE5D0A5B94A14ED895F7555BCF0AF651B301A393A1B4B835",
+    "time": 850280141,
+    "iso": "2026-12-11T04:55:41.000Z"
   },
   "cards": [
     {
@@ -41,9 +41,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "1631A927F54B33FA4093167C784F706AD1ACD53078B6164FEBE0149EF6D3A6D3"
           },
-          "publicKey": "ED1DC4A939791EE771C9928B325263C912FA7051D8A049BA99E8AB8AAB57AC085A",
-          "signature": "70D58E31CC3F7DAD6134B609E811BE2A8A281B5E276D0D2A81E0691743B36931D9BC67B65C3D6B9E49C4C2990B1A1B099B7E71AEC0DC1F08E8BB8BB6CB88580A",
-          "anchor": "E275198D2409A86FED25036657DD930B3CA1E858C4A29E8021783DF062CF33A6"
+          "publicKey": "ED47441F6E2CDF85862027FDDABFDB9105B4EFC6B14778E6CC1ADA9D1A008D2655",
+          "signature": "F4304203908D9EDD8EE7171A7648B5C452AF9EF1E0B89292CB802B68C4E38E99FF82B2EB8DD30227CF019D3F89DCC8BE8C50A1C66E5039A6D07BDC5E55C1450B",
+          "anchor": "7C47233338573A6888D0D3240309455853BB61D60A3C2D055E58B093870DE67A"
         },
         {
           "reading": {
@@ -54,9 +54,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "0CB4DD93FECFAB467E02BA36D92A6C6FE929F33163F2C6CBD7B9EC2251A008BC"
           },
-          "publicKey": "EDDDD579C3BB77CB3E52D023E14616B4552248E2632BA46C3D0E7F545609E5485D",
-          "signature": "BF1CBC44CA2C4725A2CD6C8D40EAAB08B54798991D42DEB5290F34A58E870B87B4D636BDCE14F11EC5D95AA8E634DECC72828BD9F3B10A76B0F042294165DC0D",
-          "anchor": "6FA8ACB6B31EB3B10978FE88A24BC032EA72BDA08BC64CEB6FF293CBB6ABC916"
+          "publicKey": "ED274214D9C3810B7C8CF50B809B043286ED4C3893C0B58767EA5A8D1FF4CE759A",
+          "signature": "4296BAF10D46C102D048F807E684CBD2BFE5DB37B5447DEFBF8F3A61BE2226A301CD22BDDAD1CF74FC3E6423F678D4A49B9D590114AABE8C57D6781F37C99F04",
+          "anchor": "8937096BFD2594A45D8B7EECD4536D0B5DA1761B603F5412D4EE5CBDFBB2FC74"
         },
         {
           "reading": {
@@ -67,9 +67,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "2BD0CE084BFB879F8B5FF06CE2508159E5CCC4E480302A0D27094ECD5F7C5A7C"
           },
-          "publicKey": "EDA4008FD752C7540622B223364CF99E4884B5B01DF5A476A19D37F27535E737A6",
-          "signature": "2D4F8FB47E6C3407A2817C5B4F6C40D8A493E157B81B7B194C96F35AD3F108E12153112E767097E3772234D34C7F5967C4A23931547264481F6FFD7FD8E6450C",
-          "anchor": "7E50F64C8D95E239B0224EE594FD3FCE04832E2AF3A10B3D598EB5705C11B3BE"
+          "publicKey": "ED44FC22F89D5DADB2ABCB5863E300F1DA24854D66AD56007A6FA06CF9DDFD01F8",
+          "signature": "A6BE981D8FD612F5DFBC6C3BFD91AC6579A032C64FC18A109E0BBE694E785F97EF66EF1F032478AFE9E33EBB7501FDA2028FBC74F65F14F2790D09897BF7E401",
+          "anchor": "58DE4816DD13B0E80BD299D5D78694F6508B79B339ACEBDF1B83C001608DFDA2"
         }
       ],
       "weights": {
@@ -154,9 +154,9 @@
                 "reading": {
                   "cellId": "533946550905",
                   "gridM": 50,
-                  "invoiceId": "dd9a695f-1c77-41c1-9ce4-8b29f56e2960",
+                  "invoiceId": "49b7b371-db5c-4cc2-a9bd-b8d246909f3c",
                   "observedAt": "2026-12-09T12:30:00.000Z",
-                  "paymentTxHash": "445CCD4106E749FEEBCF8C418D8391646DF0269104CBF6BE29F03D2A01A83545",
+                  "paymentTxHash": "E7646D740BF2C8EA8A8655927AEE09CBFB0FB9A9E65D21DD72F278E7AA70873F",
                   "source": "WEATHER50",
                   "unit": "mm/h",
                   "value": 12,
@@ -164,27 +164,27 @@
                 },
                 "proof": {
                   "mode": "t54-x402",
-                  "signature": "A2EF7C4392218A93C5E33231F98B9975D3176697FF19A41D648BC26D3DD017A00E01C7A80C8C7DFED2F5F0770DFB5263371435100E38587ABF11C360EF98F00E",
-                  "publicKey": "ED90834937308FD25891F692794E9202AC0C98F8B3E8640620AD370DD0F8856FF0",
-                  "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"dd9a695f-1c77-41c1-9ce4-8b29f56e2960\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"445CCD4106E749FEEBCF8C418D8391646DF0269104CBF6BE29F03D2A01A83545\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":12,\"var\":\"rain\"}",
+                  "signature": "51FFD024F1DE6D6B8ACBDE2A6B43A560E01018FD060EA4C17F90438FE70EC5B1066914A2C5AAA9FC5DD5295C885B8C3A650CBDFC761830FC6A1A6F41985AFD0C",
+                  "publicKey": "ED4421C854E56B07028E3D3C1A5D8A633E9455C00E83576B17BFEB66DE851F3A8B",
+                  "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"49b7b371-db5c-4cc2-a9bd-b8d246909f3c\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"E7646D740BF2C8EA8A8655927AEE09CBFB0FB9A9E65D21DD72F278E7AA70873F\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":12,\"var\":\"rain\"}",
                   "paymentRequirements": {
                     "scheme": "exact",
                     "network": "xrpl:1",
                     "amount": "0.001",
                     "asset": "524C555344000000000000000000000000000000",
-                    "payTo": "raH4wRtr4S28ytFLKbaNi7fni6Yd9mVti9",
+                    "payTo": "rHf4MLNNBujNnJXYkbYHps9tm91W8N4bxX",
                     "maxTimeoutSeconds": 90,
                     "extra": {
-                      "invoiceId": "dd9a695f-1c77-41c1-9ce4-8b29f56e2960",
+                      "invoiceId": "49b7b371-db5c-4cc2-a9bd-b8d246909f3c",
                       "sourceTag": 804681468,
                       "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
                     }
                   },
                   "settlement": {
                     "success": true,
-                    "transaction": "445CCD4106E749FEEBCF8C418D8391646DF0269104CBF6BE29F03D2A01A83545",
+                    "transaction": "E7646D740BF2C8EA8A8655927AEE09CBFB0FB9A9E65D21DD72F278E7AA70873F",
                     "network": "xrpl:1",
-                    "payer": "rp822awNtvesZf3LDbESJDecjJyHQDfheo",
+                    "payer": "rBXj3i87T3yVGhbUuPD18j3qHKRofZfKT3",
                     "extensions": {
                       "t54Attestation": {
                         "attestationNetwork": "xrpl:1",
@@ -193,7 +193,7 @@
                         "memoType": "urn:t54:xrpl:attestation:v2",
                         "nonProduction": true,
                         "paymentNetwork": "xrpl:1",
-                        "paymentTxHash": "445CCD4106E749FEEBCF8C418D8391646DF0269104CBF6BE29F03D2A01A83545",
+                        "paymentTxHash": "E7646D740BF2C8EA8A8655927AEE09CBFB0FB9A9E65D21DD72F278E7AA70873F",
                         "status": "ready",
                         "v": 2
                       }
@@ -201,13 +201,13 @@
                   },
                   "payment": {
                     "network": "xrpl:1",
-                    "hash": "445CCD4106E749FEEBCF8C418D8391646DF0269104CBF6BE29F03D2A01A83545",
+                    "hash": "E7646D740BF2C8EA8A8655927AEE09CBFB0FB9A9E65D21DD72F278E7AA70873F",
                     "validated": true,
                     "result": "tesSUCCESS",
-                    "ledgerIndex": 368412,
-                    "ledgerCloseTime": "2026-12-10T07:42:43Z",
-                    "payer": "rp822awNtvesZf3LDbESJDecjJyHQDfheo",
-                    "destination": "raH4wRtr4S28ytFLKbaNi7fni6Yd9mVti9",
+                    "ledgerIndex": 392345,
+                    "ledgerCloseTime": "2026-12-11T04:59:52Z",
+                    "payer": "rBXj3i87T3yVGhbUuPD18j3qHKRofZfKT3",
+                    "destination": "rHf4MLNNBujNnJXYkbYHps9tm91W8N4bxX",
                     "deliveredAmount": {
                       "currency": "524C555344000000000000000000000000000000",
                       "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
@@ -215,15 +215,15 @@
                     },
                     "feeDrops": "12",
                     "sourceTag": 804681468,
-                    "invoiceID": "0B3343AEC095A0778D531479B325B1F1FC8E75F8ABA3791FB4C470AEE11AB29D",
+                    "invoiceID": "4A479AF06C0EE3481BD7ECADD2819A415D3AFD70E4A7EFA5B35308F838090158",
                     "invoiceMemos": [
                       {
                         "Memo": {
-                          "MemoData": "64643961363935662D316337372D343163312D396365342D386232396635366532393630"
+                          "MemoData": "34396237623337312D646235632D346363322D613962642D623864323436393039663363"
                         }
                       }
                     ],
-                    "explorerUrl": "https://testnet.xrpl.org/transactions/445CCD4106E749FEEBCF8C418D8391646DF0269104CBF6BE29F03D2A01A83545"
+                    "explorerUrl": "https://testnet.xrpl.org/transactions/E7646D740BF2C8EA8A8655927AEE09CBFB0FB9A9E65D21DD72F278E7AA70873F"
                   }
                 }
               },
@@ -231,9 +231,9 @@
                 "reading": {
                   "cellId": "533946550905",
                   "gridM": 50,
-                  "invoiceId": "9ed27bf9-d95b-4edc-926b-c222c0a0f5e4",
+                  "invoiceId": "4a47f10c-6870-41db-979e-e11ddf25bcd8",
                   "observedAt": "2026-12-09T13:00:00.000Z",
-                  "paymentTxHash": "2FF19B14DF99AAB43277F8B69C154CE54605FE4357086C48985338303BAC5F8C",
+                  "paymentTxHash": "E039D1A4B3B31B27D3DD907DC5B406D8702AFC22585B882F0CD33BC776F46F31",
                   "source": "WEATHER50",
                   "unit": "mm/h",
                   "value": 11.5,
@@ -241,51 +241,50 @@
                 },
                 "proof": {
                   "mode": "t54-x402",
-                  "signature": "8BD0B934EFD9765164F6041F3676438EC11A342588005AF58636319BE8B46FEE46B63869B104C25A52EA8383BCD3BCF57A4ADBCF50CD54A86413E01005249602",
-                  "publicKey": "ED90834937308FD25891F692794E9202AC0C98F8B3E8640620AD370DD0F8856FF0",
-                  "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"9ed27bf9-d95b-4edc-926b-c222c0a0f5e4\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"2FF19B14DF99AAB43277F8B69C154CE54605FE4357086C48985338303BAC5F8C\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":11.5,\"var\":\"rain\"}",
+                  "signature": "0AD9ADA0FDE83216C32E45AE68DC5B625ED35AA910A0B5C61680C8B2BF7D762022E5BFB083258C98B5637B4F119D3391C45E01BCBFADE91FC4C01E1B5712F706",
+                  "publicKey": "ED4421C854E56B07028E3D3C1A5D8A633E9455C00E83576B17BFEB66DE851F3A8B",
+                  "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"4a47f10c-6870-41db-979e-e11ddf25bcd8\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"E039D1A4B3B31B27D3DD907DC5B406D8702AFC22585B882F0CD33BC776F46F31\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":11.5,\"var\":\"rain\"}",
                   "paymentRequirements": {
                     "scheme": "exact",
                     "network": "xrpl:1",
                     "amount": "0.001",
                     "asset": "524C555344000000000000000000000000000000",
-                    "payTo": "raH4wRtr4S28ytFLKbaNi7fni6Yd9mVti9",
+                    "payTo": "rHf4MLNNBujNnJXYkbYHps9tm91W8N4bxX",
                     "maxTimeoutSeconds": 90,
                     "extra": {
-                      "invoiceId": "9ed27bf9-d95b-4edc-926b-c222c0a0f5e4",
+                      "invoiceId": "4a47f10c-6870-41db-979e-e11ddf25bcd8",
                       "sourceTag": 804681468,
                       "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
                     }
                   },
                   "settlement": {
                     "success": true,
-                    "transaction": "2FF19B14DF99AAB43277F8B69C154CE54605FE4357086C48985338303BAC5F8C",
+                    "transaction": "E039D1A4B3B31B27D3DD907DC5B406D8702AFC22585B882F0CD33BC776F46F31",
                     "network": "xrpl:1",
-                    "payer": "rp822awNtvesZf3LDbESJDecjJyHQDfheo",
+                    "payer": "rBXj3i87T3yVGhbUuPD18j3qHKRofZfKT3",
                     "extensions": {
                       "t54Attestation": {
                         "attestationNetwork": "xrpl:1",
                         "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
-                        "batchId": "51EDB071355DD4BC41DA61C691D3E21A16920D6EA662D4DBB34A3702A415E086",
                         "environment": "rewards-testnet",
                         "memoType": "urn:t54:xrpl:attestation:v2",
                         "nonProduction": true,
                         "paymentNetwork": "xrpl:1",
-                        "paymentTxHash": "2FF19B14DF99AAB43277F8B69C154CE54605FE4357086C48985338303BAC5F8C",
-                        "status": "batched",
+                        "paymentTxHash": "E039D1A4B3B31B27D3DD907DC5B406D8702AFC22585B882F0CD33BC776F46F31",
+                        "status": "ready",
                         "v": 2
                       }
                     }
                   },
                   "payment": {
                     "network": "xrpl:1",
-                    "hash": "2FF19B14DF99AAB43277F8B69C154CE54605FE4357086C48985338303BAC5F8C",
+                    "hash": "E039D1A4B3B31B27D3DD907DC5B406D8702AFC22585B882F0CD33BC776F46F31",
                     "validated": true,
                     "result": "tesSUCCESS",
-                    "ledgerIndex": 368414,
-                    "ledgerCloseTime": "2026-12-10T07:42:51Z",
-                    "payer": "rp822awNtvesZf3LDbESJDecjJyHQDfheo",
-                    "destination": "raH4wRtr4S28ytFLKbaNi7fni6Yd9mVti9",
+                    "ledgerIndex": 392347,
+                    "ledgerCloseTime": "2026-12-11T05:00:01Z",
+                    "payer": "rBXj3i87T3yVGhbUuPD18j3qHKRofZfKT3",
+                    "destination": "rHf4MLNNBujNnJXYkbYHps9tm91W8N4bxX",
                     "deliveredAmount": {
                       "currency": "524C555344000000000000000000000000000000",
                       "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
@@ -293,15 +292,15 @@
                     },
                     "feeDrops": "12",
                     "sourceTag": 804681468,
-                    "invoiceID": "FBF71DB6055A945E1FD94447C77D42C77DFB62BF96904301A5D40A2597D22826",
+                    "invoiceID": "20AD001A78DBCE07F63EEC592EE5C0A002DB89E6C658E825C20F47127D09A771",
                     "invoiceMemos": [
                       {
                         "Memo": {
-                          "MemoData": "39656432376266392D643935622D346564632D393236622D633232326330613066356534"
+                          "MemoData": "34613437663130632D363837302D343164622D393739652D653131646466323562636438"
                         }
                       }
                     ],
-                    "explorerUrl": "https://testnet.xrpl.org/transactions/2FF19B14DF99AAB43277F8B69C154CE54605FE4357086C48985338303BAC5F8C"
+                    "explorerUrl": "https://testnet.xrpl.org/transactions/E039D1A4B3B31B27D3DD907DC5B406D8702AFC22585B882F0CD33BC776F46F31"
                   }
                 }
               }
@@ -329,7 +328,7 @@
             "outcome": "not bought"
           }
         ],
-        "anchor": "2B7DCC95EE37F7A0EEEFAB6E880FF252BB9712FBAC1242E8E65246EA9161E3A7"
+        "anchor": "F6F13909C16D8C365BD017C97972EB68F867AA379B012382A553B0CFBD115A5F"
       }
     },
     {
@@ -346,9 +345,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "DA83208EFD4459CA7B70E27CFF255A64CCE36C739906D72214BD51934786684C"
           },
-          "publicKey": "ED1DC4A939791EE771C9928B325263C912FA7051D8A049BA99E8AB8AAB57AC085A",
-          "signature": "94B3E81C44706C43F102DEAAB84A67292D14E4511880F575E1FD4BA99987A5D97F77EE9ABB4EAC1726005EB917E435AE8FF40D4EDB8974BDD6AF20FFBF38EA0D",
-          "anchor": "96C6C663BFCA0EC9FC077400E2CB27A4EC0017029FBCF4B208CADADB99FBF963"
+          "publicKey": "ED47441F6E2CDF85862027FDDABFDB9105B4EFC6B14778E6CC1ADA9D1A008D2655",
+          "signature": "CD28D4D0380C5ADBFB3ABA2B57EBBAC6ADFFA2EE09FCB71BE13B90B3CF803DAFB01DED28120A7FA5CEC35DC6E3562B4C41B9074A01B7FA2DAD5646DA67E66002",
+          "anchor": "DA0D71C1E14E80D8DA6C2AF6521408A5DD7DED3F45D3C29FC3459B9543AC15E2"
         },
         {
           "reading": {
@@ -359,9 +358,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "BFC73CECDF0D4380DB775144B3478EE2EAB20A87F5D140B4927472C6D044BF26"
           },
-          "publicKey": "EDDDD579C3BB77CB3E52D023E14616B4552248E2632BA46C3D0E7F545609E5485D",
-          "signature": "02DC22F19E8A200EE50FF1273638A686145A9D2935B28BC9988EA6810A10AD3E110CF5C1B974C60BC402C5480383F761D7F1388C0B33F70DE5AC09E5D7273105",
-          "anchor": "301EDD4632BEFD16C71D5071AE1F3817363754ADF84225C4B3CD9B58E9B78DEB"
+          "publicKey": "ED274214D9C3810B7C8CF50B809B043286ED4C3893C0B58767EA5A8D1FF4CE759A",
+          "signature": "81446040B6D887313B85DF4BE87B14818CE98EE8A0BB7A135AA832354734B6A9046115BC8168563CFFAE700FC392A5B8909F189E2A50D205B22E120D13201308",
+          "anchor": "E6F77F639C8A1AFCA54B5D2CA1CAE381D40A5D5C1DF0933759A02EC52D6581ED"
         },
         {
           "reading": {
@@ -372,9 +371,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "CEAD158A6A0D80A6D6A00AAD87E2DAB483AD802859C5719C8DE9F7D986C5497C"
           },
-          "publicKey": "EDA4008FD752C7540622B223364CF99E4884B5B01DF5A476A19D37F27535E737A6",
-          "signature": "D723A7D3154F24862FF7B02E006F894B6F332613A2DDAA45079D13A364C77E92505A3593CC5B83E5B8799CEF16E96D379A99907C3C55103766E33FD25B8AA805",
-          "anchor": "5230D71EB49AF63D751CB9009A0D0CCB212A4F377EC8BD196BEBF1062A76DBA5"
+          "publicKey": "ED44FC22F89D5DADB2ABCB5863E300F1DA24854D66AD56007A6FA06CF9DDFD01F8",
+          "signature": "94B07D47D033C23B6F5FBD42B2A8F95B31CEA25C06AB781011F36D4131B7EB8972853A37FE16EE46C4748C593E39D90E8D8289BE8BC009B9418AD9E4E836220D",
+          "anchor": "85483293AAE1466051CDE0DF075D31259B295E021C276563778B59D570334943"
         }
       ],
       "weights": {
@@ -479,9 +478,9 @@
                 "reading": {
                   "cellId": "533946551003",
                   "gridM": 50,
-                  "invoiceId": "680f315f-d182-4477-ac8e-0f3ea3652849",
+                  "invoiceId": "9d34fde5-3e93-42ae-ba8b-3a5fefacefc7",
                   "observedAt": "2026-12-09T12:30:00.000Z",
-                  "paymentTxHash": "8C9B688D81560F4C043DC1F73DFBB7F94844C8093D6F67B60026FBA492902DC7",
+                  "paymentTxHash": "CDC9F9493736FACBF4399582473178AEB3F20800491A89D082397422A909F590",
                   "source": "WEATHER50",
                   "unit": "°C",
                   "value": 1.4,
@@ -489,27 +488,27 @@
                 },
                 "proof": {
                   "mode": "t54-x402",
-                  "signature": "520E1EEE64C4430203BE18357C2DE158D04E96A003339D2177C70527D301EF4B33D471AA2DCA712A45741A2095A11F5A80EE6AAEF33EBCFE2CFF2D000EE89C09",
-                  "publicKey": "ED90834937308FD25891F692794E9202AC0C98F8B3E8640620AD370DD0F8856FF0",
-                  "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"680f315f-d182-4477-ac8e-0f3ea3652849\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"8C9B688D81560F4C043DC1F73DFBB7F94844C8093D6F67B60026FBA492902DC7\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":1.4,\"var\":\"temp\"}",
+                  "signature": "928F12E4A41AF96029776C1F21EA2210C01F830289E0FA52880AE78F3A5FAE249C73D62D55F76E42F2E94831D52F8B7003E58E8A510C8A875C990DA70472A307",
+                  "publicKey": "ED4421C854E56B07028E3D3C1A5D8A633E9455C00E83576B17BFEB66DE851F3A8B",
+                  "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"9d34fde5-3e93-42ae-ba8b-3a5fefacefc7\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"CDC9F9493736FACBF4399582473178AEB3F20800491A89D082397422A909F590\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":1.4,\"var\":\"temp\"}",
                   "paymentRequirements": {
                     "scheme": "exact",
                     "network": "xrpl:1",
                     "amount": "0.001",
                     "asset": "524C555344000000000000000000000000000000",
-                    "payTo": "raH4wRtr4S28ytFLKbaNi7fni6Yd9mVti9",
+                    "payTo": "rHf4MLNNBujNnJXYkbYHps9tm91W8N4bxX",
                     "maxTimeoutSeconds": 90,
                     "extra": {
-                      "invoiceId": "680f315f-d182-4477-ac8e-0f3ea3652849",
+                      "invoiceId": "9d34fde5-3e93-42ae-ba8b-3a5fefacefc7",
                       "sourceTag": 804681468,
                       "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
                     }
                   },
                   "settlement": {
                     "success": true,
-                    "transaction": "8C9B688D81560F4C043DC1F73DFBB7F94844C8093D6F67B60026FBA492902DC7",
+                    "transaction": "CDC9F9493736FACBF4399582473178AEB3F20800491A89D082397422A909F590",
                     "network": "xrpl:1",
-                    "payer": "rp822awNtvesZf3LDbESJDecjJyHQDfheo",
+                    "payer": "rBXj3i87T3yVGhbUuPD18j3qHKRofZfKT3",
                     "extensions": {
                       "t54Attestation": {
                         "attestationNetwork": "xrpl:1",
@@ -518,7 +517,7 @@
                         "memoType": "urn:t54:xrpl:attestation:v2",
                         "nonProduction": true,
                         "paymentNetwork": "xrpl:1",
-                        "paymentTxHash": "8C9B688D81560F4C043DC1F73DFBB7F94844C8093D6F67B60026FBA492902DC7",
+                        "paymentTxHash": "CDC9F9493736FACBF4399582473178AEB3F20800491A89D082397422A909F590",
                         "status": "ready",
                         "v": 2
                       }
@@ -526,13 +525,13 @@
                   },
                   "payment": {
                     "network": "xrpl:1",
-                    "hash": "8C9B688D81560F4C043DC1F73DFBB7F94844C8093D6F67B60026FBA492902DC7",
+                    "hash": "CDC9F9493736FACBF4399582473178AEB3F20800491A89D082397422A909F590",
                     "validated": true,
                     "result": "tesSUCCESS",
-                    "ledgerIndex": 368423,
-                    "ledgerCloseTime": "2026-12-10T07:43:21Z",
-                    "payer": "rp822awNtvesZf3LDbESJDecjJyHQDfheo",
-                    "destination": "raH4wRtr4S28ytFLKbaNi7fni6Yd9mVti9",
+                    "ledgerIndex": 392355,
+                    "ledgerCloseTime": "2026-12-11T05:00:31Z",
+                    "payer": "rBXj3i87T3yVGhbUuPD18j3qHKRofZfKT3",
+                    "destination": "rHf4MLNNBujNnJXYkbYHps9tm91W8N4bxX",
                     "deliveredAmount": {
                       "currency": "524C555344000000000000000000000000000000",
                       "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
@@ -540,15 +539,15 @@
                     },
                     "feeDrops": "12",
                     "sourceTag": 804681468,
-                    "invoiceID": "686E25AA900392B523018EA531F0EDCD05EFF53A60AE0FD681E4A1E95D954E18",
+                    "invoiceID": "A369472C7D05E0FB285C3A94961ACCBB6BF54976712A4A4BD1B99EDE28B34A5A",
                     "invoiceMemos": [
                       {
                         "Memo": {
-                          "MemoData": "36383066333135662D643138322D343437372D616338652D306633656133363532383439"
+                          "MemoData": "39643334666465352D336539332D343261652D626138622D336135666566616365666337"
                         }
                       }
                     ],
-                    "explorerUrl": "https://testnet.xrpl.org/transactions/8C9B688D81560F4C043DC1F73DFBB7F94844C8093D6F67B60026FBA492902DC7"
+                    "explorerUrl": "https://testnet.xrpl.org/transactions/CDC9F9493736FACBF4399582473178AEB3F20800491A89D082397422A909F590"
                   }
                 }
               },
@@ -556,9 +555,9 @@
                 "reading": {
                   "cellId": "533946551003",
                   "gridM": 50,
-                  "invoiceId": "7de55785-c124-47ea-b90a-ce304945eb02",
+                  "invoiceId": "80050436-0fb2-4f8a-a7e6-4532db41a052",
                   "observedAt": "2026-12-09T13:00:00.000Z",
-                  "paymentTxHash": "FF35BD478383801146EA4A39E3E1CC962F52B370C60F31C835E41DE3DA76F964",
+                  "paymentTxHash": "AA7C703B2BA77A54DF097BBE06A53CB608B8DE77412D986189343FA3E196BAD9",
                   "source": "WEATHER50",
                   "unit": "°C",
                   "value": 2.8,
@@ -566,27 +565,27 @@
                 },
                 "proof": {
                   "mode": "t54-x402",
-                  "signature": "FC6A4827E88AD795EDD3618D83ED91102AF8348575D0974EEAABAD4662D2A23B65AA0AD519F499EC76E0A9F92BA42FEE72EFEAA66BA34A75CDEEEAFBD60A9A08",
-                  "publicKey": "ED90834937308FD25891F692794E9202AC0C98F8B3E8640620AD370DD0F8856FF0",
-                  "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"7de55785-c124-47ea-b90a-ce304945eb02\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"FF35BD478383801146EA4A39E3E1CC962F52B370C60F31C835E41DE3DA76F964\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":2.8,\"var\":\"temp\"}",
+                  "signature": "6A4FAB6F659A7545C0D9459A4EEA3E5D324CBB477B22AE27B425F6207FD61E96EA3D110DCBF277F2A057BA54453DDC49606185E440616037C8755F859B5D300D",
+                  "publicKey": "ED4421C854E56B07028E3D3C1A5D8A633E9455C00E83576B17BFEB66DE851F3A8B",
+                  "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"80050436-0fb2-4f8a-a7e6-4532db41a052\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"AA7C703B2BA77A54DF097BBE06A53CB608B8DE77412D986189343FA3E196BAD9\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":2.8,\"var\":\"temp\"}",
                   "paymentRequirements": {
                     "scheme": "exact",
                     "network": "xrpl:1",
                     "amount": "0.001",
                     "asset": "524C555344000000000000000000000000000000",
-                    "payTo": "raH4wRtr4S28ytFLKbaNi7fni6Yd9mVti9",
+                    "payTo": "rHf4MLNNBujNnJXYkbYHps9tm91W8N4bxX",
                     "maxTimeoutSeconds": 90,
                     "extra": {
-                      "invoiceId": "7de55785-c124-47ea-b90a-ce304945eb02",
+                      "invoiceId": "80050436-0fb2-4f8a-a7e6-4532db41a052",
                       "sourceTag": 804681468,
                       "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
                     }
                   },
                   "settlement": {
                     "success": true,
-                    "transaction": "FF35BD478383801146EA4A39E3E1CC962F52B370C60F31C835E41DE3DA76F964",
+                    "transaction": "AA7C703B2BA77A54DF097BBE06A53CB608B8DE77412D986189343FA3E196BAD9",
                     "network": "xrpl:1",
-                    "payer": "rp822awNtvesZf3LDbESJDecjJyHQDfheo",
+                    "payer": "rBXj3i87T3yVGhbUuPD18j3qHKRofZfKT3",
                     "extensions": {
                       "t54Attestation": {
                         "attestationNetwork": "xrpl:1",
@@ -595,7 +594,7 @@
                         "memoType": "urn:t54:xrpl:attestation:v2",
                         "nonProduction": true,
                         "paymentNetwork": "xrpl:1",
-                        "paymentTxHash": "FF35BD478383801146EA4A39E3E1CC962F52B370C60F31C835E41DE3DA76F964",
+                        "paymentTxHash": "AA7C703B2BA77A54DF097BBE06A53CB608B8DE77412D986189343FA3E196BAD9",
                         "status": "ready",
                         "v": 2
                       }
@@ -603,13 +602,13 @@
                   },
                   "payment": {
                     "network": "xrpl:1",
-                    "hash": "FF35BD478383801146EA4A39E3E1CC962F52B370C60F31C835E41DE3DA76F964",
+                    "hash": "AA7C703B2BA77A54DF097BBE06A53CB608B8DE77412D986189343FA3E196BAD9",
                     "validated": true,
                     "result": "tesSUCCESS",
-                    "ledgerIndex": 368425,
-                    "ledgerCloseTime": "2026-12-10T07:43:30Z",
-                    "payer": "rp822awNtvesZf3LDbESJDecjJyHQDfheo",
-                    "destination": "raH4wRtr4S28ytFLKbaNi7fni6Yd9mVti9",
+                    "ledgerIndex": 392357,
+                    "ledgerCloseTime": "2026-12-11T05:00:33Z",
+                    "payer": "rBXj3i87T3yVGhbUuPD18j3qHKRofZfKT3",
+                    "destination": "rHf4MLNNBujNnJXYkbYHps9tm91W8N4bxX",
                     "deliveredAmount": {
                       "currency": "524C555344000000000000000000000000000000",
                       "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
@@ -617,15 +616,15 @@
                     },
                     "feeDrops": "12",
                     "sourceTag": 804681468,
-                    "invoiceID": "3E706FE27642DE2BC7122AD979F9168DA295CE6E92F9461EE7E851F544793864",
+                    "invoiceID": "27F846F6F6DA6A32D734CEDB2C6407DCD766C71CEDB237F1CCE5555E0FB004CF",
                     "invoiceMemos": [
                       {
                         "Memo": {
-                          "MemoData": "37646535353738352D633132342D343765612D623930612D636533303439343565623032"
+                          "MemoData": "38303035303433362D306662322D346638612D613765362D343533326462343161303532"
                         }
                       }
                     ],
-                    "explorerUrl": "https://testnet.xrpl.org/transactions/FF35BD478383801146EA4A39E3E1CC962F52B370C60F31C835E41DE3DA76F964"
+                    "explorerUrl": "https://testnet.xrpl.org/transactions/AA7C703B2BA77A54DF097BBE06A53CB608B8DE77412D986189343FA3E196BAD9"
                   }
                 }
               }
@@ -633,7 +632,7 @@
             "outcome": "disagreement"
           }
         ],
-        "anchor": "7C3F9771BB8A12E0C690BB191B83137F90E62587FA40C85B2C54CF0645692CBE"
+        "anchor": "B954834BA2FEA83A8CF6B7AE72489CE3A2D156792B4A0115C5C301697D3E3240"
       }
     },
     {
@@ -650,9 +649,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "D4020D148C00349B4C626CC17B67B31D8C27D5B47C583F1686E4FE3883F755E6"
           },
-          "publicKey": "ED1DC4A939791EE771C9928B325263C912FA7051D8A049BA99E8AB8AAB57AC085A",
-          "signature": "0D3CFE2D072813F8545C518765614DF18BFEE85F2F97C40F64E1BAAB3EBC00BFAD556BAB250367E8EAFB867E5675164F244B0193798C527EA4C5E1E5E3E9B40D",
-          "anchor": "BB3AD12BB711C1120EFCEB2871716D281092858A15EEACF8F0CC0C0118D707D3"
+          "publicKey": "ED47441F6E2CDF85862027FDDABFDB9105B4EFC6B14778E6CC1ADA9D1A008D2655",
+          "signature": "32E452A27DDF3BB03606242476F1C54FAABA9995F92BFEBF421FFB84563270E8CC593EB92DA70F0ECFD392143134EE66DF7C4E755B1353B27236E6B227388203",
+          "anchor": "FFBB8B20054AA28F6D5B69BB84E24868A8A2CD59CCB5E53BA12FB91259D3CFEB"
         },
         {
           "reading": {
@@ -663,9 +662,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "D85A359A09239698B5950018AE27B6BF946FC08ADE976F409BB1E27C0348658E"
           },
-          "publicKey": "EDDDD579C3BB77CB3E52D023E14616B4552248E2632BA46C3D0E7F545609E5485D",
-          "signature": "F522BEDCB91E1BCBA4501641F748AE951AE2F26C8CFC30697757D114015A05C1B118E07C148852C641C8EA5D25C77E0D4ED6A9363AE15BA02843E4ADC063B008",
-          "anchor": "23C64C56D232CA29A43324C75F77FA2AAEB7C135F5AB646C222128637D75A186"
+          "publicKey": "ED274214D9C3810B7C8CF50B809B043286ED4C3893C0B58767EA5A8D1FF4CE759A",
+          "signature": "9A5B959C26993BED916BFFEF9C0F5096FDA118A9E6C2D0220A0D561F26384D28D47081FFDC996C5F026ECCAC0DFB8ADB7452546ABBD21A7C4A6D8FD2FE6CEB02",
+          "anchor": "634A26F29CE970306C2CFB7DD3C46ED52E3002D158CC811400C63C7E2488A5BF"
         },
         {
           "reading": {
@@ -676,9 +675,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "805F1404295260FEBF9649F0BB1F4F92707F0ADF98581FC50625CC86825E5799"
           },
-          "publicKey": "EDA4008FD752C7540622B223364CF99E4884B5B01DF5A476A19D37F27535E737A6",
-          "signature": "1308E6EFC0AE381071C1D8DD73DBB4C9E3F04FAAA5FD8CD4378D51E76D2A85AE2C6002E15A3ED3BD83B20219106D023DAC68F3A8613898B0EB7A9D75D445580A",
-          "anchor": "B1F19E280201667E7D90649958DCB2FEF186EA81132F31D4F360846659528B10"
+          "publicKey": "ED44FC22F89D5DADB2ABCB5863E300F1DA24854D66AD56007A6FA06CF9DDFD01F8",
+          "signature": "B9A04F81BC9158669A35498826CF698571AF928603C2F35A21AD0231AE1111555B41E19EACFA44574A6CFE1FABE7C290D0294593CD8A027483C000CF15228B08",
+          "anchor": "79C61B49085092D22E1A483B5C93F57A1DD6A05B7B0FC1BCF01BA3039513CB84"
         }
       ],
       "weights": {
@@ -798,9 +797,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "792297C6A5BBA1D25E766D75E0F6D98D6818C21931CC59A9B6BEDFDEB1C4DE50"
           },
-          "publicKey": "ED1DC4A939791EE771C9928B325263C912FA7051D8A049BA99E8AB8AAB57AC085A",
-          "signature": "67C4940F5F6185894852C12D3B083A322031294C39AE2BFD339A76C961502ECA2E481932B3FC108316680248BE175171DC3436A8083726CC4F540E512BDB0900",
-          "anchor": "8390FC26541ACD6A4E89C2543C7F0781E87B3081409117148E73AD573B9D1158"
+          "publicKey": "ED47441F6E2CDF85862027FDDABFDB9105B4EFC6B14778E6CC1ADA9D1A008D2655",
+          "signature": "FEB0091A1FD80756A0EC9A6D36F675C470C8410347C827D66C03476A114F74D031DCCCAF0C8F33DF42000B4D84A0594EEA2A706B293B2C73F3F13ADFE45AB803",
+          "anchor": "091EEFA3CAD564FEB3FA18FF23E9B87CBE9487E07A2A2468C7B6DEF5B869779B"
         },
         {
           "reading": {
@@ -811,9 +810,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "A5DD44EF90C965A7B5CD4F049C8C2881212A4F15F2C708988BC93AC2E2DA6CE2"
           },
-          "publicKey": "EDDDD579C3BB77CB3E52D023E14616B4552248E2632BA46C3D0E7F545609E5485D",
-          "signature": "BA8D08CAAE3EDDC8E17A0D8E9C05FAEEC86C46CF7820C1409CA5169E4F66933E4C9C05EA7B5A5541066A1CD9BB9F77D26311BEA52FD1E2DFBBE717E701480906",
-          "anchor": "5EB32F985BB9F4A2B33F6DC30041A81D51701662CAC1FC850229EDCE19CA9B6B"
+          "publicKey": "ED274214D9C3810B7C8CF50B809B043286ED4C3893C0B58767EA5A8D1FF4CE759A",
+          "signature": "9F0A8739074947E78787C45D8CE83A09E1DD278775DC8A3325AB5E1D35642320E5C196E01AEA0B0D6EC46E206AD00DC466BEB981DBBC8929E0980EBA84310F02",
+          "anchor": "138378DDA1F6D82865E7E18C1C89F9EC8C0069230D3F1EFC9AE5AEE56E318B94"
         },
         {
           "reading": {
@@ -824,9 +823,9 @@
             "observedAt": "2026-12-09T12:00:00.000Z",
             "inputHash": "1F8907C5B11E7557CD6890A7E663C1B126C0BDC3F1458F53417EB1FDDB40038C"
           },
-          "publicKey": "EDA4008FD752C7540622B223364CF99E4884B5B01DF5A476A19D37F27535E737A6",
-          "signature": "35747CB5731880AC7AB5D20B66DF0385C6556C75BBD7177AA19810EBF9FD6FF5EAC96D4AC110FBF30B52D31297E02D9D4EF06FED660545A5574B27FE21AF9B0F",
-          "anchor": "7EB3BD9AEF1706207839A7A27B00D141609F4E2418643DE68563D81994202C54"
+          "publicKey": "ED44FC22F89D5DADB2ABCB5863E300F1DA24854D66AD56007A6FA06CF9DDFD01F8",
+          "signature": "D9A8438D2B04D2D305482AC3A5503DFE5E50BA1EA26FF9DF5B3697F233AD33AA5C5D5F556C6782E7B8C911DA6854AC3DF51B2BFF205DA4203E3A31F3CAFD460C",
+          "anchor": "AFAEA6FCDCD2083200A811B4E1E95511FCCA22132D0685E21DAE9B337C241810"
         }
       ],
       "weights": {
@@ -938,56 +937,56 @@
     {
       "label": "approve 533946550907 with 1 source signature(s)",
       "type": "DepositPreauth",
-      "account": "rUR7YLnVNbcidtq5NGEWu8kHYnjoH5MLy6",
-      "hash": "3A0661FDEB490D120A36250DA4A792F4B6572E818DB69CB68A376CCA7D1CB2C6",
+      "account": "rE8vjx11eHVtkRNYkbBZS4W9dMqL2HZVrc",
+      "hash": "A8C2DAEE5FA62C8E6A689443F25C9C024BD42DC247C63CC03AD47FA8AAB70611",
       "explorer": null,
-      "submittedAt": "2026-12-10T07:39:45.423Z",
+      "submittedAt": "2026-12-11T04:56:45.524Z",
       "validated": false,
       "result": "tefBAD_QUORUM",
-      "lastLedger": 368374,
+      "lastLedger": 392306,
       "submitCode": "tefBAD_QUORUM",
-      "observedAt": "2026-12-10T07:39:45.587Z",
-      "elapsedMs": 164
+      "observedAt": "2026-12-11T04:56:45.673Z",
+      "elapsedMs": 149
     },
     {
       "label": "attack EscrowFinish with a replacement Destination",
       "type": "EscrowFinish",
-      "account": "rMi3nhz6WYXWcEWXM6AV1KXHnQcsaXx3uh",
-      "hash": "763899FE679C966842C430D7405F64E8F871DA43F4DED95F83A96AADA36F5478",
+      "account": "rN3A3dW9A7PZtBHBNZexJP4Zn6CUEnVG9g",
+      "hash": "560562122648BA7355CC7929BEE4D5F822B3458FE51EFBD0F3D4CBD837ED6BA4",
       "explorer": null,
-      "submittedAt": "2026-12-10T07:42:09.956Z",
+      "submittedAt": "2026-12-11T04:59:14.010Z",
       "validated": false,
       "result": "invalidTransaction",
-      "lastLedger": 368419,
+      "lastLedger": 392351,
       "submitCode": "invalidTransaction",
-      "observedAt": "2026-12-10T07:42:10.119Z",
-      "elapsedMs": 163
+      "observedAt": "2026-12-11T04:59:14.158Z",
+      "elapsedMs": 148
     }
   ],
   "singleSourceAttempt": {
     "cellId": "533946550907",
-    "signedTransaction": "12001322000000002400059EB4201B00059EF6684000000000000018730081147D4A5B27376C40063D254B614575E307C14DEF53F3E0107321ED1DC4A939791EE771C9928B325263C912FA7051D8A049BA99E8AB8AAB57AC085A7440F5784151A832B89AB5D8C7BB3A30D5BFA04737056DB0A787D0FBA1B1F46B846A04EEFC728255EA11DF94B368D7524E91BC8B7BB42AC8823610BB7288787FA40C811483AA1C1F924879E69E30FC7D3451055FAB8247BCE1F1F01AE021701F105245533A3533333934363535303930378414831FB9BC53A8DACC7EB80D6B5E7C9B00412BB225E1F1",
+    "signedTransaction": "1200132200000000240005FC34201B0005FC7268400000000000001873008114A24156FB3989EBE6F95037C836006F7F517BBAC9F3E0107321ED47441F6E2CDF85862027FDDABFDB9105B4EFC6B14778E6CC1ADA9D1A008D26557440D10335FA1AFEE13E782D70CFAE9921B106D8D3B5A5B01E39E2D3184C5A5F19B7820F52F7C13168403CDC90B9F70C529D2482F2AEB60F94E306FD72DE30102E0F81148A0BB5F8589D00536615AF1CE05C087B81E47972E1F1F01AE021701F105245533A3533333934363535303930378414F66659836B643EA974B5D2D2628FD0DB60929033E1F1",
     "transaction": {
       "label": "approve 533946550907 with 1 source signature(s)",
       "type": "DepositPreauth",
-      "account": "rUR7YLnVNbcidtq5NGEWu8kHYnjoH5MLy6",
-      "hash": "3A0661FDEB490D120A36250DA4A792F4B6572E818DB69CB68A376CCA7D1CB2C6",
+      "account": "rE8vjx11eHVtkRNYkbBZS4W9dMqL2HZVrc",
+      "hash": "A8C2DAEE5FA62C8E6A689443F25C9C024BD42DC247C63CC03AD47FA8AAB70611",
       "explorer": null,
       "result": "tefBAD_QUORUM",
       "submitCode": "tefBAD_QUORUM",
       "validated": false,
-      "lastLedger": 368374,
-      "submittedAt": "2026-12-10T07:39:45.423Z"
+      "lastLedger": 392306,
+      "submittedAt": "2026-12-11T04:56:45.524Z"
     }
   },
   "attackCredentials": {
-    "first": "C0E71B74DA9E7F927B4656635D2519CA8B410CB2F31AC50E439C6F7AA1B1339F",
-    "outside": "CA6AD87376B12CA43A753D0F245C71C3403EE22EF36AE03BD6B6583996E0337F",
-    "unaccepted": "3E738FA0A2F626EEA5E217CF79775296696195A6B37E54EEC4C761E6FA1F864F"
+    "first": "D9C4BC5068062A25FA7DC34395323820EBC2BE3130102E64D2DC6575EC66AAB3",
+    "outside": "2750B584FA235E4D0205957D2678751E5B1341801C1981B2393079B7460E0886",
+    "unaccepted": "E169F1CBBE1B46ACE1FD4C28D671A635DA40B6F54FC5C8FE330231F668103DC0"
   },
   "weatherMarket": {
-    "buyer": "rp822awNtvesZf3LDbESJDecjJyHQDfheo",
-    "vendor": "raH4wRtr4S28ytFLKbaNi7fni6Yd9mVti9",
+    "buyer": "rBXj3i87T3yVGhbUuPD18j3qHKRofZfKT3",
+    "vendor": "rHf4MLNNBujNnJXYkbYHps9tm91W8N4bxX",
     "asset": "RLUSD"
   }
 }

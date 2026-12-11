@@ -14,6 +14,7 @@ import {
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const docs = join(root, 'docs');
 const evidenceFile = join('evidence', 'tokyo.json');
+const currencyMode = process.env.CURRENCY_MODE ?? 'B';
 
 async function captureDashboard(film, run, step) {
   return run.retry(step, async () => {
@@ -86,6 +87,12 @@ async function main() {
         return { report, attacks: attacks.attacks, evidence };
       });
 
+      const asset = report.asset?.name;
+      if (!asset || report.leftExpiring.asset?.name !== asset || report.mode !== currencyMode) {
+        throw new Error('The run report asset does not match the NGO grant or CURRENCY_MODE.');
+      }
+      run.note(`Settlement asset: ${asset} (CURRENCY_MODE=${report.mode}).`);
+
       run.keeperData = join(work, 'public-only');
       await mkdir(join(run.keeperData, 'evidence'), { recursive: true });
       await copyFile(join(run.data, evidenceFile), join(run.keeperData, evidenceFile));
@@ -96,12 +103,12 @@ async function main() {
       const { claim, claimHash } = await eligibilityScenes(film, run, before.take, notes, report, attacks, before.state);
       await donorScenes(film, run, before.take, before.state, report, claimHash);
       await film.finish(before.take);
-      await expiryScenes(film, run, notes, before.api, report.leftExpiring, connect);
-      await keeperScene(film, run, notes, report.leftExpiring, evidence, connect);
+      await expiryScenes(film, run, notes, before.api, report.leftExpiring, connect, asset);
+      await keeperScene(film, run, notes, report.leftExpiring, evidence, connect, asset);
 
       const after = await captureDashboard(film, run, 'post-return dashboard');
       try {
-        await payoutScenes(film, run, after.take, notes, attacks, claim);
+        await payoutScenes(film, run, after.take, notes, attacks, claim, asset);
         await film.finish(after.take);
       } finally {
         await run.stop(after.api.job);

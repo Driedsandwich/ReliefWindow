@@ -32,7 +32,7 @@ The fixed recipient receives the payout.
 
 8
 00:01:27,000 --> 00:01:42,000
-The rule-based grant paid 100 tUSD
+The rule-based grant paid 100 RLUSD
 to the fixed resident.
 
 9
@@ -71,7 +71,7 @@ Watch validated ledger time pass CancelAfter.
 
 17
 00:03:20,000 --> 00:03:36,000
-A new wallet returns 50 tUSD
+A new wallet returns 50 RLUSD
 to the NGO with the API offline.
 
 18
