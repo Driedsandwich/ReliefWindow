@@ -1,12 +1,16 @@
 import { LedgerEntry, type Client } from 'xrpl';
 import { donors, sources } from './accounts.ts';
+import { assetFor } from './currency.ts';
+import type { Mode } from './currency.ts';
 import type { PublicEvidence } from './demo.ts';
 import { accountObjects, ledgerHead, ReliefError } from './ledger.ts';
 import { escrowKey, readEvents } from './trail.ts';
 
-export async function auditRoles(client: Client, evidence: PublicEvidence) {
+export async function auditRoles(client: Client, evidence: PublicEvidence, mode: Mode = 'B') {
   const { addresses, startLedger, weatherMarket } = evidence;
-  const { operator, gate, issuer, authority } = addresses;
+  const { operator, gate, authority } = addresses;
+  const asset = assetFor(mode, addresses.issuer);
+  const issuer = asset.issuer;
   if (!operator) throw new ReliefError('This evidence predates the distinct operator wallet. Run the Mode B demo.');
   const snapshot = await ledgerHead(client);
   const donorAccounts = donors.map((role) => addresses[role]);
@@ -69,7 +73,7 @@ export async function auditRoles(client: Client, evidence: PublicEvidence) {
       'ClaimGate must have the three stated source signers with quorum two and no operator entry.'],
     ['Gate master key', masterDisabled && operator !== gate && !root.RegularKey,
       'ClaimGate must have its master key disabled, a distinct address, and no regular key.'],
-    ['Residence and tUSD issuance', credentialIssuers.size === 1 && credentialIssuers.has(authority) &&
+    [`Residence and ${asset.name} issuance`, credentialIssuers.size === 1 && credentialIssuers.has(authority) &&
       !credentialIssuers.has(operator) && escrowIssuers.size === 1 && escrowIssuers.has(issuer) && issuer !== operator,
       'The ledger must show distinct residence and token issuers outside the operator role.'],
     ['Donor and escrow recipient', donorAccounts.every((owner) => owner !== operator &&

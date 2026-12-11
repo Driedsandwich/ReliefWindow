@@ -4,7 +4,7 @@ import type { Client } from 'xrpl';
 import { donors, sources } from './accounts.ts';
 import { blockReceipts, verifySingleSourceAttempt } from './blocks.ts';
 import { assetFor } from './currency.ts';
-import type { Asset } from './currency.ts';
+import type { Asset, Mode } from './currency.ts';
 import { getCellIds } from './damage.ts';
 import type { PublicEvidence } from './demo.ts';
 import { buildCard, evidenceHash } from './evidence.ts';
@@ -31,7 +31,7 @@ function requireState(condition: unknown, message: string): asserts condition {
 function tokenValue(amount: unknown, asset: Asset) {
   const value = amount as { currency?: string; issuer?: string; value?: string } | undefined;
   requireState(value?.currency === asset.currency && value.issuer === asset.issuer && typeof value.value === 'string',
-    'An escrow amount does not match the tUSD issuer/currency pair.');
+    `An escrow amount does not match the ${asset.name} issuer/currency pair.`);
   requireState(new BigNumber(value.value).isFinite() && new BigNumber(value.value).gt(0), 'Invalid escrow value.');
   return value.value;
 }
@@ -66,7 +66,7 @@ export function verifyEvidenceCards(evidence: PublicEvidence) {
   return { rebuiltCards, single };
 }
 
-export async function verifyRun(client: Client, evidence: PublicEvidence) {
+export async function verifyRun(client: Client, evidence: PublicEvidence, mode: Mode = 'B') {
   const { addresses, startLedger, cards, weatherMarket } = evidence;
   const { rebuiltCards, single } = verifyEvidenceCards(evidence);
   const marketAccounts = weatherMarket ? [weatherMarket.buyer, weatherMarket.vendor] : [];
@@ -76,15 +76,15 @@ export async function verifyRun(client: Client, evidence: PublicEvidence) {
   const snapshot = await ledgerHead(client);
   const { result: origin } = await client.request({ command: 'ledger', ledger_index: startLedger.index, api_version: 2 });
   requireState(origin.ledger_hash === startLedger.hash, 'Evidence points to a different Testnet ledger.');
-  const asset = assetFor('B', addresses.issuer);
+  const asset = assetFor(mode, addresses.issuer);
   const [events, gate, gateObjects, issuer, ...donorObjects] = await Promise.all([
     readEvents(client, [...new Set([...Object.values(addresses), ...marketAccounts])], startLedger.index, snapshot.index),
     gateInfo(client, addresses.gate, snapshot.index),
     accountObjects(client, addresses.gate, snapshot.index),
-    client.request({ command: 'account_info', account: addresses.issuer, ledger_index: snapshot.index }),
+    client.request({ command: 'account_info', account: asset.issuer, ledger_index: snapshot.index }),
     ...donors.map((role) => accountObjects(client, addresses[role], snapshot.index)),
   ]);
-  requireState(issuer.result.account_data.Flags & LedgerEntry.AccountRootFlags.lsfAllowTrustLineLocking, 'Issuer locking flag is missing.');
+  requireState(issuer.result.account_data.Flags & LedgerEntry.AccountRootFlags.lsfAllowTrustLineLocking, `${asset.name} issuer locking flag is missing.`);
   requireState((issuer.result.account_data.TransferRate ?? 1_000_000_000) === 1_000_000_000, 'Unexpected issuer transfer fee.');
   const signerList = gateObjects.find((object) => object.LedgerEntryType === 'SignerList');
   const sourceAddresses = sources.map((source) => addresses[source]);
@@ -245,7 +245,7 @@ export async function verifyRun(client: Client, evidence: PublicEvidence) {
       totals.stillLocked = totals.stillLocked.plus(objectValue({ ...object }, escrow, asset));
     }
     const sum = totals.paid.plus(totals.returned).plus(totals.stillLocked);
-    requireState(totals.locked.eq(sum), `Conservation mismatch for ${role}: ${totals.locked.toFixed()} versus ${sum.toFixed()} tUSD.`);
+    requireState(totals.locked.eq(sum), `Conservation mismatch for ${role}: ${totals.locked.toFixed()} versus ${sum.toFixed()} ${asset.name}.`);
     const { locked, paid, returned, stillLocked } = totals;
     return {
       role, owner, locked: locked.toFixed(), paid: paid.toFixed(), returned: returned.toFixed(),
@@ -259,8 +259,26 @@ export async function verifyRun(client: Client, evidence: PublicEvidence) {
 
 export function printConservation(audit: Awaited<ReturnType<typeof verifyRun>>, print = console.log) {
   print(`Verified at ledger ${audit.snapshot.index}. Approved blocks ${Object.keys(audit.approvedCells).join(', ')}. ${audit.claims.length} validated claims including duplicates.`);
-  print('Donor          Locked    Paid    Returned    Still locked (tUSD)');
+  print(`Donor          Locked    Paid    Returned    Still locked (${audit.asset.name})`);
   for (const { role, locked, paid, returned, stillLocked } of audit.perDonor) {
     print(`${role.padEnd(15)}${locked.padStart(6)}${paid.padStart(8)}${returned.padStart(12)}${stillLocked.padStart(16)}`);
   }
+}
+
+type Held = { currency?: unknown; issuer?: unknown } | undefined;
+
+// A written report must name the mode's issuer and currency on every escrow and on the run's asset.
+export function verifyReportAssets(evidence: PublicEvidence, mode: Mode, report: unknown) {
+  const asset = assetFor(mode, evidence.addresses.issuer);
+  const record = report as { mode?: unknown; asset?: Held; escrows?: { asset?: Held }[]; leftExpiring?: { asset?: Held };
+    audit?: { asset?: Held } } | undefined;
+  if (!record) return;
+  const matches = (held: Held) => held?.currency === asset.currency && held.issuer === asset.issuer;
+  requireState(record.mode === undefined || record.mode === mode, `The report was written for mode ${String(record.mode)}, not ${mode}.`);
+  requireState(record.asset === undefined || matches(record.asset), `The report asset does not match the ${asset.name} issuer/currency pair.`);
+  for (const escrow of [...(record.escrows ?? []), ...(record.leftExpiring ? [record.leftExpiring] : [])]) {
+    requireState(matches(escrow.asset), `A report escrow amount does not match the ${asset.name} issuer/currency pair.`);
+  }
+  requireState(record.audit?.asset === undefined || matches(record.audit.asset),
+    `The report audit asset does not match the ${asset.name} issuer/currency pair.`);
 }

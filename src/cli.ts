@@ -5,7 +5,8 @@ import { loadEnvFile } from 'node:process';
 import { setup } from './accounts.ts';
 import { lockRun, writeJSON } from './local.ts';
 import type { Attack } from './attacks.ts';
-import { modeASkip, rlusdIssuer } from './currency.ts';
+import { parseMode } from './currency.ts';
+import { planRlusd } from './funding.ts';
 import { damageSource } from './damage.ts';
 import { runDemo } from './demo.ts';
 import type { PublicEvidence } from './demo.ts';
@@ -20,8 +21,9 @@ const command = process.argv[2];
 const data = resolve(process.env.RELIEF_DATA_DIR ?? '.');
 if (!['keeper', 'roles', 'verify'].includes(command ?? '') && existsSync(join(data, '.env'))) loadEnvFile(join(data, '.env'));
 const mode = process.env.CURRENCY_MODE ?? 'B';
+const currencyMode = () => parseMode(mode);
 const evidencePath = join(data, 'evidence', 'tokyo.json');
-const reportPath = resolve(data, process.env.REPORT_FILE || (mode === 'A' ? 'demo_report.mode-a.json' : 'demo_report.json'));
+const reportPath = resolve(data, process.env.REPORT_FILE || 'demo_report.json');
 const attackPath = join(data, 'attacks_report.json');
 const replayFile = join(data, 'evidence', 'attack_attempts.json');
 const privateRoot = resolve(process.env.RELIEF_PRIVATE_DIR || join(data, '.relief'));
@@ -96,9 +98,10 @@ async function main() {
   if (command === 'roles') {
     const { auditRoles } = await import('./roles.ts');
     const evidence = readEvidence();
+    const roleMode = currencyMode();
     const { client } = await connectTestnet();
     try {
-      const audit = await auditRoles(client, evidence);
+      const audit = await auditRoles(client, evidence, roleMode);
       console.log(`Operator role audit at validated ledger ${audit.snapshot.index}`);
       console.table(audit.rows);
       for (const { role, ok, explanation } of audit.checks) console.log(ok ? `PASS ${role}` : `FAIL ${role}. ${explanation}`);
@@ -111,7 +114,8 @@ async function main() {
   }
   if (command === 'verify') {
     const evidence = readEvidence();
-    const { verifyRun, printConservation, verifyEvidenceCards } = await import('./verify.ts');
+    const verifyMode = currencyMode();
+    const { verifyRun, printConservation, verifyEvidenceCards, verifyReportAssets } = await import('./verify.ts');
     if (process.argv[3] === '--offline') {
       const { rebuiltCards } = verifyEvidenceCards(evidence);
       console.log(`Verified ${rebuiltCards.size} signed evidence cards offline. Ledger checks require Testnet.`);
@@ -119,7 +123,8 @@ async function main() {
     }
     const { client } = await connectTestnet();
     try {
-      const audit = await verifyRun(client, evidence);
+      const audit = await verifyRun(client, evidence, verifyMode);
+      if (verifyMode === 'A') verifyReportAssets(evidence, verifyMode, existsSync(reportPath) ? JSON.parse(readFileSync(reportPath, 'utf8')) : undefined);
       if (process.argv[3] === '--block') {
         const card = audit.blockCards.find(({ cellId }) => cellId === process.argv[4]);
         if (!card) throw new ReliefError('Choose a block ID from the public evidence cards.');
@@ -132,12 +137,7 @@ async function main() {
     return;
   }
   if (command !== 'demo' && command !== 'run-all' && command !== 'attacks') throw new ReliefError('Use demo, vendor, api, attacks, verify, roles, or keeper.');
-  if (mode === 'A') {
-    writeJSON(reportPath, { ...report, status: 'skipped', issuer: rlusdIssuer, reason: modeASkip, completedAt: new Date().toISOString() });
-    note(modeASkip);
-    return;
-  }
-  if (mode !== 'B') throw new ReliefError('CURRENCY_MODE must be A or B.');
+  const runMode = currencyMode();
   damageSource();
 
   const args = process.argv.slice(3);
@@ -156,7 +156,9 @@ async function main() {
       Object.assign(report, { networkID: 1, endpoint, serverVersion, node: process.version, xrpl: '5.4.0', evidenceFile: 'evidence/tokyo.json' });
       const ledger = new Ledger(client, ledgerTxs, note);
       const state = resolve(process.env.RELIEF_STATE_DIR ?? join(privateRoot, 'runs', randomUUID()));
-      const { wallets, addresses, operator } = await setup(ledger, join(state, '.env.wallets'));
+      const plan = await planRlusd(ledger, runMode, damageSource());
+      if (plan) report.rlusdPlan = plan;
+      const { wallets, addresses, operator } = await setup(ledger, join(state, '.env.wallets'), undefined, plan?.fundXrp);
       report.addresses = addresses;
       const evidence = await runDemo(ledger, wallets, addresses, report, attacks, (value) => writeJSON(evidencePath, value), async () => {
         const buyer = weatherWallet(join(state, '.env.weather-buyer'));
@@ -174,10 +176,10 @@ async function main() {
           await vendorLedger.client.disconnect();
         };
         return { market, buyer, origin: vendor.origin };
-      }, operator, leaveExpiring, sourceConfig?.schedule);
+      }, operator, leaveExpiring, sourceConfig?.schedule, { mode: runMode, plan });
       note('8. Verify the public evidence and donor conservation from the validated ledger');
       const { verifyRun, printConservation } = await import('./verify.ts');
-      const audit = await verifyRun(client, evidence);
+      const audit = await verifyRun(client, evidence, runMode);
       report.audit = audit;
       printConservation(audit, note);
       report.status = 'complete';

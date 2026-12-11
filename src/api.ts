@@ -10,6 +10,7 @@ import { Ledger, ledgerHead, ReliefError, type TxRecord } from './ledger.ts';
 import { lockRun, RunBusy, writeJSON } from './local.ts';
 import { attackNames, replayAttack, ReplayUnavailable, type AttackName } from './replay.ts';
 import { readEvents } from './trail.ts';
+import { parseMode } from './currency.ts';
 import { verifyRun } from './verify.ts';
 import { auditRoles } from './roles.ts';
 import { trustLists } from './trust.ts';
@@ -91,7 +92,7 @@ export async function serveApi(config: Config) {
       if (req.method === 'GET' && url.pathname === '/health') return reply(200, { ready: true });
       if (req.method === 'GET' && url.pathname === '/state') {
         const evidence = config.readEvidence();
-        const { snapshot, asset, gate, approvedCells, perDonor, claims, claimAttempts, blockCards } = await verifyRun(config.client, evidence);
+        const { snapshot, asset, gate, approvedCells, perDonor, claims, claimAttempts, blockCards } = await verifyRun(config.client, evidence, parseMode());
         const blocks = evidence.cards.map((card) => ({
           cellId: card.cellId, tier: card.tier, scoreBps: card.scoreBps,
           opened: Object.hasOwn(approvedCells, card.cellId), approval: approvedCells[card.cellId],
@@ -104,11 +105,11 @@ export async function serveApi(config: Config) {
         const evidence = config.readEvidence();
         const id = url.pathname.slice('/block/'.length);
         if (!evidence.cards.some(({ cellId }) => cellId === id)) return reply(404, { error: 'Unknown block.' });
-        const { snapshot, blockCards } = await verifyRun(config.client, evidence);
+        const { snapshot, blockCards } = await verifyRun(config.client, evidence, parseMode());
         return reply(200, { snapshot, ...blockCards.find(({ cellId }) => cellId === id) });
       }
       if (req.method === 'GET' && url.pathname === '/roles') {
-        const audit = await auditRoles(config.client, config.readEvidence());
+        const audit = await auditRoles(config.client, config.readEvidence(), parseMode());
         return reply(audit.passed ? 200 : 409, audit);
       }
       if (req.method === 'GET' && url.pathname === '/trust') {

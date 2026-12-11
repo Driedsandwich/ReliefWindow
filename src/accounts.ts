@@ -54,7 +54,10 @@ export function loadOperator(path: string) {
   throw new ReliefError('Invalid local operator wallet.');
 }
 
-export async function setup(ledger: Ledger, walletFile: string, operatorFile = join(dirname(walletFile), '.env.operator')) {
+export async function setup(
+  ledger: Ledger, walletFile: string, operatorFile = join(dirname(walletFile), '.env.operator'),
+  faucetXrp: Partial<Record<CoreRole, string>> = {},
+) {
   let wallets: Wallets;
   try {
     wallets = loadWallets(walletFile);
@@ -75,14 +78,14 @@ export async function setup(ledger: Ledger, walletFile: string, operatorFile = j
     operator = Wallet.generate();
     writePrivate(operatorFile, `OPERATOR_ADDRESS=${operator.address}\nOPERATOR_SEED=${operator.seed}\n`);
   }
-  for (const role of roles) await fundTestnetWallet(ledger, wallets[role], role);
+  for (const role of roles) await fundTestnetWallet(ledger, wallets[role], role, faucetXrp[role]);
   await fundTestnetWallet(ledger, operator, 'operator');
   return { wallets, operator, addresses: { ...addresses(wallets), operator: operator.address },
     observedLedger: await ledgerHead(ledger.client) };
 }
 
 
-export async function fundTestnetWallet(ledger: Ledger, wallet: Wallet, role: string) {
+export async function fundTestnetWallet(ledger: Ledger, wallet: Wallet, role: string, amount = '10') {
   try {
     await ledger.client.request({ command: 'account_info', account: wallet.address, ledger_index: 'validated' });
     ledger.note(`Using funded Testnet ${role} ${wallet.address}.`);
@@ -92,7 +95,8 @@ export async function fundTestnetWallet(ledger: Ledger, wallet: Wallet, role: st
   }
   const start = Date.now();
   try {
-    await ledger.client.fundWallet(wallet, { amount: '10', usageContext: 'xrpl-relief hackathon' });
+    const funded = await ledger.client.fundWallet(wallet, { amount, usageContext: 'xrpl-relief hackathon' });
+    if (amount !== '10') ledger.note(`Testnet faucet accepted ${amount} XRP for ${role} and reported a balance of ${funded.balance} XRP.`);
   } catch (error) {
     const status = (error as { data?: { statusCode?: unknown } }).data?.statusCode;
     throw new ReliefError(`Testnet faucet did not confirm ${role}${typeof status === 'number' ? ` (HTTP ${status})` : ''}.`);

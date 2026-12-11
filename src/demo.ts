@@ -3,7 +3,8 @@ import type { Addresses, Wallets } from './accounts.ts';
 import { attackEscrow, expectCode, recordAttack } from './attacks.ts';
 import type { Attack, OpenEscrow } from './attacks.ts';
 import { configureCurrency } from './currency.ts';
-import type { Asset } from './currency.ts';
+import type { Asset, Mode } from './currency.ts';
+import type { RlusdPlan } from './funding.ts';
 import { damageSource, getCellIds } from './damage.ts';
 import { anchorEvidence, evidenceHash } from './evidence.ts';
 import type { EvidenceCard } from './evidence.ts';
@@ -67,6 +68,7 @@ export async function runDemo(
   attacks: Attack[], publishEvidence: (evidence: PublicEvidence) => void,
   openMarket: () => Promise<{ market: WeatherMarket; buyer: Wallet; origin: string }>,
   operator: Wallet, leaveExpiring?: number, wellbian?: WellbianSchedule,
+  currencyMode: { mode: Mode; plan?: RlusdPlan } = { mode: 'B' },
 ) {
   const { authority, gate } = wallets;
   const source = damageSource();
@@ -74,11 +76,11 @@ export async function runDemo(
   const startLedger = await ledgerHead(ledger.client);
   ledger.note('1. Sign and anchor the three earthquake sources for each block');
   const [currency, structuralCards] = await Promise.all([
-    configureCurrency(ledger, wallets, 'B'),
+    configureCurrency(ledger, wallets, currencyMode.mode, currencyMode.plan),
     anchorEvidence(ledger, wallets, addresses, source),
     configureGate(ledger, wallets),
   ]);
-  if (currency.status !== 'ready') throw new ReliefError('Mode B currency setup failed.');
+  if (currency.status !== 'ready') throw new ReliefError(`Mode ${currencyMode.mode} currency setup failed.`);
   const { asset } = currency;
   const cards = structuralCards.map((card) => ({
     ...card, weather: plannedWeather(card.cellId,
@@ -92,6 +94,7 @@ export async function runDemo(
   };
   publish();
   report.asset = asset;
+  if (currency.purchases.length) report.rlusdPurchases = currency.purchases;
   ledger.note('2. Open two blocks, withhold one below the score cutoff, and test one signature on the fourth');
   report.approvals = [];
   for (const [i, card] of cards.filter(({ cellId, decision }) => decision === 'approved' && cellId !== singleSource).entries()) {
@@ -231,17 +234,17 @@ export async function runDemo(
     const returned = await revertExpired(ledger, escrow, wallets.keeper);
     if (returned.returned !== String(escrow.value)) throw new ReliefError('Weather cancellation returned an unexpected amount.');
     (report.weatherReturns as unknown[]).push({ ...returned, owner: escrow.owner, submittedBy: wallets.keeper.address });
-    ledger.note(`Bystander returned ${returned.returned} tUSD to the prefecture at ledger ${returned.afterLedger}.`);
+    ledger.note(`Bystander returned ${returned.returned} ${asset.name} to the prefecture at ledger ${returned.afterLedger}.`);
   }
   const keeper = await revertExpired(ledger, returnEscrow, wallets.keeper);
   if (keeper.returned !== String(returnEscrow.value)) throw new ReliefError('Keeper cancellation returned an unexpected amount.');
   report.keeper = { ...keeper, donor: returnEscrow.owner, submittedBy: wallets.keeper.address };
-  ledger.note(`Keeper returned ${keeper.returned} tUSD. Donor spendable tUSD ${keeper.before} → ${keeper.after}.`);
+  ledger.note(`Keeper returned ${keeper.returned} ${asset.name}. Donor spendable ${asset.name} ${keeper.before} → ${keeper.after}.`);
   if (leaveExpiring !== undefined) {
     const [grant] = await disburseClaim(ledger, evidence, asset, wallets, first, ['ngo'], leaveExpiring);
     escrows.push(grant);
     report.leftExpiring = grant;
-    ledger.note(`Left ${grant.value} tUSD locked by the NGO until ${rippleTimeToISOTime(grant.cancelAfter)}. Run npm run keeper -- --new-wallet after expiry.`);
+    ledger.note(`Left ${grant.value} ${asset.name} locked by the NGO until ${rippleTimeToISOTime(grant.cancelAfter)}. Run npm run keeper -- --new-wallet after expiry.`);
   }
   publish();
   if (!wellbian && (released !== 1 || expiring.length !== 1 || !weatherResults.some(({ checks }) =>
