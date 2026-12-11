@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReliefWindow · one resident</title>
+<style>
+:root{--page:#f2f7fc;--surface:#fff;--text:#0a1728;--muted:#354c62;--line:#123757;--line-soft:#a5bbce;--weak:#edf6fe;--info:#d9eafa;--open:#a9d0ed;--band:#082a4d;--band-alt:#143f62;--on-band:#fff;--link:#064793;--focus:#0766b8;--rust:#8d340d;--paid:#0b5e3b;--paid-bg:#dff3e8;--rust-bg:#fbe9e1;--radius:.6rem;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:16px;color:var(--text);background:var(--page);font-synthesis:none}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+body{min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--link);text-underline-offset:.13em}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.mast{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.1rem;padding:.35rem 1.25rem;background:var(--band);color:var(--on-band)}
+.brand{font-weight:850;font-size:1.9rem;letter-spacing:-.045em;line-height:1}
+.ctx{font-weight:690;font-size:1.05rem;letter-spacing:-.01em;padding-left:1.1rem;border-left:1px solid #5c7894}
+.lang{display:inline-flex;border:1px solid #5c7894;border-radius:.43rem;overflow:hidden}
+.lang button{border:0;padding:.32rem .8rem;background:var(--band);color:var(--on-band);font:inherit;font-weight:650;font-size:.9rem;cursor:pointer}
+.lang button+button{border-left:1px solid #5c7894}
+.lang button[aria-pressed="true"]{background:var(--surface);color:var(--text);font-weight:790}
+.hero{padding:.7rem 1.25rem .55rem;text-align:center}
+.hero h1{font-size:2.15rem;line-height:1.08;font-weight:850;letter-spacing:-.035em}
+.hero p{margin-top:.3rem;color:var(--muted);font-size:1.02rem;font-weight:560}
+main{flex:1;display:grid;grid-template-columns:372px 1fr;gap:1.1rem;padding:0 1.25rem .4rem;align-items:start}
+/* phone */
+.phone{border:2.5px solid var(--line);border-radius:2.1rem;background:var(--band);padding:.55rem .5rem .7rem;box-shadow:0 .5rem 1.4rem #07294c30}
+.phone-notch{width:6.2rem;height:.42rem;border-radius:1rem;background:#2d4f70;margin:.1rem auto .45rem}
+.screen{background:var(--surface);border-radius:1.55rem;padding:.9rem .95rem .85rem;min-height:488px;display:flex;flex-direction:column}
+.who{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:760;color:var(--muted);font-size:.92rem}
+.who .ad{font-size:.82rem;font-weight:600}
+.big{margin:.45rem 0 .1rem;display:flex;align-items:baseline;gap:.45rem}
+.big .v{font-size:5.4rem;font-weight:880;letter-spacing:-.06em;line-height:.9;color:var(--paid)}
+.big-lab{font-weight:780;font-size:1.05rem;color:var(--paid);line-height:1.1}
+.sec{margin:.75rem 0 .35rem;font-size:.8rem;font-weight:780;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.gr{border:1.5px solid var(--line-soft);border-radius:.7rem;padding:.48rem .6rem .45rem;margin-bottom:.42rem}
+.gr-paid{border-color:var(--paid);background:var(--paid-bg)}
+.gr-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.gr-amt{font-size:1.55rem;font-weight:850;letter-spacing:-.03em}
+.gr-amt small{font-size:.75rem;font-weight:700;margin-left:.22rem;color:var(--muted)}
+.gr-returned .gr-amt,.gr-weather .gr-amt{color:#5a6f82}
+.gr-src{font-size:.86rem;font-weight:650;color:var(--muted);margin-top:.05rem}
+.gr-bot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.15rem;font-size:.8rem}
+.why{color:var(--muted)}
+.chip{display:inline-block;border-radius:2rem;padding:.17rem .6rem;font-size:.78rem;font-weight:800;white-space:nowrap}
+.chip-paid{background:var(--paid);color:#fff}
+.chip-returned{background:var(--rust);color:#fff}
+.chip-weather{background:var(--rust-bg);color:var(--rust);border:1.5px solid var(--rust)}
+.back{margin-top:auto;padding-top:.5rem;border-top:1px dashed var(--line-soft);display:flex;align-items:baseline;gap:.4rem;font-size:.9rem;color:var(--muted);font-weight:650}
+.back .v{font-size:1.35rem;font-weight:850;color:var(--rust)}
+.lg{white-space:nowrap;font-weight:650;font-size:.82rem}
+.lg .v{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700}
+.lg i{font-style:normal;margin-left:.15rem}
+.ad{font-size:.8rem;background:var(--weak);border:1px solid var(--line-soft);border-radius:.3rem;padding:.02rem .3rem}
+/* timeline */
+.path{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.path h2{background:var(--band);color:var(--on-band);font-size:1.05rem;font-weight:780;padding:.38rem .9rem;letter-spacing:-.01em}
+.steps{counter-reset:s;padding:.25rem .9rem .3rem}
+.step{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;padding:.48rem 0;position:relative}
+.step+.step{border-top:1px solid #dbe6f0}
+.num{counter-increment:s;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-weight:850;font-size:1.05rem}
+.num::before{content:counter(s)}
+.st-head{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.st-head h3{font-size:1.12rem;font-weight:820;letter-spacing:-.015em}
+.role{font-size:.74rem;font-weight:780;border-radius:.3rem;padding:.1rem .45rem;background:var(--info);border:1px solid var(--line-soft);color:var(--line)}
+.step p{font-size:.88rem;color:var(--muted);margin-top:.12rem;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem;margin-top:.25rem;font-size:.8rem;color:var(--muted)}
+.meta b{font-weight:700;color:var(--text)}
+.res{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:750;font-size:.78rem;color:var(--paid)}
+.s4list{margin-top:.25rem;display:grid;gap:.22rem}
+.s4{display:grid;grid-template-columns:5.6rem 1fr auto auto;align-items:center;gap:.7rem;font-size:.84rem;padding:.2rem .5rem;border-radius:.4rem;background:var(--weak)}
+.s4-paid{background:var(--paid-bg)}
+.s4-amt{font-weight:850;font-size:1.02rem}
+.s4-amt small{font-size:.7rem;color:var(--muted)}
+.s4-what small{color:var(--muted)}
+.s4-res{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.74rem;font-weight:700;color:var(--paid)}
+/* check box */
+.check{margin-top:.6rem;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:.5rem .8rem .55rem;display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center}
+.check h2{font-size:1rem;font-weight:800}
+.check p{font-size:.8rem;color:var(--muted)}
+.check textarea{grid-column:1/2;width:100%;height:4.75rem;resize:none;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.68rem;line-height:1.25;border:1px solid var(--line-soft);border-radius:.35rem;padding:.25rem .4rem;color:var(--text);background:var(--weak);word-break:break-all}
+.check button{grid-column:2/3;border:1px solid var(--line);border-radius:.44rem;background:linear-gradient(var(--band-alt),var(--band));color:#fff;font:inherit;font-weight:790;padding:.45rem 1.1rem;cursor:pointer}
+.out{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;font-size:.82rem;min-height:1.3rem}
+.out code{font-size:.74rem;word-break:break-all}
+.ok{color:var(--paid);font-weight:800}.ng{color:var(--rust);font-weight:800}
+.ck-head{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+footer{padding:.25rem 1.25rem .5rem;font-size:.78rem;color:var(--muted);line-height:1.4}
+footer ul{display:flex;flex-wrap:wrap;gap:.05rem 1.1rem}
+footer li::before{content:"* ";}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="brand">ReliefWindow</div>
+  <div class="ctx"><span data-t="context">One resident · XRPL Testnet · recorded run</span></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button></div>
+</header>
+<section class="hero">
+  <h1><span data-t="hero">Signed in advance. Paid only to the resident.</span></h1>
+  <p><span data-t="sub">A shelter helper carried the signed claim. A wallet with no role pressed Pay. The ledger decided where the money went.</span></p>
+</section>
+<main>
+  <section class="phone" aria-label="Resident view">
+    <div class="phone-notch"></div>
+    <div class="screen">
+      <div class="who"><span data-t="phoneWho">Resident</span> <code class="ad" title="rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY"><span class="v" data-f="resident" data-d="short">rfxHRv…qoUY</span></code></div>
+      <div class="big"><span class="v" data-f="received" data-d="raw">40</span><span class="big-lab"><span data-t="received">RLUSD received</span></span></div>
+      <div class="sec"><span data-t="grants">This household’s grants</span></div>
+      <ul>
+        <li class="gr gr-paid">
+          <div class="gr-top"><span class="gr-amt"><span class="v" data-f="g1Amount" data-d="raw">40</span><small>RLUSD</small></span><span class="chip chip-paid"><span data-t="chip_paid">Paid</span></span></div>
+          <div class="gr-src"><span data-t="donor_prefecture">Prefecture</span> · <span data-t="rule_base">grant</span></div>
+          <div class="gr-bot"><span class="why"><span data-t="why_paid">To this resident’s wallet</span></span><a class="lg" href="https://testnet.xrpl.org/transactions/A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03" data-href-f="g1Hash" target="_blank" rel="noopener"><span data-t="ledger">Ledger</span> <span class="v" data-f="g1Ledger" data-d="raw">394359</span><i aria-hidden="true">↗</i></a></div>
+        </li>
+        <li class="gr gr-returned">
+          <div class="gr-top"><span class="gr-amt"><span class="v" data-f="g0Amount" data-d="raw">60</span><small>RLUSD</small></span><span class="chip chip-returned"><span data-t="chip_returned">Returned to donor</span></span></div>
+          <div class="gr-src"><span data-t="donor_gov">Government</span> · <span data-t="rule_base">grant</span></div>
+          <div class="gr-bot"><span class="why"><span data-t="why_returned">After its return date</span></span><a class="lg" href="https://testnet.xrpl.org/transactions/E904C230862537DE35DBB59BF19C806919AA357F46D6C2780874B1940741CDB7" data-href-f="g0Hash" target="_blank" rel="noopener"><span data-t="ledger">Ledger</span> <span class="v" data-f="g0Ledger" data-d="raw">394410</span><i aria-hidden="true">↗</i></a></div>
+        </li>
+        <li class="gr gr-weather">
+          <div class="gr-top"><span class="gr-amt"><span class="v" data-f="g2Amount" data-d="raw">20</span><small>RLUSD</small></span><span class="chip chip-weather"><span data-t="chip_weather">Weather top-up returned</span></span></div>
+          <div class="gr-src"><span data-t="donor_prefecture">Prefecture</span> · <span data-t="rule_weather">weather top-up</span></div>
+          <div class="gr-bot"><span class="why"><span data-t="why_weather">Weather not confirmed for this block; after its return date</span></span><a class="lg" href="https://testnet.xrpl.org/transactions/34DF56CE031D5B2603C3F62789D75B74C4E14A7AD6F2BCD10700FD677AD1F6F7" data-href-f="g2Hash" target="_blank" rel="noopener"><span data-t="ledger">Ledger</span> <span class="v" data-f="g2Ledger" data-d="raw">394408</span><i aria-hidden="true">↗</i></a></div>
+        </li>
+      </ul>
+      <div class="back"><span class="v" data-f="backToDonors" data-d="raw">80</span> <span data-t="backLabel">RLUSD went back to donors</span></div>
+    </div>
+  </section>
+  <div class="right">
+    <section class="path">
+      <h2><span data-t="helperPath">How it reached the resident</span></h2>
+      <ol class="steps">
+        <li class="step"><span class="num"></span><div>
+          <div class="st-head"><h3><span data-t="s1t">Signed in advance</span></h3><span class="role"><span data-t="s1who">Resident</span></span></div>
+          <p><span data-t="s1b">The resident signed the claim on a Ticket. The claim has no ledger deadline (no LastLedgerSequence).</span></p>
+          <div class="meta"><a class="lg" href="https://testnet.xrpl.org/transactions/1E6E3A556A90897EEB131384B64D622B9B35460A7C930F0B50D65DDF90871746" data-href-f="ticketHash" target="_blank" rel="noopener"><span data-t="s1link">Ticket created · Ledger</span> <span class="v" data-f="ticketLedger" data-d="raw">394310</span><i aria-hidden="true">↗</i></a><span class="res"><span class="v" data-f="ticketResult" data-d="raw">tesSUCCESS</span></span></div>
+        </div></li>
+        <li class="step"><span class="num"></span><div>
+          <div class="st-head"><h3><span data-t="s2t">Shelter helper sent the signed claim</span></h3><span class="role"><span data-t="s2who">Shelter helper</span></span></div>
+          <p><span data-t="s2b">The ledger shows the resident as the sender. Who carried it is not on the ledger.</span></p>
+          <div class="meta"><a class="lg" href="https://testnet.xrpl.org/transactions/A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3" data-href-f="claimHash" target="_blank" rel="noopener"><span data-t="ledger">Ledger</span> <span class="v" data-f="claimLedger" data-d="raw">394324</span><i aria-hidden="true">↗</i></a><span class="res"><span class="v" data-f="claimResult" data-d="raw">tesSUCCESS</span></span><span><span data-t="s2sender">Sender on ledger</span>: <span data-t="phoneWho">Resident</span> <code class="ad" title="rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY"><span class="v" data-f="claimSender" data-d="short">rfxHRv…qoUY</span></code></span></div>
+        </div></li>
+        <li class="step"><span class="num"></span><div>
+          <div class="st-head"><h3><span data-t="s3t">A wallet with no role pressed Pay</span></h3><span class="role"><span data-t="s3who">Wallet with no role</span></span></div>
+          <p><span data-t="s3b">Pay (EscrowFinish) has no recipient field. The money can only go to the resident fixed in the escrow.</span></p>
+          <div class="meta"><a class="lg" href="https://testnet.xrpl.org/transactions/A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03" data-href-f="payHash" target="_blank" rel="noopener"><span data-t="ledger">Ledger</span> <span class="v" data-f="payLedger" data-d="raw">394359</span><i aria-hidden="true">↗</i></a><span class="res"><span class="v" data-f="payResult" data-d="raw">tesSUCCESS</span></span><span><span data-t="s3pressed">Pressed by</span> <code class="ad" title="rHu4JCM68UDAqaPTYGnYhvAgP2Kw4MWwxe"><span class="v" data-f="paySubmitter" data-d="short">rHu4JC…Wwxe</span></code></span><span><span data-t="s3owner">Grant from</span> <span data-t="donor_prefecture">Prefecture</span> <code class="ad" title="rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq"><span class="v" data-f="payOwner" data-d="short">rNxdEE…vGpq</span></code></span><span><span data-t="s3locked">Locked</span> <a class="lg" href="https://testnet.xrpl.org/transactions/ACAB6B1C23048B1C4B788A85C6D8EEB87EC9CA54A54BB1E98ADF13BAC1B64E55" data-href-f="g1CreateHash" target="_blank" rel="noopener"><span data-t="ledger">Ledger</span> <span class="v" data-f="g1CreateLedger" data-d="raw">394347</span><i aria-hidden="true">↗</i></a></span></div>
+        </div></li>
+        <li class="step"><span class="num"></span><div>
+          <div class="st-head"><h3><span data-t="s4t">What the ledger shows now</span></h3><span class="role"><span data-t="s4as">as of ledger</span> <span class="v" data-f="snapshotLedger" data-d="raw">394410</span></span></div>
+          <ul class="s4list">
+            <li class="s4 s4-paid">
+              <span class="s4-amt"><span class="v" data-f="g1Amount" data-d="raw">40</span> <small>RLUSD</small></span>
+              <span class="s4-what"><span data-t="s4paid">EscrowFinish → resident</span></span>
+              <span class="s4-res"><span class="v" data-f="g1Result" data-d="raw">tesSUCCESS</span></span>
+              <a class="lg" href="https://testnet.xrpl.org/transactions/A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03" data-href-f="g1Hash" target="_blank" rel="noopener"><span data-t="ledger">Ledger</span> <span class="v" data-f="g1Ledger" data-d="raw">394359</span><i aria-hidden="true">↗</i></a>
+            </li>
+            <li class="s4 s4-returned">
+              <span class="s4-amt"><span class="v" data-f="g0Amount" data-d="raw">60</span> <small>RLUSD</small></span>
+              <span class="s4-what"><span data-t="s4cancel">EscrowCancel →</span> <span data-t="donor_gov">Government</span> <small>· <span data-t="returnDate">return date</span> <span class="v" data-f="g0ReturnDate" data-d="hhmm">06:49 UTC</span></small></span>
+              <span class="s4-res"><span class="v" data-f="g0Result" data-d="raw">tesSUCCESS</span></span>
+              <a class="lg" href="https://testnet.xrpl.org/transactions/E904C230862537DE35DBB59BF19C806919AA357F46D6C2780874B1940741CDB7" data-href-f="g0Hash" target="_blank" rel="noopener"><span data-t="ledger">Ledger</span> <span class="v" data-f="g0Ledger" data-d="raw">394410</span><i aria-hidden="true">↗</i></a>
+            </li>
+            <li class="s4 s4-weather">
+              <span class="s4-amt"><span class="v" data-f="g2Amount" data-d="raw">20</span> <small>RLUSD</small></span>
+              <span class="s4-what"><span data-t="s4cancel">EscrowCancel →</span> <span data-t="donor_prefecture">Prefecture</span> <small>· <span data-t="returnDate">return date</span> <span class="v" data-f="g2ReturnDate" data-d="hhmm">06:50 UTC</span></small></span>
+              <span class="s4-res"><span class="v" data-f="g2Result" data-d="raw">tesSUCCESS</span></span>
+              <a class="lg" href="https://testnet.xrpl.org/transactions/34DF56CE031D5B2603C3F62789D75B74C4E14A7AD6F2BCD10700FD677AD1F6F7" data-href-f="g2Hash" target="_blank" rel="noopener"><span data-t="ledger">Ledger</span> <span class="v" data-f="g2Ledger" data-d="raw">394408</span><i aria-hidden="true">↗</i></a>
+            </li>
+          </ul>
+        </div></li>
+      </ol>
+    </section>
+    <section class="check" id="check">
+      <div class="ck-head"><h2><span data-t="checkT">Check a carried claim</span></h2><p><span data-t="checkB">Paste the claim hex a helper carried. Your browser computes its transaction ID.</span></p></div>
+      <textarea id="hex" spellcheck="false" aria-label="Signed claim hex">120000240000000020290006041F6140000000000000016840000000000000147321ED249CC489AD4BF7B87D7C7976AD30CEEC70657BF16AB9A731A70E038A39C898A4744084DE1649F1348D8E6D748496D5DAF9ACCD7EDA43F1B325217AFF018EA357AB12950D53531F3768E743B715034191EBFD6F581EB6512A2BAC5186D5CBCD8C720F81144C4558F246F14F45FF16C9D338525EC06F5A1EDE8314B78A7161E464186194C7B72019AE4F182BFB942C05132094880CA4F5942BE536E91488C4E5049F7DA26F8D2F4D16F97CB354C1B1C6EF61</textarea>
+      <button type="button" id="ckbtn"><span data-t="checkBtn">Check</span></button>
+      <div class="out" id="out" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <ul>
+    <li><span data-t="note1">In this run our demo script played the shelter helper.</span></li>
+    <li><span data-t="note2">The private key stays in the resident’s wallet and is never shown.</span></li>
+    <li><span data-t="note3">If the resident’s own wallet first sends another transaction on that Ticket, the pre-signed claim can no longer be used.</span></li>
+    <li><span data-t="note4">This screen replays a recorded Testnet run and sends no new transactions. Run started</span> <span class="v" data-f="startedAt" data-d="run">2026-12-11 06:42 UTC</span>.</li>
+  </ul>
+</footer>
+<script type="application/json" id="rw-data">{"facts":{"resident":{"k":"address","v":"rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY","p":"offlineClaim.resident"},"ticketHash":{"k":"hash","v":"1E6E3A556A90897EEB131384B64D622B9B35460A7C930F0B50D65DDF90871746","p":"offlineClaim.ticketCreate.hash"},"ticketLedger":{"k":"ledger","v":"394310","p":"offlineClaim.ticketCreate.ledgerIndex"},"ticketResult":{"k":"result","v":"tesSUCCESS","p":"transactions[47].result"},"claimHash":{"k":"hash","v":"A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3","p":"offlineClaim.relay.hash"},"claimLedger":{"k":"ledger","v":"394324","p":"offlineClaim.relay.ledgerIndex"},"claimResult":{"k":"result","v":"tesSUCCESS","p":"offlineClaim.relay.result"},"claimSender":{"k":"address","v":"rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY","p":"transactions[54].account"},"signedClaim":{"k":"blob","v":"120000240000000020290006041F6140000000000000016840000000000000147321ED249CC489AD4BF7B87D7C7976AD30CEEC70657BF16AB9A731A70E038A39C898A4744084DE1649F1348D8E6D748496D5DAF9ACCD7EDA43F1B325217AFF018EA357AB12950D53531F3768E743B715034191EBFD6F581EB6512A2BAC5186D5CBCD8C720F81144C4558F246F14F45FF16C9D338525EC06F5A1EDE8314B78A7161E464186194C7B72019AE4F182BFB942C05132094880CA4F5942BE536E91488C4E5049F7DA26F8D2F4D16F97CB354C1B1C6EF61","p":"offlineClaim.signedClaim"},"recordedClaimHash":{"k":"hash","v":"A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3","p":"offlineClaim.claimHash"},"payHash":{"k":"hash","v":"A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03","p":"offlineClaim.pay.hash"},"payLedger":{"k":"ledger","v":"394359","p":"offlineClaim.pay.ledgerIndex"},"paySubmitter":{"k":"address","v":"rHu4JCM68UDAqaPTYGnYhvAgP2Kw4MWwxe","p":"offlineClaim.pay.submittedBy"},"payOwner":{"k":"address","v":"rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq","p":"offlineClaim.pay.owner"},"payResult":{"k":"result","v":"tesSUCCESS","p":"transactions[79].result"},"g0Amount":{"k":"amount","v":"60","p":"audit.perDonor[0].escrows[1].amount"},"g0Hash":{"k":"hash","v":"E904C230862537DE35DBB59BF19C806919AA357F46D6C2780874B1940741CDB7","p":"audit.perDonor[0].escrows[1].settlement.hash"},"g0Ledger":{"k":"ledger","v":"394410","p":"audit.perDonor[0].escrows[1].settlement.ledgerIndex"},"g0Result":{"k":"result","v":"tesSUCCESS","p":"transactions[91].result"},"g0Submitter":{"k":"address","v":"rKMg8KQ1DQZ4a1LR46zcbZ8XTuzgkcv5RL","p":"audit.perDonor[0].escrows[1].settlement.submittedBy"},"g0CreateHash":{"k":"hash","v":"A11D001A09CC7BDE0A8733F3728E070B397283E295F03823E1E7A0F22A1CA936","p":"audit.perDonor[0].escrows[1].hash"},"g0CreateLedger":{"k":"ledger","v":"394347","p":"transactions[71].ledgerIndex"},"g0ReturnDate":{"k":"rtime","v":"2026-12-11T06:49:32Z","p":"audit.perDonor[0].escrows[1].cancelAfter"},"g0Returned":{"k":"amount","v":"60","p":"keeper.returned"},"g1Amount":{"k":"amount","v":"40","p":"audit.perDonor[1].escrows[1].amount"},"g1Hash":{"k":"hash","v":"A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03","p":"audit.perDonor[1].escrows[1].settlement.hash"},"g1Ledger":{"k":"ledger","v":"394359","p":"audit.perDonor[1].escrows[1].settlement.ledgerIndex"},"g1Result":{"k":"result","v":"tesSUCCESS","p":"transactions[79].result"},"g1Submitter":{"k":"address","v":"rHu4JCM68UDAqaPTYGnYhvAgP2Kw4MWwxe","p":"audit.perDonor[1].escrows[1].settlement.submittedBy"},"g1CreateHash":{"k":"hash","v":"ACAB6B1C23048B1C4B788A85C6D8EEB87EC9CA54A54BB1E98ADF13BAC1B64E55","p":"audit.perDonor[1].escrows[1].hash"},"g1CreateLedger":{"k":"ledger","v":"394347","p":"transactions[72].ledgerIndex"},"g2Amount":{"k":"amount","v":"20","p":"audit.perDonor[1].escrows[3].amount"},"g2Hash":{"k":"hash","v":"34DF56CE031D5B2603C3F62789D75B74C4E14A7AD6F2BCD10700FD677AD1F6F7","p":"audit.perDonor[1].escrows[3].settlement.hash"},"g2Ledger":{"k":"ledger","v":"394408","p":"audit.perDonor[1].escrows[3].settlement.ledgerIndex"},"g2Result":{"k":"result","v":"tesSUCCESS","p":"transactions[90].result"},"g2Submitter":{"k":"address","v":"rKMg8KQ1DQZ4a1LR46zcbZ8XTuzgkcv5RL","p":"audit.perDonor[1].escrows[3].settlement.submittedBy"},"g2CreateHash":{"k":"hash","v":"D7CAFC5D2DD580104BF69FAD8E45FBD649428E82DC1B4FC2285DF529BB625700","p":"audit.perDonor[1].escrows[3].hash"},"g2CreateLedger":{"k":"ledger","v":"394363","p":"transactions[81].ledgerIndex"},"g2ReturnDate":{"k":"rtime","v":"2026-12-11T06:50:52Z","p":"audit.perDonor[1].escrows[3].cancelAfter"},"g2Returned":{"k":"amount","v":"20","p":"weatherReturns[0].returned"},"received":{"k":"sum","v":"40","parts":["g1Amount"]},"backToDonors":{"k":"sum","v":"80","parts":["g0Amount","g2Amount"]},"snapshotLedger":{"k":"ledger","v":"394410","p":"audit.snapshot.index"},"startedAt":{"k":"iso","v":"2026-12-11T06:42:12.727Z","p":"startedAt"}},"explorer":"https://testnet.xrpl.org/transactions/","source":"docs/offline-claim/run/demo_report.json","grants":[{"id":"g1","state":"paid","donor":"prefecture","rule":"prefecture-v1","base":"audit.perDonor[1].escrows[1]"},{"id":"g0","state":"returned","donor":"gov","rule":"gov-v1","base":"audit.perDonor[0].escrows[1]"},{"id":"g2","state":"weather","donor":"prefecture","rule":"prefecture-weather-v1","base":"audit.perDonor[1].escrows[3]"}],"weatherReason":{"claimPath":"audit.claims[0].cellId","weatherPath":"weather[1].confirmed"},"omitted":[]}</script>
+<script type="application/json" id="rw-copy">{"en":{"title":"ReliefWindow · one resident","context":"One resident · XRPL Testnet · recorded run","hero":"Signed in advance. Paid only to the resident.","sub":"A shelter helper carried the signed claim. A wallet with no role pressed Pay. The ledger decided where the money went.","phoneWho":"Resident","received":"RLUSD received","grants":"This household’s grants","donor_gov":"Government","donor_prefecture":"Prefecture","donor_ngo":"NGO","rule_weather":"weather top-up","rule_base":"grant","chip_paid":"Paid","chip_returned":"Returned to donor","chip_weather":"Weather top-up returned","why_paid":"To this resident’s wallet","why_returned":"After its return date","why_weather":"Weather not confirmed for this block; after its return date","backLabel":"RLUSD went back to donors","ledger":"Ledger","helperPath":"How it reached the resident","s1t":"Signed in advance","s1who":"Resident","s1b":"The resident signed the claim on a Ticket. The claim has no ledger deadline (no LastLedgerSequence).","s1link":"Ticket created · Ledger","s2t":"Shelter helper sent the signed claim","s2who":"Shelter helper","s2b":"The ledger shows the resident as the sender. Who carried it is not on the ledger.","s2sender":"Sender on ledger","s3t":"A wallet with no role pressed Pay","s3who":"Wallet with no role","s3b":"Pay (EscrowFinish) has no recipient field. The money can only go to the resident fixed in the escrow.","s3pressed":"Pressed by","s3owner":"Grant from","s3locked":"Locked","s4t":"What the ledger shows now","s4as":"as of ledger","s4paid":"EscrowFinish → resident","s4cancel":"EscrowCancel →","returnDate":"return date","checkT":"Check a carried claim","checkB":"Paste the claim hex a helper carried. Your browser computes its transaction ID.","checkBtn":"Check","checkMatch":"Matches the claim on the ledger","checkNo":"Does not match","checkBad":"Does not match (not valid hex)","checkOpen":"Open ledger record","note1":"In this run our demo script played the shelter helper.","note2":"The private key stays in the resident’s wallet and is never shown.","note3":"If the resident’s own wallet first sends another transaction on that Ticket, the pre-signed claim can no longer be used.","note4":"This screen replays a recorded Testnet run and sends no new transactions. Run started"},"ja":{"title":"ReliefWindow · 住民ひとり","context":"住民ひとり · XRPL Testnet · 記録した実行","hero":"署名は前もって。支払先は住民だけ。","sub":"避難所の手伝いが署名済みの請求を運び、役割のないウォレットが支払いを押した。お金の行き先は台帳が決めた。","phoneWho":"住民","received":"RLUSD 受け取り","grants":"この世帯への支援","donor_gov":"中央政府","donor_prefecture":"都道府県","donor_ngo":"NGO","rule_weather":"気象の上乗せ","rule_base":"支援金","chip_paid":"支払済み","chip_returned":"寄付者へ返還","chip_weather":"上乗せは返還","why_paid":"この住民のウォレットへ","why_returned":"返還日を過ぎた後","why_weather":"この区画は気象が確認されず、返還日を過ぎた後","backLabel":"RLUSD は寄付者へ戻った","ledger":"台帳","helperPath":"住民に届くまで","s1t":"前もって署名","s1who":"住民","s1b":"住民がチケットの上で請求に署名した。請求に台帳の期限はない（LastLedgerSequence なし）。","s1link":"チケット作成 · 台帳","s2t":"避難所の手伝いが署名済みの請求を送った","s2who":"避難所の手伝い","s2b":"台帳には住民が送り手として残る。誰が運んだかは台帳に残らない。","s2sender":"台帳上の送り手","s3t":"役割のないウォレットが支払いを押した","s3who":"役割のないウォレット","s3b":"支払い（EscrowFinish）に受取先の欄はない。お金は供託で固定した住民にしか行かない。","s3pressed":"押したウォレット","s3owner":"出し手","s3locked":"供託","s4t":"いま台帳が示すこと","s4as":"台帳","s4paid":"EscrowFinish → 住民","s4cancel":"EscrowCancel →","returnDate":"返還日","checkT":"運ばれた請求を確かめる","checkB":"手伝いが運んだ請求の十六進数の文字列を貼ると、ブラウザが取引IDを計算する。","checkBtn":"確かめる","checkMatch":"台帳の請求と一致","checkNo":"一致しない","checkBad":"一致しない（十六進ではない）","checkOpen":"台帳の記録を開く","note1":"この実行では、避難所の手伝いの役をデモのスクリプトが務めた。","note2":"秘密鍵は住民のウォレットの中に留まり、画面に出ない。","note3":"住民自身のウォレットが先にそのチケットで別の取引を送ると、署名済みの請求は使えなくなる。","note4":"この画面は記録した Testnet の実行を再生し、新しい取引は送らない。実行の開始"}}</script>
+<script>
+(function () {
+  var COPY = JSON.parse(document.getElementById('rw-copy').textContent);
+  var DATA = JSON.parse(document.getElementById('rw-data').textContent);
+  var lang = 'en';
+  try { lang = new URLSearchParams(location.search).get('lang') === 'ja' ? 'ja' : 'en'; } catch (e) {}
+  function apply(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = COPY[l][el.getAttribute('data-t')]; });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+    document.title = COPY[l].title;
+    if (lastResult) render(lastResult);
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(b.getAttribute('data-lang'));
+      try { var u = new URL(location.href); if (lang === 'ja') u.searchParams.set('lang', 'ja'); else u.searchParams.delete('lang'); history.replaceState(null, '', u); } catch (e) {}
+    });
+  });
+  // Check a carried claim: XRPL transaction ID = first 32 bytes of SHA-512("TXN\0" + signed bytes).
+  var expected = DATA.facts.recordedClaimHash.v;
+  var lastResult = null;
+  function render(r) {
+    var out = document.getElementById('out');
+    var c = COPY[lang];
+    out.textContent = '';
+    var s = document.createElement('span');
+    s.className = r.match ? 'ok' : 'ng';
+    s.textContent = (r.match ? '✓ ' : '✗ ') + (r.bad ? c.checkBad : r.match ? c.checkMatch : c.checkNo);
+    out.appendChild(s);
+    if (r.hash) { var code = document.createElement('code'); code.textContent = r.hash; out.appendChild(code); }
+    if (r.match) { var a = document.createElement('a'); a.href = DATA.explorer + expected; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.checkOpen + ' ↗'; out.appendChild(a); }
+  }
+  function check() {
+    var hex = document.getElementById('hex').value.replace(/\s+/g, '').toUpperCase();
+    if (!hex || hex.length % 2 || /[^0-9A-F]/.test(hex)) { lastResult = { match: false, bad: true }; render(lastResult); return Promise.resolve(); }
+    var bytes = new Uint8Array(4 + hex.length / 2);
+    bytes.set([0x54, 0x58, 0x4e, 0x00], 0);
+    for (var i = 0; i < hex.length; i += 2) bytes[4 + i / 2] = parseInt(hex.substr(i, 2), 16);
+    if (!(window.crypto && crypto.subtle)) { lastResult = { match: false, bad: false }; render(lastResult); return Promise.resolve(); }
+    return crypto.subtle.digest('SHA-512', bytes).then(function (buf) {
+      var h = Array.prototype.map.call(new Uint8Array(buf).slice(0, 32), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').toUpperCase();
+      lastResult = { match: h === expected, bad: false, hash: h };
+      render(lastResult);
+    });
+  }
+  document.getElementById('ckbtn').addEventListener('click', check);
+  document.getElementById('hex').addEventListener('input', function () { lastResult = null; document.getElementById('out').textContent = ''; });
+  apply(lang);
+  check();
+})();
+</script>
+</body>
+</html>
