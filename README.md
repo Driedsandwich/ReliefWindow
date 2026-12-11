@@ -32,7 +32,7 @@ Damage in a city earthquake varies from street to street. One street can be badl
 
 ## How the damage oracle decides
 
-Our damage oracle, the step that scores each block's damage, fuses the three signed sources into one score per block. It weights each source by a published, fixed weight, so anyone can recompute why a block was flagged, and the dashboard's left panel shows why each block opened or stayed closed. The weights are a fixed rule, not a trained model, so the same inputs always give the same score.
+Our damage oracle, the step that scores each block's damage, is a fixed, published formula, not a trained model. We chose this so that the same inputs always give the same score and anyone can recompute why a block was flagged. It fuses the three signed sources into one score per block, weights each source by a fixed weight, and the dashboard's left panel shows why each block opened or stayed closed.
 
 - **Score.** 0.5 × `SHAKE` + 0.3 × `FRAGILITY` + 0.2 × `REPORTS`, out of 100. A block opens for claims once it scores at least 60 and two of the three sources sign its approval. In each donor's rules, blocks scoring at least 60 but under 80 get the medium grant and blocks at 80 or above get the high grant. [Weights](src/damage.ts) · [Scoring code](src/evidence.ts)
 - **Why this block.** Each block has a signed evidence card, the signed record of its readings and score. The card also shows the score with each source left out, recomputed from the other two sources with their weights scaled to add up to 100, so you can see which source moved the decision.
@@ -40,14 +40,21 @@ Our damage oracle, the step that scores each block's damage, fuses the three sig
 
 ## The four required parts
 
-The brief of the XRPL Hackathon at Blockchain Kaigi 2026 asks every entry to show four parts and to address four failure modes. The table uses the brief's names for both. Each failure mode is in brackets after the part that addresses it.
+The brief of the XRPL Hackathon at Blockchain Kaigi 2026 asks every entry to show four parts and to address four failure modes. The table uses the brief's names for both. Each failure mode is in brackets after the part that addresses it. The demo uses **tUSD**, a labelled test token issued by the demo for Testnet only.
 
 | Required part | How it works | Where to check |
 | --- | --- | --- |
-| Verified eligibility (Targeting and leakage) | A **gate account** is the ledger account that receives claims and controls which blocks can claim. It takes two source signatures to approve a block. An **XRPL Credential** is a record on the ledger, created by an issuer account, that links a resident's wallet to a block. Before a claim counts, the ledger checks that the resident accepted the credential, that it has not expired and that the gate accepts its issuer and type. The credential stands in for the brief's mock government digital identity check: an issuer vouches that a wallet belongs to a resident of one block. In this demo our script is the issuer and the residents are synthetic, so the issuer checks no one's identity ([what production needs](#what-production-would-need)). | The Testnet server rejected a single signature on submission with `tefBAD_QUORUM`. That attempt never entered a ledger. A valid credential for a closed block was refused on ledger **368113** with `tecNO_PERMISSION`. [Attack report](attacks_report.json) |
-| Programmable disbursement (Speed) | Donors use [published grant rules](rules.json) and lock funds in **escrow**, which holds the grant on the ledger for a fixed recipient. The demo uses **tUSD**, a labelled test token issued by the demo for Testnet only. A separate run also locked [Testnet RLUSD](#testnet-rlusd-in-escrow), the Testnet version of Ripple's US dollar stablecoin, in escrow. Pay sends an `EscrowFinish` instruction to release the grant. | Pay delivered **100 tUSD** to the fixed recipient on ledger **368140**. The operator's tUSD balance stayed at zero. [Pay result and balances](attacks_report.json) · The RLUSD run released 10 RLUSD the same way. [RLUSD run](#testnet-rlusd-in-escrow) · The whole committed run, including every claim and Pay, took 8 minutes 36 seconds. [Transactions](demo_report.json) |
-| Layered donor flows: separate escrows per donor, with memos (Donor opacity) | Three demo donors, labelled Government, Prefecture and NGO (a non-governmental organisation), each lock grants from their own wallet under their own rule, so there is no shared pool and an expired grant returns to the donor that locked it. The rules differ: for a medium block the Government grants 60 tUSD, the Prefecture 40 and the NGO 25; for a high block 100, 70 and 50; each donor also caps what one household can receive from it (180, 100 and 60 tUSD), but the demo does not yet count a household's earlier grants against the cap ([what production needs](#what-production-would-need)). The demo creates one escrow per grant, so a donor can have several. In the committed run one resident had grants locked by all three donors, each in its own escrow. Each creation has memos, which are transaction notes that link to the donor rule, claim and signed evidence. | See the donor and grant breakdown under `audit.perDonor` and the memo fields in the creation code. [Donor breakdown](demo_report.json) · [Escrow creation](src/escrow.ts) |
-| Expiry and reversion (Idle capital) | The donor sets the return date in `CancelAfter`, the time after which the grant can be returned. A **keeper** is any funded wallet that submits `EscrowCancel` after expiry to return the grant to the donor. It can be a wallet outside our team. The demo log calls one keeper “bystander”. | An early cancellation was refused on ledger **368136** with `tecNO_PERMISSION`. After expiry, a keeper returned **60 tUSD** to the Government donor on ledger **368200** with `tesSUCCESS`. [Early cancellation](attacks_report.json) · [Government return](demo_report.json) |
+| Verified eligibility (Targeting and leakage) | An **XRPL Credential** is a record on the ledger, created by an issuer account, that links a resident's wallet to a block. | A valid credential for a closed block was refused on ledger **368113** with `tecNO_PERMISSION`. [Attack report](attacks_report.json) |
+| Programmable disbursement (Speed) | Donors use [published grant rules](rules.json) and lock funds in **escrow**, which holds the grant on the ledger for a fixed recipient. | Pay delivered **100 tUSD** to the fixed recipient on ledger **368140**. [Pay result and balances](attacks_report.json) |
+| Layered donor flows: separate escrows per donor, with memos (Donor opacity) | Three demo donors, labelled Government, Prefecture and NGO (a non-governmental organisation), each lock grants from their own wallet under their own rule, so there is no shared pool. | In the committed run one resident had grants locked by all three donors, each in its own escrow. [Donor breakdown](demo_report.json) |
+| Expiry and reversion (Idle capital) | A **keeper** is any funded wallet that submits `EscrowCancel` after expiry to return the grant to the donor. | After expiry, a keeper returned **60 tUSD** to the Government donor on ledger **368200** with `tesSUCCESS`. [Government return](demo_report.json) |
+
+- **Verified eligibility.** A **gate account** is the ledger account that receives claims and controls which blocks can claim. It takes two source signatures to approve a block. The credential stands in for the brief's mock government digital identity check: an issuer vouches that a wallet belongs to a resident of one block. In this demo our script is the issuer and the residents are synthetic, so the issuer checks no one's identity ([what production needs](#what-production-would-need)).
+- **Programmable disbursement.** The operator's tUSD balance stayed at zero. The whole committed run, including every claim and Pay, took 8 minutes 36 seconds. [Transactions](demo_report.json) · A separate run also locked [Testnet RLUSD](#testnet-rlusd-in-escrow), the Testnet version of Ripple's US dollar stablecoin, in escrow.
+- **Layered donor flows.** The rules differ: for a medium block the Government grants 60 tUSD, the Prefecture 40 and the NGO 25; for a high block 100, 70 and 50; each donor also caps what one household can receive from it (180, 100 and 60 tUSD), but the demo does not yet count a household's earlier grants against the cap ([what production needs](#what-production-would-need)). Each creation has memos, which are transaction notes that link to the donor rule, claim and signed evidence. [Escrow creation](src/escrow.ts)
+- **Expiry and reversion.** The donor sets the return date in `CancelAfter`, the time after which the grant can be returned.
+
+For every check and link behind each row, see the [full table](docs/REQUIRED_PARTS.md).
 
 **What runs off the ledger.** The ledger enforces the two-of-three block approval on the gate account (an escrow cannot see that approval), the credential check, the fixed recipient and amount, and the return date. The app does three things off the ledger: it computes each block's score, applies the grant rules (amounts, caps and one grant per resident), and runs the weather checks. The public verifier re-checks the scores, the grant amounts and the weather releases against ledger history and the signed evidence.
 
@@ -135,7 +142,7 @@ The repository holds four separate Testnet runs, each with its own evidence.
 
 | Run | Token | What it shows | Evidence |
 | --- | --- | --- | --- |
-| Committed run, 10 December 2026 | tUSD | All tables and ledger numbers in this section, except the RLUSD and forged escrow checks below. The NGO's 50 tUSD was paid out, so nothing returned to it. | [Demo report](demo_report.json) · [Attack report](attacks_report.json) |
+| Committed run, 10 December 2026 | tUSD | All tables and ledger numbers in this section, except the RLUSD and forged escrow checks below. | [Demo report](demo_report.json) |
 | Video run | tUSD | The API is stopped and a fresh keeper returns the NGO's 50 tUSD after expiry. | [Public evidence](docs/demo_evidence/) |
 | RLUSD run | Testnet RLUSD | One release and one return of 10 RLUSD each. | [RLUSD evidence](docs/rlusd/) |
 | Forged escrow run | tUSD | A donor locks a grant for someone with no valid claim, and the verifier rejects the whole run. | [Forged escrow check](#forged-escrow-check) |
@@ -161,7 +168,7 @@ The [attack report](attacks_report.json) records whether each result was validat
 | Prefecture | 150 | 130 | 20 | 0 |
 | NGO | 50 | 50 | 0 | 0 |
 
-For each donor, the verifier checks that the amount locked equals the amount paid, returned and still locked added together. For the 2 weather checks it bought, the buyer settled four paid readings through t54, two per check. Both rain readings confirmed exposure, so the resident received a **20 tUSD** top-up. The cold readings disagreed, so a keeper returned the cold-weather **20 tUSD** top-up to the Prefecture after expiry. [Donor totals](demo_report.json) · [Weather readings and returns](demo_report.json)
+In the committed run the NGO's 50 tUSD was paid out, so nothing returned to it. For each donor, the verifier checks that the amount locked equals the amount paid, returned and still locked added together. For the 2 weather checks it bought, the buyer settled four paid readings through t54, two per check. Both rain readings confirmed exposure, so the resident received a **20 tUSD** top-up. The cold readings disagreed, so a keeper returned the cold-weather **20 tUSD** top-up to the Prefecture after expiry. [Donor totals](demo_report.json) · [Weather readings and returns](demo_report.json)
 
 The video run is a separate run, also on the Tokyo open data. In it, the API was stopped and the health check got a refused connection. A fresh keeper wallet returned **50 tUSD** to the NGO with a successful `EscrowCancel`. The video shows this run. [Demo video](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Captions](docs/demo_captions.srt) · [Public evidence](docs/demo_evidence/)
 
@@ -223,34 +230,11 @@ Refunds go to whoever created the escrow. Each donor creates its escrows from it
 
 ## HTTP API
 
-The local dashboard uses this same API server. The routes are in [src/api.ts](src/api.ts).
-
-| Request | Response |
-| --- | --- |
-| `GET /health` | Whether the API is running. |
-| `GET /state` | Blocks, evidence, claims and donor totals from a validated snapshot. |
-| `GET /block/:id` | Signed readings, approval or reason a block stayed closed. Use the block ID shown on the map. |
-| `GET /roles` | Checks of the operator's role and the other ledger accounts. |
-| `GET /trust` | Testnet results, app checks and the assumptions shown on the dashboard. |
-| `GET /tx` | Recent validated transactions and attempts rejected at submission. The default is 50 entries. Set `limit` from 1 to 100. |
-| `POST /attack/:name` | Replays a named Testnet check using the matching local demo wallets. Use a name from the [Testnet evidence table](#testnet-evidence), for example `POST /attack/operator-finish`. |
+The local dashboard uses this same API server. The routes are in [src/api.ts](src/api.ts), and [docs/HTTP_API.md](docs/HTTP_API.md) lists each request and its response.
 
 ## Record the demo video
 
-Use Node.js 22.18 or a later 22.x release, Playwright Chromium, Python 3.12 or newer, and `ffmpeg` with `libx264` and `ffprobe` on `PATH`. Set up the recorder from the repository root.
-
-```sh
-npm ci
-npx playwright install chromium
-mkdir -p scripts/video/.work/kokoro
-python3 -m venv scripts/video/.work/venv
-scripts/video/.work/venv/bin/pip install 'kokoro-onnx==0.6.1'
-curl -fL -o scripts/video/.work/kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
-curl -fL -o scripts/video/.work/kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-KOKORO_PYTHON=scripts/video/.work/venv/bin/python npm run video
-```
-
-The recorder builds the dashboard and runs a fresh Testnet demo with an NGO grant left to expire after 120 seconds. It stops the API, shows that the health check is refused, and records the validated ledger time passing the return date. A newly funded keeper wallet then returns the grant using only the public evidence. Finally the recorder changes one signed score in a temporary copy of the evidence to show the verifier rejecting it. It saves the video, English captions and the run's public evidence under `docs/`; check that run with `RELIEF_DATA_DIR=docs/demo_evidence npm run verify`. The narration voice is Kokoro-82M (Apache-2.0), a synthetic voice. [Recorder](scripts/video/record.mjs) · [Narration cues](docs/demo_narration.txt) · [Poster](docs/demo_poster.png)
+The recorder builds the dashboard and runs a fresh Testnet demo with an NGO grant left to expire after 120 seconds. The narration voice is Kokoro-82M (Apache-2.0), a synthetic voice. Setup, commands and what the recorder saves: [docs/RECORD_VIDEO.md](docs/RECORD_VIDEO.md)
 
 ## Limits
 
