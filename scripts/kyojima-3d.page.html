@@ -80,7 +80,7 @@ const TT = {
     subB: '36 city blocks of about 50 m with their real buildings from PLATEAU. Color is what the Testnet run decided for each block.',
     paidShort: (n, v) => `Resident ${n} · ${v} RLUSD paid`, noClaim: 'opened · no claim in this run',
     single: (n) => `only ${n} of 3 sources signed`,
-    singleNote: (s, n) => `Scored ${s}, above the cutoff of 60, but only ${n} of 3 sources signed. The ledger refused the approval (tefBAD_QUORUM), so the block stayed closed to claims.`,
+    singleNote: (s, n) => `Scored ${s}, above the cutoff of 60, but only ${n} of 3 sources signed. The Testnet server refused that approval before it reached the ledger (tefBAD_QUORUM), so the block stayed closed to claims.`,
     modeB: 'Buildings (PLATEAU)', modeS: 'Score columns', spin: 'Rotate', ja: '日本語', en: 'English',
     hint: 'Drag to turn · click a block',
     open: 'OPEN', closed: 'CLOSED', notRun: 'Not in this run', noScore: 'Too few buildings to score',
@@ -92,7 +92,7 @@ const TT = {
     resident: (n) => `Resident ${n} in this block`, claim: 'claim',
     gov: 'Government', prefecture: 'Prefecture', ngo: 'NGO', weather: ' · weather top-up',
     paid: 'paid', returned: 'returned to donor',
-    ledger: 'ledger', runNote: (r) => `Recorded RLUSD run on XRPL Testnet, ${r}. Every number links to the ledger.`,
+    ledger: 'ledger', runNote: (r) => `Recorded RLUSD run on XRPL Testnet, ${r}. Ledger numbers link to their ledger records.`,
     legendHigh: 'Opened · high grant', legendMid: 'Opened · medium grant', legendHeld: 'Checked · stayed closed',
     legendNot: 'Public score only', legendNo: 'Too few buildings', legendRep: 'Lighter top: resident reports',
     buildings: (n, k) => `${n} buildings · ${k} with fire-resistance class known`,
@@ -105,7 +105,7 @@ const TT = {
     subB: '約 50 m の 36 街区と PLATEAU の実際の建物。色は Testnet の回で各街区に出た判定です。',
     paidShort: (n, v) => `住民 ${n}・${v} RLUSD 受け取り`, noClaim: '開いた・この回は請求なし',
     single: (n) => `署名は 3 つのうち ${n} つ`,
-    singleNote: (s, n) => `${s} 点で 60 点を超えたが、署名した源は 3 つのうち ${n} つだけ。台帳が承認を断り（tefBAD_QUORUM）、この街区は請求に対して閉じたまま。`,
+    singleNote: (s, n) => `${s} 点で 60 点を超えたが、署名した源は 3 つのうち ${n} つだけ。Testnet のサーバーがその承認を台帳に入る前に断り（tefBAD_QUORUM）、この街区は請求に対して閉じたまま。`,
     modeB: '建物（PLATEAU）', modeS: '点の柱', spin: '回す', ja: '日本語', en: 'English',
     hint: 'ドラッグで回す・街区を押す',
     open: '開いた', closed: '閉じた', notRun: 'この回では未判定', noScore: '建物が少なく点を出さない',
@@ -117,7 +117,7 @@ const TT = {
     resident: (n) => `この街区の住民 ${n}`, claim: '請求',
     gov: '政府', prefecture: '県', ngo: 'NGO', weather: '・天気の上乗せ',
     paid: '支払い済み', returned: '寄付者へ戻った',
-    ledger: '台帳', runNote: (r) => `XRPL Testnet で記録した RLUSD の回（${r}）。数字はどれも台帳へのリンク。`,
+    ledger: '台帳', runNote: (r) => `XRPL Testnet で記録した RLUSD の回（${r}）。台帳の番号は台帳の記録へのリンク。`,
     legendHigh: '開いた・高い給付', legendMid: '開いた・中の給付', legendHeld: '判定して閉じた',
     legendNot: '公開データの点数だけ', legendNo: '建物が少ない', legendRep: '上の明るい段：住民の報告',
     buildings: (n, k) => `建物 ${n} 棟・うち耐火の区分が分かる ${k} 棟`,
@@ -298,7 +298,7 @@ function panel() {
     : `<span class="chip" style="background:#9fb0d3">${s === 'none' ? T.noScore : T.notRun}</span>`;
   let html = `<div class="kicker">${T.block} ${b.code}</div><h2>${b.demo ? (b.demo.ledger.opened ? T[b.demo.tier] : T.low) : T.block + ' ' + b.id} ${chip}</h2>`;
   const sh = 0.5 * b.SHAKE, fr = b.FRAGILITY === null ? null : 0.3 * b.FRAGILITY, rp = b.demo ? 0.2 * b.demo.reports : null;
-  if (b.publicPoints !== null) {
+  if (b.publicPoints !== null && (b.eligible || b.demo)) {
     const total = b.demo ? b.demo.score : b.publicPoints;
     html += `<div class="score"><b>${fmt(total)}</b><span>${T.score}</span></div>`;
     html += `<div class="bar"><i style="width:${sh}%;background:#ff8a65"></i><i style="width:${fr}%;background:#ffd166"></i>${rp !== null ? `<i style="width:${rp}%;background:#cfe1ff"></i>` : ''}<span class="cut"></span></div>`;
