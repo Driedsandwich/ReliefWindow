@@ -3,7 +3,7 @@
 **We can press Pay. We can't change who gets paid.**
 （Pay は押せる。受け取る人は変えられない。）
 
-XRP Ledger の上の地震の給付です。東京の京島の公開データで街区ごとに点を付け、寄付者が給付をロックした後は、受け取る人・額・戻る日が台帳の上で変わりません。
+XRP Ledger の上の地震の給付です。東京の京島の公開データと住民の報告で街区ごとに点を付け、寄付者が給付をロックした後は、受け取る人・額・戻る日が台帳の上で変わりません。
 
 このページは英語の [README](README.md) の要点を日本語でまとめたものです。すべての根拠と細目は英語の README にあります。数と台帳の番号は、英語の README と同じ記録の回から取っています。
 
@@ -11,7 +11,7 @@ XRP Ledger の上の地震の給付です。東京の京島の公開データで
 
 [![京島の 3D（公開の 50 m のデータと PLATEAU の建物から作った）。RLUSD の回で 2 つの街区が開いた。閉じた 2 つのうち 1 つは 60 点に届かず、もう 1 つは 77.4 点だったが署名は 3 つのうち 1 つだけだった。住民 1 の 4 件の給付（合計 240 RLUSD）はそれぞれ台帳の記録へのリンク付き](docs/media/kyojima-3d-ja.gif)](docs/media/kyojima-3d-ja.png)
 
-**京島の 3D（公開データから世帯への支払いまで）。** 各街区は 50 m の区画です。公開データの点数は東京都の揺れの想定と PLATEAU の建物のデータから出し、回で使った 4 街区には合成の住民の報告も加えました。分類の分かる建物が 5 棟に満たない街区には点数を付けません。色は RLUSD の回で台帳が出した結果です。点数のいちばん高い街区の住民 1 は、3 者すべてから合計 240 RLUSD の給付を受け取りました（政府 100 RLUSD・県 70 RLUSD と天気の上乗せ 20 RLUSD・NGO 50 RLUSD）。点数の表示では、各街区の柱が式の 3 層を積み上げます（下から公開データの揺れと耐火、その上に斜線で合成の住民の報告）。[3D の画面を開く](https://driedsandwich.github.io/ReliefWindow/kyojima-3d/?lang=ja)（1 つのファイルで動く [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html)・ドラッグで回し街区を押す・日本語のボタンで切り替え）· [点数の 3 層](docs/media/kyojima-3d-score-ja.png) · [住民の画面](https://driedsandwich.github.io/ReliefWindow/resident/?lang=ja) · [紙の請求（QR）](https://driedsandwich.github.io/ReliefWindow/paper-claim/) · [ダッシュボードの画面](docs/screens/08-japanese-1280x800.png)
+**京島の 3D（公開データから世帯への支払いまで）。** 各街区は 50 m の区画です。公開データの点数は東京都の揺れの想定と PLATEAU の建物のデータから出し、回で使った 4 街区には合成の住民の報告も加えました。分類の分かる建物が 5 棟に満たない街区には点数を付けません。色は RLUSD の回で台帳が出した結果です。点数のいちばん高い街区の住民 1 は、3 者すべてから合計 240 RLUSD の給付を受け取りました（政府 100 RLUSD・県 70 RLUSD と天気の上乗せ 20 RLUSD・NGO 50 RLUSD）。点数の表示では、各街区の柱が式の 3 層を積み上げます（下から公開データの揺れと耐火の分類の無い建物の割合、その上に斜線で合成の住民の報告）。[3D の画面を開く](https://driedsandwich.github.io/ReliefWindow/kyojima-3d/?lang=ja)（1 つのファイルで動く [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html)・ドラッグで回し街区を押す・日本語のボタンで切り替え）· [点数の 3 層](docs/media/kyojima-3d-score-ja.png) · [住民の画面](https://driedsandwich.github.io/ReliefWindow/resident/?lang=ja) · [紙の請求（QR）](https://driedsandwich.github.io/ReliefWindow/paper-claim/) · [ダッシュボードの画面](docs/screens/08-japanese-1280x800.png)
 
 **90 秒で見る：** [主催の求める 4 つの部品](#主催の求める-4-つの部品) · [被害の点数（被害オラクル）](#被害の点数被害オラクル) · [住民に届くまで（紙の請求も）](#住民に届くまで) · [動かし方](#動かし方)
 
@@ -110,7 +110,7 @@ docker compose run --build demo
 
 <a href="https://driedsandwich.github.io/ReliefWindow/paper-claim/"><img src="docs/screens/paper-claim.png" width="360" align="right" alt="印刷できる紙の請求シート：署名済みの請求の QR。台帳 394324 で使用済みと明記"></a>
 
-**紙の請求。** 印刷できる[紙の請求シート](https://driedsandwich.github.io/ReliefWindow/paper-claim/)（[docs/paper-claim/index.html](docs/paper-claim/index.html)）は、同じ署名済みの請求を QR で運びます。スマートフォンで読み取ると住民の画面が開き、取引 ID を計算し直して台帳の請求と一致することを示します。この請求は台帳 394324 で使用済みなので、読み取りは確認の再生で、取引は送りません。実際の紙の請求には未使用の署名済みの請求を載せ、秘密鍵は決して載せません。住民の画面の「Testnet で確かめる」のボタンは、請求を XRPL Testnet からその場で読みます。
+**紙の請求。** 印刷できる[紙の請求シート](https://driedsandwich.github.io/ReliefWindow/paper-claim/)（[docs/paper-claim/index.html](docs/paper-claim/index.html)）は、同じ署名済みの請求を QR で運びます。スマートフォンで読み取ると住民の画面が開き、取引 ID を計算し直して台帳の請求と一致することを示します。この請求は台帳 394324 で使用済みなので、読み取りは確認の再生で、取引は送りません。実際の紙の請求には未使用の署名済みの請求を載せ、秘密鍵は決して載せません。住民の画面の「いま Testnet で確かめる」のボタンは、請求を XRPL Testnet からその場で読みます。
 
 <br clear="right">
 
@@ -123,7 +123,7 @@ docker compose run --build demo
 次に作る物：
 
 - 市が配れる簡単な住民のウォレットで、電話を失くしても住民が取り戻せるもの。
-- 署名済みの請求を紙や QR で持つ形と、それを送る避難所の職員のアプリ。
+- 避難所で配る印刷の請求（それぞれに未使用の署名済みの請求を載せる）と、それを送る避難所の職員のアプリ。
 - 給付を使うか、認可を受けた事業者を通して円に替える道。
 - 1 つの市での試行（本当の登録・異議の申し立て・プライバシーの守りを含む）。
 

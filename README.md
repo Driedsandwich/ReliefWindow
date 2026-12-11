@@ -2,7 +2,7 @@
 
 **We can press Pay. We can't change who gets paid.**
 
-Earthquake relief on the XRP Ledger: public data on Kyojima, Tokyo scores each city block, and once a donor locks a grant, its recipient, amount and return date are fixed.
+Earthquake relief on the XRP Ledger: public data on Kyojima, Tokyo and resident reports score each city block, and once a donor locks a grant, its recipient, amount and return date are fixed.
 
 [Demo video (4.5 min)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Pitch slides (PDF)](docs/pitch/ReliefWindow_pitch_16x9.pdf) ([4:3](docs/pitch/ReliefWindow_pitch_4x3.pdf)) · The four required parts: [Verified eligibility · Programmable disbursement · Layered donor flows · Expiry and reversion](#the-four-required-parts) · [日本語の案内](README.ja.md)
 
@@ -10,7 +10,7 @@ Earthquake relief on the XRP Ledger: public data on Kyojima, Tokyo scores each c
 
 [![Kyojima in 3D, built from public 50 m data and PLATEAU buildings. In the RLUSD run two blocks opened. Two stayed closed: one scored below 60, and one scored 77.4 but only one of three sources signed. Resident 1's four grants, 240 RLUSD in all, each link to a ledger entry.](docs/media/kyojima-3d.gif)](docs/media/kyojima-3d.png)
 
-**Kyojima in 3D, from public data to a paid household.** Each block is a 50 m cell. Its public score comes from the Tokyo government's shaking estimate and PLATEAU building data; the four blocks of the run also carry synthetic resident reports, and blocks with fewer than five classified buildings are not scored. Color shows what the ledger did in the RLUSD run. In the highest-scoring block, Resident 1 received 240 RLUSD in all from the three donors: 100 RLUSD from the Government, 70 RLUSD and a 20 RLUSD weather top-up from the Prefecture, and 50 RLUSD from the NGO. In the score view each column stacks the formula's three layers: shaking and fire-resistance from public data, with the synthetic resident reports hatched on top. [Open the 3D view](https://driedsandwich.github.io/ReliefWindow/kyojima-3d/) (one self-contained file, [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html): drag to turn, click a block) · [Score layers](docs/media/kyojima-3d-score.png) · [Resident screen](https://driedsandwich.github.io/ReliefWindow/resident/) · [Paper claim (QR)](https://driedsandwich.github.io/ReliefWindow/paper-claim/) · [Dashboard](docs/screens/07-default-1280x800.png)
+**Kyojima in 3D, from public data to a paid household.** Each block is a 50 m cell. Its public score comes from the Tokyo government's shaking estimate and PLATEAU building data; the four blocks of the run also carry synthetic resident reports, and blocks with fewer than five classified buildings are not scored. Color shows what the ledger did in the RLUSD run. In the highest-scoring block, Resident 1 received 240 RLUSD in all from the three donors: 100 RLUSD from the Government, 70 RLUSD and a 20 RLUSD weather top-up from the Prefecture, and 50 RLUSD from the NGO. In the score view each column stacks the formula's three layers: shaking and the share of footprint without a fire-resistance rating, from public data, with the synthetic resident reports hatched on top. [Open the 3D view](https://driedsandwich.github.io/ReliefWindow/kyojima-3d/) (one self-contained file, [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html): drag to turn, click a block) · [Score layers](docs/media/kyojima-3d-score.png) · [Resident screen](https://driedsandwich.github.io/ReliefWindow/resident/) · [Paper claim (QR)](https://driedsandwich.github.io/ReliefWindow/paper-claim/) · [Dashboard](docs/screens/07-default-1280x800.png)
 
 **In 90 seconds:** [the four required parts](#the-four-required-parts) · [why a block was flagged](#how-the-damage-oracle-decides) · [attacks the ledger refused](#testnet-evidence) · [a claim carried by a helper, on paper too](#claim-carried-by-a-helper) · [verify it yourself](#run-it)
 
@@ -291,7 +291,7 @@ A grant only helps once a resident can claim it and spend it, often without a wo
 What we would build next:
 
 - A simple resident wallet that a city can hand out, which the resident can restore after losing a phone.
-- A paper or QR form of the signed claim, and an app for shelter staff that sends it.
+- Paper claims printed for shelters, each carrying an unused signed claim, and an app for shelter staff that sends them.
 - A way to spend the grant or exchange it for yen through a licensed service.
 - A pilot with one city, with real enrollment, appeals and privacy safeguards.
 
