@@ -254,3 +254,7 @@ The recorder builds the dashboard and runs a fresh Testnet demo with an NGO gran
 ## Limits
 
 The earthquake is the Tokyo government's scenario estimate, not a real event. Resident data is synthetic. Weather readings are simulated by default. The demo does no real identity checks and uses no real government IDs or real funds. The tUSD token is for Testnet only. Live verification and replays depend on Testnet availability and retained ledger history. The committed JSON reports can be read offline. We have not made a live Wellbian purchase.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The data described in [Data](#data) keeps its own terms: the Tokyo government's shaking estimate (CC BY 4.0) and PLATEAU building data, including the values derived from them in `data/tokyo/` and the evidence files, need the attribution shown there. The captured Wellbian sandbox responses in `test/fixtures/wellbian/` come from Wellbian Labs and are not covered by the MIT License.
