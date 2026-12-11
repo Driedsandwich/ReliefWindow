@@ -17,6 +17,7 @@ Ledger numbers below come from the **committed run**, the Testnet run whose resu
 - **Fixed at lock.** Pay releases a grant only to the recipient already in its escrow, for the amount already in it. Pay uses XRPL's `EscrowFinish` instruction, which has no recipient field. When our test added one to a Pay request, the Testnet server rejected it at submission (`invalidTransaction`).
 - **Attacks refused on the ledger.** The ledger refused a claim from a city block that had not been approved, a repeat claim using a deleted credential and an early cancellation, in validated (confirmed) ledgers 368113, 368121 and 368136.
 - **Testnet RLUSD too.** A separate run locked 10 RLUSD, the Testnet version of Ripple's US dollar stablecoin, in each of two escrows. One was paid to the resident and the other returned to the donor after expiry. [RLUSD run](#testnet-rlusd-in-escrow)
+- **Real weather too.** A separate run checked real hourly Tokyo weather from Wellbian Labs' live feed. Our buyer counted a reading only where Wellbian's own check of that metric passed: it passed for temperature but not for rain. The rain readings therefore did not count, and the temperatures stayed above the 2 °C line, so both top-ups returned to the donor after expiry. [Wellbian live run](docs/wellbian-live/)
 - **Public 50 m data.** Each block is a nominal 50 m cell of the city grid. Blocks in Kyojima, a district of Sumida City, use the Tokyo government's 2022 shaking estimate per 50 m mesh and building data from PLATEAU, Japan's national 3D city model.
 - **A public verifier rebuilds from the ledger.** Our verifier script, `npm run verify`, rebuilds each donor's totals from validated Testnet history.
 
@@ -126,7 +127,7 @@ sequenceDiagram
 
 A **preimage** is the secret value that unlocks a conditional top-up escrow. The weather buyer releases it only when both paid readings confirm the forecast hazard. If the readings disagree, the buyer holds it back and a keeper can return the top-up after expiry. [Weather policy](src/weather-policy.ts) · [Committed weather results](demo_report.json)
 
-**Wellbian Labs weather source (optional).** Wellbian Labs runs a weather data market. Set `WEATHER_SOURCE=wellbian` to have our x402 weather vendor read hourly Tokyo data from Wellbian's weather market through its quote, claim and download flow. [Details](#wellbian-weather-source) · [Wellbian client](src/x402/wellbian.ts) · [Tests](test/wellbian.test.ts)
+**Wellbian Labs weather source (optional).** Wellbian Labs runs a weather data market. Set `WEATHER_SOURCE=wellbian` to have our x402 weather vendor read hourly Tokyo data from Wellbian. The default sandbox mode uses Wellbian's quote, claim and download flow with synthetic values. `WELLBIAN_MODE=subscription` uses real hours recorded from Wellbian's live feed. [Details](#wellbian-weather-source) · [Wellbian client](src/x402/wellbian.ts) · [Tests](test/wellbian.test.ts) · [Live feed tests](test/wellbian-live.test.ts)
 
 ## The dashboard
 
@@ -138,7 +139,7 @@ Run `docker compose up --build api` and open `http://127.0.0.1:3000`. With a loc
 
 ## Testnet evidence
 
-The repository holds four separate Testnet runs, each with its own evidence.
+The repository holds five separate Testnet runs, each with its own evidence.
 
 | Run | Token | What it shows | Evidence |
 | --- | --- | --- | --- |
@@ -146,6 +147,7 @@ The repository holds four separate Testnet runs, each with its own evidence.
 | Video run | tUSD | The API is stopped and a fresh keeper returns the NGO's 50 tUSD after expiry. | [Public evidence](docs/demo_evidence/) |
 | RLUSD run | Testnet RLUSD | One release and one return of 10 RLUSD each. | [RLUSD evidence](docs/rlusd/) |
 | Forged escrow run | tUSD | A donor locks a grant for someone with no valid claim, and the verifier rejects the whole run. | [Forged escrow check](#forged-escrow-check) |
+| Wellbian live run, 11 December 2026 | tUSD | Real Tokyo weather hours from Wellbian's live feed. Neither top-up counted, and both returned after expiry. | [Wellbian live run](docs/wellbian-live/) |
 
 The committed run started on 10 December 2026 and took 8 minutes 36 seconds. It recorded **91 attempts**, of which **89** appeared in validated ledgers. Of those, **81** were `tesSUCCESS` and **8** recorded a refusal with a `tec` result. The other two attempts were rejected at submission and never entered a ledger. [Transactions](demo_report.json) · [Result counts](demo_report.json)
 
@@ -199,7 +201,12 @@ The data is bundled locally. Use `DAMAGE_SOURCE=synthetic` to generate the earli
 
 ### Wellbian weather source
 
-Our weather vendor signs Wellbian's city-level value together with its upstream metadata, so every block in the same city and hour gets the same value. A reading then counts toward a top-up only when Wellbian's verification flag for that metric is true and the value meets the hazard threshold, and release still needs two separate paid readings. Today this runs against Wellbian's public sandbox: its values are synthetic, and its claim step takes a placeholder transaction hash, so nothing is paid to Wellbian. The XRPL x402 payments go to our own weather vendor, not to Wellbian. Live access needs an access credential from Wellbian. The sandbox's `priceUsdt` field is a US dollar list price, not a USDT payment: Wellbian confirmed that live purchases are paid in XRP on the XRP Ledger mainnet, and that Testnet payments are not accepted. The recorded Testnet run uses our synthetic per-block weather field. To inspect one sandbox hour, run `npm run weather:wellbian -- --from 2026-12-01 --to 2026-12-02 --hour 2026-12-01T03:00:00Z --var rain`; add `--fixture` to use the captured responses offline.
+Our weather vendor signs Wellbian's city-level value together with its upstream metadata, so every block in the same city and hour gets the same value. A reading then counts toward a top-up only when Wellbian's check for that metric passed and the value meets the hazard threshold, and release still needs two separate paid readings. The XRPL x402 payments go to our own weather vendor, not to Wellbian. The committed run uses our synthetic per-block weather field.
+
+- **Subscription mode: real hours.** With a subscription token, a recorder saves Wellbian's hourly value for Tokyo from its live feed once an hour, outside the repository. Wellbian gives hackathon teams free access, so nothing was paid to Wellbian. One separate Testnet run used two recorded hours. Wellbian's check passed for temperature (9.6 °C and 9.7 °C, above the 2 °C line) but not for rain, where its two measurement feeds disagreed, so neither top-up was released. Each reading carries Wellbian's run ID, and Wellbian publishes each run's SHA-256. [Wellbian live run](docs/wellbian-live/)
+- **Sandbox mode (default).** Wellbian's public sandbox returns synthetic values, and its claim step takes a placeholder transaction hash, so nothing is paid to Wellbian. The sandbox's `priceUsdt` field is a US dollar list price, not a USDT payment: Wellbian confirmed that live purchases are paid in XRP on the XRP Ledger mainnet, and that Testnet payments are not accepted. To inspect one sandbox hour, run `npm run weather:wellbian -- --from 2026-12-01 --to 2026-12-02 --hour 2026-12-01T03:00:00Z --var rain`; add `--fixture` to use the captured responses offline.
+
+Weather values from Wellbian: [Powered by Weather Data Market](https://weathermarket.io). Wellbian derives them from upstream sources that include MET Norway (CC BY 4.0) and Deutscher Wetterdienst (GeoNutzV). [All sources and terms](docs/wellbian-live/README.md#sources-behind-wellbians-values)
 
 ## Assumptions and threat model
 
@@ -226,7 +233,7 @@ Refunds go to whoever created the escrow. Each donor creates its escrows from it
 - Multiple independent keepers, monitoring for overdue returns, and a budget for ledger fees and account reserves.
 - A worker, such as a scheduled job, that watches the ledger for validated approvals and claims, asks the issuer and each donor to sign their next step, and sends `EscrowFinish` itself. Only an `EscrowFinish` pays out a grant, and [any account may send it](https://xrpl.org/docs/references/protocol/transactions/types/escrowfinish), so the worker never holds the money. An escrow cannot see a block's approval, so the ledger does not enforce this link: the escrow's memos record it and the public verifier checks it afterwards. In this demo our scripts send each step.
 - A review of real asset and issuer support, security, operations and applicable compliance requirements before handling real funds.
-- Live weather data for the top-ups: a Wellbian Labs access credential, a paid purchase on Wellbian's terms, and a past or current date range whose readings Wellbian has verified. The sandbox flow above is already integrated and tested.
+- Live weather for the top-ups: a real forecast feed to decide which checks to buy, a Wellbian subscription on its commercial terms, and a recorder that runs every hour, because the past data we could read from Wellbian (daily records and an hourly series) carries no per-metric check. The subscription flow is integrated and was tested in one Testnet run. [Wellbian live run](docs/wellbian-live/)
 
 ## HTTP API
 
@@ -238,8 +245,8 @@ The recorder builds the dashboard and runs a fresh Testnet demo with an NGO gran
 
 ## Limits
 
-The earthquake is the Tokyo government's scenario estimate, not a real event. Resident data is synthetic. Weather readings are simulated by default. The demo does no real identity checks and uses no real government IDs or real funds. The tUSD token is for Testnet only. Live verification and replays depend on Testnet availability and retained ledger history. The committed JSON reports can be read offline. We have not made a live Wellbian purchase.
+The earthquake is the Tokyo government's scenario estimate, not a real event. Resident data is synthetic. Weather readings are simulated by default. The demo does no real identity checks and uses no real government IDs or real funds. The tUSD token is for Testnet only. Live verification and replays depend on Testnet availability and retained ledger history. The committed JSON reports can be read offline. We have not made a paid Wellbian purchase. One separate run used real Tokyo hours from Wellbian's live feed under free hackathon access. Its forecasts were still synthetic, and no real hour crossed a hazard line. Its verifier runs from a clone alone; recording new hours needs your own Wellbian token.
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The data described in [Data](#data) keeps its own terms: the Tokyo government's shaking estimate (CC BY 4.0) and PLATEAU building data, including the values derived from them in `data/tokyo/` and the evidence files, need the attribution shown there. The captured Wellbian sandbox responses in `test/fixtures/wellbian/` come from Wellbian Labs and are not covered by the MIT License.
+The code is released under the [MIT License](LICENSE). The data described in [Data](#data) keeps its own terms: the Tokyo government's shaking estimate (CC BY 4.0) and PLATEAU building data, including the values derived from them in `data/tokyo/` and the evidence files, need the attribution shown there. The captured Wellbian responses in `test/fixtures/wellbian/` and the Wellbian values, run IDs and derived figures in `docs/wellbian-live/` come from Wellbian Labs and are not covered by the MIT License.

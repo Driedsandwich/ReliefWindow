@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 2,
+  "mode": "B",
+  "networkID": 1,
+  "status": "complete",
+  "startedAt": "2026-12-11T03:11:26.011Z",
+  "completedAt": "2026-12-11T03:20:25.549Z",
+  "gate": "rwFH1gzBvrvqE9khP8GvgrDpY8cMY1iSSV",
+  "attacks": [
+    {
+      "attack": "single source approval",
+      "outcome": "The rippled submit RPC rejected the multisigned approval. The signature weight was 1 and the quorum was 2.",
+      "transaction": {
+        "label": "approve 533946550907 with 1 source signature(s)",
+        "type": "DepositPreauth",
+        "account": "rwFH1gzBvrvqE9khP8GvgrDpY8cMY1iSSV",
+        "hash": "60EFCECEEA95B8596BC1FCEB2050E32501E71B14D020CE3A25CB1EF0FDF85068",
+        "explorer": null,
+        "result": "tefBAD_QUORUM",
+        "submitCode": "tefBAD_QUORUM",
+        "validated": false,
+        "lastLedger": 390382,
+        "submittedAt": "2026-12-11T03:14:34.526Z"
+      }
+    },
+    {
+      "attack": "ineligible claimant",
+      "outcome": "Ledger rejected a valid credential for a non-approved cell.",
+      "transaction": {
+        "label": "attack claim credential for non-approved cell",
+        "type": "Payment",
+        "account": "rGvbQiTquRQUSYbpqiQD3yWbEEVv9ApZyY",
+        "hash": "2F009BEF03D6FC29AFD8E8A220ED19C7C61F2D41ED69686CFA7D06C95CF183D9",
+        "explorer": "https://testnet.xrpl.org/transactions/2F009BEF03D6FC29AFD8E8A220ED19C7C61F2D41ED69686CFA7D06C95CF183D9",
+        "result": "tecNO_PERMISSION",
+        "submitCode": "tecNO_PERMISSION",
+        "validated": true,
+        "ledgerIndex": 390380,
+        "lastLedger": 390398,
+        "ledgerCloseTime": "2026-12-11T03:15:31Z",
+        "submittedAt": "2026-12-11T03:15:27.541Z"
+      }
+    },
+    {
+      "attack": "duplicate claim",
+      "outcome": "XRPL rejected the repeat claim after the issuer deleted its credential.",
+      "details": {
+        "credentialID": "B1A7DE665F540D36D60D33ED0E38F34293A7147AFB7F6F24131B53DD53203304",
+        "firstClaim": "0F053119C0D5896295C76044A9D6D26E8072A5AB578381AD8C83BCA64F55FD76",
+        "credentialDelete": {
+          "hash": "695C0EC39CD936D97922E4E83DD21B9A6B459D26BCA314786212BEEBA37054E6",
+          "ledgerIndex": 390382,
+          "explorer": "https://testnet.xrpl.org/transactions/695C0EC39CD936D97922E4E83DD21B9A6B459D26BCA314786212BEEBA37054E6"
+        }
+      },
+      "transaction": {
+        "label": "attack second claim by same resident",
+        "type": "Payment",
+        "account": "rhxrFrTMAW9Qre8iGPtqNuphTAje79TW8M",
+        "hash": "3AB97B5B7E138C31AF068C8206D4B6C3C88535FA1265F2AB138E09BEE3F89970",
+        "explorer": "https://testnet.xrpl.org/transactions/3AB97B5B7E138C31AF068C8206D4B6C3C88535FA1265F2AB138E09BEE3F89970",
+        "result": "tecBAD_CREDENTIALS",
+        "submitCode": "tecBAD_CREDENTIALS",
+        "validated": true,
+        "ledgerIndex": 390388,
+        "lastLedger": 390406,
+        "ledgerCloseTime": "2026-12-11T03:16:00Z",
+        "submittedAt": "2026-12-11T03:15:55.129Z"
+      }
+    },
+    {
+      "attack": "early cancellation",
+      "outcome": "Ledger rejected cancellation before CancelAfter.",
+      "transaction": {
+        "label": "attack early EscrowCancel",
+        "type": "EscrowCancel",
+        "account": "r4CW5X9qJdNcaC8gFpCY6GAxfUhKYkTaEP",
+        "hash": "F561BD2AE1AC0AC6978BE6D828707FC515BE4D24C6FA582E5FD2E04ADEFC6AE9",
+        "explorer": "https://testnet.xrpl.org/transactions/F561BD2AE1AC0AC6978BE6D828707FC515BE4D24C6FA582E5FD2E04ADEFC6AE9",
+        "result": "tecNO_PERMISSION",
+        "submitCode": "tecNO_PERMISSION",
+        "validated": true,
+        "ledgerIndex": 390404,
+        "lastLedger": 390422,
+        "ledgerCloseTime": "2026-12-11T03:16:51Z",
+        "submittedAt": "2026-12-11T03:16:46.685Z"
+      }
+    },
+    {
+      "attack": "redirect escrow by supplying Destination",
+      "outcome": "The rippled submit RPC rejected the signed EscrowFinish because its format does not allow Destination.",
+      "transaction": {
+        "label": "attack EscrowFinish with a replacement Destination",
+        "type": "EscrowFinish",
+        "account": "r4CW5X9qJdNcaC8gFpCY6GAxfUhKYkTaEP",
+        "hash": "122BD9F97A073D4DB01EB24D094AB4E81759E95054DF2C7030A861DE697CC3A8",
+        "explorer": null,
+        "result": "invalidTransaction",
+        "submitCode": "invalidTransaction",
+        "validated": false,
+        "lastLedger": 390424,
+        "submittedAt": "2026-12-11T03:16:54.597Z"
+      }
+    },
+    {
+      "attack": "finish referencing the wrong party",
+      "outcome": "Ledger rejected the wrong escrow identity. The original destination stayed fixed.",
+      "details": {
+        "escrowIndex": "CBAC49A47ED769628CE41964E8678AAD86B9B6A8E45A41B6D52F429051DABBD2",
+        "before": "rhxrFrTMAW9Qre8iGPtqNuphTAje79TW8M",
+        "after": "rhxrFrTMAW9Qre8iGPtqNuphTAje79TW8M"
+      },
+      "transaction": {
+        "label": "attack EscrowFinish with the wrong Owner",
+        "type": "EscrowFinish",
+        "account": "r4CW5X9qJdNcaC8gFpCY6GAxfUhKYkTaEP",
+        "hash": "071EE8AABB1796A18A8D7176C63058C0497F007A9148EB3C73ABC1D1144CA2DA",
+        "explorer": "https://testnet.xrpl.org/transactions/071EE8AABB1796A18A8D7176C63058C0497F007A9148EB3C73ABC1D1144CA2DA",
+        "result": "tecNO_TARGET",
+        "submitCode": "tecNO_TARGET",
+        "validated": true,
+        "ledgerIndex": 390407,
+        "lastLedger": 390425,
+        "ledgerCloseTime": "2026-12-11T03:17:01Z",
+        "submittedAt": "2026-12-11T03:16:55.914Z"
+      }
+    },
+    {
+      "attack": "operator submits valid finish",
+      "outcome": "Ledger allowed the operator to submit. The fixed resident received the funds.",
+      "details": {
+        "operator": "r4CW5X9qJdNcaC8gFpCY6GAxfUhKYkTaEP",
+        "resident": "rhxrFrTMAW9Qre8iGPtqNuphTAje79TW8M",
+        "unit": "tUSD",
+        "amount": "100",
+        "feeDrops": "12",
+        "explorer": "https://testnet.xrpl.org/transactions/718106A0408B72A67809BDBD2179AA483A6EAE6B0D41B920172CB5F3F78C4C36",
+        "operatorBefore": "0",
+        "operatorAfter": "0",
+        "residentBefore": "0",
+        "residentAfter": "100",
+        "before": {
+          "operator": {
+            "xrpDrops": "9999976",
+            "token": "0"
+          },
+          "resident": {
+            "xrpDrops": "9999951",
+            "token": "0"
+          }
+        },
+        "after": {
+          "operator": {
+            "xrpDrops": "9999964",
+            "token": "0"
+          },
+          "resident": {
+            "xrpDrops": "9999951",
+            "token": "100"
+          }
+        },
+        "beforeLedger": 390407,
+        "afterLedger": 390409
+      },
+      "transaction": {
+        "label": "control operator finishes escrow for its fixed resident",
+        "type": "EscrowFinish",
+        "account": "r4CW5X9qJdNcaC8gFpCY6GAxfUhKYkTaEP",
+        "hash": "718106A0408B72A67809BDBD2179AA483A6EAE6B0D41B920172CB5F3F78C4C36",
+        "explorer": "https://testnet.xrpl.org/transactions/718106A0408B72A67809BDBD2179AA483A6EAE6B0D41B920172CB5F3F78C4C36",
+        "result": "tesSUCCESS",
+        "submitCode": "tesSUCCESS",
+        "validated": true,
+        "ledgerIndex": 390409,
+        "lastLedger": 390427,
+        "ledgerCloseTime": "2026-12-11T03:17:03Z",
+        "submittedAt": "2026-12-11T03:17:02.129Z"
+      }
+    }
+  ]
+}
