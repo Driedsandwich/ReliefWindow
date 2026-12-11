@@ -14,7 +14,7 @@ import {
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const docs = join(root, 'docs');
 const evidenceFile = join('evidence', 'tokyo.json');
-const currencyMode = process.env.CURRENCY_MODE ?? 'B';
+const currencyMode = process.env.CURRENCY_MODE || 'A';
 
 async function captureDashboard(film, run, step) {
   return run.retry(step, async () => {

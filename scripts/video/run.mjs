@@ -6,7 +6,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { redact } from './capture.mjs';
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const currencyMode = process.env.CURRENCY_MODE ?? 'B';
+const currencyMode = process.env.CURRENCY_MODE || 'A';
 if (!['A', 'B'].includes(currencyMode)) throw new Error('CURRENCY_MODE must be A or B.');
 // Every process the recorder starts (demo, api, keeper, verify) gets the same mode; the demo starts its weather vendor itself.
 const appEnv = {

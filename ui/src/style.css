@@ -463,7 +463,9 @@ button[aria-disabled="true"] { cursor: wait; }
 :lang(ja) .row-actions button { white-space: nowrap; }
 :lang(ja) .keeper-row > .explorer { width: 4.1rem; }
 :lang(ja) .fixed-recipient { font-size: 1.13rem; }
-:lang(ja) .push-label { font-style: normal; }
+:lang(ja) .push-label { font-style: normal; line-height: 1.2; }
+:lang(ja) .trust-card h3 { line-height: 1.2; }
+:lang(ja) :is(.public-inputs, .evidence-card table, .without-scores) { line-height: 1.25; }
 
 [data-layout="m1"] .dashboard { grid-template-columns: 32fr 19fr 49fr; }
 [data-layout="m1"] .window-glass { padding-inline: .35rem; }
@@ -502,3 +504,4 @@ button[aria-disabled="true"] { cursor: wait; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
