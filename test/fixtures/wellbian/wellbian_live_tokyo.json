@@ -1,0 +1,23 @@
+{
+  "index": {
+    "runId": "run_wFFXPFFt1q",
+    "values": {
+      "temp": 9.6,
+      "humi": 76,
+      "wind": 1.5,
+      "precip": 0
+    },
+    "nSources": 11
+  },
+  "verdictOracle": {
+    "verdict": "mixed",
+    "settlementEligible": false,
+    "settlementByMetric": {
+      "temp": true,
+      "humidity": false,
+      "wind": true,
+      "rain": false
+    },
+    "ts": "2026-12-11T02:01:02.115Z"
+  }
+}

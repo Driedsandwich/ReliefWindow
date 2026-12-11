@@ -56,7 +56,7 @@ export interface WellbianReading extends Reading {
 
 export function isWellbianSchedule(value: unknown): value is WellbianSchedule {
   const schedule = value as Partial<WellbianSchedule> | null | undefined;
-  return !!schedule && (schedule.mode === 'sandbox' || schedule.mode === 'live') &&
+  return !!schedule && (schedule.mode === 'sandbox' || schedule.mode === 'live' || schedule.mode === 'subscription') &&
     isUtcHour(schedule.slots?.first) && isUtcHour(schedule.slots?.second) &&
     toUtcHour(schedule.slots.first) < toUtcHour(schedule.slots.second);
 }

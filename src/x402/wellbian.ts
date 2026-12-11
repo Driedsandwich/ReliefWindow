@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import type { WeatherVar } from './weather.ts';
 
-export type WellbianMode = 'sandbox' | 'live';
+export type WellbianMode = 'sandbox' | 'live' | 'subscription';
 const verdicts = ['verified', 'mismatch', 'mixed', 'single_source', 'unverified'] as const;
 type Verdict = (typeof verdicts)[number];
 
@@ -39,18 +39,21 @@ export function isWellbianVerdict(value: unknown): value is Verdict {
 }
 
 export function wellbianModeLabel(mode: WellbianMode): string {
+  if (mode === 'subscription') return 'mode: subscription, real hourly values recorded from Wellbian\'s live feed';
   return mode === 'sandbox' ? 'mode: sandbox, no payment, synthetic values' : 'mode: live, Wellbian paid separately';
 }
 
 export function wellbianOptionsFromEnv() {
   const mode = process.env.WELLBIAN_MODE ?? 'sandbox';
-  if (mode !== 'sandbox' && mode !== 'live') throw new Error('WELLBIAN_MODE must be sandbox or live');
+  if (mode !== 'sandbox' && mode !== 'live' && mode !== 'subscription') {
+    throw new Error('WELLBIAN_MODE must be sandbox, live or subscription');
+  }
   return {
     mode: mode as WellbianMode,
     baseUrl: process.env.WELLBIAN_BASE_URL,
     quotePath: process.env.WELLBIAN_QUOTE_PATH,
     claimPath: process.env.WELLBIAN_CLAIM_PATH,
-    token: mode === 'live' ? process.env.WELLBIAN_TOKEN : undefined,
+    token: mode === 'sandbox' ? undefined : process.env.WELLBIAN_TOKEN,
   };
 }
 
@@ -225,4 +228,66 @@ export function mapWellbianHour(hours: readonly WellbianHour[], variable: Weathe
   const hour = hours.find(({ hourUtc }) => toUtcHour(hourUtc) === expectedHour);
   if (!hour) throw new Error('No Wellbian record for the requested UTC hour');
   return { hour, value: variable === 'rain' ? hour.precip : hour[variable], metricVerified: hour.settlementByMetric[variable] };
+}
+
+const RUN_ID = /^run_[A-Za-z0-9]+$/;
+const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
+
+export interface WellbianLiveHour {
+  runId: string;
+  nSources: number;
+  hour: WellbianHour;
+}
+
+// Parses one answer from the subscriber live feed (GET /api/v1/sub/live). Each answer is the latest hourly run:
+// the consensus values plus Wellbian's own per-metric check. The hour is the UTC hour of the check.
+export function parseLiveHour(value: unknown): WellbianLiveHour {
+  if (!isObject(value) || !isObject(value.index) || !isObject(value.verdictOracle)) throw new Error('Malformed Wellbian live answer');
+  const { runId, values, nSources } = value.index;
+  const { verdict, settlementEligible, settlementByMetric, ts } = value.verdictOracle;
+  if (!isText(runId) || !RUN_ID.test(runId) || !isObject(values) || !Number.isSafeInteger(nSources) ||
+      !finite(values.temp) || !finite(values.humi) || !finite(values.wind) || !finite(values.precip) || values.precip < 0 ||
+      !isWellbianVerdict(verdict) || typeof settlementEligible !== 'boolean' || !isObject(settlementByMetric) ||
+      !isText(ts)) throw new Error('Malformed Wellbian live answer');
+  const { temp: tempFlag, humidity: humidityFlag, wind: windFlag, rain: rainFlag } = settlementByMetric;
+  if (typeof tempFlag !== 'boolean' || typeof humidityFlag !== 'boolean' ||
+      typeof windFlag !== 'boolean' || typeof rainFlag !== 'boolean') throw new Error('Malformed Wellbian live metric flags');
+  return {
+    runId, nSources: nSources as number,
+    hour: {
+      hourUtc: toUtcHour(ts), temp: values.temp, humidity: values.humi, wind: values.wind, precip: values.precip,
+      rain: values.precip > 0 ? 'Y' : 'N', verdict, settlementEligible,
+      settlementByMetric: { temp: tempFlag, humidity: humidityFlag, wind: windFlag, rain: rainFlag },
+    },
+  };
+}
+
+export async function fetchLiveHour({
+  city, token, baseUrl = DEFAULT_BASE_URL, fetchImpl = fetch,
+}: { city: string; token?: string; baseUrl?: string; fetchImpl?: typeof fetch }) {
+  if (!isText(token)) throw new Error('Set WELLBIAN_TOKEN for the subscription feed');
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(city)) throw new Error('Wellbian needs a city slug');
+  const base = URL.parse(baseUrl);
+  if (!base || base.protocol !== 'https:' || base.username || base.password) throw new Error('Invalid Wellbian base URL');
+  const url = new URL('/api/v1/sub/live', base);
+  url.searchParams.set('city', city);
+  let response: Response;
+  try {
+    response = await fetchImpl(url, {
+      headers: { Authorization: `Bearer ${token}` }, redirect: 'error', signal: AbortSignal.timeout(15_000),
+    });
+  } catch {
+    throw new Error('Wellbian live request failed');
+  }
+  if (!response.ok) {
+    await response.body?.cancel().catch(() => undefined);
+    throw new Error(`Wellbian live request failed (HTTP ${response.status})`);
+  }
+  let body: unknown;
+  try {
+    body = await response.json();
+  } catch {
+    throw new Error('Malformed Wellbian live JSON');
+  }
+  return parseLiveHour(body);
 }

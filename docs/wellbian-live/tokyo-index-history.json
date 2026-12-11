@@ -1,0 +1,25 @@
+{
+  "source": "Wellbian Labs, Weather Data Market, GET /api/v1/index/history (hackathon subscription)",
+  "credit": "Powered by Weather Data Market (https://weathermarket.io)",
+  "city": "tokyo",
+  "runs": 500,
+  "firstRun": "2026-11-20T07:01:13.183Z",
+  "lastRun": "2026-12-11T02:01:02.213Z",
+  "productionLines": {
+    "rainMmPerHour": 10,
+    "coldCelsius": 2
+  },
+  "runsAtOrAboveRainLine": 0,
+  "runsAtOrBelowColdLine": 0,
+  "wettestRun": {
+    "ts": "2026-11-27T21:01:22.448Z",
+    "runId": "run_1vxW-XePWP",
+    "precipMm": 1.2
+  },
+  "coldestRun": {
+    "ts": "2026-11-25T21:01:06.980Z",
+    "runId": "run_-vyJBR1y7_",
+    "tempC": 4.2
+  },
+  "note": "Consensus values per hourly run, before Wellbian's per-metric verification flags, which this feed does not carry."
+}
