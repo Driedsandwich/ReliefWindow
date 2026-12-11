@@ -83,17 +83,24 @@ export async function verifyOfflineClaim(client: Client, item: OfflineClaimRepor
   if (!made) throw new ReliefError('The Ticket in the signed claim was not created by that TicketCreate.');
   const claim = await validatedTx(client, item.claimHash);
   if (claim.ledgerIndex <= ticket.ledgerIndex) throw new ReliefError('The claim validated before its Ticket.');
-  const { result: history } = await client.request({
-    command: 'account_tx', account: item.resident, ledger_index_min: ticket.ledgerIndex, ledger_index_max: -1, forward: true, limit: 200,
-  });
-  const sentAfter = history.transactions.filter((row) => {
+  const rows: unknown[] = [];
+  let marker: unknown;
+  do {
+    const { result: page } = await client.request({
+      command: 'account_tx', account: item.resident, ledger_index_min: ticket.ledgerIndex, ledger_index_max: -1, forward: true, limit: 200,
+      ...(marker === undefined ? {} : { marker }),
+    });
+    rows.push(...page.transactions);
+    marker = page.marker;
+  } while (marker !== undefined);
+  const sentAfter = rows.filter((row) => {
     const tx = (row as unknown as { tx_json?: Record<string, unknown> }).tx_json;
     const hash = (row as unknown as { hash?: string }).hash;
     return tx?.Account === item.resident && hash !== item.ticketCreate.hash && hash !== item.claimHash;
   });
   if (sentAfter.length) throw new ReliefError(`The resident's wallet sent ${sentAfter.length} other transaction(s) after the Ticket.`);
   const lines = [
-    `Pre-signed claim: the resident created Ticket ${item.ticketSequence} on ledger ${ticket.ledgerIndex}, signed a claim on it with no ledger deadline, and its wallet sent nothing else.`,
+    `Pre-signed claim: the resident created Ticket ${item.ticketSequence} on ledger ${ticket.ledgerIndex}, signed a claim on it with no ledger deadline, and after that its wallet sent nothing else.`,
     `The committed signed bytes hash to ${item.claimHash}, which validated as tesSUCCESS on ledger ${claim.ledgerIndex}.`,
   ];
   if (item.pay) {

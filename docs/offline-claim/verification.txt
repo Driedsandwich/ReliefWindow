@@ -1,11 +1,11 @@
 $ RELIEF_DATA_DIR=docs/offline-claim/run npm run verify
 Currency: Testnet RLUSD (CURRENCY_MODE=A)
-Verified at ledger 394426. Approved blocks 533946550905, 533946551003. 2 validated claims including duplicates.
+Verified at ledger 394763. Approved blocks 533946550905, 533946551003. 2 validated claims including duplicates.
 Donor          Locked    Paid    Returned    Still locked (RLUSD)
 gov               160     100          60               0
 prefecture        150     130          20               0
 ngo                50      50           0               0
-Pre-signed claim: the resident created Ticket 394271 on ledger 394310, signed a claim on it with no ledger deadline, and its wallet sent nothing else.
+Pre-signed claim: the resident created Ticket 394271 on ledger 394310, signed a claim on it with no ledger deadline, and after that its wallet sent nothing else.
 The committed signed bytes hash to A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3, which validated as tesSUCCESS on ledger 394324.
 A shelter helper's wallet with no demo role (rHu4JCM68UDAqaPTYGnYhvAgP2Kw4MWwxe) sent Pay on ledger 394359.
 (exit code 0)
