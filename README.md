@@ -18,9 +18,9 @@ Ledger numbers below come from the **RLUSD run**, a full Testnet run on 11 Decem
 
 - **Fixed at lock.** Pay releases a grant only to the recipient already in its escrow, for the amount already in it. Pay uses XRPL's `EscrowFinish` instruction, which has no recipient field. When our test added one to a Pay request, the Testnet server rejected it at submission (`invalidTransaction`).
 - **Attacks refused on the ledger.** The ledger refused a claim from a city block that had not been approved, a repeat claim using a deleted credential and an early cancellation, in validated (confirmed) ledgers 391632, 391640 and 391658.
-- **Every grant in Testnet RLUSD.** Each donor bought Testnet RLUSD from the XRP/RLUSD AMM, the ledger's built-in exchange pool, and locked 360 RLUSD of grants in escrow from its own wallet. The operator's RLUSD balance stayed at zero. [How the demo gets RLUSD](#testnet-rlusd)
+- **Every grant in Testnet RLUSD.** Each donor bought Testnet RLUSD from the XRP/RLUSD AMM, the ledger's built-in exchange pool, and locked grants in escrow from its own wallet, 360 RLUSD across the three donors. The operator's RLUSD balance stayed at zero. [How the demo gets RLUSD](#testnet-rlusd)
 - **A second disaster, capped from the ledger.** In another run, a synthetic aftershock hit a household that had already been paid. Each donor read what it had already granted that household from validated Testnet history and locked only what its household cap still allowed: 80, 10 and 10 RLUSD instead of the rule's 125, 90 and 75. A shelter helper's wallet with no role in the demo pressed Pay for one of these grants, and only the resident's balance rose. [Second-event run](#second-event-run)
-- **A claim carried by a helper.** In another run, a resident signed a claim in advance on a Ticket, which gives it no ledger deadline, and its wallet sent nothing after that. The signed claim was sent from outside the resident's wallet, and a helper wallet with no role in the demo pressed Pay. The grant still reached only that resident. [How it would reach residents](#how-it-would-reach-residents)
+- **A claim carried by a helper.** In another run, a resident signed a claim in advance on a Ticket and without `LastLedgerSequence`, so it has no ledger deadline, and its wallet sent nothing after that. Our script, playing a shelter helper, sent the signed claim from outside the resident's wallet, and a helper wallet with no role in the demo pressed Pay. The grant still reached only that resident. [How it would reach residents](#how-it-would-reach-residents)
 - **Real weather too.** A separate run checked real hourly Tokyo weather from Wellbian Labs' live feed. Our buyer counted a reading only where Wellbian's own check of that metric passed: it passed for temperature but not for rain. The rain readings therefore did not count, and the temperatures stayed above the 2 °C line, so both top-ups returned to the donor after expiry. [Wellbian live run](docs/wellbian-live/)
 - **Public 50 m data.** Each block is a nominal 50 m cell of the city grid. Blocks in Kyojima, a district of Sumida City, use the Tokyo government's 2022 shaking estimate per 50 m mesh and building data from PLATEAU, Japan's national 3D city model.
 - **A public verifier rebuilds from the ledger.** Our verifier script, `npm run verify`, rebuilds each donor's totals from validated Testnet history.
@@ -76,11 +76,11 @@ npm run verify
 
 The demo settles every grant in Testnet RLUSD. Each donor opens a trust line to RLUSD's Testnet issuer and buys the RLUSD it needs from the XRP/RLUSD AMM with faucet XRP. [How the demo gets RLUSD](#testnet-rlusd)
 
-`npm test` runs 48 tests with no network; GitHub Actions runs them and the typecheck on every push. `npm run verify` rebuilds donor totals from validated Testnet history and checks the signed evidence. On a fresh clone it checks the committed RLUSD run, so you can run it without running a new demo. `npm run roles` checks the operator's role against the public ledger. Both commands use the public evidence and a Testnet connection.
+`npm test` runs 50 tests with no network; GitHub Actions runs them and the typecheck on every push. `npm run verify` rebuilds donor totals from validated Testnet history and checks the signed evidence. On a fresh clone it checks the committed RLUSD run, so you can run it without running a new demo. `npm run roles` checks the operator's role against the public ledger. Both commands use the public evidence and a Testnet connection.
 
 - `CURRENCY_MODE=B npm run demo` runs the same flow with tUSD, our own labelled test token.
 - `REPEAT_EVENT=1 npm run demo` adds the [second-event phase](#second-event-run).
-- `OFFLINE_CLAIM=1 npm run demo` has the second resident sign a claim on a Ticket in advance, then sends it and presses Pay from a helper wallet. [Claim carried by a helper](#claim-carried-by-a-helper)
+- `OFFLINE_CLAIM=1 npm run demo` has the second resident sign a claim on a Ticket in advance; the script then sends the signed claim from outside the resident's wallet, and a helper wallet presses Pay. [Claim carried by a helper](#claim-carried-by-a-helper)
 - `RELIEF_DATA_DIR=docs/tusd/run npm run verify` re-checks a committed run in another folder, here the tUSD run. The verifier takes the token from that run's report.
 
 ### Docker
@@ -209,11 +209,11 @@ The Prefecture's 90 includes a 20 RLUSD weather top-up it paid in the first even
 
 ### Claim carried by a helper
 
-`OFFLINE_CLAIM=1` changes one step of the demo; it is off by default. A claim is a 1-drop payment from the resident's wallet to the gate account that carries the resident's credential, and normally the resident's wallet sends it. With this flag, the second resident's wallet first creates one Ticket, a reserved sequence number (ledger **394310** in this run). It then signs the claim on that Ticket without `LastLedgerSequence`, so the claim has no ledger deadline, and sends nothing after that. The demo script sends the signed bytes from outside the resident's wallet, in the role of a shelter helper. The gate accepted the claim on ledger **394324**. A fresh helper wallet with no demo role pressed Pay for the Prefecture's grant on ledger **394359**, and only the fee left the helper's balance.
+`OFFLINE_CLAIM=1` changes how the second resident's claim is sent and who presses its Pay; it is off by default. A claim is a 1-drop payment (a drop is a millionth of an XRP) from the resident's wallet to the gate account that carries the resident's credential, and normally the resident's wallet sends it. With this flag, the second resident's wallet first creates one Ticket, a reserved sequence number (ledger **394310** in this run). It then signs the claim on that Ticket without `LastLedgerSequence`, so the claim has no ledger deadline, and sends nothing after that. The demo script sends the signed bytes from outside the resident's wallet, in the role of a shelter helper. The gate accepted the claim on ledger **394324**. A fresh helper wallet with no demo role pressed Pay for the Prefecture's grant on ledger **394359**, and only the fee left the helper's balance.
 
-The verifier checks the committed signed claim against the ledger. The bytes must hash to the validated claim and carry a valid signature from the resident, use the resident's Ticket and have no ledger deadline. The resident's wallet must have sent nothing else after the Ticket, and the Pay must come from a wallet outside the demo roles that spent only its fee. A copy of the report with a changed claim hash, helper or resident makes `npm run verify` fail with exit code 1. `npm run verify -- --offline` checks the signed bytes without Testnet.
+The verifier checks the committed signed claim against the ledger. The bytes must hash to the validated claim, carry a valid signature made with the resident account's own key, use the resident's Ticket and have no ledger deadline. The resident's wallet must have sent nothing else after the Ticket, and the Pay must come from a wallet outside the demo roles, spend only its fee and close an escrow for that resident. A copy of the report with a changed claim hash, helper or resident, or with the claim record removed, makes `npm run verify` fail with exit code 1. `npm run verify -- --offline` checks the signed bytes without Testnet.
 
-The ledger records the resident as the claim's sender; it does not record who relayed it. In this run the claim was sent 14 ledgers after the Ticket was created, after both blocks were approved; we did not test longer gaps. [Run report](docs/offline-claim/run/demo_report.json) · [Verifier output](docs/offline-claim/verification.txt) · [Claim code](src/offline.ts) · re-check with `RELIEF_DATA_DIR=docs/offline-claim/run npm run verify`
+The ledger records the resident as the claim's sender; it does not record who relayed it. In this run the claim was sent 14 ledgers after the Ticket was created, after the gate account had approved both of the run's blocks; we did not test longer gaps. [Run report](docs/offline-claim/run/demo_report.json) · [Verifier output](docs/offline-claim/verification.txt) · [Claim code](src/offline.ts) · re-check with `RELIEF_DATA_DIR=docs/offline-claim/run npm run verify`
 
 ### Forged escrow check
 
@@ -264,20 +264,20 @@ Refunds go to whoever created the escrow. Each donor creates its escrows from it
 
 ## How it would reach residents
 
-A grant only helps once a resident can claim it and spend it, often without a working phone. The table lines up each step with what the Testnet runs already show, then lists what we would build next.
+A grant only helps once a resident can claim it and spend it, often without a working phone. The table lines up each step with what the Testnet runs already show; the list below it shows what we would build next.
 
 | Step | In a real disaster | Shown on Testnet |
 | --- | --- | --- |
 | Before | A city issues a residence credential to a wallet the resident already holds, and the resident accepts it. | A resident's wallet accepted a residence credential on ledger 391616 in the RLUSD run. |
-| During | A resident without signal hands a signed claim to shelter staff, who send it and press Pay. The grant still goes only to that resident. | A claim signed on a Ticket was sent from outside the resident's wallet (ledger 394324), and a helper wallet pressed Pay (ledger 394359). In the second-event run, a helper's Pay raised only the resident's balance (ledger 392147). |
+| During | A resident signs a claim while still online. Later, without signal, shelter staff send it and press Pay. The grant still goes only to that resident. | A claim signed on a Ticket was sent from outside the resident's wallet (ledger 394324), and a helper wallet pressed Pay (ledger 394359). In the second-event run, a helper's Pay raised only the resident's balance (ledger 392147). |
 | After | Unpaid grants return to each donor after the return date, even if our servers are down, and anyone can recheck the totals. | With the API stopped, a fresh keeper wallet returned 50 RLUSD to the NGO on ledger 392436. `npm run verify` rebuilds each donor's totals. |
 
 What we would build next:
 
-- A simple resident wallet that a city can hand out, with recovery for lost phones.
+- A simple resident wallet that a city can hand out, which the resident can restore after losing a phone.
 - A paper or QR form of the signed claim, and an app for shelter staff that sends it.
 - A way to spend the grant or exchange it for yen through a licensed service.
-- A pilot with one city ward, with real enrollment, appeals and privacy safeguards.
+- A pilot with one city, with real enrollment, appeals and privacy safeguards.
 
 A claim sent too early fails and uses up its Ticket; see [What you still have to trust](#what-you-still-have-to-trust).
 
