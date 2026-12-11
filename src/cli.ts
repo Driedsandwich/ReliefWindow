@@ -84,12 +84,13 @@ async function main() {
     return;
   }
   if (command === 'keeper') {
-    if (process.argv.slice(3).join(' ') !== '--new-wallet') throw new ReliefError('Use keeper --new-wallet.');
+    const watch = keeperWatch(process.argv.slice(3));
+    if (!watch && process.argv.slice(3).join(' ') !== '--new-wallet') throw new ReliefError('Use keeper --new-wallet.');
     const { addresses, startLedger } = readEvidence();
     const { runKeeper } = await import('./keeper.ts');
     const { client } = await connectTestnet(note);
     try {
-      await runKeeper(client, addresses, startLedger.index);
+      await runKeeper(client, addresses, startLedger.index, console.log, watch ? { watch } : {});
     } finally {
       await client.disconnect();
     }
@@ -115,7 +116,7 @@ async function main() {
   if (command === 'verify') {
     const evidence = readEvidence();
     const verifyMode = currencyMode();
-    const { verifyRun, printConservation, verifyEvidenceCards, verifyReportAssets } = await import('./verify.ts');
+    const { verifyRun, printConservation, printRepeatEvent, verifyEvidenceCards, verifyReportAssets } = await import('./verify.ts');
     if (process.argv[3] === '--offline') {
       const { rebuiltCards } = verifyEvidenceCards(evidence);
       console.log(`Verified ${rebuiltCards.size} signed evidence cards offline. Ledger checks require Testnet.`);
@@ -124,13 +125,21 @@ async function main() {
     const { client } = await connectTestnet();
     try {
       const audit = await verifyRun(client, evidence, verifyMode);
-      if (verifyMode === 'A') verifyReportAssets(evidence, verifyMode, existsSync(reportPath) ? JSON.parse(readFileSync(reportPath, 'utf8')) : undefined);
+      const written = existsSync(reportPath) ? readReport(verifyMode === 'A') : undefined;
+      if (verifyMode === 'A') verifyReportAssets(evidence, verifyMode, written);
+      if (written) {
+        const { verifyRepeatReport } = await import('./repeat.ts');
+        verifyRepeatReport(audit, written, evidence.addresses);
+      }
       if (process.argv[3] === '--block') {
         const card = audit.blockCards.find(({ cellId }) => cellId === process.argv[4]);
         if (!card) throw new ReliefError('Choose a block ID from the public evidence cards.');
         console.log(JSON.stringify({ snapshot: audit.snapshot, ...card }, null, 2));
       } else if (process.argv.includes('--json')) console.log(JSON.stringify(audit, null, 2));
-      else printConservation(audit);
+      else {
+        printConservation(audit);
+        printRepeatEvent(audit);
+      }
     } finally {
       await client.disconnect();
     }
@@ -146,6 +155,8 @@ async function main() {
       !Number.isSafeInteger(leaveExpiring) || leaveExpiring! < 30 || leaveExpiring! > 86_400)) {
     throw new ReliefError('Use demo --leave-expiring SECONDS with a deadline from 30 to 86400 seconds.');
   }
+  const repeatEvent = process.env.REPEAT_EVENT === '1';
+  if (repeatEvent && args.length) throw new ReliefError('REPEAT_EVENT=1 cannot be combined with --leave-expiring.');
   const sourceConfig = getWellbianConfig();
   const wellbian = sourceConfig && !weatherOrigin ? await loadWellbianSource(sourceConfig) : undefined;
   const unlock = lockRun(privateRoot);
@@ -176,12 +187,13 @@ async function main() {
           await vendorLedger.client.disconnect();
         };
         return { market, buyer, origin: vendor.origin };
-      }, operator, leaveExpiring, sourceConfig?.schedule, { mode: runMode, plan });
+      }, operator, leaveExpiring, sourceConfig?.schedule, { mode: runMode, plan }, repeatEvent);
       note('8. Verify the public evidence and donor conservation from the validated ledger');
-      const { verifyRun, printConservation } = await import('./verify.ts');
+      const { verifyRun, printConservation, printRepeatEvent } = await import('./verify.ts');
       const audit = await verifyRun(client, evidence, runMode);
       report.audit = audit;
       printConservation(audit, note);
+      printRepeatEvent(audit, note);
       report.status = 'complete';
     } finally {
       try { await stopVendor?.(); } finally { await client.disconnect(); }
@@ -207,6 +219,34 @@ async function main() {
       unlock();
     }
   }
+}
+
+// Reads the written report. Only mode A has always required it to parse.
+function readReport(strict: boolean) {
+  try {
+    return JSON.parse(readFileSync(reportPath, 'utf8')) as unknown;
+  } catch (error) {
+    if (strict) throw error;
+  }
+}
+
+// keeper --watch [--new-wallet] [--interval SECONDS] [--timeout SECONDS]. Returns undefined when --watch is absent.
+function keeperWatch(args: string[]) {
+  if (!args.includes('--watch')) return;
+  const value = (flag: string, fallback: number, min: number, max: number) => {
+    const at = args.indexOf(flag);
+    if (at < 0) return fallback;
+    const number = Number(args[at + 1]);
+    if (!Number.isSafeInteger(number) || number < min || number > max) throw new ReliefError(`Use ${flag} with whole seconds from ${min} to ${max}.`);
+    return number;
+  };
+  const intervalSec = value('--interval', 15, 1, 600);
+  const timeoutSec = value('--timeout', 86_400, 30, 604_800);
+  const known = new Set(['--watch', '--new-wallet']);
+  const rest = args.filter((arg, i) => !known.has(arg) && !['--interval', '--timeout'].includes(arg) &&
+    !['--interval', '--timeout'].includes(args[i - 1] ?? ''));
+  if (rest.length) throw new ReliefError('Use keeper --watch [--interval SECONDS] [--timeout SECONDS].');
+  return { intervalSec, timeoutSec };
 }
 
 function getWellbianConfig() {
