@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { encode, decode, Wallet, type Payment } from 'xrpl';
+import { encode, decode, hashes, Wallet, type Payment } from 'xrpl';
 import { checkPresignedClaim, presignedFee } from '../src/offline.ts';
 
 const resident = Wallet.generate();
@@ -23,7 +23,8 @@ test('changing the signed bytes breaks the claim', () => {
   const tx = decode(signed.tx_blob) as Record<string, unknown>;
   const redirected = encode({ ...tx, Destination: Wallet.generate().address } as never);
   assert.throws(() => checkPresignedClaim({ ...item, signedClaim: redirected }), /do not hash|signature does not verify|not sent to the gate/);
-  assert.throws(() => checkPresignedClaim({ ...item, signedClaim: redirected, claimHash: item.claimHash }), /signature does not verify/);
+  const redirectedHash = hashes.hashSignedTx(redirected);
+  assert.throws(() => checkPresignedClaim({ ...item, signedClaim: redirected, claimHash: redirectedHash }), /signature does not verify/);
 });
 
 test('a claim with a ledger deadline or without the Ticket is rejected', () => {

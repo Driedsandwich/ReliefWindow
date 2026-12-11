@@ -1,0 +1,3812 @@
+{
+  "schemaVersion": 2,
+  "mode": "A",
+  "startedAt": "2026-12-11T06:42:12.727Z",
+  "transactions": [
+    {
+      "label": "faucet issuer",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "022BA6F52E866CC220B905118AA515315D6F9AD04C875B4059E6F837BF64E760",
+      "explorer": "https://testnet.xrpl.org/transactions/022BA6F52E866CC220B905118AA515315D6F9AD04C875B4059E6F837BF64E760",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394248,
+      "submittedAt": "2026-12-11T06:42:15.406Z",
+      "observedAt": "2026-12-11T06:42:20.938Z",
+      "elapsedMs": 5532,
+      "ledgerCloseTime": "2026-12-11T06:42:20.000Z"
+    },
+    {
+      "label": "faucet authority",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "B82F0892019C045BC267F1FDAE24453E6B76F50B6FC0001F1A28DF87466DE832",
+      "explorer": "https://testnet.xrpl.org/transactions/B82F0892019C045BC267F1FDAE24453E6B76F50B6FC0001F1A28DF87466DE832",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394250,
+      "submittedAt": "2026-12-11T06:42:21.097Z",
+      "observedAt": "2026-12-11T06:42:27.219Z",
+      "elapsedMs": 6122,
+      "ledgerCloseTime": "2026-12-11T06:42:22.000Z"
+    },
+    {
+      "label": "faucet gate",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "F2B744DEF07EFAAD85157875FD432911082FA7BE1E47A2BC014BB7D56A49CD94",
+      "explorer": "https://testnet.xrpl.org/transactions/F2B744DEF07EFAAD85157875FD432911082FA7BE1E47A2BC014BB7D56A49CD94",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394252,
+      "submittedAt": "2026-12-11T06:42:27.378Z",
+      "observedAt": "2026-12-11T06:42:34.474Z",
+      "elapsedMs": 7096,
+      "ledgerCloseTime": "2026-12-11T06:42:31.000Z"
+    },
+    {
+      "label": "faucet gov",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "FE4DB37CE35E33DA4905A04553AE6245942B660E57EC921D8DEE5B07EE92FE6A",
+      "explorer": "https://testnet.xrpl.org/transactions/FE4DB37CE35E33DA4905A04553AE6245942B660E57EC921D8DEE5B07EE92FE6A",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394254,
+      "submittedAt": "2026-12-11T06:42:34.635Z",
+      "observedAt": "2026-12-11T06:42:39.943Z",
+      "elapsedMs": 5308,
+      "ledgerCloseTime": "2026-12-11T06:42:40.000Z"
+    },
+    {
+      "label": "faucet prefecture",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "8C3F6F58ACCEAEDEC163D0A7BCF857ADFD71CA14848F8C416A3A4448CD3B5708",
+      "explorer": "https://testnet.xrpl.org/transactions/8C3F6F58ACCEAEDEC163D0A7BCF857ADFD71CA14848F8C416A3A4448CD3B5708",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394256,
+      "submittedAt": "2026-12-11T06:42:40.103Z",
+      "observedAt": "2026-12-11T06:42:46.250Z",
+      "elapsedMs": 6147,
+      "ledgerCloseTime": "2026-12-11T06:42:42.000Z"
+    },
+    {
+      "label": "faucet ngo",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "72EF17442A64458F21C685222AFFAB3E25533AB3FEC56C2AC737ED46C3319257",
+      "explorer": "https://testnet.xrpl.org/transactions/72EF17442A64458F21C685222AFFAB3E25533AB3FEC56C2AC737ED46C3319257",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394258,
+      "submittedAt": "2026-12-11T06:42:46.408Z",
+      "observedAt": "2026-12-11T06:42:52.544Z",
+      "elapsedMs": 6136,
+      "ledgerCloseTime": "2026-12-11T06:42:51.000Z"
+    },
+    {
+      "label": "faucet SHAKE",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "6E4939C2D25A2563519349F541021D78FFBCB30A7E19A2B4E5AD2BA623264FA9",
+      "explorer": "https://testnet.xrpl.org/transactions/6E4939C2D25A2563519349F541021D78FFBCB30A7E19A2B4E5AD2BA623264FA9",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394260,
+      "submittedAt": "2026-12-11T06:42:52.711Z",
+      "observedAt": "2026-12-11T06:42:58.866Z",
+      "elapsedMs": 6155,
+      "ledgerCloseTime": "2026-12-11T06:43:00.000Z"
+    },
+    {
+      "label": "faucet FRAGILITY",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "9142A351FF54E8CBA6D65851B5AFE5C8BA4EFC8387A991626661BEA0CCD8C808",
+      "explorer": "https://testnet.xrpl.org/transactions/9142A351FF54E8CBA6D65851B5AFE5C8BA4EFC8387A991626661BEA0CCD8C808",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394262,
+      "submittedAt": "2026-12-11T06:42:59.024Z",
+      "observedAt": "2026-12-11T06:43:06.441Z",
+      "elapsedMs": 7417,
+      "ledgerCloseTime": "2026-12-11T06:43:02.000Z"
+    },
+    {
+      "label": "faucet REPORTS",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "2239798EA51AB90EABC14210E865900C5B6441373BE7EB448F864368E801C795",
+      "explorer": "https://testnet.xrpl.org/transactions/2239798EA51AB90EABC14210E865900C5B6441373BE7EB448F864368E801C795",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394264,
+      "submittedAt": "2026-12-11T06:43:06.600Z",
+      "observedAt": "2026-12-11T06:43:12.739Z",
+      "elapsedMs": 6139,
+      "ledgerCloseTime": "2026-12-11T06:43:11.000Z"
+    },
+    {
+      "label": "faucet resident1",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "7B09C53BD554151F4F2CB20D54AF765CCFB4CB326AA33085935C8199367B0BED",
+      "explorer": "https://testnet.xrpl.org/transactions/7B09C53BD554151F4F2CB20D54AF765CCFB4CB326AA33085935C8199367B0BED",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394266,
+      "submittedAt": "2026-12-11T06:43:12.898Z",
+      "observedAt": "2026-12-11T06:43:20.039Z",
+      "elapsedMs": 7141,
+      "ledgerCloseTime": "2026-12-11T06:43:20.000Z"
+    },
+    {
+      "label": "faucet resident2",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "64E55765DDFF8C1E659F32571C257A02DC6C017C6C67D8DA6FD731BC5E359F64",
+      "explorer": "https://testnet.xrpl.org/transactions/64E55765DDFF8C1E659F32571C257A02DC6C017C6C67D8DA6FD731BC5E359F64",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394268,
+      "submittedAt": "2026-12-11T06:43:20.197Z",
+      "observedAt": "2026-12-11T06:43:27.332Z",
+      "elapsedMs": 7135,
+      "ledgerCloseTime": "2026-12-11T06:43:22.000Z"
+    },
+    {
+      "label": "faucet outside",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "C0890A883BF583FE6571B560E7A99E093634C31441CEC80741EA9ABDABB9ECCF",
+      "explorer": "https://testnet.xrpl.org/transactions/C0890A883BF583FE6571B560E7A99E093634C31441CEC80741EA9ABDABB9ECCF",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394270,
+      "submittedAt": "2026-12-11T06:43:27.493Z",
+      "observedAt": "2026-12-11T06:43:33.637Z",
+      "elapsedMs": 6144,
+      "ledgerCloseTime": "2026-12-11T06:43:31.000Z"
+    },
+    {
+      "label": "faucet uncredentialed",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "98B792948F20D0451FCB5D2F277586CE02F2B7F43B4D5560D06B02843A321AF5",
+      "explorer": "https://testnet.xrpl.org/transactions/98B792948F20D0451FCB5D2F277586CE02F2B7F43B4D5560D06B02843A321AF5",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394272,
+      "submittedAt": "2026-12-11T06:43:33.796Z",
+      "observedAt": "2026-12-11T06:43:39.943Z",
+      "elapsedMs": 6147,
+      "ledgerCloseTime": "2026-12-11T06:43:40.000Z"
+    },
+    {
+      "label": "faucet unaccepted",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "61CD8750B5198D82040B54D61CE2DBB0FB7D7E93FC799672E6AE9A0BD0FA136D",
+      "explorer": "https://testnet.xrpl.org/transactions/61CD8750B5198D82040B54D61CE2DBB0FB7D7E93FC799672E6AE9A0BD0FA136D",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394274,
+      "submittedAt": "2026-12-11T06:43:40.103Z",
+      "observedAt": "2026-12-11T06:43:47.221Z",
+      "elapsedMs": 7118,
+      "ledgerCloseTime": "2026-12-11T06:43:42.000Z"
+    },
+    {
+      "label": "faucet expired",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "4A44FDFEC42D40A9A510D067E96E7720EE462F775C37C9C68AB5DFC9163B1845",
+      "explorer": "https://testnet.xrpl.org/transactions/4A44FDFEC42D40A9A510D067E96E7720EE462F775C37C9C68AB5DFC9163B1845",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394276,
+      "submittedAt": "2026-12-11T06:43:47.380Z",
+      "observedAt": "2026-12-11T06:43:54.501Z",
+      "elapsedMs": 7121,
+      "ledgerCloseTime": "2026-12-11T06:43:51.000Z"
+    },
+    {
+      "label": "faucet keeper",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "B98BDBE0F2BE198F489CCB55AA1BE6D7A89365EE68695911F670EEC3AB508165",
+      "explorer": "https://testnet.xrpl.org/transactions/B98BDBE0F2BE198F489CCB55AA1BE6D7A89365EE68695911F670EEC3AB508165",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394278,
+      "submittedAt": "2026-12-11T06:43:54.664Z",
+      "observedAt": "2026-12-11T06:43:59.800Z",
+      "elapsedMs": 5136,
+      "ledgerCloseTime": "2026-12-11T06:44:00.000Z"
+    },
+    {
+      "label": "faucet operator",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "07EDCF6383B5B01533CA470565DDBD8268D136F0D61D4B236046FA5BCEBE254E",
+      "explorer": "https://testnet.xrpl.org/transactions/07EDCF6383B5B01533CA470565DDBD8268D136F0D61D4B236046FA5BCEBE254E",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394280,
+      "submittedAt": "2026-12-11T06:43:59.961Z",
+      "observedAt": "2026-12-11T06:44:06.084Z",
+      "elapsedMs": 6123,
+      "ledgerCloseTime": "2026-12-11T06:44:02.000Z"
+    },
+    {
+      "label": "anchor SHAKE 533946550905",
+      "type": "AccountSet",
+      "account": "rNCqMK46wNNzpwF1d9RP6ZVfqLyV2FMxSk",
+      "hash": "2EAA022E20D5F20E55508025900C41AAB27DE6B5055069FD3978AEA5D778FC19",
+      "explorer": "https://testnet.xrpl.org/transactions/2EAA022E20D5F20E55508025900C41AAB27DE6B5055069FD3978AEA5D778FC19",
+      "submittedAt": "2026-12-11T06:44:06.572Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394300,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394282,
+      "ledgerCloseTime": "2026-12-11T06:44:11Z",
+      "observedAt": "2026-12-11T06:44:13.713Z",
+      "elapsedMs": 7141
+    },
+    {
+      "label": "anchor FRAGILITY 533946550905",
+      "type": "AccountSet",
+      "account": "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww",
+      "hash": "150715D60C08C21B90F881D6382E00409417483FCD3FC67C984FA6401A9B00D6",
+      "explorer": "https://testnet.xrpl.org/transactions/150715D60C08C21B90F881D6382E00409417483FCD3FC67C984FA6401A9B00D6",
+      "submittedAt": "2026-12-11T06:44:06.574Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394300,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394282,
+      "ledgerCloseTime": "2026-12-11T06:44:11Z",
+      "observedAt": "2026-12-11T06:44:14.342Z",
+      "elapsedMs": 7768
+    },
+    {
+      "label": "anchor REPORTS 533946550905",
+      "type": "AccountSet",
+      "account": "rGBpXMUad2NEgZNuKPe8jy6vfb8xTauYTo",
+      "hash": "50EF907D37E3F28E136170EA91FF66BA88FE5B52DF2BBB4A07A9A67C8F510D32",
+      "explorer": "https://testnet.xrpl.org/transactions/50EF907D37E3F28E136170EA91FF66BA88FE5B52DF2BBB4A07A9A67C8F510D32",
+      "submittedAt": "2026-12-11T06:44:06.576Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394300,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394282,
+      "ledgerCloseTime": "2026-12-11T06:44:11Z",
+      "observedAt": "2026-12-11T06:44:14.342Z",
+      "elapsedMs": 7766
+    },
+    {
+      "label": "ClaimGate enable DepositAuth",
+      "type": "AccountSet",
+      "account": "rHj7WHcar3EPTfJVze2mqQsb5MGokXFmpz",
+      "hash": "C8E3B6014BDD8243D385886007E47706DE354F778BEF9EA82D26A0BD379B5D2A",
+      "explorer": "https://testnet.xrpl.org/transactions/C8E3B6014BDD8243D385886007E47706DE354F778BEF9EA82D26A0BD379B5D2A",
+      "submittedAt": "2026-12-11T06:44:06.724Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394300,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394282,
+      "ledgerCloseTime": "2026-12-11T06:44:11Z",
+      "observedAt": "2026-12-11T06:44:14.547Z",
+      "elapsedMs": 7823
+    },
+    {
+      "label": "trust line gov",
+      "type": "TrustSet",
+      "account": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+      "hash": "066F62CEB72D1410C29BCDFE967649AAC0A329D71DCC9693BCD5A13FCC49C5F8",
+      "explorer": "https://testnet.xrpl.org/transactions/066F62CEB72D1410C29BCDFE967649AAC0A329D71DCC9693BCD5A13FCC49C5F8",
+      "submittedAt": "2026-12-11T06:44:06.738Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394300,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394282,
+      "ledgerCloseTime": "2026-12-11T06:44:11Z",
+      "observedAt": "2026-12-11T06:44:14.666Z",
+      "elapsedMs": 7928
+    },
+    {
+      "label": "anchor SHAKE 533946551003",
+      "type": "AccountSet",
+      "account": "rNCqMK46wNNzpwF1d9RP6ZVfqLyV2FMxSk",
+      "hash": "61E7D4C373A57DC41BA8A0958CFA6C341DB192E6A1F420C8B3C4AB973055BBAB",
+      "explorer": "https://testnet.xrpl.org/transactions/61E7D4C373A57DC41BA8A0958CFA6C341DB192E6A1F420C8B3C4AB973055BBAB",
+      "submittedAt": "2026-12-11T06:44:14.540Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394302,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394284,
+      "ledgerCloseTime": "2026-12-11T06:44:20Z",
+      "observedAt": "2026-12-11T06:44:19.706Z",
+      "elapsedMs": 5166
+    },
+    {
+      "label": "anchor FRAGILITY 533946551003",
+      "type": "AccountSet",
+      "account": "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww",
+      "hash": "8BD158F3A7B509F9B05D229D0BA257AB86347454131ADEABF2D671CCD3E4CBD8",
+      "explorer": "https://testnet.xrpl.org/transactions/8BD158F3A7B509F9B05D229D0BA257AB86347454131ADEABF2D671CCD3E4CBD8",
+      "submittedAt": "2026-12-11T06:44:14.544Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394302,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394284,
+      "ledgerCloseTime": "2026-12-11T06:44:20Z",
+      "observedAt": "2026-12-11T06:44:19.864Z",
+      "elapsedMs": 5320
+    },
+    {
+      "label": "anchor REPORTS 533946551003",
+      "type": "AccountSet",
+      "account": "rGBpXMUad2NEgZNuKPe8jy6vfb8xTauYTo",
+      "hash": "A6F2F94F3231A170DACDE1060E0979E8EBAEFB45A5AE287C6A7EB9B28FBA22D4",
+      "explorer": "https://testnet.xrpl.org/transactions/A6F2F94F3231A170DACDE1060E0979E8EBAEFB45A5AE287C6A7EB9B28FBA22D4",
+      "submittedAt": "2026-12-11T06:44:14.546Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394302,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394284,
+      "ledgerCloseTime": "2026-12-11T06:44:20Z",
+      "observedAt": "2026-12-11T06:44:19.864Z",
+      "elapsedMs": 5318
+    },
+    {
+      "label": "ClaimGate install 2-of-3 source SignerList",
+      "type": "SignerListSet",
+      "account": "rHj7WHcar3EPTfJVze2mqQsb5MGokXFmpz",
+      "hash": "1C04AACF1C04BDBCFCEAA5DC77226E80B4CDD0046AE45451793AF481B36082CA",
+      "explorer": "https://testnet.xrpl.org/transactions/1C04AACF1C04BDBCFCEAA5DC77226E80B4CDD0046AE45451793AF481B36082CA",
+      "submittedAt": "2026-12-11T06:44:14.830Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394302,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394284,
+      "ledgerCloseTime": "2026-12-11T06:44:20Z",
+      "observedAt": "2026-12-11T06:44:20.027Z",
+      "elapsedMs": 5197
+    },
+    {
+      "label": "trust line prefecture",
+      "type": "TrustSet",
+      "account": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "hash": "D57CCB307D997FE2C0F396361069B1E9098351F02AE0F54CF41630B81CB4CE07",
+      "explorer": "https://testnet.xrpl.org/transactions/D57CCB307D997FE2C0F396361069B1E9098351F02AE0F54CF41630B81CB4CE07",
+      "submittedAt": "2026-12-11T06:44:15.304Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394303,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394284,
+      "ledgerCloseTime": "2026-12-11T06:44:20Z",
+      "observedAt": "2026-12-11T06:44:18.215Z",
+      "elapsedMs": 2911
+    },
+    {
+      "label": "trust line ngo",
+      "type": "TrustSet",
+      "account": "rwPhaFNWLZjiQqbzyXGAdSQiwkbiUVaDzi",
+      "hash": "2E21CE82190A4F68834D140377BADE35613E3471DA86245A42B635E9D289C9FC",
+      "explorer": "https://testnet.xrpl.org/transactions/2E21CE82190A4F68834D140377BADE35613E3471DA86245A42B635E9D289C9FC",
+      "submittedAt": "2026-12-11T06:44:18.698Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394304,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394286,
+      "ledgerCloseTime": "2026-12-11T06:44:22Z",
+      "observedAt": "2026-12-11T06:44:27.221Z",
+      "elapsedMs": 8523
+    },
+    {
+      "label": "anchor SHAKE 533946550506",
+      "type": "AccountSet",
+      "account": "rNCqMK46wNNzpwF1d9RP6ZVfqLyV2FMxSk",
+      "hash": "2A33416B64FD99980E8FC4395B737365A93279176C704FB9D5F8B8CA77710FE2",
+      "explorer": "https://testnet.xrpl.org/transactions/2A33416B64FD99980E8FC4395B737365A93279176C704FB9D5F8B8CA77710FE2",
+      "submittedAt": "2026-12-11T06:44:20.187Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394304,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394286,
+      "ledgerCloseTime": "2026-12-11T06:44:22Z",
+      "observedAt": "2026-12-11T06:44:26.342Z",
+      "elapsedMs": 6155
+    },
+    {
+      "label": "anchor FRAGILITY 533946550506",
+      "type": "AccountSet",
+      "account": "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww",
+      "hash": "BD50BC80713185D4C8505EA90280F5BEEE51D265345DC906EE227D9BEA807120",
+      "explorer": "https://testnet.xrpl.org/transactions/BD50BC80713185D4C8505EA90280F5BEEE51D265345DC906EE227D9BEA807120",
+      "submittedAt": "2026-12-11T06:44:20.188Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394304,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394286,
+      "ledgerCloseTime": "2026-12-11T06:44:22Z",
+      "observedAt": "2026-12-11T06:44:26.728Z",
+      "elapsedMs": 6540
+    },
+    {
+      "label": "anchor REPORTS 533946550506",
+      "type": "AccountSet",
+      "account": "rGBpXMUad2NEgZNuKPe8jy6vfb8xTauYTo",
+      "hash": "734E5FBCC44CF43C742302D18265D6B4022BFF4BB5B98FCA4B9BCDF3FC639486",
+      "explorer": "https://testnet.xrpl.org/transactions/734E5FBCC44CF43C742302D18265D6B4022BFF4BB5B98FCA4B9BCDF3FC639486",
+      "submittedAt": "2026-12-11T06:44:20.190Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394304,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394286,
+      "ledgerCloseTime": "2026-12-11T06:44:22Z",
+      "observedAt": "2026-12-11T06:44:27.043Z",
+      "elapsedMs": 6853
+    },
+    {
+      "label": "ClaimGate disable master key",
+      "type": "AccountSet",
+      "account": "rHj7WHcar3EPTfJVze2mqQsb5MGokXFmpz",
+      "hash": "FD501B83D001A225F051ADCBF7E2653179A795FCD8E6D4EACC2D7D2BE598F0EB",
+      "explorer": "https://testnet.xrpl.org/transactions/FD501B83D001A225F051ADCBF7E2653179A795FCD8E6D4EACC2D7D2BE598F0EB",
+      "submittedAt": "2026-12-11T06:44:20.347Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394304,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394286,
+      "ledgerCloseTime": "2026-12-11T06:44:22Z",
+      "observedAt": "2026-12-11T06:44:27.201Z",
+      "elapsedMs": 6854
+    },
+    {
+      "label": "anchor SHAKE 533946550907",
+      "type": "AccountSet",
+      "account": "rNCqMK46wNNzpwF1d9RP6ZVfqLyV2FMxSk",
+      "hash": "5FD7F1995D70DA81D86A5EE91E2F4FF511554F9B919E2374DAE4B4A88090B616",
+      "explorer": "https://testnet.xrpl.org/transactions/5FD7F1995D70DA81D86A5EE91E2F4FF511554F9B919E2374DAE4B4A88090B616",
+      "submittedAt": "2026-12-11T06:44:27.225Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394306,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394288,
+      "ledgerCloseTime": "2026-12-11T06:44:31Z",
+      "observedAt": "2026-12-11T06:44:32.231Z",
+      "elapsedMs": 5006
+    },
+    {
+      "label": "anchor FRAGILITY 533946550907",
+      "type": "AccountSet",
+      "account": "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww",
+      "hash": "57FAD0CBB5B5121BEA34F526F063E29118EF2316F5FC30D10921ED2363F42F45",
+      "explorer": "https://testnet.xrpl.org/transactions/57FAD0CBB5B5121BEA34F526F063E29118EF2316F5FC30D10921ED2363F42F45",
+      "submittedAt": "2026-12-11T06:44:27.361Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394306,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394288,
+      "ledgerCloseTime": "2026-12-11T06:44:31Z",
+      "observedAt": "2026-12-11T06:44:32.713Z",
+      "elapsedMs": 5352
+    },
+    {
+      "label": "anchor REPORTS 533946550907",
+      "type": "AccountSet",
+      "account": "rGBpXMUad2NEgZNuKPe8jy6vfb8xTauYTo",
+      "hash": "E7B4B5967AF92373326F3F9B0B2579A32F0E5B10DFF343956539D9BE980AB915",
+      "explorer": "https://testnet.xrpl.org/transactions/E7B4B5967AF92373326F3F9B0B2579A32F0E5B10DFF343956539D9BE980AB915",
+      "submittedAt": "2026-12-11T06:44:27.364Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394306,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394288,
+      "ledgerCloseTime": "2026-12-11T06:44:31Z",
+      "observedAt": "2026-12-11T06:44:32.871Z",
+      "elapsedMs": 5507
+    },
+    {
+      "label": "trust line resident1",
+      "type": "TrustSet",
+      "account": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "hash": "3523F63B8A72FD22B1A532B0F174F4E2CBCD20A975555C8423600A4DD0273CB1",
+      "explorer": "https://testnet.xrpl.org/transactions/3523F63B8A72FD22B1A532B0F174F4E2CBCD20A975555C8423600A4DD0273CB1",
+      "submittedAt": "2026-12-11T06:44:27.837Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394306,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394288,
+      "ledgerCloseTime": "2026-12-11T06:44:31Z",
+      "observedAt": "2026-12-11T06:44:33.029Z",
+      "elapsedMs": 5192
+    },
+    {
+      "label": "trust line resident2",
+      "type": "TrustSet",
+      "account": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "hash": "C9FABD1B3ACE6AAEFC4423B6948633168983C07921908F40CE87E3A9309FC29B",
+      "explorer": "https://testnet.xrpl.org/transactions/C9FABD1B3ACE6AAEFC4423B6948633168983C07921908F40CE87E3A9309FC29B",
+      "submittedAt": "2026-12-11T06:44:33.508Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394308,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394290,
+      "ledgerCloseTime": "2026-12-11T06:44:33Z",
+      "observedAt": "2026-12-11T06:44:40.364Z",
+      "elapsedMs": 6856
+    },
+    {
+      "label": "buy 192 Testnet RLUSD for gov (cap 229935242 drops)",
+      "type": "OfferCreate",
+      "account": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+      "hash": "A47E6C172A9471AAC75CDCC187CA2512E750AFF0D21B41CE291EE5BB6B2ACF9F",
+      "explorer": "https://testnet.xrpl.org/transactions/A47E6C172A9471AAC75CDCC187CA2512E750AFF0D21B41CE291EE5BB6B2ACF9F",
+      "submittedAt": "2026-12-11T06:44:41.170Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394310,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394292,
+      "ledgerCloseTime": "2026-12-11T06:44:41Z",
+      "observedAt": "2026-12-11T06:44:45.732Z",
+      "elapsedMs": 4562
+    },
+    {
+      "label": "buy 180 Testnet RLUSD for prefecture (cap 215647986 drops)",
+      "type": "OfferCreate",
+      "account": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "hash": "622A2B72EED5CB730F19F0484E964E2A918E1BBC797964B9731A027DAEADB072",
+      "explorer": "https://testnet.xrpl.org/transactions/622A2B72EED5CB730F19F0484E964E2A918E1BBC797964B9731A027DAEADB072",
+      "submittedAt": "2026-12-11T06:44:46.846Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394312,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394294,
+      "ledgerCloseTime": "2026-12-11T06:44:51Z",
+      "observedAt": "2026-12-11T06:44:51.416Z",
+      "elapsedMs": 4570
+    },
+    {
+      "label": "buy 60 Testnet RLUSD for ngo (cap 71900670 drops)",
+      "type": "OfferCreate",
+      "account": "rwPhaFNWLZjiQqbzyXGAdSQiwkbiUVaDzi",
+      "hash": "F060ED8A34571D359A7410A1E3AAF7D726F39ED379F215270910311DD18A1EDD",
+      "explorer": "https://testnet.xrpl.org/transactions/F060ED8A34571D359A7410A1E3AAF7D726F39ED379F215270910311DD18A1EDD",
+      "submittedAt": "2026-12-11T06:44:52.549Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394314,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394296,
+      "ledgerCloseTime": "2026-12-11T06:44:53Z",
+      "observedAt": "2026-12-11T06:44:59.231Z",
+      "elapsedMs": 6682
+    },
+    {
+      "label": "approve 533946550905 with 2 source signature(s)",
+      "type": "DepositPreauth",
+      "account": "rHj7WHcar3EPTfJVze2mqQsb5MGokXFmpz",
+      "hash": "63D824791E25C26CFB4C828F98BEB6EFD8D4BCEC7B77591E8EE44DA78081C078",
+      "explorer": "https://testnet.xrpl.org/transactions/63D824791E25C26CFB4C828F98BEB6EFD8D4BCEC7B77591E8EE44DA78081C078",
+      "submittedAt": "2026-12-11T06:44:59.885Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394316,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394298,
+      "ledgerCloseTime": "2026-12-11T06:45:01Z",
+      "observedAt": "2026-12-11T06:45:04.462Z",
+      "elapsedMs": 4577
+    },
+    {
+      "label": "approve 533946551003 with 2 source signature(s)",
+      "type": "DepositPreauth",
+      "account": "rHj7WHcar3EPTfJVze2mqQsb5MGokXFmpz",
+      "hash": "0ADAE5C94E532C739F7B1354F88720755CA0B0E905113CFC16AE9FAAA811E161",
+      "explorer": "https://testnet.xrpl.org/transactions/0ADAE5C94E532C739F7B1354F88720755CA0B0E905113CFC16AE9FAAA811E161",
+      "submittedAt": "2026-12-11T06:45:04.783Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394318,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394300,
+      "ledgerCloseTime": "2026-12-11T06:45:10Z",
+      "observedAt": "2026-12-11T06:45:11.470Z",
+      "elapsedMs": 6687
+    },
+    {
+      "label": "approve 533946550907 with 1 source signature(s)",
+      "type": "DepositPreauth",
+      "account": "rHj7WHcar3EPTfJVze2mqQsb5MGokXFmpz",
+      "hash": "5ECBB9C2AA868EC99961F77934E20F8FFA8C6D13C1FCEBA611E4B70B745E4240",
+      "explorer": null,
+      "submittedAt": "2026-12-11T06:45:11.890Z",
+      "validated": false,
+      "result": "tefBAD_QUORUM",
+      "lastLedger": 394320,
+      "submitCode": "tefBAD_QUORUM",
+      "observedAt": "2026-12-11T06:45:12.116Z",
+      "elapsedMs": 226
+    },
+    {
+      "label": "issue RES:533946550905 to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "type": "CredentialCreate",
+      "account": "rDNorV959PZdETNe4utvaK4XdyAUHgeVg5",
+      "hash": "C4E55A73E52BDFC21E1B1A38D6328E9D32744278C01C9D46AEFE939F6144D7C8",
+      "explorer": "https://testnet.xrpl.org/transactions/C4E55A73E52BDFC21E1B1A38D6328E9D32744278C01C9D46AEFE939F6144D7C8",
+      "submittedAt": "2026-12-11T06:45:13.043Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394320,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394302,
+      "ledgerCloseTime": "2026-12-11T06:45:12Z",
+      "observedAt": "2026-12-11T06:45:19.788Z",
+      "elapsedMs": 6745
+    },
+    {
+      "label": "accept RES:533946550905 by rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "type": "CredentialAccept",
+      "account": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "hash": "FD279E56668284C8AB40F127DDC70510C3694722F5D24324A6F14809C674A2C0",
+      "explorer": "https://testnet.xrpl.org/transactions/FD279E56668284C8AB40F127DDC70510C3694722F5D24324A6F14809C674A2C0",
+      "submittedAt": "2026-12-11T06:45:20.110Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394322,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394304,
+      "ledgerCloseTime": "2026-12-11T06:45:21Z",
+      "observedAt": "2026-12-11T06:45:26.786Z",
+      "elapsedMs": 6676
+    },
+    {
+      "label": "issue RES:533946551003 to rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "type": "CredentialCreate",
+      "account": "rDNorV959PZdETNe4utvaK4XdyAUHgeVg5",
+      "hash": "9E4ED4D26881B90A1B45B8058C42AFBD8CDB9229822790240AB51659657E94FC",
+      "explorer": "https://testnet.xrpl.org/transactions/9E4ED4D26881B90A1B45B8058C42AFBD8CDB9229822790240AB51659657E94FC",
+      "submittedAt": "2026-12-11T06:45:27.133Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394324,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394306,
+      "ledgerCloseTime": "2026-12-11T06:45:31Z",
+      "observedAt": "2026-12-11T06:45:33.815Z",
+      "elapsedMs": 6682
+    },
+    {
+      "label": "accept RES:533946551003 by rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "type": "CredentialAccept",
+      "account": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "hash": "3654325A1C2A30196F5981B273148ED256593E068AEE57050FBE3B56120433BE",
+      "explorer": "https://testnet.xrpl.org/transactions/3654325A1C2A30196F5981B273148ED256593E068AEE57050FBE3B56120433BE",
+      "submittedAt": "2026-12-11T06:45:34.133Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394326,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394308,
+      "ledgerCloseTime": "2026-12-11T06:45:40Z",
+      "observedAt": "2026-12-11T06:45:40.836Z",
+      "elapsedMs": 6703
+    },
+    {
+      "label": "resident creates one Ticket before losing network",
+      "type": "TicketCreate",
+      "account": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "hash": "1E6E3A556A90897EEB131384B64D622B9B35460A7C930F0B50D65DDF90871746",
+      "explorer": "https://testnet.xrpl.org/transactions/1E6E3A556A90897EEB131384B64D622B9B35460A7C930F0B50D65DDF90871746",
+      "submittedAt": "2026-12-11T06:45:41.153Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394328,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394310,
+      "ledgerCloseTime": "2026-12-11T06:45:42Z",
+      "observedAt": "2026-12-11T06:45:45.719Z",
+      "elapsedMs": 4566
+    },
+    {
+      "label": "faucet shelter helper",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "3A28FF9B7CD5DFCB26C6002EFD0D4BDB33F8C208BCD6587EA0A2ABA1EC2F25DA",
+      "explorer": "https://testnet.xrpl.org/transactions/3A28FF9B7CD5DFCB26C6002EFD0D4BDB33F8C208BCD6587EA0A2ABA1EC2F25DA",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394312,
+      "submittedAt": "2026-12-11T06:45:45.883Z",
+      "observedAt": "2026-12-11T06:45:51.986Z",
+      "elapsedMs": 6103,
+      "ledgerCloseTime": "2026-12-11T06:45:51.000Z"
+    },
+    {
+      "label": "issue RES:533946550506 to r45Z4eFoYtZjYxCYUHWs6KWHTqxZM9U65y",
+      "type": "CredentialCreate",
+      "account": "rDNorV959PZdETNe4utvaK4XdyAUHgeVg5",
+      "hash": "4203806360897B1D3E9455B79B47EA70EB89E116215F62022F16EA37541AE4C0",
+      "explorer": "https://testnet.xrpl.org/transactions/4203806360897B1D3E9455B79B47EA70EB89E116215F62022F16EA37541AE4C0",
+      "submittedAt": "2026-12-11T06:45:52.302Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394332,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394314,
+      "ledgerCloseTime": "2026-12-11T06:46:00Z",
+      "observedAt": "2026-12-11T06:45:59.203Z",
+      "elapsedMs": 6901
+    },
+    {
+      "label": "accept RES:533946550506 by r45Z4eFoYtZjYxCYUHWs6KWHTqxZM9U65y",
+      "type": "CredentialAccept",
+      "account": "r45Z4eFoYtZjYxCYUHWs6KWHTqxZM9U65y",
+      "hash": "3FBB0DC72DEA0667C348FA2A82B5FB6BA24A18455FA53A2C1024861FF57B908A",
+      "explorer": "https://testnet.xrpl.org/transactions/3FBB0DC72DEA0667C348FA2A82B5FB6BA24A18455FA53A2C1024861FF57B908A",
+      "submittedAt": "2026-12-11T06:45:59.520Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394334,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394316,
+      "ledgerCloseTime": "2026-12-11T06:46:02Z",
+      "observedAt": "2026-12-11T06:46:06.977Z",
+      "elapsedMs": 7457
+    },
+    {
+      "label": "issue RES:533946550905 to rnUWe9GzQt1c2B3AKVsapKobKVBmAAuoYr",
+      "type": "CredentialCreate",
+      "account": "rDNorV959PZdETNe4utvaK4XdyAUHgeVg5",
+      "hash": "5FF06F9AB67A74B62D3554606D22664547B9681FBAC53F861EC07F95C9FCF90D",
+      "explorer": "https://testnet.xrpl.org/transactions/5FF06F9AB67A74B62D3554606D22664547B9681FBAC53F861EC07F95C9FCF90D",
+      "submittedAt": "2026-12-11T06:46:07.294Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394336,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394318,
+      "ledgerCloseTime": "2026-12-11T06:46:11Z",
+      "observedAt": "2026-12-11T06:46:11.842Z",
+      "elapsedMs": 4548
+    },
+    {
+      "label": "issue RES:533946550905 to r9TTKEpS7eb8eJjymeiQoT3pJUtpNg7piG",
+      "type": "CredentialCreate",
+      "account": "rDNorV959PZdETNe4utvaK4XdyAUHgeVg5",
+      "hash": "ABA65A7E1CE4FDC23AC0B2AC7ECBE5D699AD741CB5A022138942D7FF4428865A",
+      "explorer": "https://testnet.xrpl.org/transactions/ABA65A7E1CE4FDC23AC0B2AC7ECBE5D699AD741CB5A022138942D7FF4428865A",
+      "submittedAt": "2026-12-11T06:46:12.318Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394338,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394320,
+      "ledgerCloseTime": "2026-12-11T06:46:13Z",
+      "observedAt": "2026-12-11T06:46:18.992Z",
+      "elapsedMs": 6674
+    },
+    {
+      "label": "accept RES:533946550905 by r9TTKEpS7eb8eJjymeiQoT3pJUtpNg7piG",
+      "type": "CredentialAccept",
+      "account": "r9TTKEpS7eb8eJjymeiQoT3pJUtpNg7piG",
+      "hash": "7E77502739075FC89C1537D0130E9F5D973E9EDA83C28B3395F41EB20989E992",
+      "explorer": "https://testnet.xrpl.org/transactions/7E77502739075FC89C1537D0130E9F5D973E9EDA83C28B3395F41EB20989E992",
+      "submittedAt": "2026-12-11T06:46:19.312Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394340,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394322,
+      "ledgerCloseTime": "2026-12-11T06:46:21Z",
+      "observedAt": "2026-12-11T06:46:25.986Z",
+      "elapsedMs": 6674
+    },
+    {
+      "label": "claim second eligible resident in approved cell (pre-signed on a Ticket, sent by a shelter helper)",
+      "type": "Payment",
+      "account": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "hash": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+      "explorer": "https://testnet.xrpl.org/transactions/A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+      "submittedAt": "2026-12-11T06:46:25.986Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394324,
+      "ledgerCloseTime": "2026-12-11T06:46:30Z",
+      "observedAt": "2026-12-11T06:46:30.478Z",
+      "elapsedMs": 4492
+    },
+    {
+      "label": "claim eligible resident in approved cell",
+      "type": "Payment",
+      "account": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "hash": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+      "explorer": "https://testnet.xrpl.org/transactions/72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+      "submittedAt": "2026-12-11T06:46:26.150Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394342,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394324,
+      "ledgerCloseTime": "2026-12-11T06:46:30Z",
+      "observedAt": "2026-12-11T06:46:31.324Z",
+      "elapsedMs": 5174
+    },
+    {
+      "label": "attack claim credential for non-approved cell",
+      "type": "Payment",
+      "account": "r45Z4eFoYtZjYxCYUHWs6KWHTqxZM9U65y",
+      "hash": "62B8C7F6EA909C1ED4BE6098694837E7B06D5206F8E266E0C40572D8CAF2FBE8",
+      "explorer": "https://testnet.xrpl.org/transactions/62B8C7F6EA909C1ED4BE6098694837E7B06D5206F8E266E0C40572D8CAF2FBE8",
+      "submittedAt": "2026-12-11T06:46:26.151Z",
+      "validated": true,
+      "result": "tecNO_PERMISSION",
+      "lastLedger": 394342,
+      "submitCode": "tecNO_PERMISSION",
+      "ledgerIndex": 394324,
+      "ledgerCloseTime": "2026-12-11T06:46:30Z",
+      "observedAt": "2026-12-11T06:46:31.484Z",
+      "elapsedMs": 5333
+    },
+    {
+      "label": "claim without credential",
+      "type": "Payment",
+      "account": "rhNwtBN2gvJMFdEvSxn7QWaK4nPhAtNHmK",
+      "hash": "F11CFE417B410B70E3C720B29BD4EAB3143292A17CF02BED9EF7060F92A8F8FA",
+      "explorer": "https://testnet.xrpl.org/transactions/F11CFE417B410B70E3C720B29BD4EAB3143292A17CF02BED9EF7060F92A8F8FA",
+      "submittedAt": "2026-12-11T06:46:26.152Z",
+      "validated": true,
+      "result": "tecNO_PERMISSION",
+      "lastLedger": 394342,
+      "submitCode": "tecNO_PERMISSION",
+      "ledgerIndex": 394324,
+      "ledgerCloseTime": "2026-12-11T06:46:30Z",
+      "observedAt": "2026-12-11T06:46:31.484Z",
+      "elapsedMs": 5332
+    },
+    {
+      "label": "claim with issued but unaccepted credential",
+      "type": "Payment",
+      "account": "rnUWe9GzQt1c2B3AKVsapKobKVBmAAuoYr",
+      "hash": "80CDFCCDA2DF32C9B4B6C0E2F987D9ADF83297F111B5C1491A8A7C10D54996B0",
+      "explorer": "https://testnet.xrpl.org/transactions/80CDFCCDA2DF32C9B4B6C0E2F987D9ADF83297F111B5C1491A8A7C10D54996B0",
+      "submittedAt": "2026-12-11T06:46:26.303Z",
+      "validated": true,
+      "result": "tecBAD_CREDENTIALS",
+      "lastLedger": 394342,
+      "submitCode": "tecBAD_CREDENTIALS",
+      "ledgerIndex": 394324,
+      "ledgerCloseTime": "2026-12-11T06:46:30Z",
+      "observedAt": "2026-12-11T06:46:31.484Z",
+      "elapsedMs": 5181
+    },
+    {
+      "label": "retire RES:533946550905 after the first claim",
+      "type": "CredentialDelete",
+      "account": "rDNorV959PZdETNe4utvaK4XdyAUHgeVg5",
+      "hash": "D3AAC3CB1DDC919B86FDF1B1189F8BC4EDCA6CA3B4D9BCFB8C2C158B9D290C65",
+      "explorer": "https://testnet.xrpl.org/transactions/D3AAC3CB1DDC919B86FDF1B1189F8BC4EDCA6CA3B4D9BCFB8C2C158B9D290C65",
+      "submittedAt": "2026-12-11T06:46:31.809Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394344,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394326,
+      "ledgerCloseTime": "2026-12-11T06:46:32Z",
+      "observedAt": "2026-12-11T06:46:38.519Z",
+      "elapsedMs": 6710
+    },
+    {
+      "label": "retire RES:533946551003 after the first claim",
+      "type": "CredentialDelete",
+      "account": "rDNorV959PZdETNe4utvaK4XdyAUHgeVg5",
+      "hash": "42A02ECA33756A23912FC87D492E84F33D08E4438846DD912D84DE444CBA2E5F",
+      "explorer": "https://testnet.xrpl.org/transactions/42A02ECA33756A23912FC87D492E84F33D08E4438846DD912D84DE444CBA2E5F",
+      "submittedAt": "2026-12-11T06:46:38.834Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394346,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394328,
+      "ledgerCloseTime": "2026-12-11T06:46:41Z",
+      "observedAt": "2026-12-11T06:46:43.390Z",
+      "elapsedMs": 4556
+    },
+    {
+      "label": "claim with expired accepted credential",
+      "type": "Payment",
+      "account": "r9TTKEpS7eb8eJjymeiQoT3pJUtpNg7piG",
+      "hash": "35F965513089A384E627925180D2CEA2564F9314F4CEE176A4E5D44D48C4EDF0",
+      "explorer": "https://testnet.xrpl.org/transactions/35F965513089A384E627925180D2CEA2564F9314F4CEE176A4E5D44D48C4EDF0",
+      "submittedAt": "2026-12-11T06:46:44.047Z",
+      "validated": true,
+      "result": "tecEXPIRED",
+      "lastLedger": 394348,
+      "submitCode": "tecEXPIRED",
+      "ledgerIndex": 394330,
+      "ledgerCloseTime": "2026-12-11T06:46:50Z",
+      "observedAt": "2026-12-11T06:46:51.047Z",
+      "elapsedMs": 7000
+    },
+    {
+      "label": "attack second claim by same resident",
+      "type": "Payment",
+      "account": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "hash": "80499383EBCCF7AFBF5E36DC305CFB31FE2A6AF72CBF224194117C1320932D41",
+      "explorer": "https://testnet.xrpl.org/transactions/80499383EBCCF7AFBF5E36DC305CFB31FE2A6AF72CBF224194117C1320932D41",
+      "submittedAt": "2026-12-11T06:46:51.372Z",
+      "validated": true,
+      "result": "tecBAD_CREDENTIALS",
+      "lastLedger": 394350,
+      "submitCode": "tecBAD_CREDENTIALS",
+      "ledgerIndex": 394332,
+      "ledgerCloseTime": "2026-12-11T06:46:52Z",
+      "observedAt": "2026-12-11T06:46:56.084Z",
+      "elapsedMs": 4712
+    },
+    {
+      "label": "faucet weather buyer",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "60FE72D6E623F787345281D4ED00884EB38414F5BA1DCABE3250AA619BDC7908",
+      "explorer": "https://testnet.xrpl.org/transactions/60FE72D6E623F787345281D4ED00884EB38414F5BA1DCABE3250AA619BDC7908",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394334,
+      "submittedAt": "2026-12-11T06:46:56.257Z",
+      "observedAt": "2026-12-11T06:47:02.555Z",
+      "elapsedMs": 6298,
+      "ledgerCloseTime": "2026-12-11T06:47:01.000Z"
+    },
+    {
+      "label": "faucet weather vendor",
+      "type": "Payment",
+      "account": "rJjHYTCPpNA3qAM8ZpCDtip3a8xg7B8PFo",
+      "hash": "DA077755F8D75ADC2C51D99F82B06668E62DABF7E9E3DA7C294E2114CB47FB4A",
+      "explorer": "https://testnet.xrpl.org/transactions/DA077755F8D75ADC2C51D99F82B06668E62DABF7E9E3DA7C294E2114CB47FB4A",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394336,
+      "submittedAt": "2026-12-11T06:47:02.716Z",
+      "observedAt": "2026-12-11T06:47:08.833Z",
+      "elapsedMs": 6117,
+      "ledgerCloseTime": "2026-12-11T06:47:10.000Z"
+    },
+    {
+      "label": "weather buyer RLUSD trust line",
+      "type": "TrustSet",
+      "account": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+      "hash": "53F1DA350706C24A33FE4133695D29A808F148578F3B84C2C711BA283497A175",
+      "explorer": "https://testnet.xrpl.org/transactions/53F1DA350706C24A33FE4133695D29A808F148578F3B84C2C711BA283497A175",
+      "submittedAt": "2026-12-11T06:47:09.475Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394356,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394338,
+      "ledgerCloseTime": "2026-12-11T06:47:12Z",
+      "observedAt": "2026-12-11T06:47:16.151Z",
+      "elapsedMs": 6676
+    },
+    {
+      "label": "buy 0.1 Testnet RLUSD (cap 0.2 XRP)",
+      "type": "OfferCreate",
+      "account": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+      "hash": "7D798AEDB5BC24E8F788D30EB876CD8E1AECAB23C573B91764C30F117AC43B9A",
+      "explorer": "https://testnet.xrpl.org/transactions/7D798AEDB5BC24E8F788D30EB876CD8E1AECAB23C573B91764C30F117AC43B9A",
+      "submittedAt": "2026-12-11T06:47:16.470Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394358,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394340,
+      "ledgerCloseTime": "2026-12-11T06:47:21Z",
+      "observedAt": "2026-12-11T06:47:23.354Z",
+      "elapsedMs": 6884
+    },
+    {
+      "label": "weather vendor RLUSD trust line",
+      "type": "TrustSet",
+      "account": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+      "hash": "EF0CAEFAC7D0BD9BF6C0E8D122A67C4AA4F6FB4BFC781B038104B24C936D4874",
+      "explorer": "https://testnet.xrpl.org/transactions/EF0CAEFAC7D0BD9BF6C0E8D122A67C4AA4F6FB4BFC781B038104B24C936D4874",
+      "submittedAt": "2026-12-11T06:47:23.830Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394360,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394342,
+      "ledgerCloseTime": "2026-12-11T06:47:23Z",
+      "observedAt": "2026-12-11T06:47:28.471Z",
+      "elapsedMs": 4641
+    },
+    {
+      "label": "create gov-v1 escrow to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "type": "EscrowCreate",
+      "account": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+      "hash": "4FCD99E2A2B8F223BB1DF552001ED2B4A3D6FAEBBDAE6BEA87A82EDE73547483",
+      "explorer": "https://testnet.xrpl.org/transactions/4FCD99E2A2B8F223BB1DF552001ED2B4A3D6FAEBBDAE6BEA87A82EDE73547483",
+      "submittedAt": "2026-12-11T06:47:31.725Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394363,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394345,
+      "ledgerCloseTime": "2026-12-11T06:47:32Z",
+      "observedAt": "2026-12-11T06:47:36.942Z",
+      "elapsedMs": 5217
+    },
+    {
+      "label": "create prefecture-v1 escrow to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "type": "EscrowCreate",
+      "account": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "hash": "349FDB3AED44DB9933C3AAD509605514E5199AC1B0C8ED54EBB4666EFE32CF14",
+      "explorer": "https://testnet.xrpl.org/transactions/349FDB3AED44DB9933C3AAD509605514E5199AC1B0C8ED54EBB4666EFE32CF14",
+      "submittedAt": "2026-12-11T06:47:31.882Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394363,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394345,
+      "ledgerCloseTime": "2026-12-11T06:47:32Z",
+      "observedAt": "2026-12-11T06:47:37.195Z",
+      "elapsedMs": 5313
+    },
+    {
+      "label": "create ngo-v1 escrow to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "type": "EscrowCreate",
+      "account": "rwPhaFNWLZjiQqbzyXGAdSQiwkbiUVaDzi",
+      "hash": "BA75639BE50527D10735ADE2F01A7C0BE41C7DA332B32AB7484AAAFC264769BB",
+      "explorer": "https://testnet.xrpl.org/transactions/BA75639BE50527D10735ADE2F01A7C0BE41C7DA332B32AB7484AAAFC264769BB",
+      "submittedAt": "2026-12-11T06:47:31.884Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394363,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394345,
+      "ledgerCloseTime": "2026-12-11T06:47:32Z",
+      "observedAt": "2026-12-11T06:47:37.565Z",
+      "elapsedMs": 5681
+    },
+    {
+      "label": "create gov-v1 escrow to rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "type": "EscrowCreate",
+      "account": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+      "hash": "A11D001A09CC7BDE0A8733F3728E070B397283E295F03823E1E7A0F22A1CA936",
+      "explorer": "https://testnet.xrpl.org/transactions/A11D001A09CC7BDE0A8733F3728E070B397283E295F03823E1E7A0F22A1CA936",
+      "submittedAt": "2026-12-11T06:47:39.427Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394366,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394347,
+      "ledgerCloseTime": "2026-12-11T06:47:41Z",
+      "observedAt": "2026-12-11T06:47:42.598Z",
+      "elapsedMs": 3171
+    },
+    {
+      "label": "create prefecture-v1 escrow to rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "type": "EscrowCreate",
+      "account": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "hash": "ACAB6B1C23048B1C4B788A85C6D8EEB87EC9CA54A54BB1E98ADF13BAC1B64E55",
+      "explorer": "https://testnet.xrpl.org/transactions/ACAB6B1C23048B1C4B788A85C6D8EEB87EC9CA54A54BB1E98ADF13BAC1B64E55",
+      "submittedAt": "2026-12-11T06:47:39.587Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394366,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394347,
+      "ledgerCloseTime": "2026-12-11T06:47:41Z",
+      "observedAt": "2026-12-11T06:47:42.861Z",
+      "elapsedMs": 3274
+    },
+    {
+      "label": "attack early EscrowCancel",
+      "type": "EscrowCancel",
+      "account": "rh6m4wsZk5WsnSQNjjL72gnWvKsCNqm9Vn",
+      "hash": "EA10A97ED7663EC200A0CC73DCBCACC70804B739DAF29C2754BA244B01CFD276",
+      "explorer": "https://testnet.xrpl.org/transactions/EA10A97ED7663EC200A0CC73DCBCACC70804B739DAF29C2754BA244B01CFD276",
+      "submittedAt": "2026-12-11T06:47:43.209Z",
+      "validated": true,
+      "result": "tecNO_PERMISSION",
+      "lastLedger": 394367,
+      "submitCode": "tecNO_PERMISSION",
+      "ledgerIndex": 394349,
+      "ledgerCloseTime": "2026-12-11T06:47:50Z",
+      "observedAt": "2026-12-11T06:47:50.124Z",
+      "elapsedMs": 6915
+    },
+    {
+      "label": "attack EscrowFinish with a replacement Destination",
+      "type": "EscrowFinish",
+      "account": "rh6m4wsZk5WsnSQNjjL72gnWvKsCNqm9Vn",
+      "hash": "333C7359F055F0BF4D05BEAF7BF7C58188BB38677EBFBB9481960E1F0C618B52",
+      "explorer": null,
+      "submittedAt": "2026-12-11T06:47:51.081Z",
+      "validated": false,
+      "result": "invalidTransaction",
+      "lastLedger": 394369,
+      "submitCode": "invalidTransaction",
+      "observedAt": "2026-12-11T06:47:51.241Z",
+      "elapsedMs": 160
+    },
+    {
+      "label": "attack EscrowFinish with the wrong Owner",
+      "type": "EscrowFinish",
+      "account": "rh6m4wsZk5WsnSQNjjL72gnWvKsCNqm9Vn",
+      "hash": "DFC30755D9B77465763F903097B8B6AAC891D21D1D673D5A6288A6F84F3ECDA6",
+      "explorer": "https://testnet.xrpl.org/transactions/DFC30755D9B77465763F903097B8B6AAC891D21D1D673D5A6288A6F84F3ECDA6",
+      "submittedAt": "2026-12-11T06:47:51.559Z",
+      "validated": true,
+      "result": "tecNO_TARGET",
+      "lastLedger": 394370,
+      "submitCode": "tecNO_TARGET",
+      "ledgerIndex": 394351,
+      "ledgerCloseTime": "2026-12-11T06:47:52Z",
+      "observedAt": "2026-12-11T06:47:56.121Z",
+      "elapsedMs": 4562
+    },
+    {
+      "label": "control operator finishes escrow for its fixed resident",
+      "type": "EscrowFinish",
+      "account": "rh6m4wsZk5WsnSQNjjL72gnWvKsCNqm9Vn",
+      "hash": "45FF7488E941DB90D602079111B16A344FD2FC3525BC7717CB2B48918E786CA1",
+      "explorer": "https://testnet.xrpl.org/transactions/45FF7488E941DB90D602079111B16A344FD2FC3525BC7717CB2B48918E786CA1",
+      "submittedAt": "2026-12-11T06:47:57.077Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394371,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394353,
+      "ledgerCloseTime": "2026-12-11T06:48:00Z",
+      "observedAt": "2026-12-11T06:48:01.638Z",
+      "elapsedMs": 4561
+    },
+    {
+      "label": "finish prefecture-v1 escrow",
+      "type": "EscrowFinish",
+      "account": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "hash": "B07B6BEEEF86576B46A0DC2378911C56C0EDBF39C656C5656270E0664C2E1238",
+      "explorer": "https://testnet.xrpl.org/transactions/B07B6BEEEF86576B46A0DC2378911C56C0EDBF39C656C5656270E0664C2E1238",
+      "submittedAt": "2026-12-11T06:48:02.277Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394373,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394355,
+      "ledgerCloseTime": "2026-12-11T06:48:02Z",
+      "observedAt": "2026-12-11T06:48:08.953Z",
+      "elapsedMs": 6676
+    },
+    {
+      "label": "finish ngo-v1 escrow",
+      "type": "EscrowFinish",
+      "account": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "hash": "08E06F45ABAD52BFE1F65D4AECFC533E9588F4524080E9EDF42B9AD318E5DC6D",
+      "explorer": "https://testnet.xrpl.org/transactions/08E06F45ABAD52BFE1F65D4AECFC533E9588F4524080E9EDF42B9AD318E5DC6D",
+      "submittedAt": "2026-12-11T06:48:09.270Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394375,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394357,
+      "ledgerCloseTime": "2026-12-11T06:48:11Z",
+      "observedAt": "2026-12-11T06:48:15.959Z",
+      "elapsedMs": 6689
+    },
+    {
+      "label": "shelter helper finishes the prefecture grant for the offline resident",
+      "type": "EscrowFinish",
+      "account": "rHu4JCM68UDAqaPTYGnYhvAgP2Kw4MWwxe",
+      "hash": "A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03",
+      "explorer": "https://testnet.xrpl.org/transactions/A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03",
+      "submittedAt": "2026-12-11T06:48:16.278Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394377,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394359,
+      "ledgerCloseTime": "2026-12-11T06:48:20Z",
+      "observedAt": "2026-12-11T06:48:20.849Z",
+      "elapsedMs": 4571
+    },
+    {
+      "label": "create prefecture-weather-v1 escrow to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "type": "EscrowCreate",
+      "account": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "hash": "F4CF5ACA693A8B657F286333355D00FF47DA6E87FB220769A1FD16854C2DB8E0",
+      "explorer": "https://testnet.xrpl.org/transactions/F4CF5ACA693A8B657F286333355D00FF47DA6E87FB220769A1FD16854C2DB8E0",
+      "submittedAt": "2026-12-11T06:48:21.806Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394379,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394361,
+      "ledgerCloseTime": "2026-12-11T06:48:22Z",
+      "observedAt": "2026-12-11T06:48:26.365Z",
+      "elapsedMs": 4559
+    },
+    {
+      "label": "create prefecture-weather-v1 escrow to rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "type": "EscrowCreate",
+      "account": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "hash": "D7CAFC5D2DD580104BF69FAD8E45FBD649428E82DC1B4FC2285DF529BB625700",
+      "explorer": "https://testnet.xrpl.org/transactions/D7CAFC5D2DD580104BF69FAD8E45FBD649428E82DC1B4FC2285DF529BB625700",
+      "submittedAt": "2026-12-11T06:48:27.322Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394381,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394363,
+      "ledgerCloseTime": "2026-12-11T06:48:31Z",
+      "observedAt": "2026-12-11T06:48:34.008Z",
+      "elapsedMs": 6686
+    },
+    {
+      "label": "weather x402 533946550905 rain first",
+      "type": "Payment",
+      "account": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+      "hash": "E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+      "explorer": "https://testnet.xrpl.org/transactions/E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+      "submittedAt": "2026-12-11T06:48:35.431Z",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394366,
+      "ledgerCloseTime": "2026-12-11T06:48:41Z",
+      "observedAt": "2026-12-11T06:48:44.127Z",
+      "elapsedMs": 10119
+    },
+    {
+      "label": "weather x402 533946550905 rain second",
+      "type": "Payment",
+      "account": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+      "hash": "BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+      "explorer": "https://testnet.xrpl.org/transactions/BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+      "submittedAt": "2026-12-11T06:48:44.779Z",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394368,
+      "ledgerCloseTime": "2026-12-11T06:48:50Z",
+      "observedAt": "2026-12-11T06:48:49.597Z",
+      "elapsedMs": 5470
+    },
+    {
+      "label": "anchor weather evidence 533946550905",
+      "type": "AccountSet",
+      "account": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+      "hash": "7827251CC6D8EB9B2D5AF5E367A1FD2CF415026FAB1B70B663DC936765EAB467",
+      "explorer": "https://testnet.xrpl.org/transactions/7827251CC6D8EB9B2D5AF5E367A1FD2CF415026FAB1B70B663DC936765EAB467",
+      "submittedAt": "2026-12-11T06:48:49.926Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394388,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394370,
+      "ledgerCloseTime": "2026-12-11T06:48:52Z",
+      "observedAt": "2026-12-11T06:48:56.762Z",
+      "elapsedMs": 6836
+    },
+    {
+      "label": "attack finish weather top-up without preimage",
+      "type": "EscrowFinish",
+      "account": "rh6m4wsZk5WsnSQNjjL72gnWvKsCNqm9Vn",
+      "hash": "6A9D89C6D900859C8EEE154B479BBC255CAC60D00A6298B57A5CD352D469B2F7",
+      "explorer": "https://testnet.xrpl.org/transactions/6A9D89C6D900859C8EEE154B479BBC255CAC60D00A6298B57A5CD352D469B2F7",
+      "submittedAt": "2026-12-11T06:48:57.397Z",
+      "validated": true,
+      "result": "tecCRYPTOCONDITION_ERROR",
+      "lastLedger": 394390,
+      "submitCode": "tecCRYPTOCONDITION_ERROR",
+      "ledgerIndex": 394372,
+      "ledgerCloseTime": "2026-12-11T06:49:01Z",
+      "observedAt": "2026-12-11T06:49:04.259Z",
+      "elapsedMs": 6862
+    },
+    {
+      "label": "release weather top-up 533946550905",
+      "type": "EscrowFinish",
+      "account": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+      "hash": "891A12F0797FEC92E457BB2E10BFAB2081454D7461214552F3C18520DFB33E23",
+      "explorer": "https://testnet.xrpl.org/transactions/891A12F0797FEC92E457BB2E10BFAB2081454D7461214552F3C18520DFB33E23",
+      "submittedAt": "2026-12-11T06:49:04.581Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394392,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394374,
+      "ledgerCloseTime": "2026-12-11T06:49:10Z",
+      "observedAt": "2026-12-11T06:49:11.270Z",
+      "elapsedMs": 6689
+    },
+    {
+      "label": "weather x402 533946551003 temp first",
+      "type": "Payment",
+      "account": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+      "hash": "3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+      "explorer": "https://testnet.xrpl.org/transactions/3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+      "submittedAt": "2026-12-11T06:49:11.904Z",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394376,
+      "ledgerCloseTime": "2026-12-11T06:49:12Z",
+      "observedAt": "2026-12-11T06:49:18.112Z",
+      "elapsedMs": 6842
+    },
+    {
+      "label": "weather x402 533946551003 temp second",
+      "type": "Payment",
+      "account": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+      "hash": "683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+      "explorer": "https://testnet.xrpl.org/transactions/683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+      "submittedAt": "2026-12-11T06:49:18.901Z",
+      "result": "tesSUCCESS",
+      "validated": true,
+      "ledgerIndex": 394378,
+      "ledgerCloseTime": "2026-12-11T06:49:21Z",
+      "observedAt": "2026-12-11T06:49:24.787Z",
+      "elapsedMs": 6675
+    },
+    {
+      "label": "anchor weather evidence 533946551003",
+      "type": "AccountSet",
+      "account": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+      "hash": "8EC939C6E00328820B0B8F7EE60CC84C0F87D3A951E3DE297140AA0634F4B371",
+      "explorer": "https://testnet.xrpl.org/transactions/8EC939C6E00328820B0B8F7EE60CC84C0F87D3A951E3DE297140AA0634F4B371",
+      "submittedAt": "2026-12-11T06:49:25.107Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394398,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394380,
+      "ledgerCloseTime": "2026-12-11T06:49:30Z",
+      "observedAt": "2026-12-11T06:49:30.442Z",
+      "elapsedMs": 5335
+    },
+    {
+      "label": "cancel expired prefecture-weather-v1 escrow",
+      "type": "EscrowCancel",
+      "account": "rKMg8KQ1DQZ4a1LR46zcbZ8XTuzgkcv5RL",
+      "hash": "34DF56CE031D5B2603C3F62789D75B74C4E14A7AD6F2BCD10700FD677AD1F6F7",
+      "explorer": "https://testnet.xrpl.org/transactions/34DF56CE031D5B2603C3F62789D75B74C4E14A7AD6F2BCD10700FD677AD1F6F7",
+      "submittedAt": "2026-12-11T06:51:01.953Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394426,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394408,
+      "ledgerCloseTime": "2026-12-11T06:51:02Z",
+      "observedAt": "2026-12-11T06:51:06.674Z",
+      "elapsedMs": 4721
+    },
+    {
+      "label": "cancel expired gov-v1 escrow",
+      "type": "EscrowCancel",
+      "account": "rKMg8KQ1DQZ4a1LR46zcbZ8XTuzgkcv5RL",
+      "hash": "E904C230862537DE35DBB59BF19C806919AA357F46D6C2780874B1940741CDB7",
+      "explorer": "https://testnet.xrpl.org/transactions/E904C230862537DE35DBB59BF19C806919AA357F46D6C2780874B1940741CDB7",
+      "submittedAt": "2026-12-11T06:51:07.626Z",
+      "validated": true,
+      "result": "tesSUCCESS",
+      "lastLedger": 394428,
+      "submitCode": "tesSUCCESS",
+      "ledgerIndex": 394410,
+      "ledgerCloseTime": "2026-12-11T06:51:11Z",
+      "observedAt": "2026-12-11T06:51:12.785Z",
+      "elapsedMs": 5159
+    }
+  ],
+  "networkID": 1,
+  "endpoint": "wss://s.altnet.rippletest.net:51233",
+  "serverVersion": "3.5.0-rc6",
+  "node": "v22.22.3",
+  "xrpl": "5.4.0",
+  "evidenceFile": "evidence/tokyo.json",
+  "rlusdPlan": {
+    "margin": 1.2,
+    "needs": {
+      "gov": 160,
+      "prefecture": 150,
+      "ngo": 50
+    },
+    "targets": {
+      "gov": 192,
+      "prefecture": 180,
+      "ngo": 60
+    },
+    "fundXrp": {
+      "gov": "273",
+      "prefecture": "258",
+      "ngo": "100"
+    },
+    "priceDropsPerRlusd": "1088490.445873",
+    "quoteDrops": {
+      "gov": "209032038",
+      "prefecture": "195965082",
+      "ngo": "65313516"
+    }
+  },
+  "addresses": {
+    "issuer": "rKyb4jmD2sBxJ9yv9jtft3NuvEyvKE2k2h",
+    "authority": "rDNorV959PZdETNe4utvaK4XdyAUHgeVg5",
+    "gate": "rHj7WHcar3EPTfJVze2mqQsb5MGokXFmpz",
+    "gov": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+    "prefecture": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+    "ngo": "rwPhaFNWLZjiQqbzyXGAdSQiwkbiUVaDzi",
+    "SHAKE": "rNCqMK46wNNzpwF1d9RP6ZVfqLyV2FMxSk",
+    "FRAGILITY": "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww",
+    "REPORTS": "rGBpXMUad2NEgZNuKPe8jy6vfb8xTauYTo",
+    "resident1": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+    "resident2": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+    "outside": "r45Z4eFoYtZjYxCYUHWs6KWHTqxZM9U65y",
+    "uncredentialed": "rhNwtBN2gvJMFdEvSxn7QWaK4nPhAtNHmK",
+    "unaccepted": "rnUWe9GzQt1c2B3AKVsapKobKVBmAAuoYr",
+    "expired": "r9TTKEpS7eb8eJjymeiQoT3pJUtpNg7piG",
+    "keeper": "rKMg8KQ1DQZ4a1LR46zcbZ8XTuzgkcv5RL",
+    "operator": "rh6m4wsZk5WsnSQNjjL72gnWvKsCNqm9Vn"
+  },
+  "asset": {
+    "name": "RLUSD",
+    "currency": "524C555344000000000000000000000000000000",
+    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+  },
+  "rlusdPurchases": [
+    {
+      "role": "gov",
+      "address": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+      "targetRlusd": "192",
+      "heldBefore": "0",
+      "bought": "192",
+      "quoteDrops": "209032038",
+      "capDrops": "229935242",
+      "spentDrops": "209032038",
+      "xrpBeforeDrops": "272999988",
+      "xrpAfterDrops": "63967938",
+      "poolRlusd": "958490.2275952562",
+      "poolDrops": "1043307455200",
+      "spotDropsPerRlusd": "1088490.445873",
+      "hash": "A47E6C172A9471AAC75CDCC187CA2512E750AFF0D21B41CE291EE5BB6B2ACF9F",
+      "heldAfter": "192"
+    },
+    {
+      "role": "prefecture",
+      "address": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "targetRlusd": "180",
+      "heldBefore": "0",
+      "bought": "180",
+      "quoteDrops": "196043623",
+      "capDrops": "215647986",
+      "spentDrops": "196043623",
+      "xrpBeforeDrops": "257999988",
+      "xrpAfterDrops": "61956353",
+      "poolRlusd": "958298.2275952562",
+      "poolDrops": "1043516487238",
+      "spotDropsPerRlusd": "1088926.658934",
+      "hash": "622A2B72EED5CB730F19F0484E964E2A918E1BBC797964B9731A027DAEADB072",
+      "heldAfter": "180"
+    },
+    {
+      "role": "ngo",
+      "address": "rwPhaFNWLZjiQqbzyXGAdSQiwkbiUVaDzi",
+      "targetRlusd": "60",
+      "heldBefore": "0",
+      "bought": "60",
+      "quoteDrops": "65364245",
+      "capDrops": "71900670",
+      "spentDrops": "65364245",
+      "xrpBeforeDrops": "99999988",
+      "xrpAfterDrops": "34635731",
+      "poolRlusd": "958118.2275952562",
+      "poolDrops": "1043712530861",
+      "spotDropsPerRlusd": "1089335.846872",
+      "hash": "F060ED8A34571D359A7410A1E3AAF7D726F39ED379F215270910311DD18A1EDD",
+      "heldAfter": "60"
+    }
+  ],
+  "approvals": [
+    {
+      "cellId": "533946550905",
+      "signers": [
+        "rNCqMK46wNNzpwF1d9RP6ZVfqLyV2FMxSk",
+        "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww"
+      ],
+      "tx": "63D824791E25C26CFB4C828F98BEB6EFD8D4BCEC7B77591E8EE44DA78081C078"
+    },
+    {
+      "cellId": "533946551003",
+      "signers": [
+        "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww",
+        "rGBpXMUad2NEgZNuKPe8jy6vfb8xTauYTo"
+      ],
+      "tx": "0ADAE5C94E532C739F7B1354F88720755CA0B0E905113CFC16AE9FAAA811E161"
+    }
+  ],
+  "gate": {
+    "depositAuth": true,
+    "masterDisabled": true,
+    "xrpDrops": "9999892",
+    "baseReserveDrops": 1000000,
+    "ownerReserveDrops": 200000,
+    "ownerCount": 3
+  },
+  "credentialExpiration": 850286799,
+  "claimTests": {
+    "claim eligible resident in approved cell": {
+      "result": "tesSUCCESS",
+      "hash": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+      "explorer": "https://testnet.xrpl.org/transactions/72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+      "validated": true,
+      "ledgerIndex": 394324
+    },
+    "claim second eligible resident in approved cell (pre-signed on a Ticket, sent by a shelter helper)": {
+      "result": "tesSUCCESS",
+      "hash": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+      "explorer": "https://testnet.xrpl.org/transactions/A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+      "validated": true,
+      "ledgerIndex": 394324
+    },
+    "attack claim credential for non-approved cell": {
+      "result": "tecNO_PERMISSION",
+      "hash": "62B8C7F6EA909C1ED4BE6098694837E7B06D5206F8E266E0C40572D8CAF2FBE8",
+      "explorer": "https://testnet.xrpl.org/transactions/62B8C7F6EA909C1ED4BE6098694837E7B06D5206F8E266E0C40572D8CAF2FBE8",
+      "validated": true,
+      "ledgerIndex": 394324
+    },
+    "claim without credential": {
+      "result": "tecNO_PERMISSION",
+      "hash": "F11CFE417B410B70E3C720B29BD4EAB3143292A17CF02BED9EF7060F92A8F8FA",
+      "explorer": "https://testnet.xrpl.org/transactions/F11CFE417B410B70E3C720B29BD4EAB3143292A17CF02BED9EF7060F92A8F8FA",
+      "validated": true,
+      "ledgerIndex": 394324
+    },
+    "claim with issued but unaccepted credential": {
+      "result": "tecBAD_CREDENTIALS",
+      "hash": "80CDFCCDA2DF32C9B4B6C0E2F987D9ADF83297F111B5C1491A8A7C10D54996B0",
+      "explorer": "https://testnet.xrpl.org/transactions/80CDFCCDA2DF32C9B4B6C0E2F987D9ADF83297F111B5C1491A8A7C10D54996B0",
+      "validated": true,
+      "ledgerIndex": 394324
+    },
+    "claim with expired accepted credential": {
+      "result": "tecEXPIRED",
+      "hash": "35F965513089A384E627925180D2CEA2564F9314F4CEE176A4E5D44D48C4EDF0",
+      "explorer": "https://testnet.xrpl.org/transactions/35F965513089A384E627925180D2CEA2564F9314F4CEE176A4E5D44D48C4EDF0",
+      "validated": true,
+      "ledgerIndex": 394330
+    }
+  },
+  "facilitatorCalls": [
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/verify",
+      "status": 200,
+      "requestId": "3bcc8598f326412999b01aa8745b6472",
+      "response": "{\"isValid\":true,\"invalidReason\":null,\"payer\":\"rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF\"}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/settle",
+      "status": 200,
+      "requestId": "9a9f4e8f0a1844f895999f512721ffe0",
+      "response": "{\"success\":true,\"transaction\":\"E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78\",\"network\":\"xrpl:1\",\"payer\":\"rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF\",\"errorReason\":null,\"extensions\":{\"t54Attestation\":{\"attestationNetwork\":\"xrpl:1\",\"attestor\":\"r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax\",\"environment\":\"rewards-testnet\",\"memoType\":\"urn:t54:xrpl:attestation:v2\",\"nonProduction\":true,\"paymentNetwork\":\"xrpl:1\",\"paymentTxHash\":\"E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78\",\"status\":\"ready\",\"v\":2}}}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/verify",
+      "status": 200,
+      "requestId": "084d061156a24172a12f1f78efb6b2dc",
+      "response": "{\"isValid\":true,\"invalidReason\":null,\"payer\":\"rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF\"}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/settle",
+      "status": 200,
+      "requestId": "4cfc198336c044bb8e2b7d85f4b6d06f",
+      "response": "{\"success\":true,\"transaction\":\"BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D\",\"network\":\"xrpl:1\",\"payer\":\"rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF\",\"errorReason\":null,\"extensions\":{\"t54Attestation\":{\"attestationNetwork\":\"xrpl:1\",\"attestor\":\"r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax\",\"environment\":\"rewards-testnet\",\"memoType\":\"urn:t54:xrpl:attestation:v2\",\"nonProduction\":true,\"paymentNetwork\":\"xrpl:1\",\"paymentTxHash\":\"BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D\",\"status\":\"ready\",\"v\":2}}}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/verify",
+      "status": 200,
+      "requestId": "7f45e0a06aaa4a1bb655f4d3abae1417",
+      "response": "{\"isValid\":true,\"invalidReason\":null,\"payer\":\"rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF\"}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/settle",
+      "status": 200,
+      "requestId": "c697fc75dc4e46acaa9cd67dfcfdcb22",
+      "response": "{\"success\":true,\"transaction\":\"3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1\",\"network\":\"xrpl:1\",\"payer\":\"rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF\",\"errorReason\":null,\"extensions\":{\"t54Attestation\":{\"attestationNetwork\":\"xrpl:1\",\"attestor\":\"r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax\",\"environment\":\"rewards-testnet\",\"memoType\":\"urn:t54:xrpl:attestation:v2\",\"nonProduction\":true,\"paymentNetwork\":\"xrpl:1\",\"paymentTxHash\":\"3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1\",\"status\":\"ready\",\"v\":2}}}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/verify",
+      "status": 200,
+      "requestId": "1e3b3c15e3064b198195ea04f44de7ea",
+      "response": "{\"isValid\":true,\"invalidReason\":null,\"payer\":\"rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF\"}"
+    },
+    {
+      "url": "https://xrpl-facilitator-testnet.t54.ai/settle",
+      "status": 200,
+      "requestId": "3e249fa78b9944c8af26be0c37926964",
+      "response": "{\"success\":true,\"transaction\":\"683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425\",\"network\":\"xrpl:1\",\"payer\":\"rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF\",\"errorReason\":null,\"extensions\":{\"t54Attestation\":{\"attestationNetwork\":\"xrpl:1\",\"attestor\":\"r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax\",\"environment\":\"rewards-testnet\",\"memoType\":\"urn:t54:xrpl:attestation:v2\",\"nonProduction\":true,\"paymentNetwork\":\"xrpl:1\",\"paymentTxHash\":\"683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425\",\"status\":\"ready\",\"v\":2}}}"
+    }
+  ],
+  "weatherMarket": {
+    "buyer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+    "vendor": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+    "asset": "RLUSD"
+  },
+  "escrows": [
+    {
+      "ruleId": "gov-v1",
+      "value": 100,
+      "owner": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+      "destination": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "asset": {
+        "name": "RLUSD",
+        "currency": "524C555344000000000000000000000000000000",
+        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+      },
+      "tier": "high",
+      "reportHash": "6F495F5B5C5341373EFF9E6BF1B0D588CB1A7E6EC2D77447872284AF47572BA2",
+      "finishAfter": 850286860,
+      "cancelAfter": 850286970,
+      "claimHash": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+      "hash": "4FCD99E2A2B8F223BB1DF552001ED2B4A3D6FAEBBDAE6BEA87A82EDE73547483",
+      "sequence": 394256,
+      "lastLedger": 394363,
+      "escrowIndex": "2B718D1A3C3556D7A9693E38ACDEBF78004AAD832C57C1B105B707F8F807CDF1"
+    },
+    {
+      "ruleId": "prefecture-v1",
+      "value": 70,
+      "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "destination": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "asset": {
+        "name": "RLUSD",
+        "currency": "524C555344000000000000000000000000000000",
+        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+      },
+      "tier": "high",
+      "reportHash": "6F495F5B5C5341373EFF9E6BF1B0D588CB1A7E6EC2D77447872284AF47572BA2",
+      "finishAfter": 850286860,
+      "cancelAfter": 850286970,
+      "claimHash": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+      "hash": "349FDB3AED44DB9933C3AAD509605514E5199AC1B0C8ED54EBB4666EFE32CF14",
+      "sequence": 394258,
+      "lastLedger": 394363,
+      "escrowIndex": "FC13C275B1208FC5D41FA24206905E6E219D0A3A7C32939F2DE21F9291E43DE9"
+    },
+    {
+      "ruleId": "ngo-v1",
+      "value": 50,
+      "owner": "rwPhaFNWLZjiQqbzyXGAdSQiwkbiUVaDzi",
+      "destination": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "asset": {
+        "name": "RLUSD",
+        "currency": "524C555344000000000000000000000000000000",
+        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+      },
+      "tier": "high",
+      "reportHash": "6F495F5B5C5341373EFF9E6BF1B0D588CB1A7E6EC2D77447872284AF47572BA2",
+      "finishAfter": 850286860,
+      "cancelAfter": 850286970,
+      "claimHash": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+      "hash": "BA75639BE50527D10735ADE2F01A7C0BE41C7DA332B32AB7484AAAFC264769BB",
+      "sequence": 394260,
+      "lastLedger": 394363,
+      "escrowIndex": "17E077341703341A1C958B389FECFAF7B01F0112DA507840123F038500A34C72"
+    },
+    {
+      "ruleId": "gov-v1",
+      "value": 60,
+      "owner": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+      "destination": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "asset": {
+        "name": "RLUSD",
+        "currency": "524C555344000000000000000000000000000000",
+        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+      },
+      "tier": "medium",
+      "reportHash": "4EBFD40BA483A82EAFBF0C630FD8194BEC09C162FA141D3F7678289B373E3DA1",
+      "finishAfter": 850286862,
+      "cancelAfter": 850286972,
+      "claimHash": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+      "hash": "A11D001A09CC7BDE0A8733F3728E070B397283E295F03823E1E7A0F22A1CA936",
+      "sequence": 394257,
+      "lastLedger": 394366,
+      "escrowIndex": "9E36165D2379F77B1ACB1CC6243CC52E20D49E2402F8E7B6398DD37A9FE53D92"
+    },
+    {
+      "ruleId": "prefecture-v1",
+      "value": 40,
+      "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "destination": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "asset": {
+        "name": "RLUSD",
+        "currency": "524C555344000000000000000000000000000000",
+        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+      },
+      "tier": "medium",
+      "reportHash": "4EBFD40BA483A82EAFBF0C630FD8194BEC09C162FA141D3F7678289B373E3DA1",
+      "finishAfter": 850286862,
+      "cancelAfter": 850286972,
+      "claimHash": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+      "hash": "ACAB6B1C23048B1C4B788A85C6D8EEB87EC9CA54A54BB1E98ADF13BAC1B64E55",
+      "sequence": 394259,
+      "lastLedger": 394366,
+      "escrowIndex": "58E0B98D1802E8B9858A93371A49357E70D46119868E20EFC9592297F89211F1"
+    },
+    {
+      "ruleId": "prefecture-weather-v1",
+      "value": 20,
+      "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "destination": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+      "asset": {
+        "name": "RLUSD",
+        "currency": "524C555344000000000000000000000000000000",
+        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+      },
+      "tier": "high",
+      "reportHash": "6F495F5B5C5341373EFF9E6BF1B0D588CB1A7E6EC2D77447872284AF47572BA2",
+      "finishAfter": 850286910,
+      "cancelAfter": 850287050,
+      "condition": "A025802085F47D995EB9C88614C33EAD7F9D97A40B135106EF7CE1FEF8827C1BE1F472A6810120",
+      "claimHash": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+      "weatherPlanHash": "A7F888BAADACDCA90E7163EE9314272C7E0ED4B3E045A2ABF80B4603BC12D596",
+      "hash": "F4CF5ACA693A8B657F286333355D00FF47DA6E87FB220769A1FD16854C2DB8E0",
+      "sequence": 394260,
+      "lastLedger": 394379,
+      "escrowIndex": "22E7DBB633E03B27494195E0DADE7286AC6A923CD759387AD8E504848370350A"
+    },
+    {
+      "ruleId": "prefecture-weather-v1",
+      "value": 20,
+      "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "destination": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+      "asset": {
+        "name": "RLUSD",
+        "currency": "524C555344000000000000000000000000000000",
+        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+      },
+      "tier": "medium",
+      "reportHash": "4EBFD40BA483A82EAFBF0C630FD8194BEC09C162FA141D3F7678289B373E3DA1",
+      "finishAfter": 850286912,
+      "cancelAfter": 850287052,
+      "condition": "A0258020FA3BBDC06F3F34EA3F01994A6C1CDFFD47B93EC751F79D044470F3385B68CE7D810120",
+      "claimHash": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+      "weatherPlanHash": "9839D37D07906E3D52C1C48D4DDEBA941C963C0EA918AB4ECC4B2A584EBF7115",
+      "hash": "D7CAFC5D2DD580104BF69FAD8E45FBD649428E82DC1B4FC2285DF529BB625700",
+      "sequence": 394261,
+      "lastLedger": 394381,
+      "escrowIndex": "9F4EAE11D17D280C8E63DE39924C362A4ADCC2D0545E57FC9CBE5DD0C2354D7F"
+    }
+  ],
+  "offlineClaim": {
+    "resident": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+    "gate": "rHj7WHcar3EPTfJVze2mqQsb5MGokXFmpz",
+    "credentialID": "94880CA4F5942BE536E91488C4E5049F7DA26F8D2F4D16F97CB354C1B1C6EF61",
+    "ticketSequence": 394271,
+    "ticketCreate": {
+      "hash": "1E6E3A556A90897EEB131384B64D622B9B35460A7C930F0B50D65DDF90871746",
+      "ledgerIndex": 394310
+    },
+    "signedClaim": "120000240000000020290006041F6140000000000000016840000000000000147321ED249CC489AD4BF7B87D7C7976AD30CEEC70657BF16AB9A731A70E038A39C898A4744084DE1649F1348D8E6D748496D5DAF9ACCD7EDA43F1B325217AFF018EA357AB12950D53531F3768E743B715034191EBFD6F581EB6512A2BAC5186D5CBCD8C720F81144C4558F246F14F45FF16C9D338525EC06F5A1EDE8314B78A7161E464186194C7B72019AE4F182BFB942C05132094880CA4F5942BE536E91488C4E5049F7DA26F8D2F4D16F97CB354C1B1C6EF61",
+    "claimHash": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+    "helper": "rHu4JCM68UDAqaPTYGnYhvAgP2Kw4MWwxe",
+    "relay": {
+      "hash": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+      "result": "tesSUCCESS",
+      "ledgerIndex": 394324,
+      "note": "The demo script sent the signed bytes in the role of a shelter helper, without the resident wallet. The ledger records the resident as the sender; who relayed them is not on the ledger."
+    },
+    "pay": {
+      "hash": "A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03",
+      "submittedBy": "rHu4JCM68UDAqaPTYGnYhvAgP2Kw4MWwxe",
+      "ledgerIndex": 394359,
+      "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq"
+    }
+  },
+  "weatherFacilitator": "https://xrpl-facilitator-testnet.t54.ai",
+  "weather": [
+    {
+      "cellId": "533946550905",
+      "confirmed": true,
+      "checks": [
+        {
+          "plan": {
+            "cellId": "533946550905",
+            "variable": "rain",
+            "forecast": 10.5,
+            "unit": "mm/h",
+            "threshold": 10,
+            "margin": 1,
+            "direction": "at least",
+            "forecastExposure": true,
+            "buy": true,
+            "reason": "forecast 10.5 is within 1 of threshold 10",
+            "slots": {
+              "first": "2026-12-09T12:30:00.000Z",
+              "second": "2026-12-09T13:00:00.000Z"
+            }
+          },
+          "readings": [
+            {
+              "reading": {
+                "cellId": "533946550905",
+                "gridM": 50,
+                "invoiceId": "223fd339-fa51-423a-85d7-b516c2edb309",
+                "observedAt": "2026-12-09T12:30:00.000Z",
+                "paymentTxHash": "E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+                "source": "WEATHER50",
+                "unit": "mm/h",
+                "value": 12,
+                "var": "rain"
+              },
+              "proof": {
+                "mode": "t54-x402",
+                "signature": "680A728B625439350F1F3611F954DA9894772F7E55C1CC5E4911789E3D3ACB063821355765BB98F41AECF14F048A056C82991045B473CCD55C6D4C48CB14F603",
+                "publicKey": "ED589CCC57D4A99CA9ACCFB5ADE0FE530CD0BD15A91F625A16541C016B1F2173AA",
+                "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"223fd339-fa51-423a-85d7-b516c2edb309\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":12,\"var\":\"rain\"}",
+                "paymentRequirements": {
+                  "scheme": "exact",
+                  "network": "xrpl:1",
+                  "amount": "0.001",
+                  "asset": "524C555344000000000000000000000000000000",
+                  "payTo": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                  "maxTimeoutSeconds": 90,
+                  "extra": {
+                    "invoiceId": "223fd339-fa51-423a-85d7-b516c2edb309",
+                    "sourceTag": 804681468,
+                    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                  }
+                },
+                "settlement": {
+                  "success": true,
+                  "transaction": "E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+                  "network": "xrpl:1",
+                  "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                  "extensions": {
+                    "t54Attestation": {
+                      "attestationNetwork": "xrpl:1",
+                      "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                      "environment": "rewards-testnet",
+                      "memoType": "urn:t54:xrpl:attestation:v2",
+                      "nonProduction": true,
+                      "paymentNetwork": "xrpl:1",
+                      "paymentTxHash": "E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+                      "status": "ready",
+                      "v": 2
+                    }
+                  }
+                },
+                "payment": {
+                  "network": "xrpl:1",
+                  "hash": "E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+                  "validated": true,
+                  "result": "tesSUCCESS",
+                  "ledgerIndex": 394366,
+                  "ledgerCloseTime": "2026-12-11T06:48:41Z",
+                  "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                  "destination": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                  "deliveredAmount": {
+                    "currency": "524C555344000000000000000000000000000000",
+                    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                    "value": "0.001"
+                  },
+                  "feeDrops": "12",
+                  "sourceTag": 804681468,
+                  "invoiceID": "63438B300FB22CFC277CFC786AD4A3D94D39EC143797FAAEC206E55C279C8465",
+                  "invoiceMemos": [
+                    {
+                      "Memo": {
+                        "MemoData": "32323366643333392D666135312D343233612D383564372D623531366332656462333039"
+                      }
+                    }
+                  ],
+                  "explorerUrl": "https://testnet.xrpl.org/transactions/E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78"
+                }
+              }
+            },
+            {
+              "reading": {
+                "cellId": "533946550905",
+                "gridM": 50,
+                "invoiceId": "fb9f91dc-5615-4499-ae8e-f591258c9752",
+                "observedAt": "2026-12-09T13:00:00.000Z",
+                "paymentTxHash": "BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+                "source": "WEATHER50",
+                "unit": "mm/h",
+                "value": 11.5,
+                "var": "rain"
+              },
+              "proof": {
+                "mode": "t54-x402",
+                "signature": "C4D7C657FEC51D60689BD3BCCA37035B38D6F495366986C7E4B4DCFE71038E04E84FDD90F0731CE2BFE7EF8D1916DDA6E12FB29BD175B4AABE49C6BCDF186400",
+                "publicKey": "ED589CCC57D4A99CA9ACCFB5ADE0FE530CD0BD15A91F625A16541C016B1F2173AA",
+                "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"fb9f91dc-5615-4499-ae8e-f591258c9752\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":11.5,\"var\":\"rain\"}",
+                "paymentRequirements": {
+                  "scheme": "exact",
+                  "network": "xrpl:1",
+                  "amount": "0.001",
+                  "asset": "524C555344000000000000000000000000000000",
+                  "payTo": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                  "maxTimeoutSeconds": 90,
+                  "extra": {
+                    "invoiceId": "fb9f91dc-5615-4499-ae8e-f591258c9752",
+                    "sourceTag": 804681468,
+                    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                  }
+                },
+                "settlement": {
+                  "success": true,
+                  "transaction": "BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+                  "network": "xrpl:1",
+                  "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                  "extensions": {
+                    "t54Attestation": {
+                      "attestationNetwork": "xrpl:1",
+                      "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                      "environment": "rewards-testnet",
+                      "memoType": "urn:t54:xrpl:attestation:v2",
+                      "nonProduction": true,
+                      "paymentNetwork": "xrpl:1",
+                      "paymentTxHash": "BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+                      "status": "ready",
+                      "v": 2
+                    }
+                  }
+                },
+                "payment": {
+                  "network": "xrpl:1",
+                  "hash": "BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+                  "validated": true,
+                  "result": "tesSUCCESS",
+                  "ledgerIndex": 394368,
+                  "ledgerCloseTime": "2026-12-11T06:48:50Z",
+                  "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                  "destination": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                  "deliveredAmount": {
+                    "currency": "524C555344000000000000000000000000000000",
+                    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                    "value": "0.001"
+                  },
+                  "feeDrops": "12",
+                  "sourceTag": 804681468,
+                  "invoiceID": "80FDA280B0CFF34B7D1FE2FF97B2A6D9F6970F9320EC33EAE9CE717332A265AC",
+                  "invoiceMemos": [
+                    {
+                      "Memo": {
+                        "MemoData": "66623966393164632D353631352D343439392D616538652D663539313235386339373532"
+                      }
+                    }
+                  ],
+                  "explorerUrl": "https://testnet.xrpl.org/transactions/BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D"
+                }
+              }
+            }
+          ],
+          "outcome": "confirmed"
+        },
+        {
+          "plan": {
+            "cellId": "533946550905",
+            "variable": "temp",
+            "forecast": 8,
+            "unit": "°C",
+            "threshold": 2,
+            "margin": 1,
+            "direction": "at most",
+            "forecastExposure": false,
+            "buy": false,
+            "reason": "forecast 8 is more than 1 above threshold 2",
+            "slots": {
+              "first": "2026-12-09T12:30:00.000Z",
+              "second": "2026-12-09T13:00:00.000Z"
+            }
+          },
+          "readings": [],
+          "outcome": "not bought"
+        }
+      ],
+      "anchor": "7827251CC6D8EB9B2D5AF5E367A1FD2CF415026FAB1B70B663DC936765EAB467"
+    },
+    {
+      "cellId": "533946551003",
+      "confirmed": false,
+      "checks": [
+        {
+          "plan": {
+            "cellId": "533946551003",
+            "variable": "rain",
+            "forecast": 3,
+            "unit": "mm/h",
+            "threshold": 10,
+            "margin": 1,
+            "direction": "at least",
+            "forecastExposure": false,
+            "buy": false,
+            "reason": "forecast 3 is more than 1 below threshold 10",
+            "slots": {
+              "first": "2026-12-09T12:30:00.000Z",
+              "second": "2026-12-09T13:00:00.000Z"
+            }
+          },
+          "readings": [],
+          "outcome": "not bought"
+        },
+        {
+          "plan": {
+            "cellId": "533946551003",
+            "variable": "temp",
+            "forecast": 1.8,
+            "unit": "°C",
+            "threshold": 2,
+            "margin": 1,
+            "direction": "at most",
+            "forecastExposure": true,
+            "buy": true,
+            "reason": "forecast 1.8 is within 1 of threshold 2",
+            "slots": {
+              "first": "2026-12-09T12:30:00.000Z",
+              "second": "2026-12-09T13:00:00.000Z"
+            }
+          },
+          "readings": [
+            {
+              "reading": {
+                "cellId": "533946551003",
+                "gridM": 50,
+                "invoiceId": "c26e6ba4-c92e-49b1-bd8f-ac7f7d4cbe74",
+                "observedAt": "2026-12-09T12:30:00.000Z",
+                "paymentTxHash": "3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+                "source": "WEATHER50",
+                "unit": "°C",
+                "value": 1.4,
+                "var": "temp"
+              },
+              "proof": {
+                "mode": "t54-x402",
+                "signature": "9A286A9F38C514FA1C37222867BA42831A000D4A0A7FC99EE87AD5D46B1B0F2A9E7FC7B7814B985E340E2A3162E13B9146B1DFC5530B298697E5358272657401",
+                "publicKey": "ED589CCC57D4A99CA9ACCFB5ADE0FE530CD0BD15A91F625A16541C016B1F2173AA",
+                "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"c26e6ba4-c92e-49b1-bd8f-ac7f7d4cbe74\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":1.4,\"var\":\"temp\"}",
+                "paymentRequirements": {
+                  "scheme": "exact",
+                  "network": "xrpl:1",
+                  "amount": "0.001",
+                  "asset": "524C555344000000000000000000000000000000",
+                  "payTo": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                  "maxTimeoutSeconds": 90,
+                  "extra": {
+                    "invoiceId": "c26e6ba4-c92e-49b1-bd8f-ac7f7d4cbe74",
+                    "sourceTag": 804681468,
+                    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                  }
+                },
+                "settlement": {
+                  "success": true,
+                  "transaction": "3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+                  "network": "xrpl:1",
+                  "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                  "extensions": {
+                    "t54Attestation": {
+                      "attestationNetwork": "xrpl:1",
+                      "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                      "environment": "rewards-testnet",
+                      "memoType": "urn:t54:xrpl:attestation:v2",
+                      "nonProduction": true,
+                      "paymentNetwork": "xrpl:1",
+                      "paymentTxHash": "3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+                      "status": "ready",
+                      "v": 2
+                    }
+                  }
+                },
+                "payment": {
+                  "network": "xrpl:1",
+                  "hash": "3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+                  "validated": true,
+                  "result": "tesSUCCESS",
+                  "ledgerIndex": 394376,
+                  "ledgerCloseTime": "2026-12-11T06:49:12Z",
+                  "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                  "destination": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                  "deliveredAmount": {
+                    "currency": "524C555344000000000000000000000000000000",
+                    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                    "value": "0.001"
+                  },
+                  "feeDrops": "12",
+                  "sourceTag": 804681468,
+                  "invoiceID": "5D0489001659E96085C5989B921AD260884C69C373DA31982C47F0916595A351",
+                  "invoiceMemos": [
+                    {
+                      "Memo": {
+                        "MemoData": "63323665366261342D633932652D343962312D626438662D616337663764346362653734"
+                      }
+                    }
+                  ],
+                  "explorerUrl": "https://testnet.xrpl.org/transactions/3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1"
+                }
+              }
+            },
+            {
+              "reading": {
+                "cellId": "533946551003",
+                "gridM": 50,
+                "invoiceId": "025d747a-5d05-4c89-958a-21c371fc4fa9",
+                "observedAt": "2026-12-09T13:00:00.000Z",
+                "paymentTxHash": "683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+                "source": "WEATHER50",
+                "unit": "°C",
+                "value": 2.8,
+                "var": "temp"
+              },
+              "proof": {
+                "mode": "t54-x402",
+                "signature": "63539A9EA862CBF0FD6A507DA4001F5D6C1D002DA0AFA152964F4A267BEE272A5069D476F804097A6FFF37F48030513C07A60BEC6DC970898F29EE5326D2A804",
+                "publicKey": "ED589CCC57D4A99CA9ACCFB5ADE0FE530CD0BD15A91F625A16541C016B1F2173AA",
+                "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"025d747a-5d05-4c89-958a-21c371fc4fa9\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":2.8,\"var\":\"temp\"}",
+                "paymentRequirements": {
+                  "scheme": "exact",
+                  "network": "xrpl:1",
+                  "amount": "0.001",
+                  "asset": "524C555344000000000000000000000000000000",
+                  "payTo": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                  "maxTimeoutSeconds": 90,
+                  "extra": {
+                    "invoiceId": "025d747a-5d05-4c89-958a-21c371fc4fa9",
+                    "sourceTag": 804681468,
+                    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                  }
+                },
+                "settlement": {
+                  "success": true,
+                  "transaction": "683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+                  "network": "xrpl:1",
+                  "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                  "extensions": {
+                    "t54Attestation": {
+                      "attestationNetwork": "xrpl:1",
+                      "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                      "environment": "rewards-testnet",
+                      "memoType": "urn:t54:xrpl:attestation:v2",
+                      "nonProduction": true,
+                      "paymentNetwork": "xrpl:1",
+                      "paymentTxHash": "683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+                      "status": "ready",
+                      "v": 2
+                    }
+                  }
+                },
+                "payment": {
+                  "network": "xrpl:1",
+                  "hash": "683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+                  "validated": true,
+                  "result": "tesSUCCESS",
+                  "ledgerIndex": 394378,
+                  "ledgerCloseTime": "2026-12-11T06:49:21Z",
+                  "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                  "destination": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                  "deliveredAmount": {
+                    "currency": "524C555344000000000000000000000000000000",
+                    "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                    "value": "0.001"
+                  },
+                  "feeDrops": "12",
+                  "sourceTag": 804681468,
+                  "invoiceID": "67589222E52833458BC9F34F5BAA31F8B0C08DA82635D801236B61643F7E31DD",
+                  "invoiceMemos": [
+                    {
+                      "Memo": {
+                        "MemoData": "30323564373437612D356430352D346338392D393538612D323163333731666334666139"
+                      }
+                    }
+                  ],
+                  "explorerUrl": "https://testnet.xrpl.org/transactions/683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425"
+                }
+              }
+            }
+          ],
+          "outcome": "disagreement"
+        }
+      ],
+      "anchor": "8EC939C6E00328820B0B8F7EE60CC84C0F87D3A951E3DE297140AA0634F4B371"
+    },
+    {
+      "cellId": "533946550506",
+      "confirmed": false,
+      "checks": [
+        {
+          "plan": {
+            "cellId": "533946550506",
+            "variable": "rain",
+            "forecast": 2,
+            "unit": "mm/h",
+            "threshold": 10,
+            "margin": 1,
+            "direction": "at least",
+            "forecastExposure": false,
+            "buy": false,
+            "reason": "ClaimGate withheld this block",
+            "slots": {
+              "first": "2026-12-09T12:30:00.000Z",
+              "second": "2026-12-09T13:00:00.000Z"
+            }
+          },
+          "readings": [],
+          "outcome": "not bought"
+        },
+        {
+          "plan": {
+            "cellId": "533946550506",
+            "variable": "temp",
+            "forecast": 6,
+            "unit": "°C",
+            "threshold": 2,
+            "margin": 1,
+            "direction": "at most",
+            "forecastExposure": false,
+            "buy": false,
+            "reason": "ClaimGate withheld this block",
+            "slots": {
+              "first": "2026-12-09T12:30:00.000Z",
+              "second": "2026-12-09T13:00:00.000Z"
+            }
+          },
+          "readings": [],
+          "outcome": "not bought"
+        }
+      ]
+    },
+    {
+      "cellId": "533946550907",
+      "confirmed": false,
+      "checks": [
+        {
+          "plan": {
+            "cellId": "533946550907",
+            "variable": "rain",
+            "forecast": 2,
+            "unit": "mm/h",
+            "threshold": 10,
+            "margin": 1,
+            "direction": "at least",
+            "forecastExposure": false,
+            "buy": false,
+            "reason": "ClaimGate withheld this block",
+            "slots": {
+              "first": "2026-12-09T12:30:00.000Z",
+              "second": "2026-12-09T13:00:00.000Z"
+            }
+          },
+          "readings": [],
+          "outcome": "not bought"
+        },
+        {
+          "plan": {
+            "cellId": "533946550907",
+            "variable": "temp",
+            "forecast": 6,
+            "unit": "°C",
+            "threshold": 2,
+            "margin": 1,
+            "direction": "at most",
+            "forecastExposure": false,
+            "buy": false,
+            "reason": "ClaimGate withheld this block",
+            "slots": {
+              "first": "2026-12-09T12:30:00.000Z",
+              "second": "2026-12-09T13:00:00.000Z"
+            }
+          },
+          "readings": [],
+          "outcome": "not bought"
+        }
+      ]
+    }
+  ],
+  "weatherReturns": [
+    {
+      "hash": "34DF56CE031D5B2603C3F62789D75B74C4E14A7AD6F2BCD10700FD677AD1F6F7",
+      "before": "30",
+      "after": "50",
+      "returned": "20",
+      "beforeLedger": 394406,
+      "afterLedger": 394408,
+      "expiryRippleTime": 850287052,
+      "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+      "submittedBy": "rKMg8KQ1DQZ4a1LR46zcbZ8XTuzgkcv5RL"
+    }
+  ],
+  "keeper": {
+    "hash": "E904C230862537DE35DBB59BF19C806919AA357F46D6C2780874B1940741CDB7",
+    "before": "32",
+    "after": "92",
+    "returned": "60",
+    "beforeLedger": 394408,
+    "afterLedger": 394410,
+    "expiryRippleTime": 850286972,
+    "donor": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+    "submittedBy": "rKMg8KQ1DQZ4a1LR46zcbZ8XTuzgkcv5RL"
+  },
+  "audit": {
+    "snapshot": {
+      "index": 394410,
+      "hash": "06B313A11FCE426F4A764F06DA2CF55BFB5002013A8D014CC0CF95D5060CA644",
+      "time": 850287071,
+      "iso": "2026-12-11T06:51:11.000Z"
+    },
+    "asset": {
+      "name": "RLUSD",
+      "currency": "524C555344000000000000000000000000000000",
+      "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+    },
+    "gate": {
+      "depositAuth": true,
+      "masterDisabled": true,
+      "xrpDrops": "9999894",
+      "baseReserveDrops": 1000000,
+      "ownerReserveDrops": 200000,
+      "ownerCount": 3
+    },
+    "approvedCells": {
+      "533946550905": {
+        "hash": "63D824791E25C26CFB4C828F98BEB6EFD8D4BCEC7B77591E8EE44DA78081C078",
+        "explorer": "https://testnet.xrpl.org/transactions/63D824791E25C26CFB4C828F98BEB6EFD8D4BCEC7B77591E8EE44DA78081C078",
+        "signers": [
+          "rNCqMK46wNNzpwF1d9RP6ZVfqLyV2FMxSk",
+          "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww"
+        ]
+      },
+      "533946551003": {
+        "hash": "0ADAE5C94E532C739F7B1354F88720755CA0B0E905113CFC16AE9FAAA811E161",
+        "explorer": "https://testnet.xrpl.org/transactions/0ADAE5C94E532C739F7B1354F88720755CA0B0E905113CFC16AE9FAAA811E161",
+        "signers": [
+          "rGBpXMUad2NEgZNuKPe8jy6vfb8xTauYTo",
+          "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww"
+        ]
+      }
+    },
+    "claims": [
+      {
+        "hash": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+        "resident": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+        "credentialID": "94880CA4F5942BE536E91488C4E5049F7DA26F8D2F4D16F97CB354C1B1C6EF61",
+        "ledgerIndex": 394324,
+        "transactionIndex": 3,
+        "cellId": "533946551003",
+        "explorer": "https://testnet.xrpl.org/transactions/A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+        "duplicateOf": null
+      },
+      {
+        "hash": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+        "resident": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+        "credentialID": "019D52C352743D8E5FA111AD1B3E5ACB906728556F29C3631E1F039628EE8ACA",
+        "ledgerIndex": 394324,
+        "transactionIndex": 4,
+        "cellId": "533946550905",
+        "explorer": "https://testnet.xrpl.org/transactions/72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+        "duplicateOf": null
+      }
+    ],
+    "claimAttempts": [
+      {
+        "hash": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+        "explorer": "https://testnet.xrpl.org/transactions/A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+        "account": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+        "result": "tesSUCCESS",
+        "ledgerIndex": 394324
+      },
+      {
+        "hash": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+        "explorer": "https://testnet.xrpl.org/transactions/72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+        "account": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+        "result": "tesSUCCESS",
+        "ledgerIndex": 394324
+      },
+      {
+        "hash": "62B8C7F6EA909C1ED4BE6098694837E7B06D5206F8E266E0C40572D8CAF2FBE8",
+        "explorer": "https://testnet.xrpl.org/transactions/62B8C7F6EA909C1ED4BE6098694837E7B06D5206F8E266E0C40572D8CAF2FBE8",
+        "account": "r45Z4eFoYtZjYxCYUHWs6KWHTqxZM9U65y",
+        "result": "tecNO_PERMISSION",
+        "ledgerIndex": 394324
+      },
+      {
+        "hash": "F11CFE417B410B70E3C720B29BD4EAB3143292A17CF02BED9EF7060F92A8F8FA",
+        "explorer": "https://testnet.xrpl.org/transactions/F11CFE417B410B70E3C720B29BD4EAB3143292A17CF02BED9EF7060F92A8F8FA",
+        "account": "rhNwtBN2gvJMFdEvSxn7QWaK4nPhAtNHmK",
+        "result": "tecNO_PERMISSION",
+        "ledgerIndex": 394324
+      },
+      {
+        "hash": "80CDFCCDA2DF32C9B4B6C0E2F987D9ADF83297F111B5C1491A8A7C10D54996B0",
+        "explorer": "https://testnet.xrpl.org/transactions/80CDFCCDA2DF32C9B4B6C0E2F987D9ADF83297F111B5C1491A8A7C10D54996B0",
+        "account": "rnUWe9GzQt1c2B3AKVsapKobKVBmAAuoYr",
+        "result": "tecBAD_CREDENTIALS",
+        "ledgerIndex": 394324
+      },
+      {
+        "hash": "35F965513089A384E627925180D2CEA2564F9314F4CEE176A4E5D44D48C4EDF0",
+        "explorer": "https://testnet.xrpl.org/transactions/35F965513089A384E627925180D2CEA2564F9314F4CEE176A4E5D44D48C4EDF0",
+        "account": "r9TTKEpS7eb8eJjymeiQoT3pJUtpNg7piG",
+        "result": "tecEXPIRED",
+        "ledgerIndex": 394330
+      },
+      {
+        "hash": "80499383EBCCF7AFBF5E36DC305CFB31FE2A6AF72CBF224194117C1320932D41",
+        "explorer": "https://testnet.xrpl.org/transactions/80499383EBCCF7AFBF5E36DC305CFB31FE2A6AF72CBF224194117C1320932D41",
+        "account": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+        "result": "tecBAD_CREDENTIALS",
+        "ledgerIndex": 394332
+      }
+    ],
+    "perDonor": [
+      {
+        "role": "gov",
+        "owner": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+        "locked": "160",
+        "paid": "100",
+        "returned": "60",
+        "stillLocked": "0",
+        "escrows": [
+          {
+            "index": "2B718D1A3C3556D7A9693E38ACDEBF78004AAD832C57C1B105B707F8F807CDF1",
+            "hash": "4FCD99E2A2B8F223BB1DF552001ED2B4A3D6FAEBBDAE6BEA87A82EDE73547483",
+            "explorer": "https://testnet.xrpl.org/transactions/4FCD99E2A2B8F223BB1DF552001ED2B4A3D6FAEBBDAE6BEA87A82EDE73547483",
+            "owner": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+            "destination": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+            "amount": "100",
+            "claim": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+            "ruleId": "gov-v1",
+            "tier": "high",
+            "evidenceCardHash": "6F495F5B5C5341373EFF9E6BF1B0D588CB1A7E6EC2D77447872284AF47572BA2",
+            "finishAfter": 850286860,
+            "cancelAfter": 850286970,
+            "state": "paid",
+            "settlement": {
+              "hash": "45FF7488E941DB90D602079111B16A344FD2FC3525BC7717CB2B48918E786CA1",
+              "explorer": "https://testnet.xrpl.org/transactions/45FF7488E941DB90D602079111B16A344FD2FC3525BC7717CB2B48918E786CA1",
+              "ledgerIndex": 394353,
+              "submittedBy": "rh6m4wsZk5WsnSQNjjL72gnWvKsCNqm9Vn"
+            }
+          },
+          {
+            "index": "9E36165D2379F77B1ACB1CC6243CC52E20D49E2402F8E7B6398DD37A9FE53D92",
+            "hash": "A11D001A09CC7BDE0A8733F3728E070B397283E295F03823E1E7A0F22A1CA936",
+            "explorer": "https://testnet.xrpl.org/transactions/A11D001A09CC7BDE0A8733F3728E070B397283E295F03823E1E7A0F22A1CA936",
+            "owner": "r9X7pei1jfdHDTPTVrJRKvMMjrn3BEjAz4",
+            "destination": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+            "amount": "60",
+            "claim": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+            "ruleId": "gov-v1",
+            "tier": "medium",
+            "evidenceCardHash": "4EBFD40BA483A82EAFBF0C630FD8194BEC09C162FA141D3F7678289B373E3DA1",
+            "finishAfter": 850286862,
+            "cancelAfter": 850286972,
+            "state": "returned",
+            "settlement": {
+              "hash": "E904C230862537DE35DBB59BF19C806919AA357F46D6C2780874B1940741CDB7",
+              "explorer": "https://testnet.xrpl.org/transactions/E904C230862537DE35DBB59BF19C806919AA357F46D6C2780874B1940741CDB7",
+              "ledgerIndex": 394410,
+              "submittedBy": "rKMg8KQ1DQZ4a1LR46zcbZ8XTuzgkcv5RL"
+            }
+          }
+        ]
+      },
+      {
+        "role": "prefecture",
+        "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+        "locked": "150",
+        "paid": "130",
+        "returned": "20",
+        "stillLocked": "0",
+        "escrows": [
+          {
+            "index": "FC13C275B1208FC5D41FA24206905E6E219D0A3A7C32939F2DE21F9291E43DE9",
+            "hash": "349FDB3AED44DB9933C3AAD509605514E5199AC1B0C8ED54EBB4666EFE32CF14",
+            "explorer": "https://testnet.xrpl.org/transactions/349FDB3AED44DB9933C3AAD509605514E5199AC1B0C8ED54EBB4666EFE32CF14",
+            "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+            "destination": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+            "amount": "70",
+            "claim": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+            "ruleId": "prefecture-v1",
+            "tier": "high",
+            "evidenceCardHash": "6F495F5B5C5341373EFF9E6BF1B0D588CB1A7E6EC2D77447872284AF47572BA2",
+            "finishAfter": 850286860,
+            "cancelAfter": 850286970,
+            "state": "paid",
+            "settlement": {
+              "hash": "B07B6BEEEF86576B46A0DC2378911C56C0EDBF39C656C5656270E0664C2E1238",
+              "explorer": "https://testnet.xrpl.org/transactions/B07B6BEEEF86576B46A0DC2378911C56C0EDBF39C656C5656270E0664C2E1238",
+              "ledgerIndex": 394355,
+              "submittedBy": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2"
+            }
+          },
+          {
+            "index": "58E0B98D1802E8B9858A93371A49357E70D46119868E20EFC9592297F89211F1",
+            "hash": "ACAB6B1C23048B1C4B788A85C6D8EEB87EC9CA54A54BB1E98ADF13BAC1B64E55",
+            "explorer": "https://testnet.xrpl.org/transactions/ACAB6B1C23048B1C4B788A85C6D8EEB87EC9CA54A54BB1E98ADF13BAC1B64E55",
+            "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+            "destination": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+            "amount": "40",
+            "claim": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+            "ruleId": "prefecture-v1",
+            "tier": "medium",
+            "evidenceCardHash": "4EBFD40BA483A82EAFBF0C630FD8194BEC09C162FA141D3F7678289B373E3DA1",
+            "finishAfter": 850286862,
+            "cancelAfter": 850286972,
+            "state": "paid",
+            "settlement": {
+              "hash": "A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03",
+              "explorer": "https://testnet.xrpl.org/transactions/A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03",
+              "ledgerIndex": 394359,
+              "submittedBy": "rHu4JCM68UDAqaPTYGnYhvAgP2Kw4MWwxe"
+            }
+          },
+          {
+            "index": "22E7DBB633E03B27494195E0DADE7286AC6A923CD759387AD8E504848370350A",
+            "hash": "F4CF5ACA693A8B657F286333355D00FF47DA6E87FB220769A1FD16854C2DB8E0",
+            "explorer": "https://testnet.xrpl.org/transactions/F4CF5ACA693A8B657F286333355D00FF47DA6E87FB220769A1FD16854C2DB8E0",
+            "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+            "destination": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+            "amount": "20",
+            "claim": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+            "ruleId": "prefecture-weather-v1",
+            "tier": "high",
+            "evidenceCardHash": "6F495F5B5C5341373EFF9E6BF1B0D588CB1A7E6EC2D77447872284AF47572BA2",
+            "finishAfter": 850286910,
+            "cancelAfter": 850287050,
+            "condition": "A025802085F47D995EB9C88614C33EAD7F9D97A40B135106EF7CE1FEF8827C1BE1F472A6810120",
+            "weatherPlanHash": "A7F888BAADACDCA90E7163EE9314272C7E0ED4B3E045A2ABF80B4603BC12D596",
+            "state": "paid",
+            "settlement": {
+              "hash": "891A12F0797FEC92E457BB2E10BFAB2081454D7461214552F3C18520DFB33E23",
+              "explorer": "https://testnet.xrpl.org/transactions/891A12F0797FEC92E457BB2E10BFAB2081454D7461214552F3C18520DFB33E23",
+              "ledgerIndex": 394374,
+              "submittedBy": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF"
+            }
+          },
+          {
+            "index": "9F4EAE11D17D280C8E63DE39924C362A4ADCC2D0545E57FC9CBE5DD0C2354D7F",
+            "hash": "D7CAFC5D2DD580104BF69FAD8E45FBD649428E82DC1B4FC2285DF529BB625700",
+            "explorer": "https://testnet.xrpl.org/transactions/D7CAFC5D2DD580104BF69FAD8E45FBD649428E82DC1B4FC2285DF529BB625700",
+            "owner": "rNxdEEHcDqWVEePmjkRFe5Wc6ypCS9vGpq",
+            "destination": "rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY",
+            "amount": "20",
+            "claim": "A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+            "ruleId": "prefecture-weather-v1",
+            "tier": "medium",
+            "evidenceCardHash": "4EBFD40BA483A82EAFBF0C630FD8194BEC09C162FA141D3F7678289B373E3DA1",
+            "finishAfter": 850286912,
+            "cancelAfter": 850287052,
+            "condition": "A0258020FA3BBDC06F3F34EA3F01994A6C1CDFFD47B93EC751F79D044470F3385B68CE7D810120",
+            "weatherPlanHash": "9839D37D07906E3D52C1C48D4DDEBA941C963C0EA918AB4ECC4B2A584EBF7115",
+            "state": "returned",
+            "settlement": {
+              "hash": "34DF56CE031D5B2603C3F62789D75B74C4E14A7AD6F2BCD10700FD677AD1F6F7",
+              "explorer": "https://testnet.xrpl.org/transactions/34DF56CE031D5B2603C3F62789D75B74C4E14A7AD6F2BCD10700FD677AD1F6F7",
+              "ledgerIndex": 394408,
+              "submittedBy": "rKMg8KQ1DQZ4a1LR46zcbZ8XTuzgkcv5RL"
+            }
+          }
+        ]
+      },
+      {
+        "role": "ngo",
+        "owner": "rwPhaFNWLZjiQqbzyXGAdSQiwkbiUVaDzi",
+        "locked": "50",
+        "paid": "50",
+        "returned": "0",
+        "stillLocked": "0",
+        "escrows": [
+          {
+            "index": "17E077341703341A1C958B389FECFAF7B01F0112DA507840123F038500A34C72",
+            "hash": "BA75639BE50527D10735ADE2F01A7C0BE41C7DA332B32AB7484AAAFC264769BB",
+            "explorer": "https://testnet.xrpl.org/transactions/BA75639BE50527D10735ADE2F01A7C0BE41C7DA332B32AB7484AAAFC264769BB",
+            "owner": "rwPhaFNWLZjiQqbzyXGAdSQiwkbiUVaDzi",
+            "destination": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2",
+            "amount": "50",
+            "claim": "72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+            "ruleId": "ngo-v1",
+            "tier": "high",
+            "evidenceCardHash": "6F495F5B5C5341373EFF9E6BF1B0D588CB1A7E6EC2D77447872284AF47572BA2",
+            "finishAfter": 850286860,
+            "cancelAfter": 850286970,
+            "state": "paid",
+            "settlement": {
+              "hash": "08E06F45ABAD52BFE1F65D4AECFC533E9588F4524080E9EDF42B9AD318E5DC6D",
+              "explorer": "https://testnet.xrpl.org/transactions/08E06F45ABAD52BFE1F65D4AECFC533E9588F4524080E9EDF42B9AD318E5DC6D",
+              "ledgerIndex": 394357,
+              "submittedBy": "rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2"
+            }
+          }
+        ]
+      }
+    ],
+    "blockCards": [
+      {
+        "incident": "tokyo-earthquake-demo",
+        "cellId": "533946550905",
+        "cellSizeM": 50,
+        "inputs": [
+          {
+            "reading": {
+              "source": "SHAKE",
+              "cellId": "533946550905",
+              "value": 100,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "1631A927F54B33FA4093167C784F706AD1ACD53078B6164FEBE0149EF6D3A6D3"
+            },
+            "publicKey": "ED96D8F888908910F0B8408E41B34703CB50FF28ACAB660354A134220999B7550D",
+            "signature": "015C200E5426B07BF8C7ECF14DD0559BD8DC949DBA3A7D55031E189C55A2AF29B7152775218341298B95BB0061B6D872D2EF517E7D0125DA7819D875E78B6807",
+            "anchor": "2EAA022E20D5F20E55508025900C41AAB27DE6B5055069FD3978AEA5D778FC19"
+          },
+          {
+            "reading": {
+              "source": "FRAGILITY",
+              "cellId": "533946550905",
+              "value": 58,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "0CB4DD93FECFAB467E02BA36D92A6C6FE929F33163F2C6CBD7B9EC2251A008BC"
+            },
+            "publicKey": "ED19610BD6B4CDC38CE782A125054CD9B91246D60B8C8F54D21152CBF88223B915",
+            "signature": "141672D6AC2ED86B4AE315B6C1143448E0A092DE7DEADD044468F1960198404B0D6AA09FEFE4BE912A601CA75B175E2554A90D35105E93AD0057A26B002EC507",
+            "anchor": "150715D60C08C21B90F881D6382E00409417483FCD3FC67C984FA6401A9B00D6"
+          },
+          {
+            "reading": {
+              "source": "REPORTS",
+              "cellId": "533946550905",
+              "value": 76,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "2BD0CE084BFB879F8B5FF06CE2508159E5CCC4E480302A0D27094ECD5F7C5A7C"
+            },
+            "publicKey": "EDF42B3F67135F485E5591CA6989B89E958E057F7F9C5484505E7566A7D27D0377",
+            "signature": "5FB24B1651FA86631F80D0288105ACEAA66F8594D32A814922159F7B68A114C2922BC6F3F6E0BD774979130CACFCE9EBB40E0DAF82D2038C22D829F3E84C160E",
+            "anchor": "50EF907D37E3F28E136170EA91FF66BA88FE5B52DF2BBB4A07A9A67C8F510D32"
+          }
+        ],
+        "weights": {
+          "SHAKE": 50,
+          "FRAGILITY": 30,
+          "REPORTS": 20
+        },
+        "scoreBps": 8260,
+        "decision": "approved",
+        "tier": "high",
+        "withoutSource": {
+          "SHAKE": {
+            "scoreBps": 6520,
+            "decision": "approved",
+            "tier": "medium"
+          },
+          "FRAGILITY": {
+            "scoreBps": 9314,
+            "decision": "approved",
+            "tier": "high"
+          },
+          "REPORTS": {
+            "scoreBps": 8425,
+            "decision": "approved",
+            "tier": "high"
+          }
+        },
+        "tokyoData": {
+          "meshCode": "533946550905",
+          "ruleVersion": "tokyo-open-v1",
+          "SHAKE": {
+            "datasetId": "tokyo-2022-damage-estimate/tosin-toubu-chokka/50m",
+            "rawInput": {
+              "intensity": 6.491
+            }
+          },
+          "FRAGILITY": {
+            "datasetId": "plateau-2025/13107-sumida/bldg/53394655",
+            "rawInput": {
+              "areasByClass": {
+                "1001": 139.4,
+                "1002": 217.3,
+                "1003": 486.2,
+                "1011": 256.9
+              },
+              "countsByClass": {
+                "1001": 2,
+                "1002": 3,
+                "1003": 7,
+                "1011": 5
+              }
+            }
+          },
+          "REPORTS": {
+            "datasetId": "reliefwindow/synthetic-reports-v1",
+            "rawInput": {
+              "points": 76
+            }
+          }
+        },
+        "weather": {
+          "checks": [
+            {
+              "plan": {
+                "cellId": "533946550905",
+                "variable": "rain",
+                "forecast": 10.5,
+                "unit": "mm/h",
+                "threshold": 10,
+                "margin": 1,
+                "direction": "at least",
+                "forecastExposure": true,
+                "buy": true,
+                "reason": "forecast 10.5 is within 1 of threshold 10",
+                "slots": {
+                  "first": "2026-12-09T12:30:00.000Z",
+                  "second": "2026-12-09T13:00:00.000Z"
+                }
+              },
+              "readings": [
+                {
+                  "reading": {
+                    "cellId": "533946550905",
+                    "gridM": 50,
+                    "invoiceId": "223fd339-fa51-423a-85d7-b516c2edb309",
+                    "observedAt": "2026-12-09T12:30:00.000Z",
+                    "paymentTxHash": "E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+                    "source": "WEATHER50",
+                    "unit": "mm/h",
+                    "value": 12,
+                    "var": "rain"
+                  },
+                  "proof": {
+                    "mode": "t54-x402",
+                    "signature": "680A728B625439350F1F3611F954DA9894772F7E55C1CC5E4911789E3D3ACB063821355765BB98F41AECF14F048A056C82991045B473CCD55C6D4C48CB14F603",
+                    "publicKey": "ED589CCC57D4A99CA9ACCFB5ADE0FE530CD0BD15A91F625A16541C016B1F2173AA",
+                    "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"223fd339-fa51-423a-85d7-b516c2edb309\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":12,\"var\":\"rain\"}",
+                    "paymentRequirements": {
+                      "scheme": "exact",
+                      "network": "xrpl:1",
+                      "amount": "0.001",
+                      "asset": "524C555344000000000000000000000000000000",
+                      "payTo": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                      "maxTimeoutSeconds": 90,
+                      "extra": {
+                        "invoiceId": "223fd339-fa51-423a-85d7-b516c2edb309",
+                        "sourceTag": 804681468,
+                        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                      }
+                    },
+                    "settlement": {
+                      "success": true,
+                      "transaction": "E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+                      "network": "xrpl:1",
+                      "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                      "extensions": {
+                        "t54Attestation": {
+                          "attestationNetwork": "xrpl:1",
+                          "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                          "environment": "rewards-testnet",
+                          "memoType": "urn:t54:xrpl:attestation:v2",
+                          "nonProduction": true,
+                          "paymentNetwork": "xrpl:1",
+                          "paymentTxHash": "E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+                          "status": "ready",
+                          "v": 2
+                        }
+                      }
+                    },
+                    "payment": {
+                      "network": "xrpl:1",
+                      "hash": "E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+                      "validated": true,
+                      "result": "tesSUCCESS",
+                      "ledgerIndex": 394366,
+                      "ledgerCloseTime": "2026-12-11T06:48:41Z",
+                      "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                      "destination": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                      "deliveredAmount": {
+                        "currency": "524C555344000000000000000000000000000000",
+                        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                        "value": "0.001"
+                      },
+                      "feeDrops": "12",
+                      "sourceTag": 804681468,
+                      "invoiceID": "63438B300FB22CFC277CFC786AD4A3D94D39EC143797FAAEC206E55C279C8465",
+                      "invoiceMemos": [
+                        {
+                          "Memo": {
+                            "MemoData": "32323366643333392D666135312D343233612D383564372D623531366332656462333039"
+                          }
+                        }
+                      ],
+                      "explorerUrl": "https://testnet.xrpl.org/transactions/E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78"
+                    }
+                  }
+                },
+                {
+                  "reading": {
+                    "cellId": "533946550905",
+                    "gridM": 50,
+                    "invoiceId": "fb9f91dc-5615-4499-ae8e-f591258c9752",
+                    "observedAt": "2026-12-09T13:00:00.000Z",
+                    "paymentTxHash": "BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+                    "source": "WEATHER50",
+                    "unit": "mm/h",
+                    "value": 11.5,
+                    "var": "rain"
+                  },
+                  "proof": {
+                    "mode": "t54-x402",
+                    "signature": "C4D7C657FEC51D60689BD3BCCA37035B38D6F495366986C7E4B4DCFE71038E04E84FDD90F0731CE2BFE7EF8D1916DDA6E12FB29BD175B4AABE49C6BCDF186400",
+                    "publicKey": "ED589CCC57D4A99CA9ACCFB5ADE0FE530CD0BD15A91F625A16541C016B1F2173AA",
+                    "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"fb9f91dc-5615-4499-ae8e-f591258c9752\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":11.5,\"var\":\"rain\"}",
+                    "paymentRequirements": {
+                      "scheme": "exact",
+                      "network": "xrpl:1",
+                      "amount": "0.001",
+                      "asset": "524C555344000000000000000000000000000000",
+                      "payTo": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                      "maxTimeoutSeconds": 90,
+                      "extra": {
+                        "invoiceId": "fb9f91dc-5615-4499-ae8e-f591258c9752",
+                        "sourceTag": 804681468,
+                        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                      }
+                    },
+                    "settlement": {
+                      "success": true,
+                      "transaction": "BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+                      "network": "xrpl:1",
+                      "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                      "extensions": {
+                        "t54Attestation": {
+                          "attestationNetwork": "xrpl:1",
+                          "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                          "environment": "rewards-testnet",
+                          "memoType": "urn:t54:xrpl:attestation:v2",
+                          "nonProduction": true,
+                          "paymentNetwork": "xrpl:1",
+                          "paymentTxHash": "BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+                          "status": "ready",
+                          "v": 2
+                        }
+                      }
+                    },
+                    "payment": {
+                      "network": "xrpl:1",
+                      "hash": "BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+                      "validated": true,
+                      "result": "tesSUCCESS",
+                      "ledgerIndex": 394368,
+                      "ledgerCloseTime": "2026-12-11T06:48:50Z",
+                      "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                      "destination": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                      "deliveredAmount": {
+                        "currency": "524C555344000000000000000000000000000000",
+                        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                        "value": "0.001"
+                      },
+                      "feeDrops": "12",
+                      "sourceTag": 804681468,
+                      "invoiceID": "80FDA280B0CFF34B7D1FE2FF97B2A6D9F6970F9320EC33EAE9CE717332A265AC",
+                      "invoiceMemos": [
+                        {
+                          "Memo": {
+                            "MemoData": "66623966393164632D353631352D343439392D616538652D663539313235386339373532"
+                          }
+                        }
+                      ],
+                      "explorerUrl": "https://testnet.xrpl.org/transactions/BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D"
+                    }
+                  }
+                }
+              ],
+              "outcome": "confirmed"
+            },
+            {
+              "plan": {
+                "cellId": "533946550905",
+                "variable": "temp",
+                "forecast": 8,
+                "unit": "°C",
+                "threshold": 2,
+                "margin": 1,
+                "direction": "at most",
+                "forecastExposure": false,
+                "buy": false,
+                "reason": "forecast 8 is more than 1 above threshold 2",
+                "slots": {
+                  "first": "2026-12-09T12:30:00.000Z",
+                  "second": "2026-12-09T13:00:00.000Z"
+                }
+              },
+              "readings": [],
+              "outcome": "not bought"
+            }
+          ],
+          "anchor": "7827251CC6D8EB9B2D5AF5E367A1FD2CF415026FAB1B70B663DC936765EAB467"
+        },
+        "cutoffBps": 6000,
+        "opened": true,
+        "reason": "quorum-approved",
+        "approval": {
+          "hash": "63D824791E25C26CFB4C828F98BEB6EFD8D4BCEC7B77591E8EE44DA78081C078",
+          "explorer": "https://testnet.xrpl.org/transactions/63D824791E25C26CFB4C828F98BEB6EFD8D4BCEC7B77591E8EE44DA78081C078",
+          "signers": [
+            "rNCqMK46wNNzpwF1d9RP6ZVfqLyV2FMxSk",
+            "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww"
+          ]
+        },
+        "sourceQuorum": {
+          "required": 2,
+          "pairs": [
+            [
+              "SHAKE",
+              "FRAGILITY"
+            ],
+            [
+              "SHAKE",
+              "REPORTS"
+            ],
+            [
+              "FRAGILITY",
+              "REPORTS"
+            ]
+          ],
+          "canOpenAtCurrentScore": true,
+          "additionalSources": []
+        },
+        "verifierCommand": "npm run verify -- --block 533946550905"
+      },
+      {
+        "incident": "tokyo-earthquake-demo",
+        "cellId": "533946551003",
+        "cellSizeM": 50,
+        "inputs": [
+          {
+            "reading": {
+              "source": "SHAKE",
+              "cellId": "533946551003",
+              "value": 100,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "DA83208EFD4459CA7B70E27CFF255A64CCE36C739906D72214BD51934786684C"
+            },
+            "publicKey": "ED96D8F888908910F0B8408E41B34703CB50FF28ACAB660354A134220999B7550D",
+            "signature": "FB088F6499454D17F8CE06B607885B1E77511CAD53F3B885A7CF64D20DBA6548528913B792DECC9E5E5A4D00D96756CE41B2CCD1F1E1AA21EC786FD2D30DD207",
+            "anchor": "61E7D4C373A57DC41BA8A0958CFA6C341DB192E6A1F420C8B3C4AB973055BBAB"
+          },
+          {
+            "reading": {
+              "source": "FRAGILITY",
+              "cellId": "533946551003",
+              "value": 56,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "BFC73CECDF0D4380DB775144B3478EE2EAB20A87F5D140B4927472C6D044BF26"
+            },
+            "publicKey": "ED19610BD6B4CDC38CE782A125054CD9B91246D60B8C8F54D21152CBF88223B915",
+            "signature": "EC6823926ABD523955C747C2627725E553C25F910FE29A3EB67595F1C9C268503D8DDA37D38EF7EE7FA5FCF0292739A3CDDB8110FE72E7B8A1EC34C52083310E",
+            "anchor": "8BD158F3A7B509F9B05D229D0BA257AB86347454131ADEABF2D671CCD3E4CBD8"
+          },
+          {
+            "reading": {
+              "source": "REPORTS",
+              "cellId": "533946551003",
+              "value": 64,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "CEAD158A6A0D80A6D6A00AAD87E2DAB483AD802859C5719C8DE9F7D986C5497C"
+            },
+            "publicKey": "EDF42B3F67135F485E5591CA6989B89E958E057F7F9C5484505E7566A7D27D0377",
+            "signature": "3058867B2301461D35B571B08FAE05F518E138E847BD0EDC2A041561BAC49CB41DDFD51C0A1F49DDFE089366C6793EBDEB1175D5329DB37D68E0F21D952EEB08",
+            "anchor": "A6F2F94F3231A170DACDE1060E0979E8EBAEFB45A5AE287C6A7EB9B28FBA22D4"
+          }
+        ],
+        "weights": {
+          "SHAKE": 50,
+          "FRAGILITY": 30,
+          "REPORTS": 20
+        },
+        "scoreBps": 7960,
+        "decision": "approved",
+        "tier": "medium",
+        "withoutSource": {
+          "SHAKE": {
+            "scoreBps": 5920,
+            "decision": "withheld",
+            "tier": "low"
+          },
+          "FRAGILITY": {
+            "scoreBps": 8971,
+            "decision": "approved",
+            "tier": "high"
+          },
+          "REPORTS": {
+            "scoreBps": 8350,
+            "decision": "approved",
+            "tier": "high"
+          }
+        },
+        "tokyoData": {
+          "meshCode": "533946551003",
+          "ruleVersion": "tokyo-open-v1",
+          "SHAKE": {
+            "datasetId": "tokyo-2022-damage-estimate/tosin-toubu-chokka/50m",
+            "rawInput": {
+              "intensity": 6.529
+            }
+          },
+          "FRAGILITY": {
+            "datasetId": "plateau-2025/13107-sumida/bldg/53394655",
+            "rawInput": {
+              "areasByClass": {
+                "1001": 264.1,
+                "1002": 201.3,
+                "1003": 603,
+                "1011": 0
+              },
+              "countsByClass": {
+                "1001": 3,
+                "1002": 3,
+                "1003": 9,
+                "1011": 0
+              }
+            }
+          },
+          "REPORTS": {
+            "datasetId": "reliefwindow/synthetic-reports-v1",
+            "rawInput": {
+              "points": 64
+            }
+          }
+        },
+        "weather": {
+          "checks": [
+            {
+              "plan": {
+                "cellId": "533946551003",
+                "variable": "rain",
+                "forecast": 3,
+                "unit": "mm/h",
+                "threshold": 10,
+                "margin": 1,
+                "direction": "at least",
+                "forecastExposure": false,
+                "buy": false,
+                "reason": "forecast 3 is more than 1 below threshold 10",
+                "slots": {
+                  "first": "2026-12-09T12:30:00.000Z",
+                  "second": "2026-12-09T13:00:00.000Z"
+                }
+              },
+              "readings": [],
+              "outcome": "not bought"
+            },
+            {
+              "plan": {
+                "cellId": "533946551003",
+                "variable": "temp",
+                "forecast": 1.8,
+                "unit": "°C",
+                "threshold": 2,
+                "margin": 1,
+                "direction": "at most",
+                "forecastExposure": true,
+                "buy": true,
+                "reason": "forecast 1.8 is within 1 of threshold 2",
+                "slots": {
+                  "first": "2026-12-09T12:30:00.000Z",
+                  "second": "2026-12-09T13:00:00.000Z"
+                }
+              },
+              "readings": [
+                {
+                  "reading": {
+                    "cellId": "533946551003",
+                    "gridM": 50,
+                    "invoiceId": "c26e6ba4-c92e-49b1-bd8f-ac7f7d4cbe74",
+                    "observedAt": "2026-12-09T12:30:00.000Z",
+                    "paymentTxHash": "3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+                    "source": "WEATHER50",
+                    "unit": "°C",
+                    "value": 1.4,
+                    "var": "temp"
+                  },
+                  "proof": {
+                    "mode": "t54-x402",
+                    "signature": "9A286A9F38C514FA1C37222867BA42831A000D4A0A7FC99EE87AD5D46B1B0F2A9E7FC7B7814B985E340E2A3162E13B9146B1DFC5530B298697E5358272657401",
+                    "publicKey": "ED589CCC57D4A99CA9ACCFB5ADE0FE530CD0BD15A91F625A16541C016B1F2173AA",
+                    "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"c26e6ba4-c92e-49b1-bd8f-ac7f7d4cbe74\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":1.4,\"var\":\"temp\"}",
+                    "paymentRequirements": {
+                      "scheme": "exact",
+                      "network": "xrpl:1",
+                      "amount": "0.001",
+                      "asset": "524C555344000000000000000000000000000000",
+                      "payTo": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                      "maxTimeoutSeconds": 90,
+                      "extra": {
+                        "invoiceId": "c26e6ba4-c92e-49b1-bd8f-ac7f7d4cbe74",
+                        "sourceTag": 804681468,
+                        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                      }
+                    },
+                    "settlement": {
+                      "success": true,
+                      "transaction": "3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+                      "network": "xrpl:1",
+                      "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                      "extensions": {
+                        "t54Attestation": {
+                          "attestationNetwork": "xrpl:1",
+                          "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                          "environment": "rewards-testnet",
+                          "memoType": "urn:t54:xrpl:attestation:v2",
+                          "nonProduction": true,
+                          "paymentNetwork": "xrpl:1",
+                          "paymentTxHash": "3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+                          "status": "ready",
+                          "v": 2
+                        }
+                      }
+                    },
+                    "payment": {
+                      "network": "xrpl:1",
+                      "hash": "3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+                      "validated": true,
+                      "result": "tesSUCCESS",
+                      "ledgerIndex": 394376,
+                      "ledgerCloseTime": "2026-12-11T06:49:12Z",
+                      "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                      "destination": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                      "deliveredAmount": {
+                        "currency": "524C555344000000000000000000000000000000",
+                        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                        "value": "0.001"
+                      },
+                      "feeDrops": "12",
+                      "sourceTag": 804681468,
+                      "invoiceID": "5D0489001659E96085C5989B921AD260884C69C373DA31982C47F0916595A351",
+                      "invoiceMemos": [
+                        {
+                          "Memo": {
+                            "MemoData": "63323665366261342D633932652D343962312D626438662D616337663764346362653734"
+                          }
+                        }
+                      ],
+                      "explorerUrl": "https://testnet.xrpl.org/transactions/3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1"
+                    }
+                  }
+                },
+                {
+                  "reading": {
+                    "cellId": "533946551003",
+                    "gridM": 50,
+                    "invoiceId": "025d747a-5d05-4c89-958a-21c371fc4fa9",
+                    "observedAt": "2026-12-09T13:00:00.000Z",
+                    "paymentTxHash": "683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+                    "source": "WEATHER50",
+                    "unit": "°C",
+                    "value": 2.8,
+                    "var": "temp"
+                  },
+                  "proof": {
+                    "mode": "t54-x402",
+                    "signature": "63539A9EA862CBF0FD6A507DA4001F5D6C1D002DA0AFA152964F4A267BEE272A5069D476F804097A6FFF37F48030513C07A60BEC6DC970898F29EE5326D2A804",
+                    "publicKey": "ED589CCC57D4A99CA9ACCFB5ADE0FE530CD0BD15A91F625A16541C016B1F2173AA",
+                    "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"025d747a-5d05-4c89-958a-21c371fc4fa9\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":2.8,\"var\":\"temp\"}",
+                    "paymentRequirements": {
+                      "scheme": "exact",
+                      "network": "xrpl:1",
+                      "amount": "0.001",
+                      "asset": "524C555344000000000000000000000000000000",
+                      "payTo": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                      "maxTimeoutSeconds": 90,
+                      "extra": {
+                        "invoiceId": "025d747a-5d05-4c89-958a-21c371fc4fa9",
+                        "sourceTag": 804681468,
+                        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                      }
+                    },
+                    "settlement": {
+                      "success": true,
+                      "transaction": "683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+                      "network": "xrpl:1",
+                      "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                      "extensions": {
+                        "t54Attestation": {
+                          "attestationNetwork": "xrpl:1",
+                          "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                          "environment": "rewards-testnet",
+                          "memoType": "urn:t54:xrpl:attestation:v2",
+                          "nonProduction": true,
+                          "paymentNetwork": "xrpl:1",
+                          "paymentTxHash": "683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+                          "status": "ready",
+                          "v": 2
+                        }
+                      }
+                    },
+                    "payment": {
+                      "network": "xrpl:1",
+                      "hash": "683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+                      "validated": true,
+                      "result": "tesSUCCESS",
+                      "ledgerIndex": 394378,
+                      "ledgerCloseTime": "2026-12-11T06:49:21Z",
+                      "payer": "rLnJJhRpT6M8GN64FifMpX9JzTd3oLkQgF",
+                      "destination": "r9UMbSYXJhGRRb1wRCJ4suz9q1xtUqwk5J",
+                      "deliveredAmount": {
+                        "currency": "524C555344000000000000000000000000000000",
+                        "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                        "value": "0.001"
+                      },
+                      "feeDrops": "12",
+                      "sourceTag": 804681468,
+                      "invoiceID": "67589222E52833458BC9F34F5BAA31F8B0C08DA82635D801236B61643F7E31DD",
+                      "invoiceMemos": [
+                        {
+                          "Memo": {
+                            "MemoData": "30323564373437612D356430352D346338392D393538612D323163333731666334666139"
+                          }
+                        }
+                      ],
+                      "explorerUrl": "https://testnet.xrpl.org/transactions/683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425"
+                    }
+                  }
+                }
+              ],
+              "outcome": "disagreement"
+            }
+          ],
+          "anchor": "8EC939C6E00328820B0B8F7EE60CC84C0F87D3A951E3DE297140AA0634F4B371"
+        },
+        "cutoffBps": 6000,
+        "opened": true,
+        "reason": "quorum-approved",
+        "approval": {
+          "hash": "0ADAE5C94E532C739F7B1354F88720755CA0B0E905113CFC16AE9FAAA811E161",
+          "explorer": "https://testnet.xrpl.org/transactions/0ADAE5C94E532C739F7B1354F88720755CA0B0E905113CFC16AE9FAAA811E161",
+          "signers": [
+            "rGBpXMUad2NEgZNuKPe8jy6vfb8xTauYTo",
+            "rGNq7ZHSWoy9tPbskjvNGHrduyoAGrWXww"
+          ]
+        },
+        "sourceQuorum": {
+          "required": 2,
+          "pairs": [
+            [
+              "SHAKE",
+              "FRAGILITY"
+            ],
+            [
+              "SHAKE",
+              "REPORTS"
+            ],
+            [
+              "FRAGILITY",
+              "REPORTS"
+            ]
+          ],
+          "canOpenAtCurrentScore": true,
+          "additionalSources": []
+        },
+        "verifierCommand": "npm run verify -- --block 533946551003"
+      },
+      {
+        "incident": "tokyo-earthquake-demo",
+        "cellId": "533946550506",
+        "cellSizeM": 50,
+        "inputs": [
+          {
+            "reading": {
+              "source": "SHAKE",
+              "cellId": "533946550506",
+              "value": 94,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "D4020D148C00349B4C626CC17B67B31D8C27D5B47C583F1686E4FE3883F755E6"
+            },
+            "publicKey": "ED96D8F888908910F0B8408E41B34703CB50FF28ACAB660354A134220999B7550D",
+            "signature": "4BEF49927F809C52A23A72FEEA6205B5104716E8F984FE66E60137A179B71FD2CC87DAA2A78E879A573BD3FF49D6544CFF48B261367E53756996875B7E67F300",
+            "anchor": "2A33416B64FD99980E8FC4395B737365A93279176C704FB9D5F8B8CA77710FE2"
+          },
+          {
+            "reading": {
+              "source": "FRAGILITY",
+              "cellId": "533946550506",
+              "value": 2,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "D85A359A09239698B5950018AE27B6BF946FC08ADE976F409BB1E27C0348658E"
+            },
+            "publicKey": "ED19610BD6B4CDC38CE782A125054CD9B91246D60B8C8F54D21152CBF88223B915",
+            "signature": "DDFFAF475BEA90A1A1335A600D790AB7999F1A5C99D3AE3A0C87EF306757855B0D73C96DA80F844A7DF086B2E6E40A98227BD69B6718E20E5E4D6E65E18DC70F",
+            "anchor": "BD50BC80713185D4C8505EA90280F5BEEE51D265345DC906EE227D9BEA807120"
+          },
+          {
+            "reading": {
+              "source": "REPORTS",
+              "cellId": "533946550506",
+              "value": 45,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "805F1404295260FEBF9649F0BB1F4F92707F0ADF98581FC50625CC86825E5799"
+            },
+            "publicKey": "EDF42B3F67135F485E5591CA6989B89E958E057F7F9C5484505E7566A7D27D0377",
+            "signature": "0DA519332CA178F7BFCEC55DD8947F344638478C2A91D90F61399F2299DC8BF2A07263B505CA6497E0B89D635CE1E4D7379755E1E0CB0BCCC96562190C40FB0E",
+            "anchor": "734E5FBCC44CF43C742302D18265D6B4022BFF4BB5B98FCA4B9BCDF3FC639486"
+          }
+        ],
+        "weights": {
+          "SHAKE": 50,
+          "FRAGILITY": 30,
+          "REPORTS": 20
+        },
+        "scoreBps": 5660,
+        "decision": "withheld",
+        "tier": "low",
+        "withoutSource": {
+          "SHAKE": {
+            "scoreBps": 1920,
+            "decision": "withheld",
+            "tier": "low"
+          },
+          "FRAGILITY": {
+            "scoreBps": 8000,
+            "decision": "approved",
+            "tier": "high"
+          },
+          "REPORTS": {
+            "scoreBps": 5950,
+            "decision": "withheld",
+            "tier": "low"
+          }
+        },
+        "tokyoData": {
+          "meshCode": "533946550506",
+          "ruleVersion": "tokyo-open-v1",
+          "SHAKE": {
+            "datasetId": "tokyo-2022-damage-estimate/tosin-toubu-chokka/50m",
+            "rawInput": {
+              "intensity": 6.373
+            }
+          },
+          "FRAGILITY": {
+            "datasetId": "plateau-2025/13107-sumida/bldg/53394655",
+            "rawInput": {
+              "areasByClass": {
+                "1001": 1119.1,
+                "1002": 159.3,
+                "1003": 21.2,
+                "1011": 0
+              },
+              "countsByClass": {
+                "1001": 9,
+                "1002": 5,
+                "1003": 1,
+                "1011": 0
+              }
+            }
+          },
+          "REPORTS": {
+            "datasetId": "reliefwindow/synthetic-reports-v1",
+            "rawInput": {
+              "points": 45
+            }
+          }
+        },
+        "weather": {
+          "checks": [
+            {
+              "plan": {
+                "cellId": "533946550506",
+                "variable": "rain",
+                "forecast": 2,
+                "unit": "mm/h",
+                "threshold": 10,
+                "margin": 1,
+                "direction": "at least",
+                "forecastExposure": false,
+                "buy": false,
+                "reason": "ClaimGate withheld this block",
+                "slots": {
+                  "first": "2026-12-09T12:30:00.000Z",
+                  "second": "2026-12-09T13:00:00.000Z"
+                }
+              },
+              "readings": [],
+              "outcome": "not bought"
+            },
+            {
+              "plan": {
+                "cellId": "533946550506",
+                "variable": "temp",
+                "forecast": 6,
+                "unit": "°C",
+                "threshold": 2,
+                "margin": 1,
+                "direction": "at most",
+                "forecastExposure": false,
+                "buy": false,
+                "reason": "ClaimGate withheld this block",
+                "slots": {
+                  "first": "2026-12-09T12:30:00.000Z",
+                  "second": "2026-12-09T13:00:00.000Z"
+                }
+              },
+              "readings": [],
+              "outcome": "not bought"
+            }
+          ]
+        },
+        "cutoffBps": 6000,
+        "opened": false,
+        "reason": "below-cutoff",
+        "sourceQuorum": {
+          "required": 2,
+          "pairs": [
+            [
+              "SHAKE",
+              "FRAGILITY"
+            ],
+            [
+              "SHAKE",
+              "REPORTS"
+            ],
+            [
+              "FRAGILITY",
+              "REPORTS"
+            ]
+          ],
+          "canOpenAtCurrentScore": false,
+          "additionalSources": []
+        },
+        "verifierCommand": "npm run verify -- --block 533946550506"
+      },
+      {
+        "incident": "tokyo-earthquake-demo",
+        "cellId": "533946550907",
+        "cellSizeM": 50,
+        "inputs": [
+          {
+            "reading": {
+              "source": "SHAKE",
+              "cellId": "533946550907",
+              "value": 95,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "792297C6A5BBA1D25E766D75E0F6D98D6818C21931CC59A9B6BEDFDEB1C4DE50"
+            },
+            "publicKey": "ED96D8F888908910F0B8408E41B34703CB50FF28ACAB660354A134220999B7550D",
+            "signature": "73EED9CC129018B8798988D0CF5C05B6D64DCE9F35105223D55A2FB34D43C51E9464FAF809AA19E6817E788B10F35876EFD5F177471864903AFB30352DEFFE0A",
+            "anchor": "5FD7F1995D70DA81D86A5EE91E2F4FF511554F9B919E2374DAE4B4A88090B616"
+          },
+          {
+            "reading": {
+              "source": "FRAGILITY",
+              "cellId": "533946550907",
+              "value": 61,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "A5DD44EF90C965A7B5CD4F049C8C2881212A4F15F2C708988BC93AC2E2DA6CE2"
+            },
+            "publicKey": "ED19610BD6B4CDC38CE782A125054CD9B91246D60B8C8F54D21152CBF88223B915",
+            "signature": "19C5D18007CB3F94D07722C351AE5A2A67F2BDAF1CC83F58EEB7D5920FA68649BCE554291B5AD40004BA38A30409935EC7686D368A359E4713DB24F56C072D06",
+            "anchor": "57FAD0CBB5B5121BEA34F526F063E29118EF2316F5FC30D10921ED2363F42F45"
+          },
+          {
+            "reading": {
+              "source": "REPORTS",
+              "cellId": "533946550907",
+              "value": 58,
+              "unit": "normalized points",
+              "observedAt": "2026-12-09T12:00:00.000Z",
+              "inputHash": "1F8907C5B11E7557CD6890A7E663C1B126C0BDC3F1458F53417EB1FDDB40038C"
+            },
+            "publicKey": "EDF42B3F67135F485E5591CA6989B89E958E057F7F9C5484505E7566A7D27D0377",
+            "signature": "7828023C51D63790FA0E3E87A1534134B3A1961C5D02800D2F0703E1CA4E01423A1673493183977B7489595B10CBE53526E744F0E40906BC125D42B6DAC7630D",
+            "anchor": "E7B4B5967AF92373326F3F9B0B2579A32F0E5B10DFF343956539D9BE980AB915"
+          }
+        ],
+        "weights": {
+          "SHAKE": 50,
+          "FRAGILITY": 30,
+          "REPORTS": 20
+        },
+        "scoreBps": 7740,
+        "decision": "approved",
+        "tier": "medium",
+        "withoutSource": {
+          "SHAKE": {
+            "scoreBps": 5980,
+            "decision": "withheld",
+            "tier": "low"
+          },
+          "FRAGILITY": {
+            "scoreBps": 8442,
+            "decision": "approved",
+            "tier": "high"
+          },
+          "REPORTS": {
+            "scoreBps": 8225,
+            "decision": "approved",
+            "tier": "high"
+          }
+        },
+        "tokyoData": {
+          "meshCode": "533946550907",
+          "ruleVersion": "tokyo-open-v1",
+          "SHAKE": {
+            "datasetId": "tokyo-2022-damage-estimate/tosin-toubu-chokka/50m",
+            "rawInput": {
+              "intensity": 6.395
+            }
+          },
+          "FRAGILITY": {
+            "datasetId": "plateau-2025/13107-sumida/bldg/53394655",
+            "rawInput": {
+              "areasByClass": {
+                "1001": 85.5,
+                "1002": 197.4,
+                "1003": 437.6,
+                "1011": 0
+              },
+              "countsByClass": {
+                "1001": 1,
+                "1002": 3,
+                "1003": 8,
+                "1011": 0
+              }
+            }
+          },
+          "REPORTS": {
+            "datasetId": "reliefwindow/synthetic-reports-v1",
+            "rawInput": {
+              "points": 58
+            }
+          }
+        },
+        "weather": {
+          "checks": [
+            {
+              "plan": {
+                "cellId": "533946550907",
+                "variable": "rain",
+                "forecast": 2,
+                "unit": "mm/h",
+                "threshold": 10,
+                "margin": 1,
+                "direction": "at least",
+                "forecastExposure": false,
+                "buy": false,
+                "reason": "ClaimGate withheld this block",
+                "slots": {
+                  "first": "2026-12-09T12:30:00.000Z",
+                  "second": "2026-12-09T13:00:00.000Z"
+                }
+              },
+              "readings": [],
+              "outcome": "not bought"
+            },
+            {
+              "plan": {
+                "cellId": "533946550907",
+                "variable": "temp",
+                "forecast": 6,
+                "unit": "°C",
+                "threshold": 2,
+                "margin": 1,
+                "direction": "at most",
+                "forecastExposure": false,
+                "buy": false,
+                "reason": "ClaimGate withheld this block",
+                "slots": {
+                  "first": "2026-12-09T12:30:00.000Z",
+                  "second": "2026-12-09T13:00:00.000Z"
+                }
+              },
+              "readings": [],
+              "outcome": "not bought"
+            }
+          ]
+        },
+        "cutoffBps": 6000,
+        "opened": false,
+        "reason": "single-source",
+        "approvalAttempt": {
+          "cellId": "533946550907",
+          "source": "SHAKE",
+          "account": "rNCqMK46wNNzpwF1d9RP6ZVfqLyV2FMxSk",
+          "signedTransaction": "12001322000000002400060411201B0006045068400000000000001873008114B78A7161E464186194C7B72019AE4F182BFB942CF3E0107321ED96D8F888908910F0B8408E41B34703CB50FF28ACAB660354A134220999B7550D7440D55E62C6789871FDFB1720E3472834EC6F3873D1A8FD1D99417DD0769E36F45DD10EFF394F2C31AEFC2BD280C0272E8BB43EB5EEFDDE788274E9F0DD5D3C4F09811495F1CD725C49DB650768DA1DCB943EB017B6C7A4E1F1F01AE021701F105245533A3533333934363535303930378414863D52A068AC8511669AD1BA2F7E8FE6BE99794FE1F1",
+          "hash": "5ECBB9C2AA868EC99961F77934E20F8FFA8C6D13C1FCEBA611E4B70B745E4240",
+          "result": "tefBAD_QUORUM",
+          "validated": false
+        },
+        "sourceQuorum": {
+          "required": 2,
+          "pairs": [
+            [
+              "SHAKE",
+              "FRAGILITY"
+            ],
+            [
+              "SHAKE",
+              "REPORTS"
+            ],
+            [
+              "FRAGILITY",
+              "REPORTS"
+            ]
+          ],
+          "canOpenAtCurrentScore": true,
+          "additionalSources": [
+            "FRAGILITY",
+            "REPORTS"
+          ]
+        },
+        "verifierCommand": "npm run verify -- --block 533946550907"
+      }
+    ]
+  },
+  "status": "complete",
+  "completedAt": "2026-12-11T06:51:15.670Z",
+  "resultCounts": {
+    "tesSUCCESS": 82,
+    "tefBAD_QUORUM": 1,
+    "tecNO_PERMISSION": 3,
+    "tecBAD_CREDENTIALS": 2,
+    "tecEXPIRED": 1,
+    "invalidTransaction": 1,
+    "tecNO_TARGET": 1,
+    "tecCRYPTOCONDITION_ERROR": 1
+  },
+  "notes": [
+    "WebSocket on port 51234 did not connect. Using the documented Testnet WebSocket port 51233.",
+    "Connected to wss://s.altnet.rippletest.net:51233 (network ID 1).",
+    "faucet issuer tesSUCCESS 022BA6F52E866CC220B905118AA515315D6F9AD04C875B4059E6F837BF64E760",
+    "faucet authority tesSUCCESS B82F0892019C045BC267F1FDAE24453E6B76F50B6FC0001F1A28DF87466DE832",
+    "faucet gate tesSUCCESS F2B744DEF07EFAAD85157875FD432911082FA7BE1E47A2BC014BB7D56A49CD94",
+    "Testnet faucet accepted 273 XRP for gov and reported a balance of 273 XRP.",
+    "faucet gov tesSUCCESS FE4DB37CE35E33DA4905A04553AE6245942B660E57EC921D8DEE5B07EE92FE6A",
+    "Testnet faucet accepted 258 XRP for prefecture and reported a balance of 258 XRP.",
+    "faucet prefecture tesSUCCESS 8C3F6F58ACCEAEDEC163D0A7BCF857ADFD71CA14848F8C416A3A4448CD3B5708",
+    "Testnet faucet accepted 100 XRP for ngo and reported a balance of 100 XRP.",
+    "faucet ngo tesSUCCESS 72EF17442A64458F21C685222AFFAB3E25533AB3FEC56C2AC737ED46C3319257",
+    "faucet SHAKE tesSUCCESS 6E4939C2D25A2563519349F541021D78FFBCB30A7E19A2B4E5AD2BA623264FA9",
+    "faucet FRAGILITY tesSUCCESS 9142A351FF54E8CBA6D65851B5AFE5C8BA4EFC8387A991626661BEA0CCD8C808",
+    "faucet REPORTS tesSUCCESS 2239798EA51AB90EABC14210E865900C5B6441373BE7EB448F864368E801C795",
+    "faucet resident1 tesSUCCESS 7B09C53BD554151F4F2CB20D54AF765CCFB4CB326AA33085935C8199367B0BED",
+    "faucet resident2 tesSUCCESS 64E55765DDFF8C1E659F32571C257A02DC6C017C6C67D8DA6FD731BC5E359F64",
+    "faucet outside tesSUCCESS C0890A883BF583FE6571B560E7A99E093634C31441CEC80741EA9ABDABB9ECCF",
+    "faucet uncredentialed tesSUCCESS 98B792948F20D0451FCB5D2F277586CE02F2B7F43B4D5560D06B02843A321AF5",
+    "faucet unaccepted tesSUCCESS 61CD8750B5198D82040B54D61CE2DBB0FB7D7E93FC799672E6AE9A0BD0FA136D",
+    "faucet expired tesSUCCESS 4A44FDFEC42D40A9A510D067E96E7720EE462F775C37C9C68AB5DFC9163B1845",
+    "faucet keeper tesSUCCESS B98BDBE0F2BE198F489CCB55AA1BE6D7A89365EE68695911F670EEC3AB508165",
+    "faucet operator tesSUCCESS 07EDCF6383B5B01533CA470565DDBD8268D136F0D61D4B236046FA5BCEBE254E",
+    "1. Sign and anchor the three earthquake sources for each block",
+    "Using Testnet RLUSD from issuer rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG.",
+    "anchor SHAKE 533946550905 tesSUCCESS https://testnet.xrpl.org/transactions/2EAA022E20D5F20E55508025900C41AAB27DE6B5055069FD3978AEA5D778FC19",
+    "anchor FRAGILITY 533946550905 tesSUCCESS https://testnet.xrpl.org/transactions/150715D60C08C21B90F881D6382E00409417483FCD3FC67C984FA6401A9B00D6",
+    "anchor REPORTS 533946550905 tesSUCCESS https://testnet.xrpl.org/transactions/50EF907D37E3F28E136170EA91FF66BA88FE5B52DF2BBB4A07A9A67C8F510D32",
+    "ClaimGate enable DepositAuth tesSUCCESS https://testnet.xrpl.org/transactions/C8E3B6014BDD8243D385886007E47706DE354F778BEF9EA82D26A0BD379B5D2A",
+    "trust line gov tesSUCCESS https://testnet.xrpl.org/transactions/066F62CEB72D1410C29BCDFE967649AAC0A329D71DCC9693BCD5A13FCC49C5F8",
+    "trust line prefecture tesSUCCESS https://testnet.xrpl.org/transactions/D57CCB307D997FE2C0F396361069B1E9098351F02AE0F54CF41630B81CB4CE07",
+    "anchor SHAKE 533946551003 tesSUCCESS https://testnet.xrpl.org/transactions/61E7D4C373A57DC41BA8A0958CFA6C341DB192E6A1F420C8B3C4AB973055BBAB",
+    "anchor FRAGILITY 533946551003 tesSUCCESS https://testnet.xrpl.org/transactions/8BD158F3A7B509F9B05D229D0BA257AB86347454131ADEABF2D671CCD3E4CBD8",
+    "anchor REPORTS 533946551003 tesSUCCESS https://testnet.xrpl.org/transactions/A6F2F94F3231A170DACDE1060E0979E8EBAEFB45A5AE287C6A7EB9B28FBA22D4",
+    "ClaimGate install 2-of-3 source SignerList tesSUCCESS https://testnet.xrpl.org/transactions/1C04AACF1C04BDBCFCEAA5DC77226E80B4CDD0046AE45451793AF481B36082CA",
+    "anchor SHAKE 533946550506 tesSUCCESS https://testnet.xrpl.org/transactions/2A33416B64FD99980E8FC4395B737365A93279176C704FB9D5F8B8CA77710FE2",
+    "anchor FRAGILITY 533946550506 tesSUCCESS https://testnet.xrpl.org/transactions/BD50BC80713185D4C8505EA90280F5BEEE51D265345DC906EE227D9BEA807120",
+    "anchor REPORTS 533946550506 tesSUCCESS https://testnet.xrpl.org/transactions/734E5FBCC44CF43C742302D18265D6B4022BFF4BB5B98FCA4B9BCDF3FC639486",
+    "ClaimGate disable master key tesSUCCESS https://testnet.xrpl.org/transactions/FD501B83D001A225F051ADCBF7E2653179A795FCD8E6D4EACC2D7D2BE598F0EB",
+    "trust line ngo tesSUCCESS https://testnet.xrpl.org/transactions/2E21CE82190A4F68834D140377BADE35613E3471DA86245A42B635E9D289C9FC",
+    "anchor SHAKE 533946550907 tesSUCCESS https://testnet.xrpl.org/transactions/5FD7F1995D70DA81D86A5EE91E2F4FF511554F9B919E2374DAE4B4A88090B616",
+    "anchor FRAGILITY 533946550907 tesSUCCESS https://testnet.xrpl.org/transactions/57FAD0CBB5B5121BEA34F526F063E29118EF2316F5FC30D10921ED2363F42F45",
+    "anchor REPORTS 533946550907 tesSUCCESS https://testnet.xrpl.org/transactions/E7B4B5967AF92373326F3F9B0B2579A32F0E5B10DFF343956539D9BE980AB915",
+    "trust line resident1 tesSUCCESS https://testnet.xrpl.org/transactions/3523F63B8A72FD22B1A532B0F174F4E2CBCD20A975555C8423600A4DD0273CB1",
+    "trust line resident2 tesSUCCESS https://testnet.xrpl.org/transactions/C9FABD1B3ACE6AAEFC4423B6948633168983C07921908F40CE87E3A9309FC29B",
+    "buy 192 Testnet RLUSD for gov (cap 229935242 drops) tesSUCCESS https://testnet.xrpl.org/transactions/A47E6C172A9471AAC75CDCC187CA2512E750AFF0D21B41CE291EE5BB6B2ACF9F",
+    "buy 180 Testnet RLUSD for prefecture (cap 215647986 drops) tesSUCCESS https://testnet.xrpl.org/transactions/622A2B72EED5CB730F19F0484E964E2A918E1BBC797964B9731A027DAEADB072",
+    "buy 60 Testnet RLUSD for ngo (cap 71900670 drops) tesSUCCESS https://testnet.xrpl.org/transactions/F060ED8A34571D359A7410A1E3AAF7D726F39ED379F215270910311DD18A1EDD",
+    "2. Open two blocks, withhold one below the score cutoff, and test one signature on the fourth",
+    "approve 533946550905 with 2 source signature(s) tesSUCCESS https://testnet.xrpl.org/transactions/63D824791E25C26CFB4C828F98BEB6EFD8D4BCEC7B77591E8EE44DA78081C078",
+    "approve 533946551003 with 2 source signature(s) tesSUCCESS https://testnet.xrpl.org/transactions/0ADAE5C94E532C739F7B1354F88720755CA0B0E905113CFC16AE9FAAA811E161",
+    "approve 533946550907 with 1 source signature(s) tefBAD_QUORUM 5ECBB9C2AA868EC99961F77934E20F8FFA8C6D13C1FCEBA611E4B70B745E4240",
+    "3. Issue residence credentials and submit claims through ClaimGate",
+    "issue RES:533946550905 to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2 tesSUCCESS https://testnet.xrpl.org/transactions/C4E55A73E52BDFC21E1B1A38D6328E9D32744278C01C9D46AEFE939F6144D7C8",
+    "accept RES:533946550905 by rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2 tesSUCCESS https://testnet.xrpl.org/transactions/FD279E56668284C8AB40F127DDC70510C3694722F5D24324A6F14809C674A2C0",
+    "issue RES:533946551003 to rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY tesSUCCESS https://testnet.xrpl.org/transactions/9E4ED4D26881B90A1B45B8058C42AFBD8CDB9229822790240AB51659657E94FC",
+    "accept RES:533946551003 by rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY tesSUCCESS https://testnet.xrpl.org/transactions/3654325A1C2A30196F5981B273148ED256593E068AEE57050FBE3B56120433BE",
+    "resident creates one Ticket before losing network tesSUCCESS https://testnet.xrpl.org/transactions/1E6E3A556A90897EEB131384B64D622B9B35460A7C930F0B50D65DDF90871746",
+    "Resident rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY signed a claim on Ticket 394271 with no ledger deadline (A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3). From here on the resident's wallet sends nothing.",
+    "faucet shelter helper tesSUCCESS 3A28FF9B7CD5DFCB26C6002EFD0D4BDB33F8C208BCD6587EA0A2ABA1EC2F25DA",
+    "issue RES:533946550506 to r45Z4eFoYtZjYxCYUHWs6KWHTqxZM9U65y tesSUCCESS https://testnet.xrpl.org/transactions/4203806360897B1D3E9455B79B47EA70EB89E116215F62022F16EA37541AE4C0",
+    "accept RES:533946550506 by r45Z4eFoYtZjYxCYUHWs6KWHTqxZM9U65y tesSUCCESS https://testnet.xrpl.org/transactions/3FBB0DC72DEA0667C348FA2A82B5FB6BA24A18455FA53A2C1024861FF57B908A",
+    "issue RES:533946550905 to rnUWe9GzQt1c2B3AKVsapKobKVBmAAuoYr tesSUCCESS https://testnet.xrpl.org/transactions/5FF06F9AB67A74B62D3554606D22664547B9681FBAC53F861EC07F95C9FCF90D",
+    "issue RES:533946550905 to r9TTKEpS7eb8eJjymeiQoT3pJUtpNg7piG tesSUCCESS https://testnet.xrpl.org/transactions/ABA65A7E1CE4FDC23AC0B2AC7ECBE5D699AD741CB5A022138942D7FF4428865A",
+    "accept RES:533946550905 by r9TTKEpS7eb8eJjymeiQoT3pJUtpNg7piG tesSUCCESS https://testnet.xrpl.org/transactions/7E77502739075FC89C1537D0130E9F5D973E9EDA83C28B3395F41EB20989E992",
+    "claim second eligible resident in approved cell (pre-signed on a Ticket, sent by a shelter helper) tesSUCCESS https://testnet.xrpl.org/transactions/A7D736463DACE031676DEFBEEE1FF709CDE6214E56DE0416F76CF3C0B11BE7C3",
+    "claim eligible resident in approved cell tesSUCCESS https://testnet.xrpl.org/transactions/72ADE87951AE9B3D023D8EA176B16AE0110D538A296FCF7A20ACD53A14EC4DEC",
+    "attack claim credential for non-approved cell tecNO_PERMISSION https://testnet.xrpl.org/transactions/62B8C7F6EA909C1ED4BE6098694837E7B06D5206F8E266E0C40572D8CAF2FBE8",
+    "claim without credential tecNO_PERMISSION https://testnet.xrpl.org/transactions/F11CFE417B410B70E3C720B29BD4EAB3143292A17CF02BED9EF7060F92A8F8FA",
+    "claim with issued but unaccepted credential tecBAD_CREDENTIALS https://testnet.xrpl.org/transactions/80CDFCCDA2DF32C9B4B6C0E2F987D9ADF83297F111B5C1491A8A7C10D54996B0",
+    "retire RES:533946550905 after the first claim tesSUCCESS https://testnet.xrpl.org/transactions/D3AAC3CB1DDC919B86FDF1B1189F8BC4EDCA6CA3B4D9BCFB8C2C158B9D290C65",
+    "retire RES:533946551003 after the first claim tesSUCCESS https://testnet.xrpl.org/transactions/42A02ECA33756A23912FC87D492E84F33D08E4438846DD912D84DE444CBA2E5F",
+    "claim with expired accepted credential tecEXPIRED https://testnet.xrpl.org/transactions/35F965513089A384E627925180D2CEA2564F9314F4CEE176A4E5D44D48C4EDF0",
+    "attack second claim by same resident tecBAD_CREDENTIALS https://testnet.xrpl.org/transactions/80499383EBCCF7AFBF5E36DC305CFB31FE2A6AF72CBF224194117C1320932D41",
+    "faucet weather buyer tesSUCCESS 60FE72D6E623F787345281D4ED00884EB38414F5BA1DCABE3250AA619BDC7908",
+    "faucet weather vendor tesSUCCESS DA077755F8D75ADC2C51D99F82B06668E62DABF7E9E3DA7C294E2114CB47FB4A",
+    "weather buyer RLUSD trust line tesSUCCESS https://testnet.xrpl.org/transactions/53F1DA350706C24A33FE4133695D29A808F148578F3B84C2C711BA283497A175",
+    "buy 0.1 Testnet RLUSD (cap 0.2 XRP) tesSUCCESS https://testnet.xrpl.org/transactions/7D798AEDB5BC24E8F788D30EB876CD8E1AECAB23C573B91764C30F117AC43B9A",
+    "weather vendor RLUSD trust line tesSUCCESS https://testnet.xrpl.org/transactions/EF0CAEFAC7D0BD9BF6C0E8D122A67C4AA4F6FB4BFC781B038104B24C936D4874",
+    "Weather buyer funded with 0.1 Testnet RLUSD.",
+    "4. Donors lock and pay the base grants",
+    "create gov-v1 escrow to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2 tesSUCCESS https://testnet.xrpl.org/transactions/4FCD99E2A2B8F223BB1DF552001ED2B4A3D6FAEBBDAE6BEA87A82EDE73547483",
+    "create prefecture-v1 escrow to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2 tesSUCCESS https://testnet.xrpl.org/transactions/349FDB3AED44DB9933C3AAD509605514E5199AC1B0C8ED54EBB4666EFE32CF14",
+    "create ngo-v1 escrow to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2 tesSUCCESS https://testnet.xrpl.org/transactions/BA75639BE50527D10735ADE2F01A7C0BE41C7DA332B32AB7484AAAFC264769BB",
+    "create gov-v1 escrow to rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY tesSUCCESS https://testnet.xrpl.org/transactions/A11D001A09CC7BDE0A8733F3728E070B397283E295F03823E1E7A0F22A1CA936",
+    "create prefecture-v1 escrow to rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY tesSUCCESS https://testnet.xrpl.org/transactions/ACAB6B1C23048B1C4B788A85C6D8EEB87EC9CA54A54BB1E98ADF13BAC1B64E55",
+    "attack early EscrowCancel tecNO_PERMISSION https://testnet.xrpl.org/transactions/EA10A97ED7663EC200A0CC73DCBCACC70804B739DAF29C2754BA244B01CFD276",
+    "attack EscrowFinish with a replacement Destination invalidTransaction 333C7359F055F0BF4D05BEAF7BF7C58188BB38677EBFBB9481960E1F0C618B52",
+    "attack EscrowFinish with the wrong Owner tecNO_TARGET https://testnet.xrpl.org/transactions/DFC30755D9B77465763F903097B8B6AAC891D21D1D673D5A6288A6F84F3ECDA6",
+    "control operator finishes escrow for its fixed resident tesSUCCESS https://testnet.xrpl.org/transactions/45FF7488E941DB90D602079111B16A344FD2FC3525BC7717CB2B48918E786CA1",
+    "finish prefecture-v1 escrow tesSUCCESS https://testnet.xrpl.org/transactions/B07B6BEEEF86576B46A0DC2378911C56C0EDBF39C656C5656270E0664C2E1238",
+    "finish ngo-v1 escrow tesSUCCESS https://testnet.xrpl.org/transactions/08E06F45ABAD52BFE1F65D4AECFC533E9588F4524080E9EDF42B9AD318E5DC6D",
+    "shelter helper finishes the prefecture grant for the offline resident tesSUCCESS https://testnet.xrpl.org/transactions/A4104BA2128462FE52F19BC3B7367307C5CC0B03121E2DA547B341B2E4452C03",
+    "5. Prefecture locks the conditional weather top-ups before the buyer requests readings",
+    "create prefecture-weather-v1 escrow to rs33onSgvoKfgS3uYdkTUAjN5FGM2npvX2 tesSUCCESS https://testnet.xrpl.org/transactions/F4CF5ACA693A8B657F286333355D00FF47DA6E87FB220769A1FD16854C2DB8E0",
+    "create prefecture-weather-v1 escrow to rfxHRvby6h4XJg95HpfcPauKfToZ5LqoUY tesSUCCESS https://testnet.xrpl.org/transactions/D7CAFC5D2DD580104BF69FAD8E45FBD649428E82DC1B4FC2285DF529BB625700",
+    "6. Buy weather close to the threshold and anchor each paid reading pair",
+    "Weather 533946550905 rain: buying two readings — forecast 10.5 is within 1 of threshold 10.",
+    "weather x402 533946550905 rain first: bought 12 mm/h via t54-x402, tesSUCCESS https://testnet.xrpl.org/transactions/E500D410C4A77D68E943577F80FBECB731834BB50B293F7059B9A056AD0B0F78",
+    "weather x402 533946550905 rain second: bought 11.5 mm/h via t54-x402, tesSUCCESS https://testnet.xrpl.org/transactions/BBCE80E8DE53D93DB0487A50B0CC6C0FBDC81CA36136675FFD1B02AFCFE1115D",
+    "Weather 533946550905 temp: not bought — forecast 8 is more than 1 above threshold 2.",
+    "anchor weather evidence 533946550905 tesSUCCESS https://testnet.xrpl.org/transactions/7827251CC6D8EB9B2D5AF5E367A1FD2CF415026FAB1B70B663DC936765EAB467",
+    "attack finish weather top-up without preimage tecCRYPTOCONDITION_ERROR https://testnet.xrpl.org/transactions/6A9D89C6D900859C8EEE154B479BBC255CAC60D00A6298B57A5CD352D469B2F7",
+    "release weather top-up 533946550905 tesSUCCESS https://testnet.xrpl.org/transactions/891A12F0797FEC92E457BB2E10BFAB2081454D7461214552F3C18520DFB33E23",
+    "Weather 533946551003 rain: not bought — forecast 3 is more than 1 below threshold 10.",
+    "Weather 533946551003 temp: buying two readings — forecast 1.8 is within 1 of threshold 2.",
+    "weather x402 533946551003 temp first: bought 1.4 °C via t54-x402, tesSUCCESS https://testnet.xrpl.org/transactions/3CDBBDE9FD67991ED8624313B89639554D57B6F1474FF8EFCD0986DDA01C2BD1",
+    "weather x402 533946551003 temp second: bought 2.8 °C via t54-x402, tesSUCCESS https://testnet.xrpl.org/transactions/683A6EB7D76E327E55BBD31D37E0DC9E0751DB606871325523CAB49A5196F425",
+    "anchor weather evidence 533946551003 tesSUCCESS https://testnet.xrpl.org/transactions/8EC939C6E00328820B0B8F7EE60CC84C0F87D3A951E3DE297140AA0634F4B371",
+    "533946551003 disagreement. Top-up will expire.",
+    "Weather 533946550506 rain: not bought — ClaimGate withheld this block.",
+    "Weather 533946550506 temp: not bought — ClaimGate withheld this block.",
+    "Weather 533946550907 rain: not bought — ClaimGate withheld this block.",
+    "Weather 533946550907 temp: not bought — ClaimGate withheld this block.",
+    "7. Wait for expiry and have the bystander return the disputed top-up and unclaimed base grant",
+    "cancel expired prefecture-weather-v1 escrow tesSUCCESS https://testnet.xrpl.org/transactions/34DF56CE031D5B2603C3F62789D75B74C4E14A7AD6F2BCD10700FD677AD1F6F7",
+    "Bystander returned 20 RLUSD to the prefecture at ledger 394408.",
+    "cancel expired gov-v1 escrow tesSUCCESS https://testnet.xrpl.org/transactions/E904C230862537DE35DBB59BF19C806919AA357F46D6C2780874B1940741CDB7",
+    "Keeper returned 60 RLUSD. Donor spendable RLUSD 32 → 92.",
+    "8. Verify the public evidence and donor conservation from the validated ledger",
+    "Verified at ledger 394410. Approved blocks 533946550905, 533946551003. 2 validated claims including duplicates.",
+    "Donor          Locked    Paid    Returned    Still locked (RLUSD)",
+    "gov               160     100          60               0",
+    "prefecture        150     130          20               0",
+    "ngo                50      50           0               0"
+  ]
+}
