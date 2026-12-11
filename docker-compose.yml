@@ -18,6 +18,7 @@ services:
       WEATHER_PORT: "8080"
       CURRENCY_MODE: ${CURRENCY_MODE:-}
       REPEAT_EVENT: ${REPEAT_EVENT:-}
+      OFFLINE_CLAIM: ${OFFLINE_CLAIM:-}
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 2s
@@ -31,6 +32,7 @@ services:
       API_PORT: "3000"
       CURRENCY_MODE: ${CURRENCY_MODE:-}
       REPEAT_EVENT: ${REPEAT_EVENT:-}
+      OFFLINE_CLAIM: ${OFFLINE_CLAIM:-}
     ports:
       - "127.0.0.1:${API_PORT:-3000}:3000"
   ui:
@@ -43,6 +45,7 @@ services:
       WEATHER_VENDOR_ORIGIN: http://vendor:8080
       CURRENCY_MODE: ${CURRENCY_MODE:-}
       REPEAT_EVENT: ${REPEAT_EVENT:-}
+      OFFLINE_CLAIM: ${OFFLINE_CLAIM:-}
     depends_on:
       vendor:
         condition: service_healthy
@@ -53,6 +56,7 @@ services:
     environment:
       CURRENCY_MODE: ${CURRENCY_MODE:-}
       REPEAT_EVENT: ${REPEAT_EVENT:-}
+      OFFLINE_CLAIM: ${OFFLINE_CLAIM:-}
   keeper:
     <<: *relief
     profiles: ["jobs"]
@@ -60,6 +64,7 @@ services:
     environment:
       CURRENCY_MODE: ${CURRENCY_MODE:-}
       REPEAT_EVENT: ${REPEAT_EVENT:-}
+      OFFLINE_CLAIM: ${OFFLINE_CLAIM:-}
     volumes:
       - .:/data:ro
   verify:
@@ -69,5 +74,6 @@ services:
     environment:
       CURRENCY_MODE: ${CURRENCY_MODE:-}
       REPEAT_EVENT: ${REPEAT_EVENT:-}
+      OFFLINE_CLAIM: ${OFFLINE_CLAIM:-}
     volumes:
       - .:/data:ro

@@ -11,6 +11,9 @@ import type { EvidenceCard } from './evidence.ts';
 import { approveCell, claimCell, configureGate, firstClaim, gateInfo, issueResidence, retireResidence, submitClaim } from './eligibility.ts';
 import { createAllocation, finishEscrow, planAllocation, revertExpired } from './escrow.ts';
 import { accountHistory, Ledger, ledgerHead, ReliefError, waitPast } from './ledger.ts';
+import { fundTestnetWallet } from './accounts.ts';
+import { presignClaim, type OfflineClaimReport } from './offline.ts';
+import { Wallet as XrplWallet } from 'xrpl';
 import type { TxRecord } from './ledger.ts';
 import { decodeMemos } from './trail.ts';
 import { collectWeather, plannedWeather, weatherAnchorMemos, weatherCustody, type WeatherEvidence } from './weather-policy.ts';
@@ -113,6 +116,10 @@ export async function runDemo(
   ledger.note('3. Issue residence credentials and submit claims through ClaimGate');
   const firstID = await issueResidence(ledger, authority, wallets.resident1, high);
   const secondID = await issueResidence(ledger, authority, wallets.resident2, medium);
+  const offlineClaim = process.env.OFFLINE_CLAIM === '1';
+  const presigned = offlineClaim ? await presignClaim(ledger, gate.address, wallets.resident2, secondID) : undefined;
+  const helper = offlineClaim ? XrplWallet.generate() : undefined;
+  if (helper) await fundTestnetWallet(ledger, helper, 'shelter helper');
   const outsideID = await issueResidence(ledger, authority, wallets.outside, withheld);
   const unacceptedID = await issueResidence(ledger, authority, wallets.unaccepted, high, false);
   evidence.attackCredentials = { first: firstID, outside: outsideID, unaccepted: unacceptedID };
@@ -122,7 +129,8 @@ export async function runDemo(
 
   const [first, second, outside, noCred, unaccepted] = await Promise.all([
     submitClaim(ledger, gate.address, wallets.resident1, 'claim eligible resident in approved cell', firstID),
-    submitClaim(ledger, gate.address, wallets.resident2, 'claim second eligible resident in approved cell', secondID),
+    presigned ? ledger.relay('claim second eligible resident in approved cell (pre-signed on a Ticket, sent by a shelter helper)', presigned.signedClaim)
+      : submitClaim(ledger, gate.address, wallets.resident2, 'claim second eligible resident in approved cell', secondID),
     submitClaim(ledger, gate.address, wallets.outside, 'attack claim credential for non-approved cell', outsideID),
     submitClaim(ledger, gate.address, wallets.uncredentialed, 'claim without credential'),
     submitClaim(ledger, gate.address, wallets.unaccepted, 'claim with issued but unaccepted credential', unacceptedID),
@@ -166,7 +174,16 @@ export async function runDemo(
   report.escrows = escrows;
   await attackEscrow(ledger, attacks, paid[0], returnEscrow, operator);
   for (const escrow of paid.slice(1)) await finishEscrow(ledger, escrow, wallets.resident1);
-  await finishEscrow(ledger, secondPrefecture, wallets.resident2);
+  const secondPay = await finishEscrow(ledger, secondPrefecture, helper ?? wallets.resident2,
+    helper ? { label: 'shelter helper finishes the prefecture grant for the offline resident' } : {});
+  if (presigned && helper) {
+    report.offlineClaim = {
+      ...presigned, helper: helper.address,
+      relay: { hash: second.hash, result: second.result, ledgerIndex: second.ledgerIndex,
+        note: 'The demo script sent the signed bytes in the role of a shelter helper, without the resident wallet. The ledger records the resident as the sender; who relayed them is not on the ledger.' },
+      pay: { hash: secondPay.hash, submittedBy: helper.address, ledgerIndex: secondPay.ledgerIndex, owner: secondPrefecture.owner },
+    } satisfies OfflineClaimReport;
+  }
   publish();
 
   ledger.note('5. Prefecture locks the conditional weather top-ups before the buyer requests readings');

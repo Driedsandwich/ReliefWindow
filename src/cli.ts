@@ -147,6 +147,13 @@ async function main() {
         const { verifyRepeatReport } = await import('./repeat.ts');
         verifyRepeatReport(audit, written, evidence.addresses);
       }
+      let offlineLines: string[] = [];
+      const offlineItem = (written as { offlineClaim?: unknown } | undefined)?.offlineClaim;
+      if (offlineItem) {
+        const { verifyOfflineClaim } = await import('./offline.ts');
+        offlineLines = await verifyOfflineClaim(client, offlineItem as never,
+          Object.values(evidence.addresses).flatMap((value) => typeof value === 'string' ? [value] : []));
+      }
       if (process.argv[3] === '--block') {
         const card = audit.blockCards.find(({ cellId }) => cellId === process.argv[4]);
         if (!card) throw new ReliefError('Choose a block ID from the public evidence cards.');
@@ -155,6 +162,7 @@ async function main() {
       else {
         printConservation(audit);
         printRepeatEvent(audit);
+        for (const line of offlineLines) console.log(line);
       }
     } finally {
       await client.disconnect();

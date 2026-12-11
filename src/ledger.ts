@@ -1,5 +1,5 @@
 import { setTimeout as pause } from 'node:timers/promises';
-import { Client, hashes, multisign, rippleTimeToISOTime } from 'xrpl';
+import { Client, decode, hashes, multisign, rippleTimeToISOTime } from 'xrpl';
 import type { SubmittableTransaction, TransactionMetadata, Wallet } from 'xrpl';
 
 export const requestedEndpoint = 'wss://s.altnet.rippletest.net:51234';
@@ -163,6 +163,45 @@ export class Ledger {
     const tx_blob = multisign(signers.map((signer) => signer.sign(filled, true).tx_blob));
     const result = await this.submitSigned(label, filled, { tx_blob, hash: hashes.hashSignedTx(tx_blob) });
     return { ...result, signedTransaction: tx_blob };
+  }
+
+  // Sends a transaction that someone else signed earlier (for example a Ticket claim with no LastLedgerSequence).
+  async relay(label: string, signedTransaction: string, maxPolls = 40) {
+    const tx = decode(signedTransaction) as unknown as SubmittableTransaction;
+    const hash = hashes.hashSignedTx(signedTransaction);
+    const start = Date.now();
+    const record: TxRecord = {
+      label, type: tx.TransactionType, account: tx.Account, hash, explorer: null,
+      submittedAt: new Date(start).toISOString(), validated: false, result: null,
+    };
+    this.transactions.push(record);
+    let meta: TransactionMetadata | undefined;
+    try {
+      const { result } = await this.client.request({ command: 'submit', tx_blob: signedTransaction });
+      record.submitCode = result.engine_result;
+      if (/^(?:tem|tel|tef(?!ALREADY$))/.test(record.submitCode)) record.result = record.submitCode;
+      else {
+        for (let attempt = 0; attempt < maxPolls; attempt++) {
+          const lookup = await this.lookup(hash);
+          if (lookup?.validated && lookup.meta && typeof lookup.meta !== 'string') {
+            meta = lookup.meta;
+            record.result = meta.TransactionResult;
+            record.validated = true;
+            record.explorer = txLink(hash);
+            record.ledgerIndex = lookup.ledger_index;
+            record.ledgerCloseTime = lookup.close_time_iso;
+            break;
+          }
+          await pause(1_800);
+        }
+      }
+      if (!record.result) throw new ReliefError(`${label}: unresolved relayed submission ${hash}.`);
+    } finally {
+      record.observedAt = new Date().toISOString();
+      record.elapsedMs = Date.now() - start;
+      this.note(`${label} ${record.result ?? 'validation unknown'} ${record.explorer ?? hash}`);
+    }
+    return { ...record, meta };
   }
 
   private async submitSigned(
