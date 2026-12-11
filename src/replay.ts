@@ -54,7 +54,7 @@ export async function replayAttack(ledger: Ledger, privateRoot: string, evidence
   const operatorPath = join(dir, '.env.operator');
   const operator = name === 'operator-finish' && existsSync(operatorPath) ? loadOperator(operatorPath) : undefined;
   if (name === 'operator-finish' && (!operator || operator.address !== evidence.addresses.operator)) {
-    throw new ReplayUnavailable('Run the Mode B demo to provision the matching operator wallet.');
+    throw new ReplayUnavailable('Run the current demo to provision the matching operator wallet.');
   }
 
   // The repeatable escrow cases use a 0.01 Testnet XRP fixture outside the relief grants.

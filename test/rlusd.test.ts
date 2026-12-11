@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Wallet } from 'xrpl';
-import { assetFor, configureCurrency, parseMode, rlusdIssuer } from '../src/currency.ts';
+import { assetFor, configureCurrency, modeFromReport, modeLabel, parseMode, rlusdIssuer } from '../src/currency.ts';
 import { donorNeeds, rlusdMargin, scriptedTiers } from '../src/funding.ts';
 import { Ledger } from '../src/ledger.ts';
 import { verifyReportAssets } from '../src/verify.ts';
@@ -20,9 +20,24 @@ test('Mode A uses the published RLUSD issuer and currency, whatever the fallback
   assert.deepEqual(assetFor('A', Wallet.generate().address), rlusd);
   assert.deepEqual(assetFor('A', 'someone else'), assetFor('A', 'another'));
   assert.notEqual(assetFor('B', 'fallback').issuer, rlusdIssuer);
-  assert.equal(parseMode(undefined), 'B');
+  assert.equal(parseMode(undefined), 'A');
+  assert.equal(parseMode(''), 'A');
   assert.equal(parseMode('A'), 'A');
+  assert.equal(parseMode('B'), 'B');
   assert.throws(() => parseMode('C'), /CURRENCY_MODE must be A or B/);
+});
+
+test('Commands that read a run take its mode from the report unless CURRENCY_MODE is set', () => {
+  assert.equal(modeFromReport({ mode: 'A' }, undefined), 'A');
+  assert.equal(modeFromReport({ mode: 'B' }, ''), 'B');
+  assert.equal(modeFromReport({ schemaVersion: 2 }, undefined), 'B');
+  assert.equal(modeFromReport(undefined, undefined), 'B');
+  assert.equal(modeFromReport({ mode: 'B' }, 'A'), 'A');
+  assert.equal(modeFromReport({ mode: 'A' }, 'B'), 'B');
+  assert.throws(() => modeFromReport({ mode: 'C' }, undefined), /other than A or B/);
+  assert.throws(() => modeFromReport({ mode: 'A' }, 'C'), /CURRENCY_MODE must be A or B/);
+  assert.match(modeLabel('A'), /^Currency: Testnet RLUSD \(CURRENCY_MODE=A\)$/);
+  assert.match(modeLabel('B'), /^Currency: tUSD.*\(CURRENCY_MODE=B\)$/);
 });
 
 test('Mode A has no skipped path and refuses to start without a funding plan', async () => {

@@ -16,6 +16,8 @@ services:
       WEATHER_VENDOR_ORIGIN: http://vendor:8080
       WEATHER_HOST: 0.0.0.0
       WEATHER_PORT: "8080"
+      CURRENCY_MODE: ${CURRENCY_MODE:-}
+      REPEAT_EVENT: ${REPEAT_EVENT:-}
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 2s
@@ -27,6 +29,8 @@ services:
     environment:
       API_HOST: 0.0.0.0
       API_PORT: "3000"
+      CURRENCY_MODE: ${CURRENCY_MODE:-}
+      REPEAT_EVENT: ${REPEAT_EVENT:-}
     ports:
       - "127.0.0.1:${API_PORT:-3000}:3000"
   ui:
@@ -37,6 +41,8 @@ services:
     command: ["node", "src/cli.ts", "demo"]
     environment:
       WEATHER_VENDOR_ORIGIN: http://vendor:8080
+      CURRENCY_MODE: ${CURRENCY_MODE:-}
+      REPEAT_EVENT: ${REPEAT_EVENT:-}
     depends_on:
       vendor:
         condition: service_healthy
@@ -44,15 +50,24 @@ services:
     <<: *relief
     profiles: ["jobs"]
     command: ["node", "src/cli.ts", "attacks"]
+    environment:
+      CURRENCY_MODE: ${CURRENCY_MODE:-}
+      REPEAT_EVENT: ${REPEAT_EVENT:-}
   keeper:
     <<: *relief
     profiles: ["jobs"]
     command: ["node", "src/cli.ts", "keeper", "--watch"]
+    environment:
+      CURRENCY_MODE: ${CURRENCY_MODE:-}
+      REPEAT_EVENT: ${REPEAT_EVENT:-}
     volumes:
       - .:/data:ro
   verify:
     <<: *relief
     profiles: ["jobs"]
     command: ["node", "src/cli.ts", "verify"]
+    environment:
+      CURRENCY_MODE: ${CURRENCY_MODE:-}
+      REPEAT_EVENT: ${REPEAT_EVENT:-}
     volumes:
       - .:/data:ro

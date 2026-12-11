@@ -11,7 +11,7 @@ export async function auditRoles(client: Client, evidence: PublicEvidence, mode:
   const { operator, gate, authority } = addresses;
   const asset = assetFor(mode, addresses.issuer);
   const issuer = asset.issuer;
-  if (!operator) throw new ReliefError('This evidence predates the distinct operator wallet. Run the Mode B demo.');
+  if (!operator) throw new ReliefError('This evidence predates the distinct operator wallet. Run the current demo.');
   const snapshot = await ledgerHead(client);
   const donorAccounts = donors.map((role) => addresses[role]);
   const protectedAccounts = [...new Set([gate, issuer, authority, ...donorAccounts, ...sources.map((source) => addresses[source])])];

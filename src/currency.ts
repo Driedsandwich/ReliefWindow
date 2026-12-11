@@ -113,10 +113,27 @@ export async function buyRlusd(ledger: Ledger, asset: Asset, role: string, walle
     hash: fill.hash, heldAfter: after.toFixed() };
 }
 
+// An unset or empty CURRENCY_MODE means the default, Testnet RLUSD. Compose passes an empty string when it is unset.
 export function parseMode(value: string | undefined = process.env.CURRENCY_MODE): Mode {
-  if (value === undefined || value === 'B') return 'B';
-  if (value === 'A') return 'A';
+  if (value === undefined || value === '' || value === 'A') return 'A';
+  if (value === 'B') return 'B';
   throw new ReliefError('CURRENCY_MODE must be A or B.');
+}
+
+// Commands that read a written run take the mode from its report. An explicit CURRENCY_MODE wins. A missing or
+// unreadable report, or one without a mode field, is mode B.
+export function modeFromReport(report: unknown, explicit: string | undefined = process.env.CURRENCY_MODE): Mode {
+  if (explicit !== undefined && explicit !== '') return parseMode(explicit);
+  const written = (report as { mode?: unknown } | undefined)?.mode;
+  if (written === undefined) return 'B';
+  if (written === 'A' || written === 'B') return written;
+  throw new ReliefError('The run report names a mode other than A or B.');
+}
+
+export function modeLabel(mode: Mode) {
+  return mode === 'A'
+    ? 'Currency: Testnet RLUSD (CURRENCY_MODE=A)'
+    : 'Currency: tUSD, a locally issued Testnet substitute for RLUSD (CURRENCY_MODE=B)';
 }
 
 const lineLimit = 10_000;

@@ -5,7 +5,8 @@ import { loadEnvFile } from 'node:process';
 import { setup } from './accounts.ts';
 import { lockRun, writeJSON } from './local.ts';
 import type { Attack } from './attacks.ts';
-import { parseMode } from './currency.ts';
+import { modeFromReport, modeLabel, parseMode } from './currency.ts';
+import type { Mode } from './currency.ts';
 import { planRlusd } from './funding.ts';
 import { damageSource } from './damage.ts';
 import { runDemo } from './demo.ts';
@@ -20,8 +21,6 @@ import { connectTestnet, Ledger, ReliefError, rpcError } from './ledger.ts';
 const command = process.argv[2];
 const data = resolve(process.env.RELIEF_DATA_DIR ?? '.');
 if (!['keeper', 'roles', 'verify'].includes(command ?? '') && existsSync(join(data, '.env'))) loadEnvFile(join(data, '.env'));
-const mode = process.env.CURRENCY_MODE ?? 'B';
-const currencyMode = () => parseMode(mode);
 const evidencePath = join(data, 'evidence', 'tokyo.json');
 const reportPath = resolve(data, process.env.REPORT_FILE || 'demo_report.json');
 const attackPath = join(data, 'attacks_report.json');
@@ -33,6 +32,8 @@ const readEvidence = () => JSON.parse(readFileSync(evidencePath, 'utf8')) as Pub
 const startedAt = new Date().toISOString();
 const ledgerTxs: Ledger['transactions'] = [];
 const attacks: Attack[] = [];
+// demo, attacks and run-all start in the default Testnet RLUSD. The other commands take the mode from the run report.
+let mode: Mode = 'A';
 const report: Record<string, unknown> = { schemaVersion: 2, mode, startedAt, transactions: ledgerTxs };
 const notes: string[] = [];
 const note = (line: string) => {
@@ -40,12 +41,23 @@ const note = (line: string) => {
   console.log(line);
 };
 
+function writtenReport(): unknown {
+  try {
+    return JSON.parse(readFileSync(reportPath, 'utf8')) as unknown;
+  } catch {
+    return undefined;
+  }
+}
+
+// The mode of the run on disk. CURRENCY_MODE, when set, overrides the report.
+const currencyMode = () => modeFromReport(writtenReport());
+
 async function main() {
   if (command === 'api' || (command === 'attacks' && process.argv[3])) {
     const { client } = await connectTestnet(note);
     try {
       const { runAttack, serveApi } = await import('./api.ts');
-      const config = { client, readEvidence, privateRoot, replayFile, attackFile: attackPath };
+      const config = { client, readEvidence, privateRoot, replayFile, attackFile: attackPath, currencyMode };
       if (command === 'attacks') {
         const { attackNames } = await import('./replay.ts');
         const attack = attackNames.find((item) => item === process.argv[3]);
@@ -55,6 +67,7 @@ async function main() {
         if (details) console.log(JSON.stringify(details, null, 2));
         return;
       }
+      console.error(modeLabel(currencyMode()));
       const host = process.env.API_HOST ?? '127.0.0.1';
       const port = Number(process.env.API_PORT ?? 3000);
       const server = await serveApi({ ...config, host, port, uiOrigin: process.env.UI_ORIGIN });
@@ -87,6 +100,7 @@ async function main() {
     const watch = keeperWatch(process.argv.slice(3));
     if (!watch && process.argv.slice(3).join(' ') !== '--new-wallet') throw new ReliefError('Use keeper --new-wallet.');
     const { addresses, startLedger } = readEvidence();
+    console.error(modeLabel(currencyMode()));
     const { runKeeper } = await import('./keeper.ts');
     const { client } = await connectTestnet(note);
     try {
@@ -100,6 +114,7 @@ async function main() {
     const { auditRoles } = await import('./roles.ts');
     const evidence = readEvidence();
     const roleMode = currencyMode();
+    console.error(modeLabel(roleMode));
     const { client } = await connectTestnet();
     try {
       const audit = await auditRoles(client, evidence, roleMode);
@@ -116,6 +131,7 @@ async function main() {
   if (command === 'verify') {
     const evidence = readEvidence();
     const verifyMode = currencyMode();
+    console.error(modeLabel(verifyMode));
     const { verifyRun, printConservation, printRepeatEvent, verifyEvidenceCards, verifyReportAssets } = await import('./verify.ts');
     if (process.argv[3] === '--offline') {
       const { rebuiltCards } = verifyEvidenceCards(evidence);
@@ -146,7 +162,10 @@ async function main() {
     return;
   }
   if (command !== 'demo' && command !== 'run-all' && command !== 'attacks') throw new ReliefError('Use demo, vendor, api, attacks, verify, roles, or keeper.');
-  const runMode = currencyMode();
+  mode = parseMode();
+  report.mode = mode;
+  const runMode = mode;
+  console.error(modeLabel(runMode));
   damageSource();
 
   const args = process.argv.slice(3);
