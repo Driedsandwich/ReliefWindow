@@ -87,7 +87,7 @@ From the repo root, run the command below with Docker Compose and an internet co
 docker compose run --build demo
 ```
 
-The demo funds fresh wallets on Testnet. It needs no existing wallet or `.env` file. On Linux, if the container cannot write to the repository folder (`EACCES`), run `LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --build demo`. With Colima on macOS, keep the clone inside your home folder, which is the only folder Colima shares by default. A new run overwrites your local copies of the [demo report](demo_report.json), [attack report](attacks_report.json) and [public evidence](evidence/tokyo.json). Compose passes `CURRENCY_MODE` and `REPEAT_EVENT` from your shell to every service.
+The demo funds fresh wallets on Testnet. It needs no existing wallet or `.env` file. After the build it takes about nine minutes and relies on the public Testnet faucet, AMM and servers. If it stops with `Run failed.`, run the same command again; on a fresh clone, `docker compose run --build verify` checks the committed RLUSD run without a new demo. On Linux, if the container cannot write to the repository folder (`EACCES`), run `LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --build demo`. With Colima on macOS, keep the clone inside your home folder, which is the only folder Colima shares by default. A new run overwrites your local copies of the [demo report](demo_report.json), [attack report](attacks_report.json) and [public evidence](evidence/tokyo.json). Compose passes `CURRENCY_MODE` and `REPEAT_EVENT` from your shell to every service.
 
 ## How it works
 
