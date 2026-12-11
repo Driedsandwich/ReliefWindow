@@ -13,7 +13,11 @@ ReliefWindow は、東京の地震の想定を題材にした、XRP Ledger（XRP
 
 各給付はエスクロー（escrow）に入ります。エスクローは、決まった受け取り手 1 人のためにお金を台帳の上で預かる記録です。払われるか、期限の後に寄付者へ戻るかのどちらかしかありません（戻すには、期限の後に誰かが取り消しの命令を送ります）。寄付者が給付をロックした時点で、受け取り手・額・戻る日は公開の台帳に固定され、誰でも確かめられます。請求が下の資格の確認を通った後、私たちの運営者は Pay を押せますが、お金の行き先は変えられません。
 
-![ReliefWindow の画面（日本語の表示）: 京島の街区の地図・1 つの街区の署名つきの点数・承認の署名・決まった受け取り手への Pay のボタン・台帳の結果](docs/screens/08-japanese-1280x800.png)
+![京島の 3D（公開の 50 m のデータと PLATEAU の建物から作った）。RLUSD の回で 3 つの街区が開き 1 つは閉じた。住民 1 の 4 件の給付（合計 240 RLUSD）はそれぞれ台帳の記録へのリンク付き](docs/media/kyojima-3d-ja.png)
+
+**京島の 3D（公開データから世帯への支払いまで）。** 各街区は、東京都の揺れの想定と PLATEAU の建物のデータから点数を付けた 50 m の区画で、色は RLUSD の回の判定です。点数のいちばん高い街区の住民 1 は、3 者すべてから給付を受け取りました（政府 100 RLUSD・県 70 RLUSD と天気の上乗せ 20 RLUSD・NGO 50 RLUSD）。[3D の画面を開く](https://htmlpreview.github.io/?https://github.com/Driedsandwich/ReliefWindow/blob/main/docs/kyojima-3d/index.html)（1 つのファイルで動く [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html)・ドラッグで回し街区を押す・日本語の釦で切り替え）· [点数の柱](docs/media/kyojima-3d-score-ja.png) · [ダッシュボードの画面](docs/screens/08-japanese-1280x800.png)
+
+**90 秒で見る：** [主催の求める 4 つの部品](#主催の求める-4-つの部品) · [被害の点数（被害オラクル）](#被害の点数被害オラクル) · [住民に届くまで](#住民に届くまで) · [動かし方](#動かし方)
 
 ## Testnet で確かめられること
 

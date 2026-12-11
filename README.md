@@ -10,7 +10,11 @@ Once a donor locks a grant, its recipient, amount and return date are fixed.
 
 ReliefWindow is a relief payout demo for a Tokyo earthquake scenario on the XRP Ledger (XRPL), a public record of transactions. It runs on XRPL Testnet, the free practice network, with no real money, and settles grants in Testnet RLUSD, the Testnet version of Ripple's US dollar stablecoin. Each grant waits in an **escrow**, a ledger record that holds the money for one fixed recipient until it is paid or returned. Unlike a recipient field in a private payment database, an escrow's recipient, amount and return date sit fixed on the public ledger, where anyone can check them.
 
-![ReliefWindow dashboard: a map of city blocks in Kyojima, the signed scores for one block, its approval signatures, the Pay button for the fixed recipient and the ledger's results](docs/screens/07-default-1280x800.png)
+![Kyojima in 3D, built from public 50 m data and PLATEAU buildings. Three blocks opened and one stayed closed in the RLUSD run. Resident 1's four grants, 240 RLUSD in all, each link to a ledger entry.](docs/media/kyojima-3d.png)
+
+**Kyojima in 3D, from public data to a paid household.** Each block is a 50 m cell scored from the Tokyo government's shaking estimate and PLATEAU building data; its color shows what the RLUSD run decided. In the highest-scoring block, Resident 1 received grants from all three donors: 100 RLUSD from the Government, 70 RLUSD and a 20 RLUSD weather top-up from the Prefecture, and 50 RLUSD from the NGO. [Open the 3D view](https://htmlpreview.github.io/?https://github.com/Driedsandwich/ReliefWindow/blob/main/docs/kyojima-3d/index.html) (one self-contained file, [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html): drag to turn, click a block) · [Score columns](docs/media/kyojima-3d-score.png) · [Dashboard](docs/screens/07-default-1280x800.png)
+
+**In 90 seconds:** [the four required parts](#the-four-required-parts) · [why a block was flagged](#how-the-damage-oracle-decides) · [attacks the ledger refused](#testnet-evidence) · [a claim carried by a helper](#claim-carried-by-a-helper) · [verify it yourself](#run-it)
 
 **What you can check on Testnet**
 

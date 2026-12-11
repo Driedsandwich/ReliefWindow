@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReliefWindow · Kyojima in 3D</title>
+<style>
+  :root { --bg0:#081022; --bg1:#0f1d3d; --ink:#eef3ff; --dim:#9fb0d3; --line:rgba(160,185,235,.22);
+    --high:#ff6b3d; --mid:#ffb547; --held:#5aa8ff; --card:#0c1733ee; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:radial-gradient(120% 90% at 30% 20%, var(--bg1), var(--bg0)); color:var(--ink);
+    font:15px/1.45 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; overflow:hidden; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none; }
+  canvas:active { cursor:grabbing; }
+  .title { position:absolute; left:28px; top:22px; max-width:640px; pointer-events:none; }
+  .title .brand { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+  .title h1 { margin:4px 0 6px; font-size:30px; line-height:1.15; font-weight:750; }
+  .title p { margin:0; color:var(--dim); font-size:15px; }
+  .panel { position:absolute; right:22px; top:22px; width:372px; background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:18px 18px 14px; backdrop-filter:blur(6px); }
+  .panel .kicker { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+  .panel h2 { margin:2px 0 10px; font-size:22px; display:flex; align-items:center; gap:10px; }
+  .chip { font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; color:#0b1430; }
+  .score { display:flex; align-items:baseline; gap:8px; margin:4px 0 8px; }
+  .score b { font-size:44px; line-height:1; font-weight:800; }
+  .score span { color:var(--dim); }
+  .bar { display:flex; height:12px; border-radius:6px; overflow:hidden; background:#1b2a4d; margin:4px 0 6px; position:relative; }
+  .bar i { display:block; height:100%; }
+  .bar .cut { position:absolute; left:60%; top:-4px; bottom:-4px; width:2px; background:#fff; opacity:.85; }
+  .rows { margin:6px 0 4px; font-size:13.5px; }
+  .rows div { display:flex; justify-content:space-between; gap:10px; padding:2px 0; }
+  .rows div span:first-child { color:var(--dim); }
+  .sw { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:baseline; }
+  .sep { border-top:1px solid var(--line); margin:10px 0; }
+  .who { font-weight:700; margin-bottom:4px; }
+  .grant { display:grid; grid-template-columns:1fr auto auto; gap:8px; align-items:center; padding:4px 0; font-size:14px; }
+  .grant .amt { font-weight:800; font-size:17px; }
+  .grant a, .panel a { color:#9cc4ff; text-decoration:none; }
+  .grant a:hover, .panel a:hover { text-decoration:underline; }
+  .state { font-size:11.5px; font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap; }
+  .paid { background:#1f6f4a; color:#d9ffe9; } .returned { background:#33415f; color:#d4def5; }
+  .note { color:var(--dim); font-size:12px; margin-top:6px; }
+  .legend { position:absolute; left:20px; bottom:56px; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--dim); max-width:800px; pointer-events:none; background:rgba(8,16,36,.82); padding:6px 10px; border-radius:9px; }
+  .src { position:absolute; left:28px; right:420px; bottom:10px; font-size:10px; line-height:1.35; color:#7c8db3; pointer-events:none; }
+  .controls { position:absolute; left:28px; top:150px; display:flex; gap:8px; flex-wrap:wrap; }
+  .controls button, .controls a { font:inherit; font-size:13px; color:var(--ink); background:#15244a; border:1px solid var(--line);
+    padding:6px 11px; border-radius:9px; cursor:pointer; text-decoration:none; }
+  .controls button[aria-pressed="true"] { background:#2b4a8f; border-color:#6f95e6; }
+  .hint { position:absolute; left:28px; top:190px; font-size:12px; color:#7c8db3; }
+  body.still .controls, body.still .hint { display:none; }
+  body.still canvas { cursor:default; }
+  body.nopanel .panel { display:none; }
+  body.nopanel .src { right:28px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="title">
+  <div class="brand" id="brand"></div>
+  <h1 id="h1"></h1>
+  <p id="sub"></p>
+</div>
+<div class="controls" id="controls"></div>
+<div class="hint" id="hint"></div>
+<aside class="panel" id="panel"></aside>
+<div class="legend" id="legend"></div>
+<div class="src" id="src"></div>
+<script>
+const D = /*__DATA__*/null;
+const q = new URLSearchParams(location.search);
+let lang = q.get('lang') === 'ja' || (!q.get('lang') && /^ja\b/.test(navigator.language || '')) ? 'ja' : 'en';
+document.documentElement.lang = lang;
+const TT = {
+  en: {
+    brand: 'ReliefWindow · XRPL Testnet',
+    h1: 'Kyojima, Tokyo: public data decides which blocks pay',
+    sub: '36 city blocks of about 50 m. Height is each block’s damage score; color is what the Testnet run decided.',
+    subB: '36 city blocks of about 50 m with their real buildings from PLATEAU. Color is what the Testnet run decided for each block.',
+    paidShort: (n, v) => `Resident ${n} · ${v} RLUSD paid`, noClaim: 'opened · no claim in this run',
+    modeB: 'Buildings (PLATEAU)', modeS: 'Score columns', spin: 'Rotate', ja: '日本語', en: 'English',
+    hint: 'Drag to turn · click a block',
+    open: 'OPEN', closed: 'CLOSED', notRun: 'Not in this run', noScore: 'Too few buildings to score',
+    high: 'high grant', medium: 'medium grant', low: 'no grant',
+    block: 'Block', score: 'damage score / 100', cut: 'opens at 60 with 2 of 3 source signatures',
+    shake: 'Ground shaking (estimate)', frag: 'Footprint without a fire-resistance rating', rep: 'Resident reports (synthetic)',
+    publicOnly: 'Public-data part only (shaking + buildings, max 80). Reports were scored only for the four blocks in the run.',
+    sign: (n) => `${n} of 3 sources signed approval`, approval: 'approval',
+    resident: (n) => `Resident ${n} in this block`, claim: 'claim',
+    gov: 'Government', prefecture: 'Prefecture', ngo: 'NGO', weather: ' · weather top-up',
+    paid: 'paid', returned: 'returned to donor',
+    ledger: 'ledger', runNote: (r) => `Recorded RLUSD run on XRPL Testnet, ${r}. Every number links to the ledger.`,
+    legendHigh: 'Opened · high grant', legendMid: 'Opened · medium grant', legendHeld: 'Checked · stayed closed',
+    legendNot: 'Public score only', legendNo: 'Too few buildings', legendRep: 'Lighter top: resident reports',
+    buildings: (n, k) => `${n} buildings · ${k} with fire-resistance class known`,
+    src: 'Shaking: Tokyo Metropolitan Government, 2022 damage estimate (都心東部直下地震, 50 m mesh), processed by ReliefWindow (CC BY). Buildings: MLIT PLATEAU 2025 Sumida-ku (mesh 53394655), processed by ReliefWindow. Scores are ReliefWindow’s own calculation; neither the Tokyo government nor MLIT scored these blocks.',
+  },
+  ja: {
+    brand: 'ReliefWindow · XRPL Testnet',
+    h1: '東京・京島：公開データが払う街区を決める',
+    sub: '約 50 m の 36 街区。高さは街区の被害の点数、色は Testnet の回の判定です。',
+    subB: '約 50 m の 36 街区と PLATEAU の実際の建物。色は Testnet の回で各街区に出た判定です。',
+    paidShort: (n, v) => `住民 ${n}・${v} RLUSD 受け取り`, noClaim: '開いた・この回は請求なし',
+    modeB: '建物（PLATEAU）', modeS: '点の柱', spin: '回す', ja: '日本語', en: 'English',
+    hint: 'ドラッグで回す・街区を押す',
+    open: '開いた', closed: '閉じた', notRun: 'この回では未判定', noScore: '建物が少なく点を出さない',
+    high: '高い給付', medium: '中の給付', low: '給付なし',
+    block: '街区', score: '被害の点数 / 100', cut: '60 点以上で 3 つの源のうち 2 つが署名すると開く',
+    shake: '地面の揺れ（想定）', frag: '耐火の分類の無い建物の建築面積の割合', rep: '住民の報告（合成）',
+    publicOnly: '公開データの分だけ（揺れと建物・最大 80）。住民の報告は回で使った 4 街区だけに付けた。',
+    sign: (n) => `3 つの源のうち ${n} つが承認に署名`, approval: '承認',
+    resident: (n) => `この街区の住民 ${n}`, claim: '請求',
+    gov: '政府', prefecture: '県', ngo: 'NGO', weather: '・天気の上乗せ',
+    paid: '支払い済み', returned: '寄付者へ戻った',
+    ledger: '台帳', runNote: (r) => `XRPL Testnet で記録した RLUSD の回（${r}）。数字はどれも台帳へのリンク。`,
+    legendHigh: '開いた・高い給付', legendMid: '開いた・中の給付', legendHeld: '判定して閉じた',
+    legendNot: '公開データの点数だけ', legendNo: '建物が少ない', legendRep: '上の明るい段：住民の報告',
+    buildings: (n, k) => `建物 ${n} 棟・うち耐火の区分が分かる ${k} 棟`,
+    src: '出典：東京都総務局『震度分布・液状化（令和4年度首都直下型地震等による東京の被害想定結果） 計測震度50mメッシュ別_都心東部直下地震』を加工して作成（CC BY）。国土交通省 PLATEAU 2025 墨田区 建物モデル（53394655）を加工して作成。街区の点数は ReliefWindow の計算で、東京都と国土交通省が付けた点数ではありません。',
+  },
+};
+let T = TT[lang];
+
+const still = q.has('still');
+if (still) document.body.classList.add('still');
+if (q.has('nopanel')) document.body.classList.add('nopanel');
+let mode = q.get('mode') === 'score' ? 'score' : 'buildings';
+let yaw = +(q.get('yaw') ?? -32) * Math.PI / 180;
+let pitch = +(q.get('pitch') ?? 36) * Math.PI / 180;
+let grow = q.has('grow') ? Math.max(0, Math.min(1, +q.get('grow'))) : 1;
+let spin = q.has('spin');
+let selected = q.get('block') || (D.blocks.find((b) => b.demo?.resident)?.id ?? D.blocks[0].id);
+
+const C = { high: [255, 107, 61], medium: [255, 181, 71], held: [90, 168, 255] };
+const byId = new Map(D.blocks.map((b) => [b.id, b]));
+const ext = D.blocks.reduce((a, b) => [Math.min(a[0], b.box[0]), Math.min(a[1], b.box[1]), Math.max(a[2], b.box[2]), Math.max(a[3], b.box[3])], [1e9, 1e9, -1e9, -1e9]);
+const CX = (ext[0] + ext[2]) / 2, CY = (ext[1] + ext[3]) / 2;
+const K = 1.15; // metres of column per score point
+
+function status(b) {
+  if (b.demo) return b.demo.decision === 'approved' ? (b.demo.tier === 'high' ? 'high' : 'medium') : 'held';
+  return b.eligible && b.publicPoints !== null ? 'not' : 'none';
+}
+function baseColor(b) {
+  const s = status(b);
+  if (C[s]) return C[s];
+  if (s === 'none') return [44, 56, 84];
+  const t = Math.max(0, Math.min(1, (b.publicPoints - 45) / 25));
+  return [Math.round(74 + 44 * t), Math.round(88 + 48 * t), Math.round(122 + 52 * t)];
+}
+const mix = (c, w, t) => c.map((v, i) => Math.round(v + (w[i] - v) * t));
+const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const shade = (c, f) => c.map((v) => Math.round(Math.max(0, Math.min(255, v * f))));
+
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, S = 1, OX = 0, OY = 0, DPR = 1;
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  const panelW = document.body.classList.contains('nopanel') ? 0 : 400;
+  const availW = W - panelW - 40, availH = H - 210;
+  S = Math.min(availW / 430, availH / 300);
+  OX = 20 + availW / 2 + (panelW ? 10 : 0);
+  OY = 150 + availH * 0.66;
+}
+function P(x, y, z) {
+  const dx = x - CX, dy = y - CY, c = Math.cos(yaw), s = Math.sin(yaw);
+  const X = dx * c - dy * s, Y = dx * s + dy * c, sp = Math.sin(pitch), cp = Math.cos(pitch);
+  return [OX + S * X, OY - S * (Y * sp + z * cp), Y * cp - z * sp];
+}
+const L = [-0.55, -0.35, 0.76];
+function wallShade(nx, ny) { const d = nx * L[0] + ny * L[1]; return 0.62 + 0.3 * Math.max(-1, Math.min(1, d)); }
+
+function prismFaces(ring, z0, z1, color, list, tag) {
+  let area = 0;
+  for (let i = 0; i < ring.length; i++) { const [x1, y1] = ring[i], [x2, y2] = ring[(i + 1) % ring.length]; area += x1 * y2 - x2 * y1; }
+  const ccw = area > 0, vx = Math.sin(yaw), vy = Math.cos(yaw);
+  for (let i = 0; i < ring.length; i++) {
+    const [x1, y1] = ring[i], [x2, y2] = ring[(i + 1) % ring.length];
+    let nx = y2 - y1, ny = -(x2 - x1); if (!ccw) { nx = -nx; ny = -ny; }
+    const len = Math.hypot(nx, ny) || 1; nx /= len; ny /= len;
+    if (nx * vx + ny * vy >= 0) continue;
+    const pts = [P(x1, y1, z0), P(x2, y2, z0), P(x2, y2, z1), P(x1, y1, z1)];
+    list.push({ pts, depth: (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4 + 0.01, fill: rgb(shade(color, wallShade(nx, ny))), tag });
+  }
+  const top = ring.map(([x, y]) => P(x, y, z1));
+  list.push({ pts: top, depth: top.reduce((a, p) => a + p[2], 0) / top.length - 0.02, fill: rgb(shade(color, 1.04)), tag, top: true });
+}
+function drawPoly(pts, fill, stroke, lw = 1) {
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+const rect = (b, inset = 0) => [[b.box[0] + inset, b.box[1] + inset], [b.box[2] - inset, b.box[1] + inset], [b.box[2] - inset, b.box[3] - inset], [b.box[0] + inset, b.box[3] - inset]];
+
+let labels = [];
+function render() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  // ground
+  const groundPad = 14;
+  const g = [[ext[0] - groundPad, ext[1] - groundPad], [ext[2] + groundPad, ext[1] - groundPad], [ext[2] + groundPad, ext[3] + groundPad], [ext[0] - groundPad, ext[3] + groundPad]].map(([x, y]) => P(x, y, -0.5));
+  drawPoly(g, 'rgba(20,34,68,.85)', 'rgba(160,185,235,.18)');
+  for (const b of D.blocks) {
+    const s = status(b), col = baseColor(b);
+    const alpha = mode === 'buildings' ? (s === 'not' || s === 'none' ? 0.22 : 0.5) : 0.18;
+    drawPoly(rect(b, 0.6).map(([x, y]) => P(x, y, 0)), rgb(col, alpha), b.id === selected ? 'rgba(255,255,255,.95)' : 'rgba(170,195,245,.28)', b.id === selected ? 2.2 : 1);
+  }
+  const faces = [];
+  labels = [];
+  if (mode === 'buildings') {
+    for (const bl of D.buildings) {
+      const b = byId.get(bl.c), s = status(b);
+      let col = s === 'not' ? [150, 166, 196] : s === 'none' ? [96, 110, 140] : baseColor(b);
+      if (s === 'not' || s === 'none') col = mix(col, [205, 215, 235], 0.15);
+      const h = bl.h * grow;
+      for (const r of bl.r) prismFaces(r, 0, Math.max(0.3, h), col, faces, b.id);
+    }
+  } else {
+    for (const b of D.blocks) {
+      const col = baseColor(b), r = rect(b, 7);
+      if (b.publicPoints === null || !b.eligible) { prismFaces(r, 0, 1.2, col, faces, b.id); continue; }
+      const h1 = b.publicPoints * K * grow;
+      prismFaces(r, 0, Math.max(0.5, h1), col, faces, b.id);
+      if (b.demo) {
+        const h2 = b.demo.score * K * grow;
+        prismFaces(r, h1, Math.max(h1 + 0.3, h2), mix(col, [255, 255, 255], 0.42), faces, b.id);
+      }
+    }
+  }
+  faces.sort((a, b) => b.depth - a.depth);
+  for (const f of faces) drawPoly(f.pts, f.fill, f.top ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.10)', 0.6);
+  // the 60-point line on the four blocks of the run
+  if (mode === 'score') {
+    for (const b of D.blocks.filter((x) => x.demo)) {
+      const z = 60 * K * grow;
+      drawPoly(rect(b, 3).map(([x, y]) => P(x, y, z)), null, 'rgba(255,255,255,.9)', 1.4);
+    }
+  }
+  // labels for the four blocks of the run
+  for (const b of D.blocks.filter((x) => x.demo)) {
+    const cx = (b.box[0] + b.box[2]) / 2, cy = (b.box[1] + b.box[3]) / 2;
+    const tallest = mode === 'score' ? b.demo.score * K * grow : Math.max(...D.buildings.filter((x) => x.c === b.id).map((x) => x.h)) * grow;
+    const [sx, sy] = P(cx, cy, tallest + 6);
+    labels.push({ b, sx, sy });
+  }
+  labels.sort((a, b) => a.sy - b.sy);
+  for (const { b, sx, sy } of labels) drawLabel(b, sx, sy);
+}
+function drawLabel(b, sx, sy) {
+  const s = status(b), col = C[s];
+  const open = b.demo.decision === 'approved';
+  const t1 = `${open ? T.open : T.closed} ${b.demo.score.toFixed(1)}`;
+  const r = b.demo.resident;
+  const t2 = r ? T.paidShort(r.label.replace('resident', ''), r.grants.filter((g) => g.state === 'paid').reduce((a, g) => a + Number(g.amount), 0)) : (open ? T.noClaim : T.low);
+  ctx.font = `800 ${16}px system-ui, -apple-system, "Hiragino Sans", sans-serif`;
+  const w1 = ctx.measureText(t1).width;
+  ctx.font = `600 ${12.5}px system-ui, -apple-system, "Hiragino Sans", sans-serif`;
+  const w2 = ctx.measureText(t2).width;
+  const w = Math.max(w1, w2) + 22, h = 46, x = sx - w / 2, y = sy - h - 16;
+  ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, y + h); ctx.stroke();
+  ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.fillStyle = 'rgba(8,16,36,.88)'; roundRect(x, y, w, h, 10); ctx.fill();
+  ctx.strokeStyle = rgb(col, b.id === selected ? 1 : 0.8); ctx.lineWidth = b.id === selected ? 2.4 : 1.4; roundRect(x, y, w, h, 10); ctx.stroke();
+  ctx.fillStyle = rgb(col); ctx.font = `800 16px system-ui, -apple-system, "Hiragino Sans", sans-serif`; ctx.fillText(t1, x + 11, y + 20);
+  ctx.fillStyle = '#dfe8ff'; ctx.font = `600 12.5px system-ui, -apple-system, "Hiragino Sans", sans-serif`; ctx.fillText(t2, x + 11, y + 37);
+}
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+const tx = (hash) => `https://testnet.xrpl.org/transactions/${hash}`;
+const fmt = (v) => (Math.round(v * 10) / 10).toFixed(1);
+function panel() {
+  const b = byId.get(selected), p = document.getElementById('panel');
+  const s = status(b), col = C[s] ?? baseColor(b);
+  const chip = b.demo ? `<span class="chip" style="background:${rgb(col)}">${b.demo.decision === 'approved' ? T.open : T.closed}</span>`
+    : `<span class="chip" style="background:#9fb0d3">${s === 'none' ? T.noScore : T.notRun}</span>`;
+  let html = `<div class="kicker">${T.block} ${b.code}</div><h2>${b.demo ? (b.demo.decision === 'approved' ? T[b.demo.tier] : T.low) : T.block + ' ' + b.id} ${chip}</h2>`;
+  const sh = 0.5 * b.SHAKE, fr = b.FRAGILITY === null ? null : 0.3 * b.FRAGILITY, rp = b.demo ? 0.2 * b.demo.reports : null;
+  if (b.publicPoints !== null) {
+    const total = b.demo ? b.demo.score : b.publicPoints;
+    html += `<div class="score"><b>${fmt(total)}</b><span>${T.score}</span></div>`;
+    html += `<div class="bar"><i style="width:${sh}%;background:#ff8a65"></i><i style="width:${fr}%;background:#ffd166"></i>${rp !== null ? `<i style="width:${rp}%;background:#cfe1ff"></i>` : ''}<span class="cut"></span></div>`;
+    html += `<div class="rows"><div><span><i class="sw" style="background:#ff8a65"></i>${T.shake} ${b.SHAKE} × 0.5</span><b>${fmt(sh)}</b></div>`
+      + `<div><span><i class="sw" style="background:#ffd166"></i>${T.frag} ${b.FRAGILITY} × 0.3</span><b>${fmt(fr)}</b></div>`
+      + (rp !== null ? `<div><span><i class="sw" style="background:#cfe1ff"></i>${T.rep} ${b.demo.reports} × 0.2</span><b>${fmt(rp)}</b></div>` : '') + `</div>`;
+    html += `<div class="note">${b.demo ? T.cut : T.publicOnly}</div>`;
+  } else {
+    html += `<div class="note">${T.noScore}</div>`;
+  }
+  html += `<div class="note">${T.buildings(b.buildings, b.knownCount)}</div>`;
+  if (b.demo?.approval) html += `<div class="sep"></div><div class="rows"><div><span>${T.sign(b.demo.approval.signers)}</span><a href="${tx(b.demo.approval.hash)}" target="_blank" rel="noopener">${T.approval} ↗</a></div></div>`;
+  const r = b.demo?.resident;
+  if (r) {
+    const paid = r.grants.filter((g) => g.state === 'paid').reduce((a, g) => a + Number(g.amount), 0);
+    html += `<div class="sep"></div><div class="who">${T.resident(r.label.replace('resident', ''))} · ${paid} RLUSD ${T.paid}</div>`;
+    html += `<div class="rows"><div><span>${T.claim}</span><a href="${tx(r.claim.hash)}" target="_blank" rel="noopener">${T.ledger} ${r.claim.ledger} ↗</a></div></div>`;
+    for (const g of r.grants) {
+      html += `<div class="grant"><span>${T[g.donor] ?? g.donor}${g.weather ? T.weather : ''}</span><span class="amt">${g.amount}</span>`
+        + `<a href="${tx(g.hash)}" target="_blank" rel="noopener"><span class="state ${g.state}">${g.state === 'paid' ? T.paid : T.returned}</span> ${g.ledger}</a></div>`;
+    }
+  }
+  html += `<div class="note">${T.runNote(D.run.startedAt.slice(0, 10))}</div>`;
+  p.innerHTML = html;
+}
+function chrome() {
+  document.getElementById('brand').textContent = T.brand;
+  document.getElementById('h1').textContent = T.h1;
+  document.getElementById('sub').textContent = mode === 'score' ? T.sub : T.subB;
+  document.getElementById('hint').textContent = T.hint;
+  document.getElementById('src').textContent = T.src;
+  const other = lang === 'ja' ? 'en' : 'ja';
+  document.getElementById('controls').innerHTML =
+    `<button id="mB" aria-pressed="${mode === 'buildings'}">${T.modeB}</button><button id="mS" aria-pressed="${mode === 'score'}">${T.modeS}</button>`
+    + `<button id="sp" aria-pressed="${spin}">${T.spin}</button><button id="lg">${T[other]}</button>`;
+  document.getElementById('mB').onclick = () => { mode = 'buildings'; chrome(); draw(); };
+  document.getElementById('mS').onclick = () => { mode = 'score'; chrome(); draw(); };
+  document.getElementById('sp').onclick = () => { spin = !spin; chrome(); if (spin) loop(); };
+  document.getElementById('lg').onclick = () => { lang = other; T = TT[lang]; document.documentElement.lang = lang; chrome(); draw(); };
+  const lg = [[C.high, T.legendHigh], [C.medium, T.legendMid], [C.held, T.legendHeld], [[98, 114, 150], T.legendNot], [[44, 56, 84], T.legendNo]];
+  document.getElementById('legend').innerHTML = lg.map(([c, t]) => `<span><i class="sw" style="background:${rgb(c)}"></i>${t}</span>`).join('')
+    + (mode === 'score' ? `<span>${T.legendRep}</span>` : '');
+}
+function draw() { render(); panel(); }
+function loop() { if (!spin) return; yaw += 0.004; render(); requestAnimationFrame(loop); }
+
+let drag = null;
+cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: false }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+  yaw += dx * 0.008; pitch = Math.max(0.2, Math.min(1.35, pitch + dy * 0.006));
+  drag.x = e.clientX; drag.y = e.clientY; render();
+});
+cv.addEventListener('pointerup', (e) => {
+  if (drag && !drag.moved) pick(e.offsetX, e.offsetY);
+  drag = null;
+});
+function inside(pts, x, y) {
+  let c = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function pick(x, y) {
+  for (const l of labels) if (Math.abs(l.sx - x) < 80 && y < l.sy && y > l.sy - 70) { selected = l.b.id; draw(); return; }
+  let best = null;
+  for (const b of D.blocks) {
+    const z = mode === 'score' && b.publicPoints !== null && b.eligible ? (b.demo ? b.demo.score : b.publicPoints) * K * grow : 0;
+    for (const zz of [z, 0]) {
+      const pts = rect(b).map(([px, py]) => P(px, py, zz));
+      if (inside(pts, x, y)) { const d = pts.reduce((a, p) => a + p[2], 0) / 4; if (!best || d < best.d) best = { b, d }; }
+    }
+  }
+  if (best) { selected = best.b.id; draw(); }
+}
+window.addEventListener('resize', () => { resize(); draw(); });
+chrome(); resize(); draw();
+if (spin) loop();
+</script>
+</body>
+</html>
