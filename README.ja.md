@@ -15,7 +15,7 @@ ReliefWindow は、東京の地震の想定を題材にした、XRP Ledger（XRP
 
 [![京島の 3D（公開の 50 m のデータと PLATEAU の建物から作った）。RLUSD の回で 2 つの街区が開いた。閉じた 2 つのうち 1 つは 60 点に届かず、もう 1 つは 77.4 点だったが署名は 3 つのうち 1 つだけだった。住民 1 の 4 件の給付（合計 240 RLUSD）はそれぞれ台帳の記録へのリンク付き](docs/media/kyojima-3d-ja.gif)](docs/media/kyojima-3d-ja.png)
 
-**京島の 3D（公開データから世帯への支払いまで）。** 各街区は、東京都の揺れの想定と PLATEAU の建物のデータから点数を付けた 50 m の区画で、色は RLUSD の回の判定です。点数のいちばん高い街区の住民 1 は、3 者すべてから給付を受け取りました（政府 100 RLUSD・県 70 RLUSD と天気の上乗せ 20 RLUSD・NGO 50 RLUSD）。[3D の画面を開く](https://htmlpreview.github.io/?https://github.com/Driedsandwich/ReliefWindow/blob/main/docs/kyojima-3d/index.html)（1 つのファイルで動く [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html)・ドラッグで回し街区を押す・日本語のボタンで切り替え）· [点数の柱](docs/media/kyojima-3d-score-ja.png) · [住民の画面](https://htmlpreview.github.io/?https://github.com/Driedsandwich/ReliefWindow/blob/main/docs/resident/index.html) · [ダッシュボードの画面](docs/screens/08-japanese-1280x800.png)
+**京島の 3D（公開データから世帯への支払いまで）。** 各街区は、東京都の揺れの想定と PLATEAU の建物のデータから点数を付けた 50 m の区画で、色は RLUSD の回の判定です。点数のいちばん高い街区の住民 1 は、3 者すべてから給付を受け取りました（政府 100 RLUSD・県 70 RLUSD と天気の上乗せ 20 RLUSD・NGO 50 RLUSD）。[3D の画面を開く](https://driedsandwich.github.io/ReliefWindow/kyojima-3d/?lang=ja)（1 つのファイルで動く [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html)・ドラッグで回し街区を押す・日本語のボタンで切り替え）· [点数の柱](docs/media/kyojima-3d-score-ja.png) · [住民の画面](https://driedsandwich.github.io/ReliefWindow/resident/?lang=ja) · [ダッシュボードの画面](docs/screens/08-japanese-1280x800.png)
 
 **90 秒で見る：** [主催の求める 4 つの部品](#主催の求める-4-つの部品) · [被害の点数（被害オラクル）](#被害の点数被害オラクル) · [住民に届くまで](#住民に届くまで) · [動かし方](#動かし方)
 
@@ -103,7 +103,7 @@ docker compose run --build demo
 
 ![住民の画面（手伝いが運ぶ請求の回）：40 RLUSD を受け取り、60 と 20 RLUSD の給付は戻る日の後に寄付者へ戻った。Ticket から台帳の結果までの 4 段は、それぞれ台帳の記録へのリンク付き](docs/screens/resident-ja-1280x800.png)
 
-[住民の画面](https://htmlpreview.github.io/?https://github.com/Driedsandwich/ReliefWindow/blob/main/docs/resident/index.html)（1 つのファイルで動く [docs/resident/index.html](docs/resident/index.html)・日本語のボタンで切り替え）は、手伝いが運ぶ請求の回の記録をそのまま見せます。運ばれた請求の取引 ID をブラウザの中で計算し直し、台帳の記録と同じかも確かめられます。画面の数はどれも `node scripts/resident-page.check.mjs` が回の記録と照らします。
+[住民の画面](https://driedsandwich.github.io/ReliefWindow/resident/?lang=ja)（1 つのファイルで動く [docs/resident/index.html](docs/resident/index.html)・日本語のボタンで切り替え）は、手伝いが運ぶ請求の回の記録をそのまま見せます。運ばれた請求の取引 ID をブラウザの中で計算し直し、台帳の記録と同じかも確かめられます。画面の数はどれも `node scripts/resident-page.check.mjs` が回の記録と照らします。
 
 | 段 | 本当の災害では | Testnet で示したこと |
 | --- | --- | --- |
