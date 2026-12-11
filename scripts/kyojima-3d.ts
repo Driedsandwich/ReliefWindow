@@ -47,6 +47,13 @@ const cards = new Map<string, { score: number; decision: string; tier: string; r
       reports: card.inputs.find(({ reading }) => reading.source === 'REPORTS')!.reading.value,
     }]));
 
+const ledgerCards = new Map<string, { opened: boolean; reason: string; signers: number }>(
+  (audit.blockCards as { cellId: string; opened: boolean; reason: string; approvalAttempt?: { source: string } }[])
+    .map((card) => [card.cellId, {
+      opened: card.opened, reason: card.reason,
+      signers: card.opened ? approvals.get(card.cellId)?.signers ?? 0 : card.approvalAttempt ? 1 : 0,
+    }]));
+
 const claims = (audit.claims as { cellId: string; resident: string; hash: string; ledgerIndex: number; duplicateOf: string | null }[])
   .filter(({ duplicateOf }) => !duplicateOf);
 
@@ -61,6 +68,7 @@ const blocks = tokyoCells.map(({ cell, SHAKE, FRAGILITY, publicScore, eligible, 
     SHAKE, FRAGILITY, publicPoints: publicScore === null ? null : publicScore / 100,
     demo: card ? {
       role: tokyoRole(cell.mesh_code)?.role ?? null, ...card, approval: approvals.get(cell.mesh_code) ?? null,
+      ledger: ledgerCards.get(cell.mesh_code) ?? null,
       resident: resident && claim ? {
         label: resident, address: claim.resident, claim: { hash: claim.hash, ledger: claim.ledgerIndex },
         grants: grantsByResident.get(resident) ?? [],
@@ -84,5 +92,6 @@ if (template.split(marker).length !== 2) throw new Error('The page template need
 const json = JSON.stringify(data).replaceAll('<', '\\u003c');
 mkdirSync(new URL('docs/kyojima-3d/', root), { recursive: true });
 writeFileSync(new URL('docs/kyojima-3d/index.html', root), template.replace(marker, json));
-const opened = blocks.filter(({ demo }) => demo?.decision === 'approved').map(({ id }) => id);
+if (blocks.some(({ demo }) => demo && !demo.ledger)) throw new Error('Every block of the run needs its ledger card.');
+const opened = blocks.filter(({ demo }) => demo?.ledger?.opened).map(({ id }) => id);
 console.log(`blocks ${blocks.length} · buildings ${data.buildings.length} · opened ${opened.join(',')} · residents ${blocks.filter(({ demo }) => demo?.resident).length}`);

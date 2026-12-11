@@ -79,6 +79,8 @@ const TT = {
     sub: '36 city blocks of about 50 m. Height is each block’s damage score; color is what the Testnet run decided.',
     subB: '36 city blocks of about 50 m with their real buildings from PLATEAU. Color is what the Testnet run decided for each block.',
     paidShort: (n, v) => `Resident ${n} · ${v} RLUSD paid`, noClaim: 'opened · no claim in this run',
+    single: (n) => `above 60 · only ${n} of 3 sources signed`,
+    singleNote: (s, n) => `Scored ${s}, above the cutoff of 60, but only ${n} of 3 sources signed. The ledger refused the approval (tefBAD_QUORUM), so the block stayed closed to claims.`,
     modeB: 'Buildings (PLATEAU)', modeS: 'Score columns', spin: 'Rotate', ja: '日本語', en: 'English',
     hint: 'Drag to turn · click a block',
     open: 'OPEN', closed: 'CLOSED', notRun: 'Not in this run', noScore: 'Too few buildings to score',
@@ -102,6 +104,8 @@ const TT = {
     sub: '約 50 m の 36 街区。高さは街区の被害の点数、色は Testnet の回の判定です。',
     subB: '約 50 m の 36 街区と PLATEAU の実際の建物。色は Testnet の回で各街区に出た判定です。',
     paidShort: (n, v) => `住民 ${n}・${v} RLUSD 受け取り`, noClaim: '開いた・この回は請求なし',
+    single: (n) => `60 点を超えたが署名は 3 つのうち ${n} つ`,
+    singleNote: (s, n) => `${s} 点で 60 点を超えたが、署名した源は 3 つのうち ${n} つだけ。台帳が承認を断り（tefBAD_QUORUM）、この街区は請求に対して閉じたまま。`,
     modeB: '建物（PLATEAU）', modeS: '点の柱', spin: '回す', ja: '日本語', en: 'English',
     hint: 'ドラッグで回す・街区を押す',
     open: '開いた', closed: '閉じた', notRun: 'この回では未判定', noScore: '建物が少なく点を出さない',
@@ -140,7 +144,7 @@ const CX = (ext[0] + ext[2]) / 2, CY = (ext[1] + ext[3]) / 2;
 const K = 1.15; // metres of column per score point
 
 function status(b) {
-  if (b.demo) return b.demo.decision === 'approved' ? (b.demo.tier === 'high' ? 'high' : 'medium') : 'held';
+  if (b.demo) return b.demo.ledger.opened ? (b.demo.tier === 'high' ? 'high' : 'medium') : 'held';
   return b.eligible && b.publicPoints !== null ? 'not' : 'none';
 }
 function baseColor(b) {
@@ -266,10 +270,10 @@ function render() {
 }
 function drawLabel(b, sx, sy) {
   const s = status(b), col = C[s];
-  const open = b.demo.decision === 'approved';
+  const open = b.demo.ledger.opened;
   const t1 = `${open ? T.open : T.closed} ${b.demo.score.toFixed(1)}`;
   const r = b.demo.resident;
-  const t2 = r ? T.paidShort(r.label.replace('resident', ''), r.grants.filter((g) => g.state === 'paid').reduce((a, g) => a + Number(g.amount), 0)) : (open ? T.noClaim : T.low);
+  const t2 = r ? T.paidShort(r.label.replace('resident', ''), r.grants.filter((g) => g.state === 'paid').reduce((a, g) => a + Number(g.amount), 0)) : (open ? T.noClaim : b.demo.ledger.reason === 'single-source' ? T.single(b.demo.ledger.signers) : T.low);
   ctx.font = `800 ${16}px system-ui, -apple-system, "Hiragino Sans", sans-serif`;
   const w1 = ctx.measureText(t1).width;
   ctx.font = `600 ${12.5}px system-ui, -apple-system, "Hiragino Sans", sans-serif`;
@@ -290,9 +294,9 @@ const fmt = (v) => (Math.round(v * 10) / 10).toFixed(1);
 function panel() {
   const b = byId.get(selected), p = document.getElementById('panel');
   const s = status(b), col = C[s] ?? baseColor(b);
-  const chip = b.demo ? `<span class="chip" style="background:${rgb(col)}">${b.demo.decision === 'approved' ? T.open : T.closed}</span>`
+  const chip = b.demo ? `<span class="chip" style="background:${rgb(col)}">${b.demo.ledger.opened ? T.open : T.closed}</span>`
     : `<span class="chip" style="background:#9fb0d3">${s === 'none' ? T.noScore : T.notRun}</span>`;
-  let html = `<div class="kicker">${T.block} ${b.code}</div><h2>${b.demo ? (b.demo.decision === 'approved' ? T[b.demo.tier] : T.low) : T.block + ' ' + b.id} ${chip}</h2>`;
+  let html = `<div class="kicker">${T.block} ${b.code}</div><h2>${b.demo ? (b.demo.ledger.opened ? T[b.demo.tier] : T.low) : T.block + ' ' + b.id} ${chip}</h2>`;
   const sh = 0.5 * b.SHAKE, fr = b.FRAGILITY === null ? null : 0.3 * b.FRAGILITY, rp = b.demo ? 0.2 * b.demo.reports : null;
   if (b.publicPoints !== null) {
     const total = b.demo ? b.demo.score : b.publicPoints;
@@ -302,6 +306,7 @@ function panel() {
       + `<div><span><i class="sw" style="background:#ffd166"></i>${T.frag} ${b.FRAGILITY} × 0.3</span><b>${fmt(fr)}</b></div>`
       + (rp !== null ? `<div><span><i class="sw" style="background:#cfe1ff"></i>${T.rep} ${b.demo.reports} × 0.2</span><b>${fmt(rp)}</b></div>` : '') + `</div>`;
     html += `<div class="note">${b.demo ? T.cut : T.publicOnly}</div>`;
+    if (b.demo && b.demo.ledger.reason === 'single-source') html += `<div class="note">${T.singleNote(fmt(b.demo.score), b.demo.ledger.signers)}</div>`;
   } else {
     html += `<div class="note">${T.noScore}</div>`;
   }
