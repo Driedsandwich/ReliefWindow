@@ -5,7 +5,7 @@
 
 このページは英語の [README](README.md) の要点を日本語でまとめたものです。すべての根拠と細目は英語の README にあります。数と台帳の番号は、英語の README と同じ記録の回から取っています。
 
-[デモ動画（4 分・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4) · [ピッチのスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf) · [主催の求める 4 つの部品](#主催の求める-4-つの部品)
+[デモ動画（4 分・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4) · [ピッチのスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf) · 主催の求める 4 つの部品：[資格の確認・プログラムで決めた給付・寄付者ごとの流れ・期限と戻り](#主催の求める-4-つの部品)
 
 ## これは何か
 
@@ -15,7 +15,7 @@ ReliefWindow は、東京の地震の想定を題材にした、XRP Ledger（XRP
 
 [![京島の 3D（公開の 50 m のデータと PLATEAU の建物から作った）。RLUSD の回で 2 つの街区が開いた。閉じた 2 つのうち 1 つは 60 点に届かず、もう 1 つは 77.4 点だったが署名は 3 つのうち 1 つだけだった。住民 1 の 4 件の給付（合計 240 RLUSD）はそれぞれ台帳の記録へのリンク付き](docs/media/kyojima-3d-ja.gif)](docs/media/kyojima-3d-ja.png)
 
-**京島の 3D（公開データから世帯への支払いまで）。** 各街区は 50 m の区画です。公開データの点数は東京都の揺れの想定と PLATEAU の建物のデータから出し、回で使った 4 街区には合成の住民の報告も加えました。分類の分かる建物が 5 棟に満たない街区には点数を付けません。色は RLUSD の回で台帳が出した結果です。点数のいちばん高い街区の住民 1 は、3 者すべてから給付を受け取りました（政府 100 RLUSD・県 70 RLUSD と天気の上乗せ 20 RLUSD・NGO 50 RLUSD）。[3D の画面を開く](https://driedsandwich.github.io/ReliefWindow/kyojima-3d/?lang=ja)（1 つのファイルで動く [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html)・ドラッグで回し街区を押す・日本語のボタンで切り替え）· [点数の柱](docs/media/kyojima-3d-score-ja.png) · [住民の画面](https://driedsandwich.github.io/ReliefWindow/resident/?lang=ja) · [ダッシュボードの画面](docs/screens/08-japanese-1280x800.png)
+**京島の 3D（公開データから世帯への支払いまで）。** 各街区は 50 m の区画です。公開データの点数は東京都の揺れの想定と PLATEAU の建物のデータから出し、回で使った 4 街区には合成の住民の報告も加えました。分類の分かる建物が 5 棟に満たない街区には点数を付けません。色は RLUSD の回で台帳が出した結果です。点数のいちばん高い街区の住民 1 は、3 者すべてから合計 240 RLUSD の給付を受け取りました（政府 100 RLUSD・県 70 RLUSD と天気の上乗せ 20 RLUSD・NGO 50 RLUSD）。[3D の画面を開く](https://driedsandwich.github.io/ReliefWindow/kyojima-3d/?lang=ja)（1 つのファイルで動く [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html)・ドラッグで回し街区を押す・日本語のボタンで切り替え）· [点数の柱](docs/media/kyojima-3d-score-ja.png) · [住民の画面](https://driedsandwich.github.io/ReliefWindow/resident/?lang=ja) · [ダッシュボードの画面](docs/screens/08-japanese-1280x800.png)
 
 **90 秒で見る：** [主催の求める 4 つの部品](#主催の求める-4-つの部品) · [被害の点数（被害オラクル）](#被害の点数被害オラクル) · [住民に届くまで](#住民に届くまで) · [動かし方](#動かし方)
 
@@ -25,6 +25,7 @@ ReliefWindow は、東京の地震の想定を題材にした、XRP Ledger（XRP
 
 - **ロックした時点で固定される。** Pay は XRPL の `EscrowFinish` という命令で、受け取り手の欄がありません。私たちの試しで Pay の命令に受け取り手の欄を足して送ると、Testnet のサーバーが受け付けずに拒みました（`invalidTransaction`）。
 - **攻撃は台帳が拒んだ。** 承認されていない街区からの請求・消した資格情報での 2 度目の請求・期限の前の取り消しを、台帳が拒みました（確定した台帳 [391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E)・[391640](https://testnet.xrpl.org/transactions/A05B70AA81F4253F37B68B06B687A026ED9F136D250F3CF814991F4F38D57426)・[391658](https://testnet.xrpl.org/transactions/E9754691B4654E533D3C8AFB41DEF4CB016AFA76FECDBCF553CC94563F4EB521)）。
+- **払われなかった給付は戻る。** 戻る日の後、keeper の `EscrowCancel` が台帳 [391723](https://testnet.xrpl.org/transactions/3118CE71C905E960863C75D0CC813E386FA9B6B5B3010C8523E2986BF4D3C2C2) で Government へ 60 RLUSD を戻しました（`tesSUCCESS`）。
 - **給付はすべて Testnet の RLUSD。** 各寄付者は、XRPL に組み込まれた自動の交換プール（XRP/RLUSD の AMM）で RLUSD を買い、それぞれ自分のウォレットから給付をロックしました（3 者の合計 360 RLUSD＝政府 160・県 150・NGO 50。この回で給付を受けた住民は 2 人で、NGO には 1 人目の分だけを頼んだので、NGO の給付は 50 RLUSD の 1 件です。それは住民へ払われ、NGO へは何も戻りませんでした）。運営者の RLUSD の残高は 0 のままでした。[RLUSD の入手のしかた（英語）](README.md#testnet-rlusd)
 - **2 度目の災害では台帳から上限を読む。** 別の回では、合成の余震が、すでに払われた世帯をもう一度襲いました。各寄付者は、同じ住民のウォレットへ自分が前に出した給付（払い済みとロック中のエスクロー）を、確定した Testnet の履歴から足し上げ、自分の世帯の上限の残りだけをロックしました（規則の 125・90・75 RLUSD ではなく 80・10・10 RLUSD）。デモの役を持たない避難所の手伝いのウォレットがそのうち 1 件の Pay を押し、増えたのは住民の残高だけでした。運営者でなくても Pay を押せ、それでも行き先は変わらないことを示します。[2 度目の回（英語）](README.md#second-event-run)
 - **手伝いが運ぶ請求。** 別の回では、住民が Ticket（前もって取っておく取引の番号）の上で、`LastLedgerSequence` を付けずに請求へ署名し（そのため台帳の期限がありません）、その後はウォレットから何も送りませんでした。署名済みの請求は、避難所の手伝いの役をした私たちのスクリプトが住民のウォレットの外から送り、デモの役を持たない手伝いのウォレットが Pay を押しました。給付はその住民にだけ届きました。[住民に届くまで](#住民に届くまで)
