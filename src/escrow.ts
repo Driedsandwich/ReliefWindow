@@ -12,6 +12,8 @@ export type GrantRequest = { donor: Donor; tier: Tier; repeatDisaster: boolean; 
 export type Allocation = {
   owner: string; destination: string; asset: Asset; value: number; ruleId: string; tier: Tier;
   reportHash: string; claimHash?: string; weatherPlanHash?: string; finishAfter: number; cancelAfter: number; condition?: string;
+  /** Extra memo pairs for the optional second-event phase. Absent in the default flow. */
+  extraMemos?: [string, string][];
 };
 export type Creation = { hash: string; sequence: number; lastLedger: number };
 export type EscrowRef = Allocation & Creation;
@@ -42,7 +44,7 @@ export const hashReport = (report: string | Uint8Array) =>
 
 export async function planAllocation(
   ledger: Ledger, asset: Asset, owner: string, destination: string, request: GrantRequest,
-  reportHash: string, options: { condition?: string; expiresIn?: number; claimHash?: string; weatherPlanHash?: string } = {},
+  reportHash: string, options: { condition?: string; expiresIn?: number; claimHash?: string; weatherPlanHash?: string; extraMemos?: [string, string][] } = {},
 ): Promise<Allocation> {
   const { weatherPlanHash } = options;
   if (weatherPlanHash && (request.donor !== 'prefecture' || !options.condition || !options.claimHash)) {
@@ -58,21 +60,23 @@ export async function planAllocation(
     ...grant, owner, destination, asset, tier: request.tier, reportHash: reportHash.toUpperCase(),
     finishAfter: head.time + 10, cancelAfter: head.time + expiresIn,
     condition: options.condition, claimHash: options.claimHash, weatherPlanHash,
+    ...(options.extraMemos ? { extraMemos: options.extraMemos } : {}),
   };
 }
 
 export async function createAllocation(
   ledger: Ledger, donor: Wallet, allocation: Allocation, saveSubmission?: (creation: Creation) => void,
 ) {
-  const { owner, destination, asset, value, ruleId, tier, reportHash, claimHash, weatherPlanHash, finishAfter, cancelAfter, condition } = allocation;
+  const { owner, destination, asset, value, ruleId, tier, reportHash, claimHash, weatherPlanHash, finishAfter, cancelAfter, condition, extraMemos } = allocation;
   const result = await ledger.submit(`create ${ruleId} escrow to ${destination}`, donor, {
     TransactionType: 'EscrowCreate', Account: owner, Destination: destination, Amount: amount(asset, value),
     FinishAfter: finishAfter, CancelAfter: cancelAfter, ...(condition ? { Condition: condition } : {}),
     Memos: [
       ['donor_rule_id', ruleId], ['severity_tier', tier],
-      [claimHash ? 'evidence_card_hash' : 'oracle_report_hash', reportHash],
+      [claimHash || extraMemos ? 'evidence_card_hash' : 'oracle_report_hash', reportHash],
       ...(claimHash ? [['claim_tx', claimHash]] : []),
       ...(weatherPlanHash ? [['weather_plan_hash', weatherPlanHash]] : []),
+      ...(extraMemos ?? []),
     ].map(([key, data]) => ({ Memo: { MemoType: hex(key), MemoData: hex(data) } })),
   }, 'tesSUCCESS', saveSubmission);
   const created = result.meta.AffectedNodes.find((node) =>

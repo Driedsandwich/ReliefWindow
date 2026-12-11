@@ -1,0 +1,992 @@
+{
+  "schemaVersion": 2,
+  "networkID": 1,
+  "addresses": {
+    "issuer": "rpyShfhxjKm5fRNPsdbx19ReGv3F8jhpyR",
+    "authority": "rQBdPbxKfrrJQt4iQtemKZ5Ct2Gk86Nmgz",
+    "gate": "r4Q9ZPhZ7sTc3VpEKMjU3RPXoFi1XMcpme",
+    "gov": "rDuX7J52pBjoBZYeyhxmjVdcKnx6FS7Wvb",
+    "prefecture": "rUCeYT375DRAH7iaZQumZ3F7bfNaGL221K",
+    "ngo": "rw6AYu3Cfh3i9h6jF6bjGWBGg2X5boC6r",
+    "SHAKE": "raQR7UCBR7y1UubniVWe83bFjZTkjGDSRL",
+    "FRAGILITY": "rNLY2rT8hMvNkYvbpVmkdRREZ6tzqTTNzr",
+    "REPORTS": "rEYZ2rnTrqQhYrFZ29GgEEEjbNPFTgJBFF",
+    "resident1": "rsMiRVzDE7oS5wFJED6d7KNh768a84FQ5J",
+    "resident2": "r4F4k57Ei6mMPdcicbjmtY3pkxj8zi4VzH",
+    "outside": "rPB1FegXFFtMqwis5YCC4ti6tvDLzHzvY9",
+    "uncredentialed": "rExfEkCukiKAtFnrbN77kPC51cj59wZ6QQ",
+    "unaccepted": "rfd6cUcDCxBEDn1r2q58KR74mWpb7mRg4h",
+    "expired": "rU36nXnKuaNyCNBxppsWYUsTRwQJR2YV4H",
+    "keeper": "rU7UtBo3cKetDJc5eafg3f6yfwP155iEbC",
+    "operator": "rMb1LCnM3VcrMyKjwHi9N3YoKjnhU5ZMNX"
+  },
+  "startLedger": {
+    "index": 392008,
+    "hash": "D66B5C9B3A9D71A404EB20C3BB81683A5DB4BFE902B2A2579D5768862DF817A3",
+    "time": 850279310,
+    "iso": "2026-12-11T04:41:50.000Z"
+  },
+  "cards": [
+    {
+      "incident": "tokyo-earthquake-demo",
+      "cellId": "533946550905",
+      "cellSizeM": 50,
+      "inputs": [
+        {
+          "reading": {
+            "source": "SHAKE",
+            "cellId": "533946550905",
+            "value": 100,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "1631A927F54B33FA4093167C784F706AD1ACD53078B6164FEBE0149EF6D3A6D3"
+          },
+          "publicKey": "EDA646F0244237D796B6F9BC91212085E2EA8E8C05B34E4564A8016AB3AD80B5BB",
+          "signature": "A6F2914C6666AB19718DD26024FE04923E99BAC2620023874F3F6BE767372618A269E6B859773DABC981893F88A0A6DCC07A3B34D568D8CFE389531E3762BA00",
+          "anchor": "24FB364D6A95086F534D470A2363C822B586F1886A17684149CF4122F53E2680"
+        },
+        {
+          "reading": {
+            "source": "FRAGILITY",
+            "cellId": "533946550905",
+            "value": 58,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "0CB4DD93FECFAB467E02BA36D92A6C6FE929F33163F2C6CBD7B9EC2251A008BC"
+          },
+          "publicKey": "ED275F13835BD2DC1937CA8AC17B2CDE27C1C15CD54C9A3397DD07AE4DC55E6DB1",
+          "signature": "3F9E47E2A7DCD984883C6EB7DEE2D61A8F2F0C76F4C28CE0DAEF9B2320C2C9C19F424622F3655146E7BFF6AFAF1FD4385CA028D05D0F6AAE2FD710757A676903",
+          "anchor": "56D5D247DFF073C3D2D5E38E870BA11E1CFFF2AF2EB6BF3894C874264E72169A"
+        },
+        {
+          "reading": {
+            "source": "REPORTS",
+            "cellId": "533946550905",
+            "value": 76,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "2BD0CE084BFB879F8B5FF06CE2508159E5CCC4E480302A0D27094ECD5F7C5A7C"
+          },
+          "publicKey": "ED17DC4612D904C0EE8E27022936EF82E006CB7627245EC5723053932D66B9A8DB",
+          "signature": "7524365B213FC67C503103CC4547E5887E52B3377D002DADEC593182CA2064FB3335FA3204EA8FB24650C3D48A48136EC02AC3410398AE23DA4B3746FCA3760A",
+          "anchor": "96D87450EAAFC07E5258C3B00A3245472EBF581C1C82ADF5A13EF95DD7D9F34A"
+        }
+      ],
+      "weights": {
+        "SHAKE": 50,
+        "FRAGILITY": 30,
+        "REPORTS": 20
+      },
+      "scoreBps": 8260,
+      "decision": "approved",
+      "tier": "high",
+      "withoutSource": {
+        "SHAKE": {
+          "scoreBps": 6520,
+          "decision": "approved",
+          "tier": "medium"
+        },
+        "FRAGILITY": {
+          "scoreBps": 9314,
+          "decision": "approved",
+          "tier": "high"
+        },
+        "REPORTS": {
+          "scoreBps": 8425,
+          "decision": "approved",
+          "tier": "high"
+        }
+      },
+      "tokyoData": {
+        "meshCode": "533946550905",
+        "ruleVersion": "tokyo-open-v1",
+        "SHAKE": {
+          "datasetId": "tokyo-2022-damage-estimate/tosin-toubu-chokka/50m",
+          "rawInput": {
+            "intensity": 6.491
+          }
+        },
+        "FRAGILITY": {
+          "datasetId": "plateau-2025/13107-sumida/bldg/53394655",
+          "rawInput": {
+            "areasByClass": {
+              "1001": 139.4,
+              "1002": 217.3,
+              "1003": 486.2,
+              "1011": 256.9
+            },
+            "countsByClass": {
+              "1001": 2,
+              "1002": 3,
+              "1003": 7,
+              "1011": 5
+            }
+          }
+        },
+        "REPORTS": {
+          "datasetId": "reliefwindow/synthetic-reports-v1",
+          "rawInput": {
+            "points": 76
+          }
+        }
+      },
+      "weather": {
+        "checks": [
+          {
+            "plan": {
+              "cellId": "533946550905",
+              "variable": "rain",
+              "forecast": 10.5,
+              "unit": "mm/h",
+              "threshold": 10,
+              "margin": 1,
+              "direction": "at least",
+              "forecastExposure": true,
+              "buy": true,
+              "reason": "forecast 10.5 is within 1 of threshold 10",
+              "slots": {
+                "first": "2026-12-09T12:30:00.000Z",
+                "second": "2026-12-09T13:00:00.000Z"
+              }
+            },
+            "readings": [
+              {
+                "reading": {
+                  "cellId": "533946550905",
+                  "gridM": 50,
+                  "invoiceId": "cac2278d-189e-4b91-bbb7-c3bf9c8b5aee",
+                  "observedAt": "2026-12-09T12:30:00.000Z",
+                  "paymentTxHash": "7784FC567CB8EADD0D9D40F970B44D32E7191C45C61323CE5F1991997EE60C06",
+                  "source": "WEATHER50",
+                  "unit": "mm/h",
+                  "value": 12,
+                  "var": "rain"
+                },
+                "proof": {
+                  "mode": "t54-x402",
+                  "signature": "9F9F7B7C6EC3A74A3E96CAF9309E3FBC71C2BB771CD051552A67B5699E751A7C10C48473962F7C367DE9B2A3A182B1311A079AB8CC06BACD5983B38CE170CD0A",
+                  "publicKey": "ED38ECD531BA71C4A65206AE5D666071CC57C2E63B5B23543DCADC87F23B9ECC7F",
+                  "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"cac2278d-189e-4b91-bbb7-c3bf9c8b5aee\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"7784FC567CB8EADD0D9D40F970B44D32E7191C45C61323CE5F1991997EE60C06\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":12,\"var\":\"rain\"}",
+                  "paymentRequirements": {
+                    "scheme": "exact",
+                    "network": "xrpl:1",
+                    "amount": "0.001",
+                    "asset": "524C555344000000000000000000000000000000",
+                    "payTo": "rfhMynNe4L18FHMLEDknsUUkxDfuuVfpHB",
+                    "maxTimeoutSeconds": 90,
+                    "extra": {
+                      "invoiceId": "cac2278d-189e-4b91-bbb7-c3bf9c8b5aee",
+                      "sourceTag": 804681468,
+                      "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                    }
+                  },
+                  "settlement": {
+                    "success": true,
+                    "transaction": "7784FC567CB8EADD0D9D40F970B44D32E7191C45C61323CE5F1991997EE60C06",
+                    "network": "xrpl:1",
+                    "payer": "rEr33786Q4bKdDcyuPvDKYGWvfCnJogVJ4",
+                    "extensions": {
+                      "t54Attestation": {
+                        "attestationNetwork": "xrpl:1",
+                        "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                        "environment": "rewards-testnet",
+                        "memoType": "urn:t54:xrpl:attestation:v2",
+                        "nonProduction": true,
+                        "paymentNetwork": "xrpl:1",
+                        "paymentTxHash": "7784FC567CB8EADD0D9D40F970B44D32E7191C45C61323CE5F1991997EE60C06",
+                        "status": "ready",
+                        "v": 2
+                      }
+                    }
+                  },
+                  "payment": {
+                    "network": "xrpl:1",
+                    "hash": "7784FC567CB8EADD0D9D40F970B44D32E7191C45C61323CE5F1991997EE60C06",
+                    "validated": true,
+                    "result": "tesSUCCESS",
+                    "ledgerIndex": 392087,
+                    "ledgerCloseTime": "2026-12-11T04:46:02Z",
+                    "payer": "rEr33786Q4bKdDcyuPvDKYGWvfCnJogVJ4",
+                    "destination": "rfhMynNe4L18FHMLEDknsUUkxDfuuVfpHB",
+                    "deliveredAmount": {
+                      "currency": "524C555344000000000000000000000000000000",
+                      "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                      "value": "0.001"
+                    },
+                    "feeDrops": "12",
+                    "sourceTag": 804681468,
+                    "invoiceID": "B035D56F23C58AF4CA8348A76F3F049E4B947428EA6140AF02D0E159186843DE",
+                    "invoiceMemos": [
+                      {
+                        "Memo": {
+                          "MemoData": "63616332323738642D313839652D346239312D626262372D633362663963386235616565"
+                        }
+                      }
+                    ],
+                    "explorerUrl": "https://testnet.xrpl.org/transactions/7784FC567CB8EADD0D9D40F970B44D32E7191C45C61323CE5F1991997EE60C06"
+                  }
+                }
+              },
+              {
+                "reading": {
+                  "cellId": "533946550905",
+                  "gridM": 50,
+                  "invoiceId": "be79aaa9-0093-4d28-908c-4f173c6851f4",
+                  "observedAt": "2026-12-09T13:00:00.000Z",
+                  "paymentTxHash": "0F6D0A8799CA56AA163426C785B1956F8CBEC9592CABF19BEFF549B32B16A3D9",
+                  "source": "WEATHER50",
+                  "unit": "mm/h",
+                  "value": 11.5,
+                  "var": "rain"
+                },
+                "proof": {
+                  "mode": "t54-x402",
+                  "signature": "78483C850A622DBC1A9BB9D15EAAF52E4588FBA2A88A8BC8D52B3E8DAA5313C950D939A3E57BACDBB370C0EB503FA55A6B357A355B6FDF06ABF5B4479D97AC09",
+                  "publicKey": "ED38ECD531BA71C4A65206AE5D666071CC57C2E63B5B23543DCADC87F23B9ECC7F",
+                  "canonicalJson": "{\"cellId\":\"533946550905\",\"gridM\":50,\"invoiceId\":\"be79aaa9-0093-4d28-908c-4f173c6851f4\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"0F6D0A8799CA56AA163426C785B1956F8CBEC9592CABF19BEFF549B32B16A3D9\",\"source\":\"WEATHER50\",\"unit\":\"mm/h\",\"value\":11.5,\"var\":\"rain\"}",
+                  "paymentRequirements": {
+                    "scheme": "exact",
+                    "network": "xrpl:1",
+                    "amount": "0.001",
+                    "asset": "524C555344000000000000000000000000000000",
+                    "payTo": "rfhMynNe4L18FHMLEDknsUUkxDfuuVfpHB",
+                    "maxTimeoutSeconds": 90,
+                    "extra": {
+                      "invoiceId": "be79aaa9-0093-4d28-908c-4f173c6851f4",
+                      "sourceTag": 804681468,
+                      "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                    }
+                  },
+                  "settlement": {
+                    "success": true,
+                    "transaction": "0F6D0A8799CA56AA163426C785B1956F8CBEC9592CABF19BEFF549B32B16A3D9",
+                    "network": "xrpl:1",
+                    "payer": "rEr33786Q4bKdDcyuPvDKYGWvfCnJogVJ4",
+                    "extensions": {
+                      "t54Attestation": {
+                        "attestationNetwork": "xrpl:1",
+                        "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                        "environment": "rewards-testnet",
+                        "memoType": "urn:t54:xrpl:attestation:v2",
+                        "nonProduction": true,
+                        "paymentNetwork": "xrpl:1",
+                        "paymentTxHash": "0F6D0A8799CA56AA163426C785B1956F8CBEC9592CABF19BEFF549B32B16A3D9",
+                        "status": "ready",
+                        "v": 2
+                      }
+                    }
+                  },
+                  "payment": {
+                    "network": "xrpl:1",
+                    "hash": "0F6D0A8799CA56AA163426C785B1956F8CBEC9592CABF19BEFF549B32B16A3D9",
+                    "validated": true,
+                    "result": "tesSUCCESS",
+                    "ledgerIndex": 392089,
+                    "ledgerCloseTime": "2026-12-11T04:46:11Z",
+                    "payer": "rEr33786Q4bKdDcyuPvDKYGWvfCnJogVJ4",
+                    "destination": "rfhMynNe4L18FHMLEDknsUUkxDfuuVfpHB",
+                    "deliveredAmount": {
+                      "currency": "524C555344000000000000000000000000000000",
+                      "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                      "value": "0.001"
+                    },
+                    "feeDrops": "12",
+                    "sourceTag": 804681468,
+                    "invoiceID": "3E0875B34C43A3456BAA872B8457883646FD86A8F677E850A2DE86E35CDC252B",
+                    "invoiceMemos": [
+                      {
+                        "Memo": {
+                          "MemoData": "62653739616161392D303039332D346432382D393038632D346631373363363835316634"
+                        }
+                      }
+                    ],
+                    "explorerUrl": "https://testnet.xrpl.org/transactions/0F6D0A8799CA56AA163426C785B1956F8CBEC9592CABF19BEFF549B32B16A3D9"
+                  }
+                }
+              }
+            ],
+            "outcome": "confirmed"
+          },
+          {
+            "plan": {
+              "cellId": "533946550905",
+              "variable": "temp",
+              "forecast": 8,
+              "unit": "°C",
+              "threshold": 2,
+              "margin": 1,
+              "direction": "at most",
+              "forecastExposure": false,
+              "buy": false,
+              "reason": "forecast 8 is more than 1 above threshold 2",
+              "slots": {
+                "first": "2026-12-09T12:30:00.000Z",
+                "second": "2026-12-09T13:00:00.000Z"
+              }
+            },
+            "readings": [],
+            "outcome": "not bought"
+          }
+        ],
+        "anchor": "CB6DB4024940725B2ACE2E9A99601A74EB1C66FC4B4CEEFF9A970CF5DE96526C"
+      }
+    },
+    {
+      "incident": "tokyo-earthquake-demo",
+      "cellId": "533946551003",
+      "cellSizeM": 50,
+      "inputs": [
+        {
+          "reading": {
+            "source": "SHAKE",
+            "cellId": "533946551003",
+            "value": 100,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "DA83208EFD4459CA7B70E27CFF255A64CCE36C739906D72214BD51934786684C"
+          },
+          "publicKey": "EDA646F0244237D796B6F9BC91212085E2EA8E8C05B34E4564A8016AB3AD80B5BB",
+          "signature": "ABB04234A2A9A89143CDEC99934B9EC0B5967482302BBE0A067708F612CACDA89BDC60DE4FAC42275F3F11A5D3FF53A5A4D9AC3BBF5B2C3434D8CE37B2A39A0A",
+          "anchor": "830FF7FC9D8F0FDBECE1DD213199D6C5E48D06FE3A27394FEF545DDA251680A0"
+        },
+        {
+          "reading": {
+            "source": "FRAGILITY",
+            "cellId": "533946551003",
+            "value": 56,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "BFC73CECDF0D4380DB775144B3478EE2EAB20A87F5D140B4927472C6D044BF26"
+          },
+          "publicKey": "ED275F13835BD2DC1937CA8AC17B2CDE27C1C15CD54C9A3397DD07AE4DC55E6DB1",
+          "signature": "0B7DB5DB7BD22EF2FF19ABA081A5E1426F5B39F10B149551F900F4ED156E86FF078823E2AF1EC84978D3BBA3581F5869AD3C8894717AF21C806BE4B073BC5C0B",
+          "anchor": "DD091C85986CDAAF306D1733FB36BE7366FCF27BFEEB513F21141E09251F42FC"
+        },
+        {
+          "reading": {
+            "source": "REPORTS",
+            "cellId": "533946551003",
+            "value": 64,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "CEAD158A6A0D80A6D6A00AAD87E2DAB483AD802859C5719C8DE9F7D986C5497C"
+          },
+          "publicKey": "ED17DC4612D904C0EE8E27022936EF82E006CB7627245EC5723053932D66B9A8DB",
+          "signature": "144B9E0F8F33D8FF15322B734734F7EA63364818921B59E83923F6A2112D6EA1069C92377392012BF9FBCE79CEEE2B9722C91B955513BB7AE810C0D6B4534009",
+          "anchor": "F7081D758F8C6DF97F157F5D42804B8398FF6228778474E7A9CA549AF4ED88AF"
+        }
+      ],
+      "weights": {
+        "SHAKE": 50,
+        "FRAGILITY": 30,
+        "REPORTS": 20
+      },
+      "scoreBps": 7960,
+      "decision": "approved",
+      "tier": "medium",
+      "withoutSource": {
+        "SHAKE": {
+          "scoreBps": 5920,
+          "decision": "withheld",
+          "tier": "low"
+        },
+        "FRAGILITY": {
+          "scoreBps": 8971,
+          "decision": "approved",
+          "tier": "high"
+        },
+        "REPORTS": {
+          "scoreBps": 8350,
+          "decision": "approved",
+          "tier": "high"
+        }
+      },
+      "tokyoData": {
+        "meshCode": "533946551003",
+        "ruleVersion": "tokyo-open-v1",
+        "SHAKE": {
+          "datasetId": "tokyo-2022-damage-estimate/tosin-toubu-chokka/50m",
+          "rawInput": {
+            "intensity": 6.529
+          }
+        },
+        "FRAGILITY": {
+          "datasetId": "plateau-2025/13107-sumida/bldg/53394655",
+          "rawInput": {
+            "areasByClass": {
+              "1001": 264.1,
+              "1002": 201.3,
+              "1003": 603,
+              "1011": 0
+            },
+            "countsByClass": {
+              "1001": 3,
+              "1002": 3,
+              "1003": 9,
+              "1011": 0
+            }
+          }
+        },
+        "REPORTS": {
+          "datasetId": "reliefwindow/synthetic-reports-v1",
+          "rawInput": {
+            "points": 64
+          }
+        }
+      },
+      "weather": {
+        "checks": [
+          {
+            "plan": {
+              "cellId": "533946551003",
+              "variable": "rain",
+              "forecast": 3,
+              "unit": "mm/h",
+              "threshold": 10,
+              "margin": 1,
+              "direction": "at least",
+              "forecastExposure": false,
+              "buy": false,
+              "reason": "forecast 3 is more than 1 below threshold 10",
+              "slots": {
+                "first": "2026-12-09T12:30:00.000Z",
+                "second": "2026-12-09T13:00:00.000Z"
+              }
+            },
+            "readings": [],
+            "outcome": "not bought"
+          },
+          {
+            "plan": {
+              "cellId": "533946551003",
+              "variable": "temp",
+              "forecast": 1.8,
+              "unit": "°C",
+              "threshold": 2,
+              "margin": 1,
+              "direction": "at most",
+              "forecastExposure": true,
+              "buy": true,
+              "reason": "forecast 1.8 is within 1 of threshold 2",
+              "slots": {
+                "first": "2026-12-09T12:30:00.000Z",
+                "second": "2026-12-09T13:00:00.000Z"
+              }
+            },
+            "readings": [
+              {
+                "reading": {
+                  "cellId": "533946551003",
+                  "gridM": 50,
+                  "invoiceId": "d551c715-7b51-4847-a989-fdad9a702c30",
+                  "observedAt": "2026-12-09T12:30:00.000Z",
+                  "paymentTxHash": "FC098881FBAFEA99A11C2EFDE6E6E36BA88C33ED2769AA73064EC3F604BE0E3B",
+                  "source": "WEATHER50",
+                  "unit": "°C",
+                  "value": 1.4,
+                  "var": "temp"
+                },
+                "proof": {
+                  "mode": "t54-x402",
+                  "signature": "8ECE1E3EBE3DC48F7D7D957CD4F0372C1C0D909CBABF8E3C3F9ACA2BC384EBC0E8B11E68EA9B67125AB2798084EAE15BFD6B8E7D8CC6454B25263A26049C3600",
+                  "publicKey": "ED38ECD531BA71C4A65206AE5D666071CC57C2E63B5B23543DCADC87F23B9ECC7F",
+                  "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"d551c715-7b51-4847-a989-fdad9a702c30\",\"observedAt\":\"2026-12-09T12:30:00.000Z\",\"paymentTxHash\":\"FC098881FBAFEA99A11C2EFDE6E6E36BA88C33ED2769AA73064EC3F604BE0E3B\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":1.4,\"var\":\"temp\"}",
+                  "paymentRequirements": {
+                    "scheme": "exact",
+                    "network": "xrpl:1",
+                    "amount": "0.001",
+                    "asset": "524C555344000000000000000000000000000000",
+                    "payTo": "rfhMynNe4L18FHMLEDknsUUkxDfuuVfpHB",
+                    "maxTimeoutSeconds": 90,
+                    "extra": {
+                      "invoiceId": "d551c715-7b51-4847-a989-fdad9a702c30",
+                      "sourceTag": 804681468,
+                      "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                    }
+                  },
+                  "settlement": {
+                    "success": true,
+                    "transaction": "FC098881FBAFEA99A11C2EFDE6E6E36BA88C33ED2769AA73064EC3F604BE0E3B",
+                    "network": "xrpl:1",
+                    "payer": "rEr33786Q4bKdDcyuPvDKYGWvfCnJogVJ4",
+                    "extensions": {
+                      "t54Attestation": {
+                        "attestationNetwork": "xrpl:1",
+                        "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                        "environment": "rewards-testnet",
+                        "memoType": "urn:t54:xrpl:attestation:v2",
+                        "nonProduction": true,
+                        "paymentNetwork": "xrpl:1",
+                        "paymentTxHash": "FC098881FBAFEA99A11C2EFDE6E6E36BA88C33ED2769AA73064EC3F604BE0E3B",
+                        "status": "ready",
+                        "v": 2
+                      }
+                    }
+                  },
+                  "payment": {
+                    "network": "xrpl:1",
+                    "hash": "FC098881FBAFEA99A11C2EFDE6E6E36BA88C33ED2769AA73064EC3F604BE0E3B",
+                    "validated": true,
+                    "result": "tesSUCCESS",
+                    "ledgerIndex": 392097,
+                    "ledgerCloseTime": "2026-12-11T04:46:40Z",
+                    "payer": "rEr33786Q4bKdDcyuPvDKYGWvfCnJogVJ4",
+                    "destination": "rfhMynNe4L18FHMLEDknsUUkxDfuuVfpHB",
+                    "deliveredAmount": {
+                      "currency": "524C555344000000000000000000000000000000",
+                      "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                      "value": "0.001"
+                    },
+                    "feeDrops": "12",
+                    "sourceTag": 804681468,
+                    "invoiceID": "92B4889B084A70F76023EA46D9903E13F92B3D92ECB310E60BE91495BABA911F",
+                    "invoiceMemos": [
+                      {
+                        "Memo": {
+                          "MemoData": "64353531633731352D376235312D343834372D613938392D666461643961373032633330"
+                        }
+                      }
+                    ],
+                    "explorerUrl": "https://testnet.xrpl.org/transactions/FC098881FBAFEA99A11C2EFDE6E6E36BA88C33ED2769AA73064EC3F604BE0E3B"
+                  }
+                }
+              },
+              {
+                "reading": {
+                  "cellId": "533946551003",
+                  "gridM": 50,
+                  "invoiceId": "c3cc7f03-4a53-48a8-8e54-7f7407f97f39",
+                  "observedAt": "2026-12-09T13:00:00.000Z",
+                  "paymentTxHash": "3C4779607B05DE83D6414E649D113CE4D2878B22F2F1643AE404ED5D2F1AC676",
+                  "source": "WEATHER50",
+                  "unit": "°C",
+                  "value": 2.8,
+                  "var": "temp"
+                },
+                "proof": {
+                  "mode": "t54-x402",
+                  "signature": "4D6FB27D0D1C518386D062AD112BB5EFE1796E4A37F9200D753E4A204D2374941345F405083111185AD0C2C0B21C47D6EBDEEDDD3C9FE3A40C1FCA462B14B507",
+                  "publicKey": "ED38ECD531BA71C4A65206AE5D666071CC57C2E63B5B23543DCADC87F23B9ECC7F",
+                  "canonicalJson": "{\"cellId\":\"533946551003\",\"gridM\":50,\"invoiceId\":\"c3cc7f03-4a53-48a8-8e54-7f7407f97f39\",\"observedAt\":\"2026-12-09T13:00:00.000Z\",\"paymentTxHash\":\"3C4779607B05DE83D6414E649D113CE4D2878B22F2F1643AE404ED5D2F1AC676\",\"source\":\"WEATHER50\",\"unit\":\"°C\",\"value\":2.8,\"var\":\"temp\"}",
+                  "paymentRequirements": {
+                    "scheme": "exact",
+                    "network": "xrpl:1",
+                    "amount": "0.001",
+                    "asset": "524C555344000000000000000000000000000000",
+                    "payTo": "rfhMynNe4L18FHMLEDknsUUkxDfuuVfpHB",
+                    "maxTimeoutSeconds": 90,
+                    "extra": {
+                      "invoiceId": "c3cc7f03-4a53-48a8-8e54-7f7407f97f39",
+                      "sourceTag": 804681468,
+                      "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG"
+                    }
+                  },
+                  "settlement": {
+                    "success": true,
+                    "transaction": "3C4779607B05DE83D6414E649D113CE4D2878B22F2F1643AE404ED5D2F1AC676",
+                    "network": "xrpl:1",
+                    "payer": "rEr33786Q4bKdDcyuPvDKYGWvfCnJogVJ4",
+                    "extensions": {
+                      "t54Attestation": {
+                        "attestationNetwork": "xrpl:1",
+                        "attestor": "r4tVmgGoDcykMcuJQKD7SgB5kXFvhSS5Ax",
+                        "environment": "rewards-testnet",
+                        "memoType": "urn:t54:xrpl:attestation:v2",
+                        "nonProduction": true,
+                        "paymentNetwork": "xrpl:1",
+                        "paymentTxHash": "3C4779607B05DE83D6414E649D113CE4D2878B22F2F1643AE404ED5D2F1AC676",
+                        "status": "ready",
+                        "v": 2
+                      }
+                    }
+                  },
+                  "payment": {
+                    "network": "xrpl:1",
+                    "hash": "3C4779607B05DE83D6414E649D113CE4D2878B22F2F1643AE404ED5D2F1AC676",
+                    "validated": true,
+                    "result": "tesSUCCESS",
+                    "ledgerIndex": 392099,
+                    "ledgerCloseTime": "2026-12-11T04:46:42Z",
+                    "payer": "rEr33786Q4bKdDcyuPvDKYGWvfCnJogVJ4",
+                    "destination": "rfhMynNe4L18FHMLEDknsUUkxDfuuVfpHB",
+                    "deliveredAmount": {
+                      "currency": "524C555344000000000000000000000000000000",
+                      "issuer": "rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG",
+                      "value": "0.001"
+                    },
+                    "feeDrops": "12",
+                    "sourceTag": 804681468,
+                    "invoiceID": "9EB4C9992C643865D5CD0E19E51B99C140F1AAC2A1A528DA65DE5B0B6B0FC7A6",
+                    "invoiceMemos": [
+                      {
+                        "Memo": {
+                          "MemoData": "63336363376630332D346135332D343861382D386535342D376637343037663937663339"
+                        }
+                      }
+                    ],
+                    "explorerUrl": "https://testnet.xrpl.org/transactions/3C4779607B05DE83D6414E649D113CE4D2878B22F2F1643AE404ED5D2F1AC676"
+                  }
+                }
+              }
+            ],
+            "outcome": "disagreement"
+          }
+        ],
+        "anchor": "7B90BA828B57212EDC8EDD5352B217441B3F4C9338031C6974B93B5FFDEEAA3F"
+      }
+    },
+    {
+      "incident": "tokyo-earthquake-demo",
+      "cellId": "533946550506",
+      "cellSizeM": 50,
+      "inputs": [
+        {
+          "reading": {
+            "source": "SHAKE",
+            "cellId": "533946550506",
+            "value": 94,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "D4020D148C00349B4C626CC17B67B31D8C27D5B47C583F1686E4FE3883F755E6"
+          },
+          "publicKey": "EDA646F0244237D796B6F9BC91212085E2EA8E8C05B34E4564A8016AB3AD80B5BB",
+          "signature": "D3EDBDABF54B1D7091105236B6DAE76E56606DB33373F7D5A213B8EE61C8EC77210F784DE54B0CAD020509E7912A377C377C7D3E64F6421E4B3250C5AD237A09",
+          "anchor": "1BC31D8107131815F71A9B28326A054329D10040501853DE739E2F7B914AC390"
+        },
+        {
+          "reading": {
+            "source": "FRAGILITY",
+            "cellId": "533946550506",
+            "value": 2,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "D85A359A09239698B5950018AE27B6BF946FC08ADE976F409BB1E27C0348658E"
+          },
+          "publicKey": "ED275F13835BD2DC1937CA8AC17B2CDE27C1C15CD54C9A3397DD07AE4DC55E6DB1",
+          "signature": "B5C7E5A1011CB20C7E9C763C560D025464FBEA78C2BA27B725B854ACDF43E4D9D597EA74E142647AE89CC361B513C151AABEA5157CC86FDCAC9264CE01AE6407",
+          "anchor": "0CAB8FADF68101EDB85341B6B9EB9B63E0881C33D3439647F7A74C82A605A6AC"
+        },
+        {
+          "reading": {
+            "source": "REPORTS",
+            "cellId": "533946550506",
+            "value": 45,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "805F1404295260FEBF9649F0BB1F4F92707F0ADF98581FC50625CC86825E5799"
+          },
+          "publicKey": "ED17DC4612D904C0EE8E27022936EF82E006CB7627245EC5723053932D66B9A8DB",
+          "signature": "D2BFBD99337415C790C69C683AF9CEC3F386E66DCFF92289179C7752960E2660F87496F8CC863E941C0EC94AD013A48ACBE206668300B8A5280A7EC0799CEE0B",
+          "anchor": "2643591C8678689CD1E94B38B64446B6B9AD1A811106261735AB8E11CDC176C5"
+        }
+      ],
+      "weights": {
+        "SHAKE": 50,
+        "FRAGILITY": 30,
+        "REPORTS": 20
+      },
+      "scoreBps": 5660,
+      "decision": "withheld",
+      "tier": "low",
+      "withoutSource": {
+        "SHAKE": {
+          "scoreBps": 1920,
+          "decision": "withheld",
+          "tier": "low"
+        },
+        "FRAGILITY": {
+          "scoreBps": 8000,
+          "decision": "approved",
+          "tier": "high"
+        },
+        "REPORTS": {
+          "scoreBps": 5950,
+          "decision": "withheld",
+          "tier": "low"
+        }
+      },
+      "tokyoData": {
+        "meshCode": "533946550506",
+        "ruleVersion": "tokyo-open-v1",
+        "SHAKE": {
+          "datasetId": "tokyo-2022-damage-estimate/tosin-toubu-chokka/50m",
+          "rawInput": {
+            "intensity": 6.373
+          }
+        },
+        "FRAGILITY": {
+          "datasetId": "plateau-2025/13107-sumida/bldg/53394655",
+          "rawInput": {
+            "areasByClass": {
+              "1001": 1119.1,
+              "1002": 159.3,
+              "1003": 21.2,
+              "1011": 0
+            },
+            "countsByClass": {
+              "1001": 9,
+              "1002": 5,
+              "1003": 1,
+              "1011": 0
+            }
+          }
+        },
+        "REPORTS": {
+          "datasetId": "reliefwindow/synthetic-reports-v1",
+          "rawInput": {
+            "points": 45
+          }
+        }
+      },
+      "weather": {
+        "checks": [
+          {
+            "plan": {
+              "cellId": "533946550506",
+              "variable": "rain",
+              "forecast": 2,
+              "unit": "mm/h",
+              "threshold": 10,
+              "margin": 1,
+              "direction": "at least",
+              "forecastExposure": false,
+              "buy": false,
+              "reason": "ClaimGate withheld this block",
+              "slots": {
+                "first": "2026-12-09T12:30:00.000Z",
+                "second": "2026-12-09T13:00:00.000Z"
+              }
+            },
+            "readings": [],
+            "outcome": "not bought"
+          },
+          {
+            "plan": {
+              "cellId": "533946550506",
+              "variable": "temp",
+              "forecast": 6,
+              "unit": "°C",
+              "threshold": 2,
+              "margin": 1,
+              "direction": "at most",
+              "forecastExposure": false,
+              "buy": false,
+              "reason": "ClaimGate withheld this block",
+              "slots": {
+                "first": "2026-12-09T12:30:00.000Z",
+                "second": "2026-12-09T13:00:00.000Z"
+              }
+            },
+            "readings": [],
+            "outcome": "not bought"
+          }
+        ]
+      }
+    },
+    {
+      "incident": "tokyo-earthquake-demo",
+      "cellId": "533946550907",
+      "cellSizeM": 50,
+      "inputs": [
+        {
+          "reading": {
+            "source": "SHAKE",
+            "cellId": "533946550907",
+            "value": 95,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "792297C6A5BBA1D25E766D75E0F6D98D6818C21931CC59A9B6BEDFDEB1C4DE50"
+          },
+          "publicKey": "EDA646F0244237D796B6F9BC91212085E2EA8E8C05B34E4564A8016AB3AD80B5BB",
+          "signature": "37C8240628EB203A1411C8EB4D4374F2B8D254D253E5C6ACC01AB2ADC10BF0EA4D2D406C6712AD479B33BC98C33EC6CD04EEFC73EDF0E81116449248EA2B6F0A",
+          "anchor": "11B4D7F4BF45CD4F90A1B7580175A548B7448C457033CB5BEC8EBA1691DDEDC6"
+        },
+        {
+          "reading": {
+            "source": "FRAGILITY",
+            "cellId": "533946550907",
+            "value": 61,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "A5DD44EF90C965A7B5CD4F049C8C2881212A4F15F2C708988BC93AC2E2DA6CE2"
+          },
+          "publicKey": "ED275F13835BD2DC1937CA8AC17B2CDE27C1C15CD54C9A3397DD07AE4DC55E6DB1",
+          "signature": "5597F4B8859DDA220E3E6FA95CEC10C33DFE67D6ACEF47768C8047E4CEF6BB5A20F286C56CE81D305D352800E960786E529A13A2D9791FC6DF0FB682EE49D706",
+          "anchor": "C6F7606A9E9BAE7DCA3C36F437CE111EE4529A07FB30F57A5A551F9851A093F7"
+        },
+        {
+          "reading": {
+            "source": "REPORTS",
+            "cellId": "533946550907",
+            "value": 58,
+            "unit": "normalized points",
+            "observedAt": "2026-12-09T12:00:00.000Z",
+            "inputHash": "1F8907C5B11E7557CD6890A7E663C1B126C0BDC3F1458F53417EB1FDDB40038C"
+          },
+          "publicKey": "ED17DC4612D904C0EE8E27022936EF82E006CB7627245EC5723053932D66B9A8DB",
+          "signature": "EC66B55647E6779D6F0F942E5A960615E1872F689CE11D7D76BFAE313B7A9F55D7571363CC00990C0927EC4ABEC5269B953C4EF4F094F1D26266C01F828CD70D",
+          "anchor": "2166F439DDC9A058035D7684ADF06EE00C751DE4EFFB01C750977E8FF42D9266"
+        }
+      ],
+      "weights": {
+        "SHAKE": 50,
+        "FRAGILITY": 30,
+        "REPORTS": 20
+      },
+      "scoreBps": 7740,
+      "decision": "approved",
+      "tier": "medium",
+      "withoutSource": {
+        "SHAKE": {
+          "scoreBps": 5980,
+          "decision": "withheld",
+          "tier": "low"
+        },
+        "FRAGILITY": {
+          "scoreBps": 8442,
+          "decision": "approved",
+          "tier": "high"
+        },
+        "REPORTS": {
+          "scoreBps": 8225,
+          "decision": "approved",
+          "tier": "high"
+        }
+      },
+      "tokyoData": {
+        "meshCode": "533946550907",
+        "ruleVersion": "tokyo-open-v1",
+        "SHAKE": {
+          "datasetId": "tokyo-2022-damage-estimate/tosin-toubu-chokka/50m",
+          "rawInput": {
+            "intensity": 6.395
+          }
+        },
+        "FRAGILITY": {
+          "datasetId": "plateau-2025/13107-sumida/bldg/53394655",
+          "rawInput": {
+            "areasByClass": {
+              "1001": 85.5,
+              "1002": 197.4,
+              "1003": 437.6,
+              "1011": 0
+            },
+            "countsByClass": {
+              "1001": 1,
+              "1002": 3,
+              "1003": 8,
+              "1011": 0
+            }
+          }
+        },
+        "REPORTS": {
+          "datasetId": "reliefwindow/synthetic-reports-v1",
+          "rawInput": {
+            "points": 58
+          }
+        }
+      },
+      "weather": {
+        "checks": [
+          {
+            "plan": {
+              "cellId": "533946550907",
+              "variable": "rain",
+              "forecast": 2,
+              "unit": "mm/h",
+              "threshold": 10,
+              "margin": 1,
+              "direction": "at least",
+              "forecastExposure": false,
+              "buy": false,
+              "reason": "ClaimGate withheld this block",
+              "slots": {
+                "first": "2026-12-09T12:30:00.000Z",
+                "second": "2026-12-09T13:00:00.000Z"
+              }
+            },
+            "readings": [],
+            "outcome": "not bought"
+          },
+          {
+            "plan": {
+              "cellId": "533946550907",
+              "variable": "temp",
+              "forecast": 6,
+              "unit": "°C",
+              "threshold": 2,
+              "margin": 1,
+              "direction": "at most",
+              "forecastExposure": false,
+              "buy": false,
+              "reason": "ClaimGate withheld this block",
+              "slots": {
+                "first": "2026-12-09T12:30:00.000Z",
+                "second": "2026-12-09T13:00:00.000Z"
+              }
+            },
+            "readings": [],
+            "outcome": "not bought"
+          }
+        ]
+      }
+    }
+  ],
+  "damageSource": "tokyo-open-data",
+  "submittedAttempts": [
+    {
+      "label": "approve 533946550907 with 1 source signature(s)",
+      "type": "DepositPreauth",
+      "account": "r4Q9ZPhZ7sTc3VpEKMjU3RPXoFi1XMcpme",
+      "hash": "B190FF146DC258C4A13315B70240EA799D01F39841F50F61940BBA44B24756E6",
+      "explorer": null,
+      "submittedAt": "2026-12-11T04:42:54.162Z",
+      "validated": false,
+      "result": "tefBAD_QUORUM",
+      "lastLedger": 392048,
+      "submitCode": "tefBAD_QUORUM",
+      "observedAt": "2026-12-11T04:42:54.311Z",
+      "elapsedMs": 149
+    },
+    {
+      "label": "attack EscrowFinish with a replacement Destination",
+      "type": "EscrowFinish",
+      "account": "rMb1LCnM3VcrMyKjwHi9N3YoKjnhU5ZMNX",
+      "hash": "3552C753EABF0CAE673BE20D51B341BB7BE8348F23A8AADE7AA8BAC5BCFBE9DB",
+      "explorer": null,
+      "submittedAt": "2026-12-11T04:45:15.568Z",
+      "validated": false,
+      "result": "invalidTransaction",
+      "lastLedger": 392091,
+      "submitCode": "invalidTransaction",
+      "observedAt": "2026-12-11T04:45:15.717Z",
+      "elapsedMs": 149
+    }
+  ],
+  "singleSourceAttempt": {
+    "cellId": "533946550907",
+    "signedTransaction": "1200132200000000240005FB31201B0005FB7068400000000000001873008114EABB5A48E3AC5A2D58531D7D279A060AB1D317C5F3E0107321EDA646F0244237D796B6F9BC91212085E2EA8E8C05B34E4564A8016AB3AD80B5BB74404E244F8D36CDE5A7C366E3683EEC383ED7EC0DDA8758772D36FAE33CC2BDB08A8BF9D768EC4CF333E70A942283639243AC60E849F61DDE44D9224E412C86970481143B469F28EDF70ABF04A196777A904C16FDDDAA06E1F1F01AE021701F105245533A3533333934363535303930378414FE4D6DE27EC5B0BC3B51911F853F5ADB1D0ED993E1F1",
+    "transaction": {
+      "label": "approve 533946550907 with 1 source signature(s)",
+      "type": "DepositPreauth",
+      "account": "r4Q9ZPhZ7sTc3VpEKMjU3RPXoFi1XMcpme",
+      "hash": "B190FF146DC258C4A13315B70240EA799D01F39841F50F61940BBA44B24756E6",
+      "explorer": null,
+      "result": "tefBAD_QUORUM",
+      "submitCode": "tefBAD_QUORUM",
+      "validated": false,
+      "lastLedger": 392048,
+      "submittedAt": "2026-12-11T04:42:54.162Z"
+    }
+  },
+  "attackCredentials": {
+    "first": "FCD47AE3BDC274E6FDE1EFB451FA27128A14A5D996AADBCA21D9CE47CB7EF60B",
+    "outside": "5FC598F0BE1C5381A50D9E6B00FC8FD7064513E3EABF3E8887BEFFA57A9F9DC1",
+    "unaccepted": "6BBA3A77B44918B326A03CAF68C90F69E9589FD32BAD5E9A1CF8E8EA62148673"
+  },
+  "weatherMarket": {
+    "buyer": "rEr33786Q4bKdDcyuPvDKYGWvfCnJogVJ4",
+    "vendor": "rfhMynNe4L18FHMLEDknsUUkxDfuuVfpHB",
+    "asset": "RLUSD"
+  }
+}

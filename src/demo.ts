@@ -68,7 +68,7 @@ export async function runDemo(
   attacks: Attack[], publishEvidence: (evidence: PublicEvidence) => void,
   openMarket: () => Promise<{ market: WeatherMarket; buyer: Wallet; origin: string }>,
   operator: Wallet, leaveExpiring?: number, wellbian?: WellbianSchedule,
-  currencyMode: { mode: Mode; plan?: RlusdPlan } = { mode: 'B' },
+  currencyMode: { mode: Mode; plan?: RlusdPlan } = { mode: 'B' }, repeatEvent = false,
 ) {
   const { authority, gate } = wallets;
   const source = damageSource();
@@ -250,6 +250,11 @@ export async function runDemo(
   if (!wellbian && (released !== 1 || expiring.length !== 1 || !weatherResults.some(({ checks }) =>
     checks.some(({ outcome }) => outcome === 'disagreement')))) {
     throw new ReliefError('The scripted weather scenario needs one confirmed pair and one disagreement.');
+  }
+  if (repeatEvent) {
+    const { runRepeatEvent } = await import('./repeat.ts');
+    await runRepeatEvent({ ledger, wallets, addresses, asset, cards, startLedger, claim: first, report });
+    publish();
   }
   return evidence;
 }

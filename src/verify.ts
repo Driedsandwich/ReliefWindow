@@ -12,6 +12,8 @@ import { claimCell, gateInfo, paymentClaim, residentType } from './eligibility.t
 import type { Claim } from './eligibility.ts';
 import { grantAmount, weatherGrantAmount } from './escrow.ts';
 import { accountObjects, ledgerHead, ReliefError } from './ledger.ts';
+import { checkRepeatCreation, credited, refsText, repeatEventId } from './repeat.ts';
+import type { PriorItem } from './repeat.ts';
 import { decodeMemos, escrowKey, readEvents } from './trail.ts';
 import { auditWeather, weatherPlans } from './weather-policy.ts';
 import { isWellbianSchedule } from './x402/weather.ts';
@@ -21,7 +23,9 @@ type Escrow = {
   amount: string; claim: string; ruleId: string; tier: string; evidenceCardHash: string;
   finishAfter: number; cancelAfter: number; condition?: string; weatherPlanHash?: string;
   state: 'paid' | 'returned' | 'stillLocked';
-  settlement?: { hash: string; explorer: string; ledgerIndex: number; submittedBy: string };
+  settlement?: { hash: string; explorer: string; ledgerIndex: number; submittedBy: string; credited?: { account: string; value: string } };
+  /** Set only on second-event (REPEAT_EVENT) escrows. */
+  event?: string; priorAwarded?: number; priorItems?: PriorItem[];
 };
 
 function requireState(condition: unknown, message: string): asserts condition {
@@ -169,10 +173,16 @@ export async function verifyRun(client: Client, evidence: PublicEvidence, mode: 
       const linked = earliest.get(tx.Destination);
       const memos = decodeMemos(tx);
       const detail = linked && cardDetails.get(linked.cellId);
-      requireState(linked && detail && memos.claim_tx === linked.hash && memos.evidence_card_hash === detail.hash &&
+      const second = memos.event_id !== undefined;
+      requireState(linked && detail && (second || memos.claim_tx === linked.hash) && memos.evidence_card_hash === detail.hash &&
         memos.severity_tier === detail.card.tier, `Escrow ${hash} lacks a preceding eligible claim and evidence card.`);
       const weatherPlanHash = memos.weather_plan_hash;
-      if (weatherPlanHash) {
+      const value = tokenValue(tx.Amount, asset);
+      const repeat = second ? checkRepeatCreation({ events, hash, owner: tx.Account, destination: tx.Destination, donor,
+        tier: detail.card.tier, amount: value, memos, asset }) : undefined;
+      if (second) {
+        requireState(!weatherPlanHash && tx.Condition === undefined, `Unexpected condition on second-event escrow ${hash}.`);
+      } else if (weatherPlanHash) {
         requireState(donor === 'prefecture' && detail.expectsTopUp && detail.weatherAudit?.planHash === weatherPlanHash &&
           /^A0258020[0-9A-F]{64}810120$/.test(tx.Condition ?? '') && detail.weatherAudit.payments.every(
             (payment) => order.get(hash)! < order.get(payment)!,
@@ -180,11 +190,10 @@ export async function verifyRun(client: Client, evidence: PublicEvidence, mode: 
       } else {
         requireState(tx.Condition === undefined, `Unexpected base grant condition for ${hash}.`);
       }
-      const grant = weatherPlanHash ? weatherGrantAmount(detail.card.tier) :
-        grantAmount({ donor, tier: detail.card.tier, priorAwarded: 0, repeatDisaster: false });
-      const value = tokenValue(tx.Amount, asset);
+      const grant = repeat?.grant ?? (weatherPlanHash ? weatherGrantAmount(detail.card.tier) :
+        grantAmount({ donor, tier: detail.card.tier, priorAwarded: 0, repeatDisaster: false }));
       requireState(memos.donor_rule_id === grant.ruleId && new BigNumber(value).eq(grant.value), `Grant rule mismatch in ${hash}.`);
-      const allocation = `${tx.Account}:${linked.hash}:${grant.ruleId}`;
+      const allocation = `${tx.Account}:${linked.hash}:${grant.ruleId}${second ? `:event-${repeatEventId}` : ''}`;
       requireState(!disbursements.has(allocation) && !escrows.has(key), `Duplicate disbursement ${hash}.`);
       disbursements.add(allocation);
       const [created] = meta.AffectedNodes.flatMap((node) =>
@@ -196,6 +205,7 @@ export async function verifyRun(client: Client, evidence: PublicEvidence, mode: 
         index: created.LedgerIndex, hash, explorer, owner: tx.Account, destination: tx.Destination, amount: value,
         claim: linked.hash, ruleId: grant.ruleId, tier: detail.card.tier, evidenceCardHash: detail.hash,
         finishAfter: tx.FinishAfter, cancelAfter: tx.CancelAfter, condition: tx.Condition, weatherPlanHash, state: 'stillLocked',
+        ...(repeat ? { event: repeatEventId, priorAwarded: repeat.prior.total, priorItems: repeat.prior.items } : {}),
       };
       const totals = activity.get(escrow.owner)!;
       totals.locked = totals.locked.plus(objectValue(created.NewFields, escrow, asset));
@@ -219,6 +229,16 @@ export async function verifyRun(client: Client, evidence: PublicEvidence, mode: 
       const value = objectValue(deleted[0].FinalFields, escrow, asset);
       escrow.state = tx.TransactionType === 'EscrowFinish' ? 'paid' : 'returned';
       escrow.settlement = { hash, explorer, ledgerIndex, submittedBy: tx.Account };
+      if (escrow.event) {
+        // A second-event settlement must credit the fixed Destination on a finish, or the donor on a cancel, whoever sent it.
+        const finishing = tx.TransactionType === 'EscrowFinish';
+        const account = finishing ? escrow.destination : escrow.owner;
+        const received = credited(meta, account, asset);
+        requireState(received.eq(value), `Settlement ${hash} did not credit ${account} with ${value} ${asset.name}.`);
+        requireState(!finishing || tx.Account === escrow.destination || credited(meta, tx.Account, asset).isZero(),
+          `Settlement ${hash} credited its sender.`);
+        escrow.settlement.credited = { account, value: received.toFixed() };
+      }
       const totals = activity.get(escrow.owner)!;
       totals[escrow.state] = totals[escrow.state].plus(value);
     }
@@ -253,8 +273,12 @@ export async function verifyRun(client: Client, evidence: PublicEvidence, mode: 
     };
   });
   const approvedCells = Object.fromEntries(approvals);
+  const repeatEvent = perDonor.flatMap(({ role, escrows: grants }) => grants.filter(({ event }) => event === repeatEventId).map((escrow) => ({
+    donor: role, owner: escrow.owner, destination: escrow.destination, escrow: escrow.hash, amount: escrow.amount,
+    priorAwarded: escrow.priorAwarded!, priorFrom: refsText(escrow.priorItems!), state: escrow.state, settlement: escrow.settlement,
+  })));
   return { snapshot, asset, gate, approvedCells, claims, claimAttempts, perDonor,
-    blockCards: blockReceipts(evidence, approvedCells, single) };
+    blockCards: blockReceipts(evidence, approvedCells, single), ...(repeatEvent.length ? { repeatEvent } : {}) };
 }
 
 export function printConservation(audit: Awaited<ReturnType<typeof verifyRun>>, print = console.log) {
@@ -265,18 +289,28 @@ export function printConservation(audit: Awaited<ReturnType<typeof verifyRun>>, 
   }
 }
 
+export function printRepeatEvent(audit: Awaited<ReturnType<typeof verifyRun>>, print = console.log) {
+  if (!audit.repeatEvent) return;
+  print(`Second event (${audit.asset.name}), a synthetic second event. Each amount is checked against the household cap minus priorAwarded from the ledger.`);
+  for (const row of audit.repeatEvent) {
+    const settled = row.settlement ? `${row.state} by ${row.settlement.submittedBy} (${row.settlement.hash}), credited ${row.settlement.credited?.value} to ${row.settlement.credited?.account}` : row.state;
+    print(`${row.donor.padEnd(11)}${row.amount.padStart(4)} priorAwarded ${row.priorAwarded} escrow ${row.escrow} ${settled}`);
+  }
+}
+
 type Held = { currency?: unknown; issuer?: unknown } | undefined;
 
 // A written report must name the mode's issuer and currency on every escrow and on the run's asset.
 export function verifyReportAssets(evidence: PublicEvidence, mode: Mode, report: unknown) {
   const asset = assetFor(mode, evidence.addresses.issuer);
   const record = report as { mode?: unknown; asset?: Held; escrows?: { asset?: Held }[]; leftExpiring?: { asset?: Held };
-    audit?: { asset?: Held } } | undefined;
+    audit?: { asset?: Held }; repeatEvent?: { donors?: { escrow?: { asset?: Held } }[] } } | undefined;
   if (!record) return;
   const matches = (held: Held) => held?.currency === asset.currency && held.issuer === asset.issuer;
   requireState(record.mode === undefined || record.mode === mode, `The report was written for mode ${String(record.mode)}, not ${mode}.`);
   requireState(record.asset === undefined || matches(record.asset), `The report asset does not match the ${asset.name} issuer/currency pair.`);
-  for (const escrow of [...(record.escrows ?? []), ...(record.leftExpiring ? [record.leftExpiring] : [])]) {
+  const secondEvent = (record.repeatEvent?.donors ?? []).flatMap(({ escrow }) => escrow ? [escrow] : []);
+  for (const escrow of [...(record.escrows ?? []), ...(record.leftExpiring ? [record.leftExpiring] : []), ...secondEvent]) {
     requireState(matches(escrow.asset), `A report escrow amount does not match the ${asset.name} issuer/currency pair.`);
   }
   requireState(record.audit?.asset === undefined || matches(record.audit.asset),

@@ -44,6 +44,12 @@ services:
     <<: *relief
     profiles: ["jobs"]
     command: ["node", "src/cli.ts", "attacks"]
+  keeper:
+    <<: *relief
+    profiles: ["jobs"]
+    command: ["node", "src/cli.ts", "keeper", "--watch"]
+    volumes:
+      - .:/data:ro
   verify:
     <<: *relief
     profiles: ["jobs"]
