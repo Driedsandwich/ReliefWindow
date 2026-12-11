@@ -136,6 +136,12 @@ async function main() {
     if (process.argv[3] === '--offline') {
       const { rebuiltCards } = verifyEvidenceCards(evidence);
       console.log(`Verified ${rebuiltCards.size} signed evidence cards offline. Ledger checks require Testnet.`);
+      const offlineItem = existsSync(reportPath) ? (readReport(false) as { offlineClaim?: unknown } | undefined)?.offlineClaim : undefined;
+      if (offlineItem) {
+        const { checkPresignedClaim } = await import('./offline.ts');
+        const tx = checkPresignedClaim(offlineItem as never);
+        console.log(`Pre-signed claim bytes match their hash and the resident's signature (Ticket ${tx.TicketSequence}, no ledger deadline).`);
+      }
       return;
     }
     const { client } = await connectTestnet();
