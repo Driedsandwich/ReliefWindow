@@ -11,10 +11,10 @@ XRP Ledger の上の地震の給付です。東京の京島の公開データと
 
 | 求める部品 | 台帳に残った事 |
 | --- | --- |
-| Verified eligibility（資格の確認） | 閉じた街区への正しい資格の請求を台帳 **[391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E)** が拒んだ（`tecNO_PERMISSION`）。 |
-| Programmable disbursement（プログラムで決めた給付） | Pay はエスクローに決まっていた受け取り手へ 100 RLUSD を送った（台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**）。 |
-| Layered donor flows（寄付者ごとの流れ） | 1 人の住民に 3 つの寄付者が別々のエスクローで 100・70・50 RLUSD（台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**・**[391664](https://testnet.xrpl.org/transactions/4C0957451F162959A892367373DA780AC994525E4D005A06CB9920A78FBBB5F8)**・**[391666](https://testnet.xrpl.org/transactions/0493096BA0E4E46B9FEA10C9771B6C9410754AD6D550CF1F641BF658D1D2C54C)**）。 |
-| Expiry and reversion（期限と戻り） | 期限の後に keeper が 60 RLUSD を政府の寄付者へ戻した（台帳 **[391723](https://testnet.xrpl.org/transactions/3118CE71C905E960863C75D0CC813E386FA9B6B5B3010C8523E2986BF4D3C2C2)**・`tesSUCCESS`）。 |
+| Verified eligibility（資格の確認） | 台帳 391632 には 5 件の請求がある。承認された街区の住民 2 人の請求は通り、3 件は拒まれた。その 1 件は正しい資格でも閉じた街区への請求。リンクはその拒まれた請求：**[391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E)** （`tecNO_PERMISSION`）。 |
+| Programmable disbursement（プログラムで決めた給付） | Pay（`EscrowFinish`）はエスクローに決まっていた受け取り手へ 100 RLUSD を送った（台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**）。 |
+| Layered donor flows（寄付者ごとの流れ） | 1 人の住民に 3 つの寄付者が別々のエスクローで 100・70・50 RLUSD（それぞれの `EscrowFinish`）（台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**・**[391664](https://testnet.xrpl.org/transactions/4C0957451F162959A892367373DA780AC994525E4D005A06CB9920A78FBBB5F8)**・**[391666](https://testnet.xrpl.org/transactions/0493096BA0E4E46B9FEA10C9771B6C9410754AD6D550CF1F641BF658D1D2C54C)**）。 |
+| Expiry and reversion（期限と戻り） | 期限の後に keeper の `EscrowCancel` が 60 RLUSD を政府の寄付者へ戻した（台帳 **[391723](https://testnet.xrpl.org/transactions/3118CE71C905E960863C75D0CC813E386FA9B6B5B3010C8523E2986BF4D3C2C2)**・`tesSUCCESS`）。 |
 
 [デモ動画（4 分 56 秒・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4)（[日本語字幕つき](docs/demo_60s_ja.mp4)） · [本編の日本語字幕（SRT）](docs/demo_captions.ja.srt) · [ピッチのスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf)
 

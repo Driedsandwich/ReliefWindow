@@ -8,10 +8,10 @@ Earthquake relief on the XRP Ledger: public data on Kyojima, Tokyo and synthetic
 
 | Required part | What the ledger shows |
 | --- | --- |
-| Verified eligibility | A valid credential for a closed block was refused on ledger **[391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E)** (`tecNO_PERMISSION`). |
-| Programmable disbursement | Pay sent 100 RLUSD to the recipient already fixed in the escrow on ledger **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**. |
-| Layered donor flows | One resident, three donors, three separate escrows: 100, 70 and 50 RLUSD on ledgers **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**, **[391664](https://testnet.xrpl.org/transactions/4C0957451F162959A892367373DA780AC994525E4D005A06CB9920A78FBBB5F8)** and **[391666](https://testnet.xrpl.org/transactions/0493096BA0E4E46B9FEA10C9771B6C9410754AD6D550CF1F641BF658D1D2C54C)**. |
-| Expiry and reversion | After expiry, a keeper returned 60 RLUSD to the Government donor on ledger **[391723](https://testnet.xrpl.org/transactions/3118CE71C905E960863C75D0CC813E386FA9B6B5B3010C8523E2986BF4D3C2C2)** (`tesSUCCESS`). |
+| Verified eligibility | Ledger 391632 holds five claims. The two residents' claims from approved blocks passed; three were refused, including one with a valid credential for a closed block. The link opens that refused claim: **[391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E)** (`tecNO_PERMISSION`). |
+| Programmable disbursement | Pay (`EscrowFinish`) sent 100 RLUSD to the recipient already fixed in the escrow on ledger **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**. |
+| Layered donor flows | One resident, three donors, three separate escrows, each paid out by its own `EscrowFinish`: 100, 70 and 50 RLUSD on ledgers **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**, **[391664](https://testnet.xrpl.org/transactions/4C0957451F162959A892367373DA780AC994525E4D005A06CB9920A78FBBB5F8)** and **[391666](https://testnet.xrpl.org/transactions/0493096BA0E4E46B9FEA10C9771B6C9410754AD6D550CF1F641BF658D1D2C54C)**. |
+| Expiry and reversion | After expiry, a keeper's `EscrowCancel` returned 60 RLUSD to the Government donor on ledger **[391723](https://testnet.xrpl.org/transactions/3118CE71C905E960863C75D0CC813E386FA9B6B5B3010C8523E2986BF4D3C2C2)** (`tesSUCCESS`). |
 
 [Demo video (4 min 56 s)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) ([Japanese subtitles](docs/demo_60s_ja.mp4)) · [Pitch slides (PDF)](docs/pitch/ReliefWindow_pitch_16x9.pdf) ([4:3](docs/pitch/ReliefWindow_pitch_4x3.pdf)) · [日本語の案内](README.ja.md)
 
