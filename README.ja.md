@@ -156,7 +156,7 @@ Web 画面は `docker compose up --build api` で起動し、`http://127.0.0.1:3
 
 ## データの出典とライセンス
 
-出典：東京都総務局『震度分布・液状化（令和4年度首都直下型地震等による東京の被害想定結果） 計測震度50mメッシュ別_都心東部直下地震』（https://www.opendata.metro.tokyo.lg.jp/soumu/2_keisokusinndo50m_tosinntoubutyokka.csv）を加工して作成。Licensed under CC BY 4.0 International (https://creativecommons.org/licenses/by/4.0/), Tokyo Metropolitan Government.
+出典：東京都総務局『震度分布・液状化（令和4年度首都直下型地震等による東京の被害想定結果） 計測震度50mメッシュ別_都心東部直下地震』（<https://www.opendata.metro.tokyo.lg.jp/soumu/2_keisokusinndo50m_tosinntoubutyokka.csv>）を加工して作成。Licensed under CC BY 4.0 International (https://creativecommons.org/licenses/by/4.0/), Tokyo Metropolitan Government.
 
 出典：国土交通省 PLATEAUウェブサイト (https://www.mlit.go.jp/plateau/) を加工して作成。PLATEAU data is offered under terms compatible with CC BY 4.0; copyright in the 3D city models belongs to the local governments concerned.
 
