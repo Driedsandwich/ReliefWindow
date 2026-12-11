@@ -4,6 +4,8 @@
 // 2. Every value shown on the page (data-f spans, ledger links) must equal its fact.
 // 3. Any 64-hex hash, explorer link, 6-digit ledger-like number or "<n> RLUSD" anywhere in the page
 //    must be one of the checked facts.
+// 4. The paper-sheet path: hidden banner (ledger from offlineClaim.relay), #claim= handler, link to
+//    docs/paper-claim/, and the sheet's link equals the resident URL + offlineClaim.signedClaim.
 // Usage: node scripts/resident-page.check.mjs [page.html] [run.json]   (exit 1 on any mismatch)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -96,8 +98,44 @@ let scanAmounts = 0;
 for (const a of visible.matchAll(/(\d+(?:\.\d+)?)\s*RLUSD/g)) { scanAmounts++; if (!amounts.has(String(Number(a[1])))) err(`unchecked RLUSD amount ${a[1]}`); }
 if (BANNED.test(html)) err('forbidden word present');
 
+// 4. paper sheet path: #claim=<hex> fills the check box, shows the banner, runs the check
+const PAPER_BASE = 'https://driedsandwich.github.io/ReliefWindow/resident/#claim=';
+const scan = html.match(/<p class="scan" id="scan" hidden>([\s\S]*?)<\/p>/);
+if (!scan) err('no hidden #scan banner');
+else {
+  for (const k of ['scan0', 'scanA', 'scanB', 'scanC']) if (!scan[1].includes(`data-t="${k}"`)) err(`banner lacks ${k}`);
+  const lf = (scan[1].match(/data-f="([^"]+)" data-d="raw"/) || [])[1];
+  if (lf !== 'claimLedger' || DATA.facts.claimLedger?.v !== String(run.offlineClaim.relay.ledgerIndex)) err('banner ledger is not offlineClaim.relay.ledgerIndex');
+}
+const copy = JSON.parse((html.match(/<script type="application\/json" id="rw-copy">([\s\S]*?)<\/script>/) || [])[1] || '{}');
+for (const l of ['en', 'ja']) {
+  if (!/secret key|秘密鍵/.test(copy[l]?.scanC || '')) err(`${l}.scanC does not say a real paper claim carries no secret key`);
+  if (!/already used|使用済み/.test(`${copy[l]?.scanA}${copy[l]?.scanB}`)) err(`${l} banner does not say the claim was already used`);
+}
+const js = (html.match(/<script>([\s\S]*?)<\/script>/) || [])[1] || '';
+if (!/getElementById\('scanused'\)\.hidden = !r\.match;/.test(js) || !/indexOf\('#claim='\) !== 0\) return false;/.test(js) || !/getElementById\('hex'\)\.value = v;/.test(js) || !/fromHash\(\);\s*check\(\);/.test(js)) err('#claim= handler missing (fill box, then run check)');
+if (!html.includes('<a class="paper" href="../paper-claim/">')) err('no link to the paper sheet');
+// optional live read: one read-only tx request for the recorded claim hash to XRPL Testnet
+if (DATA.testnet !== 'wss://s.altnet.rippletest.net:51233') err(`DATA.testnet ${DATA.testnet}`);
+if (!html.includes('id="livebtn"') || !/command: 'tx', transaction: expected/.test(js) || /command: '(?!tx')/.test(js)) err('live Testnet button must send only a tx request for the claim hash');
+const paperPath = path.join(ROOT, 'docs/paper-claim/index.html');
+let paperUrlOk = false;
+if (!fs.existsSync(paperPath)) err('docs/paper-claim/index.html missing');
+else {
+  const sheet = fs.readFileSync(paperPath, 'utf8');
+  const want = PAPER_BASE + run.offlineClaim.signedClaim;
+  paperUrlOk = sheet.includes(`<a href="${want}">${want}</a>`);
+  if (!paperUrlOk) err('paper sheet link is not BASE + offlineClaim.signedClaim');
+  const vis = sheet.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ');
+  for (const h of vis.matchAll(/(?<![0-9A-Fa-f])[0-9A-F]{64}(?![0-9A-Fa-f])/g)) if (h[0] !== run.offlineClaim.claimHash) err(`paper sheet hash ${h[0]} is not the claim`);
+  for (const n of vis.matchAll(/(?<![#0-9A-Za-z])\d{6}(?![0-9A-Za-z])/g)) if (n[0] !== String(run.offlineClaim.relay.ledgerIndex)) err(`paper sheet number ${n[0]} is not the claim ledger`);
+  if (!vis.includes('already used') || !vis.includes('never a secret key')) err('paper sheet does not say the claim is used and carries no key');
+  if (BANNED.test(sheet)) err('forbidden word on paper sheet');
+}
+
 console.log(`facts checked against ${path.relative(ROOT, runPath)}: ${factCount} (hash ${hashes.size}, ledger ${ledgers.size}, amount/sum ${amounts.size})`);
 console.log(`shown values matched: ${shownCount}; ledger links matched: ${linkCount}`);
 console.log(`page scans: 64-hex ${scanHashes}, explorer links ${scanLinks}, 6-digit numbers ${scanLedgers}, "<n> RLUSD" ${scanAmounts}`);
+console.log(`paper path: banner + #claim= handler + sheet link checked; sheet URL = base + signedClaim: ${paperUrlOk}`);
 if (errors.length) { for (const e of errors) console.error('MISMATCH', e); console.error(`FAIL ${errors.length} mismatch(es)`); process.exit(1); }
 console.log('OK all checks passed');

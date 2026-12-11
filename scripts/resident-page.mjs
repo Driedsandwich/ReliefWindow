@@ -13,6 +13,7 @@ const RUN_REL = 'docs/offline-claim/run/demo_report.json';
 const OUT_REL = 'docs/resident/index.html';
 const run = JSON.parse(fs.readFileSync(path.join(ROOT, RUN_REL), 'utf8'));
 const EXPLORER = 'https://testnet.xrpl.org/transactions/';
+const TESTNET_WSS = 'wss://s.altnet.rippletest.net:51233';
 const RIPPLE_EPOCH = 946684800;
 
 // ---------- facts: value + JSON path ----------
@@ -196,6 +197,19 @@ const COPY = {
     note2: 'The private key stays in the resident’s wallet and is never shown.',
     note3: 'If the resident’s own wallet first sends another transaction on that Ticket, the pre-signed claim can no longer be used.',
     note4: 'This screen replays a recorded Testnet run and sends no new transactions. Run started',
+    paper: 'Paper claim sheet',
+    scan0: 'Scanned from paper.',
+    scanA: ' This replays the check of a claim already used on ledger',
+    scanB: '.',
+    scanC: 'A real paper claim would carry an unused signed claim and never a secret key.',
+    liveBtn: 'Check on Testnet now',
+    liveWait: 'Asking XRPL Testnet…',
+    liveNow: 'Testnet now:',
+    liveValidated: 'validated',
+    liveNotValidated: 'not validated',
+    liveLedger: 'ledger',
+    liveNotFound: 'Testnet did not return this transaction',
+    liveFail: 'Could not reach XRPL Testnet',
   },
   ja: {
     title: 'ReliefWindow · 住民ひとり',
@@ -249,6 +263,19 @@ const COPY = {
     note2: '秘密鍵は住民のウォレットの中に留まり、画面に出ない。',
     note3: '住民自身のウォレットが先にそのチケットで別の取引を送ると、署名済みの請求は使えなくなる。',
     note4: 'この画面は記録した Testnet の実行を再生し、新しい取引は送らない。実行の開始',
+    paper: '紙の請求シート',
+    scan0: '紙から読み取った。',
+    scanA: 'これは台帳',
+    scanB: ' で使用済みの請求の確認を再生している。',
+    scanC: '実際の紙の請求は未使用の署名済み請求を載せ、秘密鍵は決して載せない。',
+    liveBtn: 'いま Testnet で確かめる',
+    liveWait: 'XRPL Testnet に問い合わせ中…',
+    liveNow: 'いまの Testnet',
+    liveValidated: '検証済み',
+    liveNotValidated: '未検証',
+    liveLedger: '台帳',
+    liveNotFound: 'Testnet はこの取引を返さなかった',
+    liveFail: 'XRPL Testnet に接続できなかった',
   },
 };
 for (const lang of Object.keys(COPY)) for (const [k, s] of Object.entries(COPY[lang])) if (/\d/.test(s)) fail(`copy ${lang}.${k} has a digit`);
@@ -292,7 +319,7 @@ const s4Rows = grants.map((g) => `
               ${link(`${g.id}Hash`, `${g.id}Ledger`)}
             </li>`).join('');
 
-const DATA = { facts, explorer: EXPLORER, source: RUN_REL, grants: grants.map(({ id, state, donor, rule, base }) => ({ id, state, donor, rule, base })), weatherReason, omitted };
+const DATA = { facts, explorer: EXPLORER, testnet: TESTNET_WSS, source: RUN_REL, grants: grants.map(({ id, state, donor, rule, base }) => ({ id, state, donor, rule, base })), weatherReason, omitted };
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -308,13 +335,15 @@ body{min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--link);text-underline-offset:.13em}
 a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-.mast{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.1rem;padding:.35rem 1.25rem;background:var(--band);color:var(--on-band)}
+.mast{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:1.1rem;padding:.35rem 1.25rem;background:var(--band);color:var(--on-band)}
 .brand{font-weight:850;font-size:1.9rem;letter-spacing:-.045em;line-height:1}
 .ctx{font-weight:690;font-size:1.05rem;letter-spacing:-.01em;padding-left:1.1rem;border-left:1px solid #5c7894}
 .lang{display:inline-flex;border:1px solid #5c7894;border-radius:.43rem;overflow:hidden}
 .lang button{border:0;padding:.32rem .8rem;background:var(--band);color:var(--on-band);font:inherit;font-weight:650;font-size:.9rem;cursor:pointer}
 .lang button+button{border-left:1px solid #5c7894}
 .lang button[aria-pressed="true"]{background:var(--surface);color:var(--text);font-weight:790}
+.paper{color:var(--on-band);font-weight:700;font-size:.9rem;white-space:nowrap}
+.paper:focus-visible{outline-color:#fff}
 .hero{padding:.7rem 1.25rem .55rem;text-align:center}
 .hero h1{font-size:2.15rem;line-height:1.08;font-weight:850;letter-spacing:-.035em}
 .hero p{margin-top:.3rem;color:var(--muted);font-size:1.02rem;font-weight:560}
@@ -380,16 +409,24 @@ main{flex:1;display:grid;grid-template-columns:372px 1fr;gap:1.1rem;padding:0 1.
 .out code{font-size:.74rem;word-break:break-all}
 .ok{color:var(--paid);font-weight:800}.ng{color:var(--rust);font-weight:800}
 .ck-head{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.livebtn{border:1px solid var(--line);border-radius:.35rem;background:var(--surface);color:var(--line);font:inherit;font-size:.76rem;font-weight:760;line-height:1.2;padding:.08rem .5rem;cursor:pointer}
+.livebtn[hidden]{display:none}
+.live{font-size:.74rem;font-weight:720;white-space:nowrap}.live:empty{display:none}
+.scan{grid-column:1/3;padding:.16rem .55rem;border:1.5px solid var(--rust);background:var(--rust-bg);border-radius:.4rem;font-size:.77rem;font-weight:650;line-height:1.24}
+.scan[hidden]{display:none}
+.check.scanned{margin-top:.35rem}
+.check.scanned textarea{height:2.3rem}
 footer{padding:.25rem 1.25rem .5rem;font-size:.78rem;color:var(--muted);line-height:1.4}
 footer ul{display:flex;flex-wrap:wrap;gap:.05rem 1.1rem}
 footer li::before{content:"* ";}
-@media (max-width:760px){.mast{grid-template-columns:1fr auto;gap:.35rem .8rem;padding:.5rem .9rem}.brand{font-size:1.5rem}.lang{grid-column:2;grid-row:1}.ctx{grid-column:1/-1;grid-row:2;padding-left:0;border-left:0;font-size:.9rem}.hero{padding:.6rem .9rem .5rem}.hero h1{font-size:1.5rem}.hero p{font-size:.92rem}main{grid-template-columns:1fr;padding:0 .8rem .4rem}.screen{min-height:0}.s4{grid-template-columns:4.6rem 1fr}.check{grid-template-columns:1fr}.check textarea,.check button,.out{grid-column:1/-1}footer{padding:.4rem .9rem .8rem}}
+@media (max-width:760px){.mast{grid-template-columns:1fr auto;gap:.35rem .8rem;padding:.5rem .9rem}.brand{font-size:1.5rem}.lang{grid-column:2;grid-row:1}.ctx{grid-column:1/-1;grid-row:2;padding-left:0;border-left:0;font-size:.9rem}.hero{padding:.6rem .9rem .5rem}.hero h1{font-size:1.5rem}.hero p{font-size:.92rem}main{grid-template-columns:1fr;padding:0 .8rem .4rem}.screen{min-height:0}.s4{grid-template-columns:4.6rem 1fr}.check{grid-template-columns:1fr}.check textarea,.check button,.out,.scan{grid-column:1/-1}.paper{grid-column:1/-1;grid-row:3}.live{white-space:normal}footer{padding:.4rem .9rem .8rem}}
 </style>
 </head>
 <body>
 <header class="mast">
   <div class="brand">ReliefWindow</div>
   <div class="ctx">${t('context')}</div>
+  <a class="paper" href="../paper-claim/">${t('paper')} ↗</a>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button></div>
 </header>
 <section class="hero">
@@ -418,7 +455,7 @@ footer li::before{content:"* ";}
           <div class="meta">${link('ticketHash', 'ticketLedger', 's1link')}<span class="res">${val('ticketResult', 'raw')}</span></div>
         </div></li>
         <li class="step"><span class="num"></span><div>
-          <div class="st-head"><h3>${t('s2t')}</h3><span class="role">${t('s2who')}</span></div>
+          <div class="st-head"><h3>${t('s2t')}</h3><span class="role">${t('s2who')}</span><button type="button" class="livebtn" id="livebtn">${t('liveBtn')}</button><span class="live" id="live" aria-live="polite"></span></div>
           <p>${t('s2b')}</p>
           <div class="meta">${link('claimHash', 'claimLedger')}<span class="res">${val('claimResult', 'raw')}</span><span>${t('s2sender')}: ${t('phoneWho')} ${addr('claimSender')}</span></div>
         </div></li>
@@ -436,6 +473,7 @@ footer li::before{content:"* ";}
     </section>
     <section class="check" id="check">
       <div class="ck-head"><h2>${t('checkT')}</h2><p>${t('checkB')}</p></div>
+      <p class="scan" id="scan" hidden>${t('scan0')}<span id="scanused">${t('scanA')} ${val('claimLedger', 'raw')}${t('scanB')}</span><br>${t('scanC')}</p>
       <textarea id="hex" spellcheck="false" aria-label="Signed claim hex">${esc(facts.signedClaim.v)}</textarea>
       <button type="button" id="ckbtn">${t('checkBtn')}</button>
       <div class="out" id="out" aria-live="polite"></div>
@@ -465,6 +503,7 @@ footer li::before{content:"* ";}
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
     document.title = COPY[l].title;
     if (lastResult) render(lastResult);
+    if (liveState) renderLive();
   }
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -484,6 +523,8 @@ footer li::before{content:"* ";}
     s.textContent = (r.match ? '✓ ' : '✗ ') + (r.bad ? c.checkBad : r.match ? c.checkMatch : c.checkNo);
     out.appendChild(s);
     if (r.hash) { var code = document.createElement('code'); code.textContent = r.hash; out.appendChild(code); }
+    // The banner names the used claim's ledger only when the scanned bytes are that claim.
+    document.getElementById('scanused').hidden = !r.match;
     if (r.match) { var a = document.createElement('a'); a.href = DATA.explorer + expected; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.checkOpen + ' ↗'; out.appendChild(a); }
   }
   function check() {
@@ -501,7 +542,61 @@ footer li::before{content:"* ";}
   }
   document.getElementById('ckbtn').addEventListener('click', check);
   document.getElementById('hex').addEventListener('input', function () { lastResult = null; document.getElementById('out').textContent = ''; });
+  // Opened from the paper sheet's QR: #claim=<signed claim hex>. Whatever follows is checked as is.
+  function fromHash() {
+    var h = location.hash || '';
+    if (h.indexOf('#claim=') !== 0) return false;
+    var v = h.slice(7);
+    try { v = decodeURIComponent(v); } catch (e) {}
+    document.getElementById('hex').value = v;
+    document.getElementById('scan').hidden = false;
+    document.getElementById('check').classList.add('scanned');
+    lastResult = null;
+    return true;
+  }
+  window.addEventListener('hashchange', function () { if (fromHash()) check(); });
+  // Read the claim transaction live from XRPL Testnet (read only: the tx command sends nothing to the ledger).
+  var liveState = null;
+  function renderLive() {
+    var el = document.getElementById('live');
+    var c = COPY[lang];
+    var s = liveState;
+    el.className = 'live';
+    if (s.s === 'wait') { el.textContent = c.liveWait; return; }
+    if (s.s === 'fail') { el.className = 'live ng'; el.textContent = '✗ ' + c.liveFail; return; }
+    if (s.s === 'nf') { el.className = 'live ng'; el.textContent = '✗ ' + c.liveNotFound; return; }
+    var good = s.validated && String(s.ledger) === DATA.facts.claimLedger.v && s.result === DATA.facts.claimResult.v && s.hash === expected;
+    el.className = 'live ' + (good ? 'ok' : 'ng');
+    el.textContent = (good ? '✓ ' : '✗ ') + c.liveNow + ' ' + (s.validated ? c.liveValidated : c.liveNotValidated) + ' · ' + c.liveLedger + ' ' + s.ledger + ' · ' + s.result;
+  }
+  function live() {
+    var btn = document.getElementById('livebtn');
+    var done = false;
+    var ws;
+    btn.hidden = true;
+    liveState = { s: 'wait' }; renderLive();
+    function finish(st) {
+      if (done) return;
+      done = true; clearTimeout(timer);
+      liveState = st; renderLive();
+      try { ws && ws.close(); } catch (e) {}
+    }
+    var timer = setTimeout(function () { finish({ s: 'fail' }); }, 10000);
+    try { ws = new WebSocket(DATA.testnet); } catch (e) { finish({ s: 'fail' }); return; }
+    ws.onopen = function () { ws.send(JSON.stringify({ id: 1, command: 'tx', transaction: expected })); };
+    ws.onmessage = function (ev) {
+      var m = null;
+      try { m = JSON.parse(ev.data); } catch (e) {}
+      if (!m || m.status !== 'success' || !m.result) { finish({ s: m && m.error === 'txnNotFound' ? 'nf' : 'fail' }); return; }
+      var r = m.result;
+      finish({ s: 'ok', validated: r.validated === true, ledger: r.ledger_index, result: r.meta && r.meta.TransactionResult, hash: String(r.hash || '').toUpperCase() });
+    };
+    ws.onerror = function () { finish({ s: 'fail' }); };
+    ws.onclose = function () { finish({ s: 'fail' }); };
+  }
+  document.getElementById('livebtn').addEventListener('click', live);
   apply(lang);
+  fromHash();
   check();
 })();
 </script>
