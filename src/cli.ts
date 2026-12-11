@@ -167,6 +167,9 @@ async function main() {
         if (onTickets.some((hash) => hash !== recorded)) {
           throw new ReliefError('A claim sent on a Ticket reached the gate account, but the run has no matching pre-signed claim record.');
         }
+        if (offlineItem && !onTickets.includes(recorded as string)) {
+          throw new ReliefError("The pre-signed claim record does not match a claim at this run's gate account.");
+        }
       }
       if (offlineItem) {
         const { verifyOfflineClaim } = await import('./offline.ts');
