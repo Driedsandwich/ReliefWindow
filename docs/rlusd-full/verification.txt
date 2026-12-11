@@ -1,0 +1,7 @@
+$ CURRENCY_MODE=A RELIEF_DATA_DIR=docs/rlusd-full/run npm run verify
+Verified at ledger 392081. Approved blocks 533946550905, 533946551003. 2 validated claims including duplicates.
+Donor          Locked    Paid    Returned    Still locked (RLUSD)
+gov               160     100          60               0
+prefecture        150     130          20               0
+ngo                50      50           0               0
+(exit code 0)

@@ -6,17 +6,17 @@ Once a donor locks a grant, its recipient, amount and return date are fixed.
 
 [Demo video (4 min)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Pitch slides (PDF)](docs/pitch/ReliefWindow_pitch_16x9.pdf) ([4:3](docs/pitch/ReliefWindow_pitch_4x3.pdf))
 
-ReliefWindow is a relief payout demo for a Tokyo earthquake scenario on the XRP Ledger (XRPL), a public record of transactions. It runs on XRPL Testnet, the free practice network, with no real money. Each grant waits in an **escrow**, a ledger record that holds the money for one fixed recipient until it is paid or returned. Unlike a recipient field in a private payment database, an escrow's recipient, amount and return date sit fixed on the public ledger, where anyone can check them.
+ReliefWindow is a relief payout demo for a Tokyo earthquake scenario on the XRP Ledger (XRPL), a public record of transactions. It runs on XRPL Testnet, the free practice network, with no real money, and settles grants in Testnet RLUSD, the Testnet version of Ripple's US dollar stablecoin. Each grant waits in an **escrow**, a ledger record that holds the money for one fixed recipient until it is paid or returned. Unlike a recipient field in a private payment database, an escrow's recipient, amount and return date sit fixed on the public ledger, where anyone can check them.
 
 ![ReliefWindow dashboard: a map of city blocks in Kyojima, the signed scores for one block, its approval signatures, the Pay button for the fixed recipient and the ledger's results](docs/screens/07-default-1280x800.png)
 
 **What you can check on Testnet**
 
-Ledger numbers below come from the **committed run**, the Testnet run whose results are in this repository. The demo video shows a separate run.
+Ledger numbers below come from the **RLUSD run**, a full Testnet run on 11 December 2026 that settled every grant in Testnet RLUSD. Its results are in [docs/rlusd-full/run](docs/rlusd-full/run/). The demo video shows a separate run in tUSD, our own labelled test token.
 
 - **Fixed at lock.** Pay releases a grant only to the recipient already in its escrow, for the amount already in it. Pay uses XRPL's `EscrowFinish` instruction, which has no recipient field. When our test added one to a Pay request, the Testnet server rejected it at submission (`invalidTransaction`).
-- **Attacks refused on the ledger.** The ledger refused a claim from a city block that had not been approved, a repeat claim using a deleted credential and an early cancellation, in validated (confirmed) ledgers 368113, 368121 and 368136.
-- **Testnet RLUSD too.** A separate run locked 10 RLUSD, the Testnet version of Ripple's US dollar stablecoin, in each of two escrows. One was paid to the resident and the other returned to the donor after expiry. [RLUSD run](#testnet-rlusd-in-escrow)
+- **Attacks refused on the ledger.** The ledger refused a claim from a city block that had not been approved, a repeat claim using a deleted credential and an early cancellation, in validated (confirmed) ledgers 391632, 391640 and 391658.
+- **Every grant in Testnet RLUSD.** Each donor bought Testnet RLUSD from the XRP/RLUSD AMM, the ledger's built-in exchange pool, and locked 360 RLUSD of grants in escrow from its own wallet. The operator's RLUSD balance stayed at zero. [How the demo gets RLUSD](#testnet-rlusd)
 - **Real weather too.** A separate run checked real hourly Tokyo weather from Wellbian Labs' live feed. Our buyer counted a reading only where Wellbian's own check of that metric passed: it passed for temperature but not for rain. The rain readings therefore did not count, and the temperatures stayed above the 2 °C line, so both top-ups returned to the donor after expiry. [Wellbian live run](docs/wellbian-live/)
 - **Public 50 m data.** Each block is a nominal 50 m cell of the city grid. Blocks in Kyojima, a district of Sumida City, use the Tokyo government's 2022 shaking estimate per 50 m mesh and building data from PLATEAU, Japan's national 3D city model.
 - **A public verifier rebuilds from the ledger.** Our verifier script, `npm run verify`, rebuilds each donor's totals from validated Testnet history.
@@ -29,7 +29,7 @@ In a disaster, whoever holds the money gets suspected, targeted, or knocked offl
 
 ## Why an urban earthquake
 
-Damage in a city earthquake varies from street to street. One street can be badly hit while the next is fine. No single source sees it all. For every block, three source roles each sign a score with their own key. They cover ground shaking (`SHAKE`), the share of building footprint without a fire-resistance rating, meaning neither fireproof nor quasi-fireproof (`FRAGILITY`), and residents' reports (`REPORTS`). Two of the three sources must also sign the block's approval on the ledger before it opens for claims. In the committed run, shaking comes from the Tokyo government's published damage estimate and building fire resistance from Japan's PLATEAU city model, for a 300 m area in Kyojima, Sumida City. There the scenario shaking differs little (6.35 to 6.54 on the Japan Meteorological Agency (JMA) seismic intensity scale, which runs from 0 to 7), so the blocks differ mostly by their buildings. Resident reports are synthetic, and in this demo our scripts sign for all three roles. [Data](#data)
+Damage in a city earthquake varies from street to street. One street can be badly hit while the next is fine. No single source sees it all. For every block, three source roles each sign a score with their own key. They cover ground shaking (`SHAKE`), the share of building footprint without a fire-resistance rating, meaning neither fireproof nor quasi-fireproof (`FRAGILITY`), and residents' reports (`REPORTS`). Two of the three sources must also sign the block's approval on the ledger before it opens for claims. In the RLUSD and tUSD runs, shaking comes from the Tokyo government's published damage estimate and building fire resistance from Japan's PLATEAU city model, for a 300 m area in Kyojima, Sumida City. There the scenario shaking differs little (6.35 to 6.54 on the Japan Meteorological Agency (JMA) seismic intensity scale, which runs from 0 to 7), so the blocks differ mostly by their buildings. Resident reports are synthetic, and in this demo our scripts sign for all three roles. [Data](#data)
 
 ## How the damage oracle decides
 
@@ -37,22 +37,22 @@ Our damage oracle, the step that scores each block's damage, is a fixed, publish
 
 - **Score.** 0.5 × `SHAKE` + 0.3 × `FRAGILITY` + 0.2 × `REPORTS`, out of 100. A block opens for claims once it scores at least 60 and two of the three sources sign its approval. In each donor's rules, blocks scoring at least 60 but under 80 get the medium grant and blocks at 80 or above get the high grant. [Weights](src/damage.ts) · [Scoring code](src/evidence.ts)
 - **Why this block.** Each block has a signed evidence card, the signed record of its readings and score. The card also shows the score with each source left out, recomputed from the other two sources with their weights scaled to add up to 100, so you can see which source moved the decision.
-- **Buy weather data only when it can change the top-up decision.** Weather never opens a block. For approved blocks, a weather check can add extra aid for heavy rain or cold. Our weather buyer, an automated agent that pays per request with x402 (a way to pay for each web request), buys readings only when a block's forecast is near a hazard threshold: within 1 mm/h of the 10 mm/h rain threshold, or within 1 °C of the 2 °C cold threshold. In the committed run it made 8 weather checks, bought readings for 2 of them and skipped the other 6. Forecasts in this run are synthetic. [Weather policy](src/weather-policy.ts)
+- **Buy weather data only when it can change the top-up decision.** Weather never opens a block. For approved blocks, a weather check can add extra aid for heavy rain or cold. Our weather buyer, an automated agent that pays per request with x402 (a way to pay for each web request), buys readings only when a block's forecast is near a hazard threshold: within 1 mm/h of the 10 mm/h rain threshold, or within 1 °C of the 2 °C cold threshold. In the RLUSD run it made 8 weather checks, bought readings for 2 of them and skipped the other 6. Forecasts in this run are synthetic. [Weather policy](src/weather-policy.ts)
 
 ## The four required parts
 
-The brief of the XRPL Hackathon at Blockchain Kaigi 2026 asks every entry to show four parts and to address four failure modes. The table uses the brief's names for both. Each failure mode is in brackets after the part that addresses it. The demo uses **tUSD**, a labelled test token issued by the demo for Testnet only.
+The brief of the XRPL Hackathon at Blockchain Kaigi 2026 asks every entry to show four parts and to address four failure modes. The table uses the brief's names for both. Each failure mode is in brackets after the part that addresses it. Amounts are from the RLUSD run. Without `CURRENCY_MODE=A`, the demo uses **tUSD**, a labelled test token issued by the demo for Testnet only.
 
 | Required part | How it works | Where to check |
 | --- | --- | --- |
-| Verified eligibility (Targeting and leakage) | An **XRPL Credential** is a record on the ledger, created by an issuer account, that links a resident's wallet to a block. | A valid credential for a closed block was refused on ledger **368113** with `tecNO_PERMISSION`. [Attack report](attacks_report.json) |
-| Programmable disbursement (Speed) | Donors use [published grant rules](rules.json) and lock funds in **escrow**, which holds the grant on the ledger for a fixed recipient. | Pay delivered **100 tUSD** to the fixed recipient on ledger **368140**. [Pay result and balances](attacks_report.json) |
-| Layered donor flows: separate escrows per donor, with memos (Donor opacity) | Three demo donors, labelled Government, Prefecture and NGO (a non-governmental organisation), each lock grants from their own wallet under their own rule, so there is no shared pool. | In the committed run one resident had grants locked by all three donors, each in its own escrow. [Donor breakdown](demo_report.json) |
-| Expiry and reversion (Idle capital) | A **keeper** is any funded wallet that submits `EscrowCancel` after expiry to return the grant to the donor. | After expiry, a keeper returned **60 tUSD** to the Government donor on ledger **368200** with `tesSUCCESS`. [Government return](demo_report.json) |
+| Verified eligibility (Targeting and leakage) | An **XRPL Credential** is a record on the ledger, created by an issuer account, that links a resident's wallet to a block. | A valid credential for a closed block was refused on ledger **391632** with `tecNO_PERMISSION`. [Attack report](docs/rlusd-full/run/attacks_report.json) |
+| Programmable disbursement (Speed) | Donors use [published grant rules](rules.json) and lock funds in **escrow**, which holds the grant on the ledger for a fixed recipient. | Pay delivered **100 RLUSD** to the fixed recipient on ledger **391662**. [Pay result and balances](docs/rlusd-full/run/attacks_report.json) |
+| Layered donor flows: separate escrows per donor, with memos (Donor opacity) | Three demo donors, labelled Government, Prefecture and NGO (a non-governmental organisation), each lock grants from their own wallet under their own rule, so there is no shared pool. | In the RLUSD run one resident had grants locked by all three donors, each in its own escrow. [Donor breakdown](docs/rlusd-full/run/demo_report.json) |
+| Expiry and reversion (Idle capital) | A **keeper** is any funded wallet that submits `EscrowCancel` after expiry to return the grant to the donor. | After expiry, a keeper returned **60 RLUSD** to the Government donor on ledger **391723** with `tesSUCCESS`. [Government return](docs/rlusd-full/run/demo_report.json) |
 
 - **Verified eligibility.** A **gate account** is the ledger account that receives claims and controls which blocks can claim. It takes two source signatures to approve a block. The credential stands in for the brief's mock government digital identity check: an issuer vouches that a wallet belongs to a resident of one block. In this demo our script is the issuer and the residents are synthetic, so the issuer checks no one's identity ([what production needs](#what-production-would-need)).
-- **Programmable disbursement.** The operator's tUSD balance stayed at zero. The whole committed run, including every claim and Pay, took 8 minutes 36 seconds. [Transactions](demo_report.json) · A separate run also locked [Testnet RLUSD](#testnet-rlusd-in-escrow), the Testnet version of Ripple's US dollar stablecoin, in escrow.
-- **Layered donor flows.** The rules differ: for a medium block the Government grants 60 tUSD, the Prefecture 40 and the NGO 25; for a high block 100, 70 and 50; each donor also caps what one household can receive from it (180, 100 and 60 tUSD), but the demo does not yet count a household's earlier grants against the cap ([what production needs](#what-production-would-need)). Each creation has memos, which are transaction notes that link to the donor rule, claim and signed evidence. [Escrow creation](src/escrow.ts)
+- **Programmable disbursement.** The operator's RLUSD balance stayed at zero. The whole RLUSD run, including buying RLUSD, every claim and Pay, took 8 minutes 51 seconds. [Transactions](docs/rlusd-full/run/demo_report.json)
+- **Layered donor flows.** The rules differ: for a medium block the Government grants 60 RLUSD, the Prefecture 40 and the NGO 25; for a high block 100, 70 and 50; each donor also caps what one household can receive from it (180, 100 and 60 RLUSD), but the demo does not yet count a household's earlier grants against the cap ([what production needs](#what-production-would-need)). Each creation has memos, which are transaction notes that link to the donor rule, claim and signed evidence. [Escrow creation](src/escrow.ts)
 - **Expiry and reversion.** The donor sets the return date in `CancelAfter`, the time after which the grant can be returned.
 
 For every check and link behind each row, see the [full table](docs/REQUIRED_PARTS.md).
@@ -60,6 +60,17 @@ For every check and link behind each row, see the [full table](docs/REQUIRED_PAR
 **What runs off the ledger.** The ledger enforces the two-of-three block approval on the gate account (an escrow cannot see that approval), the credential check, the fixed recipient and amount, and the return date. The app does three things off the ledger: it computes each block's score, applies the grant rules (amounts, caps and one grant per resident), and runs the weather checks. The public verifier re-checks the scores, the grant amounts and the weather releases against ledger history and the signed evidence.
 
 ## Run it
+
+### RLUSD
+
+Use Node.js 22.18 or a later 22.x release, as specified in [package.json](package.json).
+
+```sh
+npm ci && CURRENCY_MODE=A npm run demo
+CURRENCY_MODE=A npm run verify
+```
+
+`CURRENCY_MODE=A` settles every grant in Testnet RLUSD. Each donor opens a trust line to RLUSD's Testnet issuer and buys the RLUSD it needs from the XRP/RLUSD AMM with faucet XRP. To re-check the committed RLUSD run without running a new one, use `CURRENCY_MODE=A RELIEF_DATA_DIR=docs/rlusd-full/run npm run verify`. [How the demo gets RLUSD](#testnet-rlusd)
 
 ### Docker
 
@@ -123,9 +134,9 @@ sequenceDiagram
 3. **Lock and pay the grant.** Each donor uses `rules.json` off-chain to choose the grant amount and creates an escrow from its own wallet. The operator can submit Pay without ever taking custody of the grant. The finish instruction names the existing escrow, whose recipient and amount are already fixed. [Grant rules](rules.json) · [Escrow code](src/escrow.ts)
 4. **Return expired funds.** Once validated ledger time passes the return date, an independent keeper can send unused funds back to the original donor without the ReliefWindow API. The keeper command, `npm run keeper -- --new-wallet`, uses donor addresses from public evidence and Testnet history. [Keeper code](src/keeper.ts)
 
-**Weather top-ups.** Weather never opens a block; it only adds extra aid. After the quake, extra aid can cover exposure to heavy rain or cold. The weather check takes place off-chain and applies only to the extra aid. **x402** is a way to pay for each web request. **t54** is the Testnet service that verifies and settles those payments. For each check it buys, our weather buyer pays our own weather vendor through x402 for two separate readings. In the committed run both rain readings agreed and the resident received a **20 tUSD** top-up, while the cold readings disagreed and that top-up went back to the Prefecture after expiry.
+**Weather top-ups.** Weather never opens a block; it only adds extra aid. After the quake, extra aid can cover exposure to heavy rain or cold. The weather check takes place off-chain and applies only to the extra aid. **x402** is a way to pay for each web request. **t54** is the Testnet service that verifies and settles those payments. For each check it buys, our weather buyer pays our own weather vendor through x402 for two separate readings. In the RLUSD run both rain readings agreed and the resident received a **20 RLUSD** top-up, while the cold readings disagreed and that top-up went back to the Prefecture after expiry.
 
-A **preimage** is the secret value that unlocks a conditional top-up escrow. The weather buyer releases it only when both paid readings confirm the forecast hazard. If the readings disagree, the buyer holds it back and a keeper can return the top-up after expiry. [Weather policy](src/weather-policy.ts) · [Committed weather results](demo_report.json)
+A **preimage** is the secret value that unlocks a conditional top-up escrow. The weather buyer releases it only when both paid readings confirm the forecast hazard. If the readings disagree, the buyer holds it back and a keeper can return the top-up after expiry. [Weather policy](src/weather-policy.ts) · [Weather results](docs/rlusd-full/run/demo_report.json)
 
 **Wellbian Labs weather source (optional).** Wellbian Labs runs a weather data market. Set `WEATHER_SOURCE=wellbian` to have our x402 weather vendor read hourly Tokyo data from Wellbian. The default sandbox mode uses Wellbian's quote, claim and download flow with synthetic values. `WELLBIAN_MODE=subscription` uses real hours recorded from Wellbian's live feed. [Details](#wellbian-weather-source) · [Wellbian client](src/x402/wellbian.ts) · [Tests](test/wellbian.test.ts) · [Live feed tests](test/wellbian-live.test.ts)
 
@@ -133,50 +144,53 @@ A **preimage** is the secret value that unlocks a conditional top-up escrow. The
 
 Run `docker compose up --build api` and open `http://127.0.0.1:3000`. With a local npm install, run `npm run ui:build && npm run api` and open the same address. Screenshots: [default](docs/screens/01-default-navy.png) · [closed block](docs/screens/02-closed-block.png) · [Try result](docs/screens/03-try-result.png) · [Japanese](docs/screens/04-japanese.png) · [dark](docs/screens/05-dark.png) · [ink](docs/screens/06-ink.png) · [1280×800](docs/screens/07-default-1280x800.png) · [Japanese 1280×800](docs/screens/08-japanese-1280x800.png)
 
-- Select a square on the map to see the signed readings and why the block opened or stayed closed. The committed run shows both ways a block can stay closed. One block scored below the cutoff. Another scored 77.4 out of 100 against a cutoff of 60 but had only one approval signature. [Block records](demo_report.json)
+- Select a square on the map to see the signed readings and why the block opened or stayed closed. The run on the dashboard shows both ways a block can stay closed. One block scored below the cutoff. Another scored 77.4 out of 100 against a cutoff of 60 but had only one approval signature. [Block records](demo_report.json)
 - The centre shows the source signatures and the Pay button for the fixed recipient. The right panel shows the recorded Testnet checks and offers **Try** buttons. Live replays need the matching wallets from a demo run in your local environment. The Pay replay uses a separate 0.01 Testnet XRP escrow. [Replay code](src/replay.ts)
 - Select a donor to see what it locked, paid, recovered and still has locked. The transaction strip shows example steps from validated history. The right panel labels attempts that never entered a ledger. [Dashboard code](ui/src/main.tsx)
 
 ## Testnet evidence
 
-The repository holds five separate Testnet runs, each with its own evidence.
+The repository holds six separate Testnet runs, each with its own evidence.
 
 | Run | Token | What it shows | Evidence |
 | --- | --- | --- | --- |
-| Committed run, 10 December 2026 | tUSD | All tables and ledger numbers in this section, except the RLUSD and forged escrow checks below. | [Demo report](demo_report.json) |
+| RLUSD run, 11 December 2026 | Testnet RLUSD | All tables and ledger numbers in this section, except the video run and the forged escrow check below. | [Demo report](docs/rlusd-full/run/demo_report.json) |
+| tUSD run, 10 December 2026 | tUSD | The same flow with our own test token. The default command reproduces it, and the dashboard shows it. | [Demo report](demo_report.json) |
 | Video run | tUSD | The API is stopped and a fresh keeper returns the NGO's 50 tUSD after expiry. | [Public evidence](docs/demo_evidence/) |
-| RLUSD run | Testnet RLUSD | One release and one return of 10 RLUSD each. | [RLUSD evidence](docs/rlusd/) |
+| RLUSD escrow probe | Testnet RLUSD | One release and one return of 10 RLUSD each, run before the full RLUSD run. | [RLUSD probe](docs/rlusd/) |
 | Forged escrow run | tUSD | A donor locks a grant for someone with no valid claim, and the verifier rejects the whole run. | [Forged escrow check](#forged-escrow-check) |
 | Wellbian live run, 11 December 2026 | tUSD | Real Tokyo weather hours from Wellbian's live feed. Neither top-up counted, and both returned after expiry. | [Wellbian live run](docs/wellbian-live/) |
 
-The committed run started on 10 December 2026 and took 8 minutes 36 seconds. It recorded **91 attempts**, of which **89** appeared in validated ledgers. Of those, **81** were `tesSUCCESS` and **8** recorded a refusal with a `tec` result. The other two attempts were rejected at submission and never entered a ledger. [Transactions](demo_report.json) · [Result counts](demo_report.json)
+The RLUSD run started on 11 December 2026 and took 8 minutes 51 seconds. It recorded **90 attempts**, of which **88** appeared in validated ledgers. Of those, **80** were `tesSUCCESS` and **8** recorded a refusal with a `tec` result. The other two attempts were rejected at submission and never entered a ledger. [Transactions](docs/rlusd-full/run/demo_report.json) · [Result counts](docs/rlusd-full/run/demo_report.json)
 
 | What the demo tried | Result | Where it happened |
 | --- | --- | --- |
 | `single-source-approval` — open a block with one source signature | `tefBAD_QUORUM` | Testnet server at submission |
-| `ineligible-claimant` — claim with a valid credential for a closed block | `tecNO_PERMISSION` | Validated ledger 368113 |
-| `duplicate-claim` — reuse the credential after the issuer deleted it on ledger 368115 | `tecBAD_CREDENTIALS` | Validated ledger 368121 |
-| `early-cancellation` — cancel before the return date | `tecNO_PERMISSION` | Validated ledger 368136 |
+| `ineligible-claimant` — claim with a valid credential for a closed block | `tecNO_PERMISSION` | Validated ledger 391632 |
+| `duplicate-claim` — reuse the credential after the issuer deleted it on ledger 391634 | `tecBAD_CREDENTIALS` | Validated ledger 391640 |
+| `early-cancellation` — cancel before the return date | `tecNO_PERMISSION` | Validated ledger 391658 |
 | `redirect-escrow` — add a recipient to an escrow finish request | `invalidTransaction` | Testnet server at submission |
-| `wrong-escrow-owner` — finish using the wrong owner address | `tecNO_TARGET` | Validated ledger 368138 |
-| `operator-finish` — send Pay for the fixed recipient | `tesSUCCESS` | Validated ledger 368140 |
-| `weather-missing-preimage` — release a top-up without its secret | `tecCRYPTOCONDITION_ERROR` | Validated ledger 368158 |
+| `wrong-escrow-owner` — finish using the wrong owner address | `tecNO_TARGET` | Validated ledger 391660 |
+| `operator-finish` — send Pay for the fixed recipient | `tesSUCCESS` | Validated ledger 391662 |
+| `weather-missing-preimage` — release a top-up without its secret | `tecCRYPTOCONDITION_ERROR` | Validated ledger 391680 |
 
-The [attack report](attacks_report.json) records whether each result was validated and links to each validated transaction. Under `claimTests`, the [demo report](demo_report.json) also shows refusals for a missing credential (`tecNO_PERMISSION`), an unaccepted credential (`tecBAD_CREDENTIALS`) and an expired credential (`tecEXPIRED`).
+The [attack report](docs/rlusd-full/run/attacks_report.json) records whether each result was validated and links to each validated transaction. Under `claimTests`, the [demo report](docs/rlusd-full/run/demo_report.json) also shows refusals for a missing credential (`tecNO_PERMISSION`), an unaccepted credential (`tecBAD_CREDENTIALS`) and an expired credential (`tecEXPIRED`).
 
-| Donor | Locked (tUSD) | Paid (tUSD) | Returned (tUSD) | Still locked (tUSD) |
+| Donor | Locked (RLUSD) | Paid (RLUSD) | Returned (RLUSD) | Still locked (RLUSD) |
 | --- | ---: | ---: | ---: | ---: |
 | Government | 160 | 100 | 60 | 0 |
 | Prefecture | 150 | 130 | 20 | 0 |
 | NGO | 50 | 50 | 0 | 0 |
 
-In the committed run the NGO's 50 tUSD was paid out, so nothing returned to it. For each donor, the verifier checks that the amount locked equals the amount paid, returned and still locked added together. For the 2 weather checks it bought, the buyer settled four paid readings through t54, two per check. Both rain readings confirmed exposure, so the resident received a **20 tUSD** top-up. The cold readings disagreed, so a keeper returned the cold-weather **20 tUSD** top-up to the Prefecture after expiry. [Donor totals](demo_report.json) · [Weather readings and returns](demo_report.json)
+In the RLUSD run the NGO's 50 RLUSD was paid out, so nothing returned to it. For each donor, the verifier checks that the amount locked equals the amount paid, returned and still locked added together. For the 2 weather checks it bought, the buyer settled four paid readings through t54, two per check, each paid with 0.001 RLUSD. Both rain readings confirmed exposure, so the resident received a **20 RLUSD** top-up. The cold readings disagreed, so a keeper returned the cold-weather **20 RLUSD** top-up to the Prefecture after expiry. [Donor totals](docs/rlusd-full/run/demo_report.json) · [Weather readings and returns](docs/rlusd-full/run/demo_report.json)
 
 The video run is a separate run, also on the Tokyo open data. In it, the API was stopped and the health check got a refused connection. A fresh keeper wallet returned **50 tUSD** to the NGO with a successful `EscrowCancel`. The video shows this run. [Demo video](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Captions](docs/demo_captions.srt) · [Public evidence](docs/demo_evidence/)
 
-### Testnet RLUSD in escrow
+### Testnet RLUSD
 
-A separate XRPL Testnet run bought **25 RLUSD** from the XRP/RLUSD AMM (the ledger's built-in exchange pool) and locked **10 RLUSD** in each of two escrows. An operator wallet released one to the resident with `EscrowFinish`, and the operator's RLUSD balance stayed at zero. After expiry, a keeper wallet returned the other to the donor with `EscrowCancel`. All 11 transactions, including four faucet payments (free Testnet funding) and two trust lines (the permission a wallet gives before it can hold a token), were `tesSUCCESS` in validated ledgers. The committed ReliefWindow run above still uses tUSD. [Scripts, evidence and check output](docs/rlusd/) · re-check with `node docs/rlusd/verify.mjs`
+Testnet RLUSD is issued by Ripple's Testnet issuer account, `rpcFL7MzZvGYFCihoUx9nrhhgAp4nSDdvG`, not by us. The issuer allows its token to be held in escrow (`lsfAllowTrustLineLocking`), which XRPL's token escrow rules require. With `CURRENCY_MODE=A`, each donor opens a trust line to that issuer and buys only the RLUSD it still needs from the XRP/RLUSD AMM, using an `OfferCreate` that fills completely or not at all (`tfFillOrKill`) and pays at most 10% above the quoted price. In the RLUSD run the Government, Prefecture and NGO bought 192, 180 and 60 RLUSD, 20% more than they locked, for 467.9 Testnet XRP in total. Each resident and the two weather wallets also open a trust line. [Purchases](docs/rlusd-full/run/demo_report.json) · [Funding code](src/funding.ts) · [Verifier output](docs/rlusd-full/verification.txt)
+
+An earlier, smaller probe bought **25 RLUSD** from the XRP/RLUSD AMM (the ledger's built-in exchange pool) and locked **10 RLUSD** in each of two escrows. An operator wallet released one to the resident with `EscrowFinish`, and the operator's RLUSD balance stayed at zero. After expiry, a keeper wallet returned the other to the donor with `EscrowCancel`. All 11 transactions, including four faucet payments (free Testnet funding) and two trust lines (the permission a wallet gives before it can hold a token), were `tesSUCCESS` in validated ledgers. [Scripts, evidence and check output](docs/rlusd/) · re-check with `node docs/rlusd/verify.mjs`
 
 ### Forged escrow check
 
@@ -193,7 +207,7 @@ Within this 300 m area the scenario shaking differs little (JMA 6.35 to 6.54). T
 
 The 12-digit mesh code starts with an 8-digit JIS X 0410 third-level mesh (Japan's standard grid of cells about 1 km across), then adds two digits each for row and column (00–19, a 1/20 split in each direction). Rows run south to north and columns west to east, an orientation inferred from intensity smoothness across mesh borders. Public runs use the mesh code as the block ID throughout, including inside each resident's credential: its type is `RES:` plus the 12-digit code, 16 bytes in all, within XRPL's 64-byte limit for credential types.
 
-The data is bundled locally. Use `DAMAGE_SOURCE=synthetic` to generate the earlier fully synthetic demo data, or `npm run verify -- --offline` to check the committed run’s signed cards without Testnet. The full verifier also checks ledger anchors, claims and settlement. [Data and derivation](docs/DATA.md)
+The data is bundled locally. Use `DAMAGE_SOURCE=synthetic` to generate the earlier fully synthetic demo data, or `npm run verify -- --offline` to check the tUSD run’s signed cards without Testnet. The full verifier also checks ledger anchors, claims and settlement. [Data and derivation](docs/DATA.md)
 
 出典：東京都総務局『震度分布・液状化（令和4年度首都直下型地震等による東京の被害想定結果） 計測震度50mメッシュ別_都心東部直下地震』（https://www.opendata.metro.tokyo.lg.jp/soumu/2_keisokusinndo50m_tosinntoubutyokka.csv）を加工して作成。Licensed under CC BY 4.0 International (https://creativecommons.org/licenses/by/4.0/), Tokyo Metropolitan Government.
 
@@ -201,7 +215,7 @@ The data is bundled locally. Use `DAMAGE_SOURCE=synthetic` to generate the earli
 
 ### Wellbian weather source
 
-Our weather vendor signs Wellbian's city-level value together with its upstream metadata, so every block in the same city and hour gets the same value. A reading then counts toward a top-up only when Wellbian's check for that metric passed and the value meets the hazard threshold, and release still needs two separate paid readings. The XRPL x402 payments go to our own weather vendor, not to Wellbian. The committed run uses our synthetic per-block weather field.
+Our weather vendor signs Wellbian's city-level value together with its upstream metadata, so every block in the same city and hour gets the same value. A reading then counts toward a top-up only when Wellbian's check for that metric passed and the value meets the hazard threshold, and release still needs two separate paid readings. The XRPL x402 payments go to our own weather vendor, not to Wellbian. The RLUSD and tUSD runs use our synthetic per-block weather field.
 
 - **Subscription mode: real hours.** With a subscription token, a recorder saves Wellbian's hourly value for Tokyo from its live feed once an hour, outside the repository. Wellbian gives hackathon teams free access, so nothing was paid to Wellbian. One separate Testnet run used two recorded hours. Wellbian's check passed for temperature (9.6 °C and 9.7 °C, above the 2 °C line) but not for rain, where its two measurement feeds disagreed, so neither top-up was released. Each reading carries Wellbian's run ID, and Wellbian publishes each run's SHA-256. [Wellbian live run](docs/wellbian-live/)
 - **Sandbox mode (default).** Wellbian's public sandbox returns synthetic values, and its claim step takes a placeholder transaction hash, so nothing is paid to Wellbian. The sandbox's `priceUsdt` field is a US dollar list price, not a USDT payment: Wellbian confirmed that live purchases are paid in XRP on the XRP Ledger mainnet, and that Testnet payments are not accepted. To inspect one sandbox hour, run `npm run weather:wellbian -- --from 2026-12-01 --to 2026-12-02 --hour 2026-12-01T03:00:00Z --var rain`; add `--fixture` to use the captured responses offline.
@@ -220,9 +234,9 @@ The core promise needs no trust in us: once a donor locks a grant, its recipient
 - Once an escrow is locked, the operator cannot change the recipient. Each donor escrow must carry memos that link it to the resident's earliest validated claim from an approved block, the matching evidence card, the tier and the rule amount. If any escrow fails this check, the public verifier rejects the whole audit; a [forged escrow check](#forged-escrow-check) on Testnet showed one such case. Inside the app, our software picks who gets each grant. For each donor it takes a resident's earliest valid claim and applies the published tiers and caps, off-ledger. The recipient is fixed only when the donor's wallet creates the escrow, and the ledger cannot stop a donor wallet from locking funds for someone else. The verifier cannot judge which eligible residents should be paid first when money runs short.
 - The ledger checks for the secret when the top-up is released, and the verifier checks that each release came after two confirmed paid readings were anchored. Base grants carry no secret, and the verifier rejects any base grant that has one. You trust that the weather vendor reports honestly. Our weather buyer process creates and holds the preimage, and keeps it secret until both readings confirm exposure. A dishonest buyer could release a top-up without two agreeing readings.
 - A funded keeper must submit the return after expiry. The operator and the API can be offline when this happens.
-- Issued tokens also depend on their issuer. Under XRPL's token escrow rules, if the issuer deep-freezes the recipient's trust line, which blocks it from sending or receiving the token, Pay fails (`tecFROZEN`) but the grant can still return after expiry. Clawback, the issuer taking tokens back from a holder, cannot reach tokens while they sit in escrow. Our tUSD issuer is a separate demo account, not the operator, and it has not enabled clawback. The same issuer rules apply to RLUSD. [XLS-85 token escrow](https://github.com/XRPLF/XRPL-Standards/blob/master/XLS-0085-token-escrow/README.md)
+- Issued tokens also depend on their issuer. Under XRPL's token escrow rules, if the issuer deep-freezes the recipient's trust line, which blocks it from sending or receiving the token, Pay fails (`tecFROZEN`) but the grant can still return after expiry. Clawback, the issuer taking tokens back from a holder, cannot reach tokens while they sit in escrow. RLUSD's Testnet issuer has clawback enabled. Token escrow has no clawback of tokens inside an active escrow, so a locked grant can only be paid or returned, but RLUSD already paid to a resident stays under the issuer's rules like any other RLUSD. Our tUSD issuer is a separate demo account, not the operator, and it has not enabled clawback. [XLS-85 token escrow](https://github.com/XRPLF/XRPL-Standards/blob/master/XLS-0085-token-escrow/README.md)
 
-Refunds go to whoever created the escrow. Each donor creates its escrows from its own wallet, so an expired grant returns to that donor, not to the operator; the Government's 60 tUSD came back on ledger **368200**. The demo creates separate wallets for these roles, including the donor wallets, in one test environment, and our scripts sign for them. The public role audit checks how those accounts are configured and used. Real independence would depend on who controls their keys. [Role audit code](src/roles.ts)
+Refunds go to whoever created the escrow. Each donor creates its escrows from its own wallet, so an expired grant returns to that donor, not to the operator; in the RLUSD run the Government's 60 RLUSD came back on ledger **391723**. The demo creates separate wallets for these roles, including the donor wallets, in one test environment, and our scripts sign for them. The public role audit checks how those accounts are configured and used. Real independence would depend on who controls their keys. [Role audit code](src/roles.ts)
 
 ## What production would need
 
@@ -245,7 +259,7 @@ The recorder builds the dashboard and runs a fresh Testnet demo with an NGO gran
 
 ## Limits
 
-The earthquake is the Tokyo government's scenario estimate, not a real event. Resident data is synthetic. Weather readings are simulated by default. The demo does no real identity checks and uses no real government IDs or real funds. The tUSD token is for Testnet only. Live verification and replays depend on Testnet availability and retained ledger history. The committed JSON reports can be read offline. We have not made a paid Wellbian purchase. One separate run used real Tokyo hours from Wellbian's live feed under free hackathon access. Its forecasts were still synthetic, and no real hour crossed a hazard line. Its verifier runs from a clone alone; recording new hours needs your own Wellbian token.
+The earthquake is the Tokyo government's scenario estimate, not a real event. Resident data is synthetic. Weather readings are simulated by default. The demo does no real identity checks and uses no real government IDs or real funds. Testnet RLUSD and the tUSD token exist only on Testnet. Live verification and replays depend on Testnet availability and retained ledger history. The committed JSON reports can be read offline. We have not made a paid Wellbian purchase. One separate run used real Tokyo hours from Wellbian's live feed under free hackathon access. Its forecasts were still synthetic, and no real hour crossed a hazard line. Its verifier runs from a clone alone; recording new hours needs your own Wellbian token.
 
 ## License
 
