@@ -4,7 +4,7 @@
 
 Once a donor locks a grant, its recipient, amount and return date are fixed.
 
-[Demo video (4 min)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Pitch slides (PDF)](docs/pitch/ReliefWindow_pitch_16x9.pdf) ([4:3](docs/pitch/ReliefWindow_pitch_4x3.pdf)) · The four required parts: [Verified eligibility · Programmable disbursement · Layered donor flows · Expiry and reversion](#the-four-required-parts) · [日本語の案内](README.ja.md)
+[Demo video (4.5 min)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Pitch slides (PDF)](docs/pitch/ReliefWindow_pitch_16x9.pdf) ([4:3](docs/pitch/ReliefWindow_pitch_4x3.pdf)) · The four required parts: [Verified eligibility · Programmable disbursement · Layered donor flows · Expiry and reversion](#the-four-required-parts) · [日本語の案内](README.ja.md)
 
 [![CI](https://github.com/Driedsandwich/ReliefWindow/actions/workflows/ci.yml/badge.svg)](https://github.com/Driedsandwich/ReliefWindow/actions/workflows/ci.yml)
 
@@ -18,7 +18,7 @@ ReliefWindow is a relief payout demo for a Tokyo earthquake scenario on the XRP 
 
 **What you can check on Testnet**
 
-Ledger numbers below come from the **RLUSD run**, a full Testnet run on 11 December 2026 that settled every grant in Testnet RLUSD. Its results are in [docs/rlusd-full/run](docs/rlusd-full/run/). The demo video shows a separate run, also settled in Testnet RLUSD.
+Ledger numbers below come from the **RLUSD run**, a full Testnet run on 11 December 2026 that settled every grant in Testnet RLUSD. Its results are in [docs/rlusd-full/run](docs/rlusd-full/run/). The demo video opens on the 3D view of this run, shows a separate run on the ledger, also settled in Testnet RLUSD, and ends on the resident screen, which replays the helper-carried claim run.
 
 - **Fixed at lock.** Pay releases a grant only to the recipient already in its escrow, for the amount already in it. Pay uses XRPL's `EscrowFinish` instruction, which has no recipient field. When our test added one to a Pay request, the Testnet server rejected it at submission (`invalidTransaction`).
 - **Attacks refused on the ledger.** The ledger refused a claim from a city block that had not been approved, a repeat claim using a deleted credential and an early cancellation, in validated (confirmed) ledgers [391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E), [391640](https://testnet.xrpl.org/transactions/A05B70AA81F4253F37B68B06B687A026ED9F136D250F3CF814991F4F38D57426) and [391658](https://testnet.xrpl.org/transactions/E9754691B4654E533D3C8AFB41DEF4CB016AFA76FECDBCF553CC94563F4EB521).
@@ -193,7 +193,7 @@ The [attack report](docs/rlusd-full/run/attacks_report.json) records whether eac
 
 In the RLUSD run, two residents received grants, and the demo asked the NGO to fund only the first. The NGO therefore locked one grant of 50 RLUSD. It was paid out, and nothing returned to the NGO. For each donor, the verifier checks that the amount locked equals the amount paid, returned and still locked added together. For the 2 weather checks it bought, the buyer settled four paid readings through t54, two per check, each paid with 0.001 RLUSD. Both rain readings confirmed exposure, so the resident received a **20 RLUSD** top-up. The cold readings disagreed, so a keeper returned the cold-weather **20 RLUSD** top-up to the Prefecture after expiry. [Donor totals](docs/rlusd-full/run/demo_report.json) · [Weather readings and returns](docs/rlusd-full/run/demo_report.json)
 
-The video run is a separate run, also on the Tokyo open data and also settled in Testnet RLUSD. In it, the API was stopped and the health check got a refused connection. A fresh keeper wallet returned **50 RLUSD** to the NGO with a successful [`EscrowCancel`](https://testnet.xrpl.org/transactions/4AD0BBDE291CD4099396CD2FDAC240B20872ED9208B26758C2BD516F1B7B46FC) on ledger **392436**. The video shows this run. Check it with `CURRENCY_MODE=A RELIEF_DATA_DIR=docs/demo_evidence npm run verify`; that folder keeps only the public evidence, so name the currency. [Demo video](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Captions](docs/demo_captions.srt) · [Public evidence](docs/demo_evidence/)
+The video run is a separate run, also on the Tokyo open data and also settled in Testnet RLUSD. In it, the API was stopped and the health check got a refused connection. A fresh keeper wallet returned **50 RLUSD** to the NGO with a successful [`EscrowCancel`](https://testnet.xrpl.org/transactions/4AD0BBDE291CD4099396CD2FDAC240B20872ED9208B26758C2BD516F1B7B46FC) on ledger **392436**. The ledger part of the video shows this run. Check it with `CURRENCY_MODE=A RELIEF_DATA_DIR=docs/demo_evidence npm run verify`; that folder keeps only the public evidence, so name the currency. [Demo video](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) · [Captions](docs/demo_captions.srt) · [Public evidence](docs/demo_evidence/)
 
 ### Testnet RLUSD
 
@@ -314,7 +314,7 @@ The local dashboard uses this same API server. The routes are in [src/api.ts](sr
 
 ## Record the demo video
 
-The recorder builds the dashboard and runs a fresh Testnet demo with an NGO grant left to expire after 120 seconds. The narration voice is Kokoro-82M (Apache-2.0), a synthetic voice. Setup, commands and what the recorder saves: [docs/RECORD_VIDEO.md](docs/RECORD_VIDEO.md)
+The recorder builds the dashboard and runs a fresh Testnet demo with an NGO grant left to expire after 120 seconds. The narration voice is Kokoro-82M (Apache-2.0), a synthetic voice. The 3D opening and the resident-screen ending were filmed from [docs/kyojima-3d](docs/kyojima-3d/index.html) and [docs/resident](docs/resident/index.html) and joined to that recording with the same voice. Setup, commands and what the recorder saves: [docs/RECORD_VIDEO.md](docs/RECORD_VIDEO.md)
 
 ## Limits
 

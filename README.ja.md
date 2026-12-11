@@ -5,7 +5,7 @@
 
 このページは英語の [README](README.md) の要点を日本語でまとめたものです。すべての根拠と細目は英語の README にあります。数と台帳の番号は、英語の README と同じ記録の回から取っています。
 
-[デモ動画（4 分・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4) · [ピッチのスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf) · 主催の求める 4 つの部品：[資格の確認・プログラムで決めた給付・寄付者ごとの流れ・期限と戻り](#主催の求める-4-つの部品)
+[デモ動画（4 分半・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4) · [ピッチのスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf) · 主催の求める 4 つの部品：[資格の確認・プログラムで決めた給付・寄付者ごとの流れ・期限と戻り](#主催の求める-4-つの部品)
 
 ## これは何か
 
@@ -21,7 +21,7 @@ ReliefWindow は、東京の地震の想定を題材にした、XRP Ledger（XRP
 
 ## Testnet で確かめられること
 
-下の台帳の番号は **RLUSD の回** から取っています。2026 年 12 月 11 日に Testnet で通した回で、すべての給付を Testnet の RLUSD で払いました。結果は [docs/rlusd-full/run](docs/rlusd-full/run/) にあります。デモ動画は別の回で、これも Testnet の RLUSD で払いました。
+下の台帳の番号は **RLUSD の回** から取っています。2026 年 12 月 11 日に Testnet で通した回で、すべての給付を Testnet の RLUSD で払いました。結果は [docs/rlusd-full/run](docs/rlusd-full/run/) にあります。デモ動画は、この回の 3D の画面で始まり、台帳の部分は別の回（これも Testnet の RLUSD で払った回）を見せ、手伝いが運ぶ請求の回を再生する住民の画面で終わります。
 
 - **ロックした時点で固定される。** Pay は XRPL の `EscrowFinish` という命令で、受け取り手の欄がありません。私たちの試しで Pay の命令に受け取り手の欄を足して送ると、Testnet のサーバーが受け付けずに拒みました（`invalidTransaction`）。
 - **攻撃は台帳が拒んだ。** 承認されていない街区からの請求・消した資格情報での 2 度目の請求・期限の前の取り消しを、台帳が拒みました（確定した台帳 [391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E)・[391640](https://testnet.xrpl.org/transactions/A05B70AA81F4253F37B68B06B687A026ED9F136D250F3CF814991F4F38D57426)・[391658](https://testnet.xrpl.org/transactions/E9754691B4654E533D3C8AFB41DEF4CB016AFA76FECDBCF553CC94563F4EB521)）。
