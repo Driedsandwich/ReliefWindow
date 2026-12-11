@@ -31,6 +31,12 @@
   .rows div { display:flex; justify-content:space-between; gap:10px; padding:2px 0; }
   .rows div span:first-child { color:var(--dim); }
   .sw { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:baseline; }
+  .syn { background:repeating-linear-gradient(135deg, #cfe1ff 0 2px, rgba(207,225,255,.28) 2px 5px) !important; outline:1px dashed rgba(230,240,255,.9); outline-offset:-1px; }
+  .mk { display:inline-block; width:14px; height:0; border-top:2px dashed #fff; margin-right:6px; vertical-align:middle; }
+  .legend .lead { color:var(--ink); font-weight:700; }
+  .legend.score { max-width:850px; }
+  .legend .ly { transition:opacity .25s; }
+  .legend .ly.off { opacity:.35; }
   .sep { border-top:1px solid var(--line); margin:10px 0; }
   .who { font-weight:700; margin-bottom:4px; }
   .grant { display:grid; grid-template-columns:1fr auto auto; gap:8px; align-items:center; padding:4px 0; font-size:14px; }
@@ -87,7 +93,7 @@ const TT = {
   en: {
     brand: 'ReliefWindow · XRPL Testnet',
     h1: 'Kyojima, Tokyo: public data decides which blocks pay',
-    sub: '36 city blocks of about 50 m. Height is each block’s damage score; color is what the Testnet run decided.',
+    sub: '36 city blocks of about 50 m. Columns stack each block’s damage score by layer; labels show what the run decided.',
     subB: '36 city blocks of about 50 m with their real buildings from PLATEAU. Color is what the Testnet run decided for each block.',
     paidShort: (n, v) => `Resident ${n} · ${v} RLUSD paid`, noClaim: 'opened · no claim in this run',
     single: (n) => `only ${n} of 3 sources signed`,
@@ -105,14 +111,17 @@ const TT = {
     paid: 'paid', returned: 'returned to donor',
     ledger: 'ledger', runNote: (r) => `Recorded RLUSD run on XRPL Testnet, ${r}. Ledger numbers link to their ledger records.`,
     legendHigh: 'Opened · high grant', legendMid: 'Opened · medium grant', legendHeld: 'Checked · stayed closed',
-    legendNot: 'Public score only', legendNo: 'Too few buildings', legendRep: 'Lighter top: resident reports',
+    legendNot: 'Public score only', legendNo: 'Too few buildings', play: 'Play layers',
+    lgLead: 'Score = published formula:', lgShake: 'Ground shaking · public · ×0.5', lgFrag: 'No fire-resistance rating · public · ×0.3',
+    lgRep: 'Resident reports · synthetic · ×0.2 (run blocks only)', lgMark: '60-point mark · opens if 2 of 3 sources sign',
+    lgDim: 'Dim: outside the run',
     buildings: (n, k) => `${n} buildings · ${k} with fire-resistance class known`,
     src: 'Shaking: Tokyo Metropolitan Government, 2022 damage estimate (都心東部直下地震, 50 m mesh), processed by ReliefWindow (CC BY). Buildings: MLIT PLATEAU 2025 Sumida-ku (mesh 53394655), processed by ReliefWindow. Scores are ReliefWindow’s own calculation; neither the Tokyo government nor MLIT scored these blocks.',
   },
   ja: {
     brand: 'ReliefWindow · XRPL Testnet',
     h1: '東京・京島：公開データが払う街区を決める',
-    sub: '約 50 m の 36 街区。高さは街区の被害の点数、色は Testnet の回の判定です。',
+    sub: '約 50 m の 36 街区。柱は被害の点数を層ごとに積み、札は Testnet の回の判定を示す。',
     subB: '約 50 m の 36 街区と PLATEAU の実際の建物。色は Testnet の回で各街区に出た判定です。',
     paidShort: (n, v) => `住民 ${n}・${v} RLUSD 受け取り`, noClaim: '開いた・この回は請求なし',
     single: (n) => `署名は 3 つのうち ${n} つ`,
@@ -130,7 +139,10 @@ const TT = {
     paid: '支払い済み', returned: '寄付者へ戻った',
     ledger: '台帳', runNote: (r) => `XRPL Testnet で記録した RLUSD の回（${r}）。台帳の番号は台帳の記録へのリンク。`,
     legendHigh: '開いた・高い給付', legendMid: '開いた・中の給付', legendHeld: '判定して閉じた',
-    legendNot: '公開データの点数だけ', legendNo: '建物が少ない', legendRep: '上の明るい段：住民の報告',
+    legendNot: '公開データの点数だけ', legendNo: '建物が少ない', play: '層を積む',
+    lgLead: '点数＝公開した式：', lgShake: '地面の揺れ・公開データ・×0.5', lgFrag: '耐火の分類の無い建物・公開データ・×0.3',
+    lgRep: '住民の報告・合成・×0.2（回の 4 街区だけ）', lgMark: '60 点の線・3 つの源のうち 2 つの署名で開く',
+    lgDim: '淡い柱：回の外',
     buildings: (n, k) => `建物 ${n} 棟・うち耐火の区分が分かる ${k} 棟`,
     src: '出典：東京都総務局『震度分布・液状化（令和4年度首都直下型地震等による東京の被害想定結果） 計測震度50mメッシュ別_都心東部直下地震』を加工して作成（CC BY）。国土交通省 PLATEAU 2025 墨田区 建物モデル（53394655）を加工して作成。街区の点数は ReliefWindow の計算で、東京都と国土交通省が付けた点数ではありません。',
   },
@@ -146,6 +158,9 @@ let yaw = +(q.get('yaw') ?? -32) * Math.PI / 180;
 let pitch = +(q.get('pitch') ?? 36) * Math.PI / 180;
 let grow = q.has('grow') ? Math.max(0, Math.min(1, +q.get('grow'))) : 1;
 let spin = q.has('spin');
+// layers=0..3 (fractions allowed): 1 = shaking risen, 2 = + fragility, 3 = + reports and the 60-point mark
+const layersQ = q.has('layers') ? +q.get('layers') : NaN;
+let stage = Number.isFinite(layersQ) ? Math.max(0, Math.min(3, layersQ)) : 3;
 let selected = q.get('block') || (D.blocks.find((b) => b.demo?.resident)?.id ?? D.blocks[0].id);
 
 const C = { high: [255, 107, 61], medium: [255, 181, 71], held: [90, 168, 255] };
@@ -153,6 +168,16 @@ const byId = new Map(D.blocks.map((b) => [b.id, b]));
 const ext = D.blocks.reduce((a, b) => [Math.min(a[0], b.box[0]), Math.min(a[1], b.box[1]), Math.max(a[2], b.box[2]), Math.max(a[3], b.box[3])], [1e9, 1e9, -1e9, -1e9]);
 const CX = (ext[0] + ext[2]) / 2, CY = (ext[1] + ext[3]) / 2;
 const K = 1.15; // metres of column per score point
+// the same colors as the panel's bar: shaking, no fire-resistance rating, resident reports
+const LAYER = [[255, 138, 101], [255, 209, 102], [207, 225, 255]];
+// score points of each layer (0.5 × shaking + 0.3 × no rating + 0.2 × reports); null = unscored, stays flat
+function segments(b) {
+  if (b.publicPoints === null || !b.eligible) return null;
+  return [0.5 * b.SHAKE, 0.3 * b.FRAGILITY, b.demo ? 0.2 * b.demo.reports : 0];
+}
+const ease = (t) => t * t * (3 - 2 * t);
+const part = (i) => ease(Math.max(0, Math.min(1, stage - i)));
+const markAlpha = () => Math.max(0, Math.min(1, (stage - 2.4) / 0.6));
 
 function status(b) {
   if (b.demo) return b.demo.ledger.opened ? (b.demo.tier === 'high' ? 'high' : 'medium') : 'held';
@@ -202,7 +227,8 @@ function P(x, y, z) {
 const L = [-0.55, -0.35, 0.76];
 function wallShade(nx, ny) { const d = nx * L[0] + ny * L[1]; return 0.62 + 0.3 * Math.max(-1, Math.min(1, d)); }
 
-function prismFaces(ring, z0, z1, color, list, tag) {
+function prismFaces(ring, z0, z1, color, list, tag, syn = false) {
+  const a = syn ? 0.3 : 1;
   let area = 0;
   for (let i = 0; i < ring.length; i++) { const [x1, y1] = ring[i], [x2, y2] = ring[(i + 1) % ring.length]; area += x1 * y2 - x2 * y1; }
   const ccw = area > 0, vx = Math.sin(yaw), vy = Math.cos(yaw);
@@ -212,10 +238,19 @@ function prismFaces(ring, z0, z1, color, list, tag) {
     const len = Math.hypot(nx, ny) || 1; nx /= len; ny /= len;
     if (nx * vx + ny * vy >= 0) continue;
     const pts = [P(x1, y1, z0), P(x2, y2, z0), P(x2, y2, z1), P(x1, y1, z1)];
-    list.push({ pts, depth: (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4 + 0.01, fill: rgb(shade(color, wallShade(nx, ny))), tag });
+    list.push({ pts, depth: (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4 + 0.01, fill: rgb(shade(color, wallShade(nx, ny)), a), tag, syn });
   }
   const top = ring.map(([x, y]) => P(x, y, z1));
-  list.push({ pts: top, depth: top.reduce((a, p) => a + p[2], 0) / top.length - 0.02, fill: rgb(shade(color, 1.04)), tag, top: true });
+  list.push({ pts: top, depth: top.reduce((s, p) => s + p[2], 0) / top.length - 0.02, fill: rgb(shade(color, 1.04), a), tag, top: true, syn });
+}
+let hatchPattern = null;
+function hatch() {
+  if (hatchPattern) return hatchPattern;
+  const h = document.createElement('canvas'); h.width = h.height = 7;
+  const g = h.getContext('2d');
+  g.strokeStyle = 'rgba(225,236,255,.85)'; g.lineWidth = 1.6;
+  g.beginPath(); g.moveTo(-1, 8); g.lineTo(8, -1); g.moveTo(-1, 1); g.lineTo(1, -1); g.moveTo(6, 8); g.lineTo(8, 6); g.stroke();
+  return (hatchPattern = ctx.createPattern(h, 'repeat'));
 }
 function drawPoly(pts, fill, stroke, lw = 1) {
   ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
@@ -250,36 +285,57 @@ function render() {
       for (const r of bl.r) prismFaces(r, 0, Math.max(0.3, h), col, faces, b.id);
     }
   } else {
+    // each scored column is three stacked layers: shaking, no fire-resistance rating, resident reports (synthetic, run blocks only)
     for (const b of D.blocks) {
-      const col = baseColor(b), r = rect(b, 7);
-      if (b.publicPoints === null || !b.eligible) { prismFaces(r, 0, 1.2, col, faces, b.id); continue; }
-      const h1 = b.publicPoints * K * grow;
-      prismFaces(r, 0, Math.max(0.5, h1), col, faces, b.id);
-      if (b.demo) {
-        const h2 = b.demo.score * K * grow;
-        prismFaces(r, h1, Math.max(h1 + 0.3, h2), mix(col, [255, 255, 255], 0.42), faces, b.id);
+      const seg = segments(b), r = rect(b, 7);
+      if (!seg) { prismFaces(r, 0, 1.2, baseColor(b), faces, b.id); continue; }
+      let z = 0;
+      for (let i = 0; i < 3; i++) {
+        const h = seg[i] * K * grow * part(i);
+        if (h < 0.05) continue;
+        const col = b.demo ? LAYER[i] : mix(LAYER[i], [92, 108, 146], 0.7);
+        prismFaces(r, z, z + h, col, faces, b.id, i === 2);
+        z += h;
       }
+      if (z < 0.5) prismFaces(r, 0, 0.5, mix(LAYER[0], [92, 108, 146], 0.7), faces, b.id);
     }
   }
   faces.sort((a, b) => b.depth - a.depth);
   lastFaces = faces;
-  for (const f of faces) drawPoly(f.pts, f.fill, f.top ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.10)', 0.6);
-  // the 60-point line on the four blocks of the run
-  if (mode === 'score') {
+  for (const f of faces) {
+    if (!f.syn) { drawPoly(f.pts, f.fill, f.top ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.10)', 0.6); continue; }
+    // synthetic reports: translucent, hatched, dashed outline, so they never read as public data
+    drawPoly(f.pts, f.fill, null);
+    ctx.fillStyle = hatch(); ctx.fill();
+    ctx.setLineDash([3, 2.5]); ctx.strokeStyle = 'rgba(235,243,255,.95)'; ctx.lineWidth = 1.1; ctx.stroke(); ctx.setLineDash([]);
+  }
+  const ma = mode === 'score' ? markAlpha() : 1;
+  // the 60-point mark on the four blocks of the run
+  if (mode === 'score' && ma > 0) {
+    ctx.save(); ctx.globalAlpha = ma; ctx.setLineDash([6, 4]);
     for (const b of D.blocks.filter((x) => x.demo)) {
-      const z = 60 * K * grow;
-      drawPoly(rect(b, 3).map(([x, y]) => P(x, y, z)), null, 'rgba(255,255,255,.9)', 1.4);
+      const pts = rect(b, 3).map(([x, y]) => P(x, y, 60 * K * grow));
+      drawPoly(pts, null, 'rgba(255,255,255,.95)', 1.8);
+      const left = pts.reduce((a, p) => (p[0] < a[0] ? p : a));
+      ctx.font = '800 12.5px system-ui, -apple-system, "Hiragino Sans", sans-serif'; ctx.fillStyle = '#fff';
+      ctx.fillText('60', left[0] - 19, left[1] + 4);
     }
+    ctx.restore();
   }
-  // labels for the four blocks of the run
-  for (const b of D.blocks.filter((x) => x.demo)) {
-    const cx = (b.box[0] + b.box[2]) / 2, cy = (b.box[1] + b.box[3]) / 2;
-    const tallest = mode === 'score' ? b.demo.score * K * grow : Math.max(...D.buildings.filter((x) => x.c === b.id).map((x) => x.h)) * grow;
-    const [sx, sy] = P(cx, cy, tallest + 6);
-    labels.push({ b, sx, sy });
+  // labels for the four blocks of the run (in the score view they arrive with the 60-point mark)
+  if (ma > 0) {
+    for (const b of D.blocks.filter((x) => x.demo)) {
+      const cx = (b.box[0] + b.box[2]) / 2, cy = (b.box[1] + b.box[3]) / 2;
+      const seg = segments(b);
+      const tallest = mode === 'score' ? (seg ? seg.reduce((a, v, i) => a + v * part(i), 0) : 0) * K * grow : Math.max(...D.buildings.filter((x) => x.c === b.id).map((x) => x.h)) * grow;
+      const [sx, sy] = P(cx, cy, tallest + 6);
+      labels.push({ b, sx, sy });
+    }
+    labels.sort((a, b) => a.sy - b.sy);
+    ctx.save(); ctx.globalAlpha = ma;
+    for (const { b, sx, sy } of labels) drawLabel(b, sx, sy);
+    ctx.restore();
   }
-  labels.sort((a, b) => a.sy - b.sy);
-  for (const { b, sx, sy } of labels) drawLabel(b, sx, sy);
 }
 function drawLabel(b, sx, sy) {
   const s = status(b), col = C[s];
@@ -314,10 +370,10 @@ function panel() {
   if (b.publicPoints !== null && (b.eligible || b.demo)) {
     const total = b.demo ? b.demo.score : b.publicPoints;
     html += `<div class="score"><b>${fmt(total)}</b><span>${T.score}</span></div>`;
-    html += `<div class="bar"><i style="width:${sh}%;background:#ff8a65"></i><i style="width:${fr}%;background:#ffd166"></i>${rp !== null ? `<i style="width:${rp}%;background:#cfe1ff"></i>` : ''}<span class="cut"></span></div>`;
+    html += `<div class="bar"><i style="width:${sh}%;background:#ff8a65"></i><i style="width:${fr}%;background:#ffd166"></i>${rp !== null ? `<i class="syn" style="width:${rp}%;background:#cfe1ff"></i>` : ''}<span class="cut"></span></div>`;
     html += `<div class="rows"><div><span><i class="sw" style="background:#ff8a65"></i>${T.shake} ${b.SHAKE} × 0.5</span><b>${fmt(sh)}</b></div>`
       + `<div><span><i class="sw" style="background:#ffd166"></i>${T.frag} ${b.FRAGILITY} × 0.3</span><b>${fmt(fr)}</b></div>`
-      + (rp !== null ? `<div><span><i class="sw" style="background:#cfe1ff"></i>${T.rep} ${b.demo.reports} × 0.2</span><b>${fmt(rp)}</b></div>` : '') + `</div>`;
+      + (rp !== null ? `<div><span><i class="sw syn" style="background:#cfe1ff"></i>${T.rep} ${b.demo.reports} × 0.2</span><b>${fmt(rp)}</b></div>` : '') + `</div>`;
     html += `<div class="note">${b.demo ? T.cut : T.publicOnly}</div>`;
     if (b.demo && b.demo.ledger.reason === 'single-source') html += `<div class="note">${T.singleNote(fmt(b.demo.score), b.demo.ledger.signers)}</div>`;
   } else {
@@ -347,14 +403,41 @@ function chrome() {
   const other = lang === 'ja' ? 'en' : 'ja';
   document.getElementById('controls').innerHTML =
     `<button id="mB" aria-pressed="${mode === 'buildings'}">${T.modeB}</button><button id="mS" aria-pressed="${mode === 'score'}">${T.modeS}</button>`
-    + `<button id="sp" aria-pressed="${spin}">${T.spin}</button><button id="lg">${T[other]}</button>`;
-  document.getElementById('mB').onclick = () => { mode = 'buildings'; chrome(); draw(); };
-  document.getElementById('mS').onclick = () => { mode = 'score'; chrome(); draw(); };
+    + `<button id="sp" aria-pressed="${spin}">${T.spin}</button><button id="lg">${T[other]}</button>`
+    + (mode === 'score' ? `<button id="pl">${T.play}</button>` : '');
+  document.getElementById('mB').onclick = () => { anim = null; stage = 3; mode = 'buildings'; chrome(); draw(); };
+  document.getElementById('mS').onclick = () => { const was = mode; mode = 'score'; chrome(); draw(); if (was !== 'score') play(); };
+  if (mode === 'score') document.getElementById('pl').onclick = () => play();
   document.getElementById('sp').onclick = () => { spin = !spin; chrome(); if (spin) loop(); };
   document.getElementById('lg').onclick = () => { lang = other; T = TT[lang]; document.documentElement.lang = lang; chrome(); draw(); };
   const lg = [[C.high, T.legendHigh], [C.medium, T.legendMid], [C.held, T.legendHeld], [[98, 114, 150], T.legendNot], [[44, 56, 84], T.legendNo]];
-  document.getElementById('legend').innerHTML = lg.map(([c, t]) => `<span><i class="sw" style="background:${rgb(c)}"></i>${t}</span>`).join('')
-    + (mode === 'score' ? `<span>${T.legendRep}</span>` : '');
+  document.getElementById('legend').classList.toggle('score', mode === 'score');
+  document.getElementById('legend').innerHTML = mode === 'score'
+    ? `<span class="lead">${T.lgLead}</span>`
+      + [T.lgShake, T.lgFrag, T.lgRep].map((t, i) => `<span class="ly" data-i="${i}"><i class="sw${i === 2 ? ' syn' : ''}" style="background:${rgb(LAYER[i])}"></i>${t}</span>`).join('')
+      + `<span class="ly" data-i="3"><i class="mk"></i>${T.lgMark}</span><span>${T.lgDim}</span>`
+    : lg.map(([c, t]) => `<span><i class="sw" style="background:${rgb(c)}"></i>${t}</span>`).join('');
+  legendStage();
+}
+// dim the legend entries whose layer has not risen yet
+function legendStage() {
+  for (const el of document.querySelectorAll('#legend .ly')) {
+    const i = +el.dataset.i;
+    el.classList.toggle('off', i < 3 ? part(i) <= 0 : markAlpha() <= 0);
+  }
+}
+// the layers rise one by one: shaking, then no fire-resistance rating, then resident reports and the 60-point mark
+let anim = null;
+function play() {
+  const id = {}, t0 = performance.now(), dur = 3600;
+  anim = id; stage = 0; render(); legendStage();
+  const step = (now) => {
+    if (anim !== id) return;
+    stage = Math.min(3, (3 * (now - t0)) / dur);
+    render(); legendStage();
+    if (stage < 3) requestAnimationFrame(step); else anim = null;
+  };
+  requestAnimationFrame(step);
 }
 function draw() { render(); panel(); }
 function loop() { if (!spin) return; yaw += 0.004; render(); requestAnimationFrame(loop); }
@@ -398,6 +481,7 @@ function pick(x, y) {
 window.addEventListener('resize', () => { resize(); draw(); });
 chrome(); resize(); draw();
 if (spin) loop();
+if (mode === 'score' && !still && !q.has('layers')) play();
 </script>
 </body>
 </html>
