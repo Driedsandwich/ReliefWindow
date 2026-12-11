@@ -11,10 +11,10 @@ XRP Ledger 上で動く地震被災者向けの給付の仕組みです。東京
 
 | 求められる要件 | 台帳上の記録 |
 | --- | --- |
-| Verified eligibility（資格確認） | 台帳 391632 には 5 件の請求があります。承認済み街区の住民 2 人の請求は通り、3 件は拒否されました。拒否されたうち 1 件は、有効な資格を持ちながら閉じた街区へ送った請求です。リンクはその拒否された請求です：**[391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E)**（`tecNO_PERMISSION`）。 |
-| Programmable disbursement（プログラムによる給付） | Pay（`EscrowFinish`）によって、エスクローに固定された受取人へ 100 RLUSD が送金されました（台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**）。 |
-| Layered donor flows（寄付者ごとの独立した流れ） | 1 人の住民に対し、3 つの寄付者が個別のエスクローで 100・70・50 RLUSD を給付しました（各 `EscrowFinish`：台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**・**[391664](https://testnet.xrpl.org/transactions/4C0957451F162959A892367373DA780AC994525E4D005A06CB9920A78FBBB5F8)**・**[391666](https://testnet.xrpl.org/transactions/0493096BA0E4E46B9FEA10C9771B6C9410754AD6D550CF1F641BF658D1D2C54C)**）。 |
-| Expiry and reversion（期限切れと返還） | 期限後、keeper の `EscrowCancel` によって 60 RLUSD が政府の寄付者へ返還されました（台帳 **[391723](https://testnet.xrpl.org/transactions/3118CE71C905E960863C75D0CC813E386FA9B6B5B3010C8523E2986BF4D3C2C2)**・`tesSUCCESS`）。 |
+| Verified eligibility<br>（資格確認） | 台帳 391632 には 5 件の請求があります。承認済み街区の住民 2 人の請求は通り、3 件は拒否されました。拒否されたうち 1 件は、有効な資格を持ちながら閉じた街区へ送った請求です。リンクはその拒否された請求です：**[391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E)**（`tecNO_PERMISSION`）。 |
+| Programmable disbursement<br>（プログラムによる給付） | Pay（`EscrowFinish`）によって、エスクローに固定された受取人へ 100 RLUSD が送金されました（台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**）。持ち主を取り違えて送った Pay は台帳 **[391660](https://testnet.xrpl.org/transactions/81C75AA9EE1C8E32B8B7DE972B0CE137839D610367A3E7D63166F591C4BB3E91)** にて `tecNO_TARGET` で拒否され、別の受取人を追加した Pay は台帳に届く前に `invalidTransaction` で拒否されました。 |
+| Layered donor flows<br>（寄付者ごとの独立した流れ） | 1 人の住民に対し、3 つの寄付者が個別のエスクローで 100・70・50 RLUSD を給付しました（各 `EscrowFinish`：台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**・**[391664](https://testnet.xrpl.org/transactions/4C0957451F162959A892367373DA780AC994525E4D005A06CB9920A78FBBB5F8)**・**[391666](https://testnet.xrpl.org/transactions/0493096BA0E4E46B9FEA10C9771B6C9410754AD6D550CF1F641BF658D1D2C54C)**）。 |
+| Expiry and reversion<br>（期限切れと返還） | 期限後、keeper の `EscrowCancel` によって 60 RLUSD が政府の寄付者へ返還されました（台帳 **[391723](https://testnet.xrpl.org/transactions/3118CE71C905E960863C75D0CC813E386FA9B6B5B3010C8523E2986BF4D3C2C2)**・`tesSUCCESS`）。 |
 
 [デモ動画（4 分 56 秒・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4)（[日本語字幕付き](docs/demo_60s_ja.mp4)） · [本編の日本語字幕（SRT）](docs/demo_captions.ja.srt) · [ピッチスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf)
 
