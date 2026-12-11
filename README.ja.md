@@ -3,11 +3,20 @@
 **We can press Pay. We can't change who gets paid.**
 （Pay は押せる。受け取る人は変えられない。）
 
-XRP Ledger の上の地震の給付です。東京の京島の公開データと住民の報告で街区ごとに点を付け、寄付者が給付をロックした後は、受け取る人・額・戻る日が台帳の上で変わりません。
+XRP Ledger の上の地震の給付です。東京の京島の公開データと合成の住民の報告で街区ごとに点を付け、寄付者が給付をロックした後は、受け取る人・額・戻る日が台帳の上で変わりません。
 
 このページは英語の [README](README.md) の要点を日本語でまとめたものです。すべての根拠と細目は英語の README にあります。数と台帳の番号は、英語の README と同じ記録の回から取っています。
 
-[デモ動画（4 分 56 秒・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4)（[日本語字幕つき](docs/demo_60s_ja.mp4)） · [本編の日本語字幕（SRT）](docs/demo_captions.ja.srt) · [ピッチのスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf) · 主催の求める 4 つの部品：[資格の確認・プログラムで決めた給付・寄付者ごとの流れ・期限と戻り](#主催の求める-4-つの部品)
+**主催の求める 4 つの部品と台帳の記録**（XRPL Testnet の RLUSD の回 · [詳しく](#主催の求める-4-つの部品)）：
+
+| 求める部品 | 台帳に残った事 |
+| --- | --- |
+| Verified eligibility（資格の確認） | 閉じた街区への正しい資格の請求を台帳 **[391632](https://testnet.xrpl.org/transactions/54B160F2DABA9EEF38FA3CC26CD26D3CE554573485D949FFF11C6F9E890C8E9E)** が拒んだ（`tecNO_PERMISSION`）。 |
+| Programmable disbursement（プログラムで決めた給付） | Pay はエスクローに決まっていた受け取り手へ 100 RLUSD を送った（台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**）。 |
+| Layered donor flows（寄付者ごとの流れ） | 1 人の住民に 3 つの寄付者が別々のエスクローで 100・70・50 RLUSD（台帳 **[391662](https://testnet.xrpl.org/transactions/0BB0B6F83F7173B516849A3161491AC04E2104A323C11F9304240506C65BCF85)**・**[391664](https://testnet.xrpl.org/transactions/4C0957451F162959A892367373DA780AC994525E4D005A06CB9920A78FBBB5F8)**・**[391666](https://testnet.xrpl.org/transactions/0493096BA0E4E46B9FEA10C9771B6C9410754AD6D550CF1F641BF658D1D2C54C)**）。 |
+| Expiry and reversion（期限と戻り） | 期限の後に keeper が 60 RLUSD を政府の寄付者へ戻した（台帳 **[391723](https://testnet.xrpl.org/transactions/3118CE71C905E960863C75D0CC813E386FA9B6B5B3010C8523E2986BF4D3C2C2)**・`tesSUCCESS`）。 |
+
+[デモ動画（4 分 56 秒・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4)（[日本語字幕つき](docs/demo_60s_ja.mp4)） · [本編の日本語字幕（SRT）](docs/demo_captions.ja.srt) · [ピッチのスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf)
 
 [![京島の 3D（公開の 50 m のデータと PLATEAU の建物から作った）。RLUSD の回で 2 つの街区が開いた。閉じた 2 つのうち 1 つは 60 点に届かず、もう 1 つは 77.4 点だったが署名は 3 つのうち 1 つだけだった。住民 1 の 4 件の給付（合計 240 RLUSD）はそれぞれ台帳の記録へのリンク付き](docs/media/kyojima-3d-ja.gif)](docs/media/kyojima-3d-ja.png)
 
