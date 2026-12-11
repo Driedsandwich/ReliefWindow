@@ -5,7 +5,7 @@
 
 このページは英語の [README](README.md) の要点を日本語でまとめたものです。すべての根拠と細目は英語の README にあります。数と台帳の番号は、英語の README と同じ記録の回から取っています。
 
-[デモ動画（4 分・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4) · [ピッチのスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf)
+[デモ動画（4 分）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4) · [ピッチのスライド（PDF）](docs/pitch/ReliefWindow_pitch_16x9.pdf)
 
 ## これは何か
 
