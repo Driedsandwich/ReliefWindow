@@ -292,7 +292,7 @@ async function clickReplay(film, take, id, selector, controls, cue) {
   return result;
 }
 
-export async function payoutScenes(film, run, take, notes, attacks, claim) {
+export async function payoutScenes(film, run, take, notes, attacks, claim, asset) {
   const pay = await run.retry('dashboard Pay', async (attempt) => {
     const suffix = attempt === 1 ? '' : '-retry';
     const size = await panel(take, '.pay-mechanism', 'The operator presses Pay');
@@ -313,8 +313,8 @@ export async function payoutScenes(film, run, take, notes, attacks, claim) {
 
   const payEvidence = attacks.find(({ attack }) => attack === 'operator submits valid finish');
   const detail = payEvidence?.details;
-  requireProof(matched(payEvidence?.transaction, 'tesSUCCESS') && detail?.resident === claim.account && detail.unit === 'tUSD',
-    'No validated tUSD grant payout to the first resident in the run report.');
+  requireProof(matched(payEvidence?.transaction, 'tesSUCCESS') && detail?.resident === claim.account && detail.unit === asset,
+    `No validated ${asset} grant payout to the first resident in the run report.`);
   await terminal(notes, 'Relief grant payout', { lines: [
     `Fixed resident     ${detail.resident}`,
     `EscrowFinish       tesSUCCESS · ledger ${payEvidence.transaction.ledgerIndex}`,
@@ -340,7 +340,7 @@ export async function payoutScenes(film, run, take, notes, attacks, claim) {
     'The finish request included an extra recipient field. The server rejected it at submission. It never entered a ledger.'));
 }
 
-export async function expiryScenes(film, run, take, api, grant, connect) {
+export async function expiryScenes(film, run, take, api, grant, connect, asset) {
   const outage = await run.retry('API shutdown check', async () => {
     const observed = await run.outage(api);
     requireProof(observed?.endsWith('ECONNREFUSED'), 'The API health connection was not refused after shutdown.');
@@ -359,7 +359,7 @@ export async function expiryScenes(film, run, take, api, grant, connect) {
       const deadline = rippleTimeToISOTime(grant.cancelAfter);
       const view = () => ({
         lines: [
-          `Escrow locked:      ${grant.value} tUSD`,
+          `Escrow locked:      ${grant.value} ${asset}`,
           `CancelAfter:        ${deadline}`,
           `Validated ledger:   ${head.index}`,
           `Validated close:    ${head.iso}`,
@@ -399,7 +399,7 @@ export async function expiryScenes(film, run, take, api, grant, connect) {
   });
 }
 
-export async function keeperScene(film, run, take, grant, evidence, connect) {
+export async function keeperScene(film, run, take, grant, evidence, connect, asset) {
   let submission;
   const receipt = await run.retry('fresh-wallet NGO return', async () => {
     // If validation lookup fails after a successful cancellation, retry the lookup for the same transaction.
@@ -409,7 +409,7 @@ export async function keeperScene(film, run, take, grant, evidence, connect) {
       const explorer = creation?.split(' EscrowCancel ')[1];
       requireProof(result.code === 0 && testnet.test(explorer ?? ''), run.commandFailure(result, 'No successful keeper return of the NGO grant.'));
       const fresh = findLine(result.output, (line) => line.startsWith('Keeper submitter '))?.split(' ')[2];
-      const paid = findLine(result.output, (line) => line.startsWith(`Submitted by ${fresh}; returned ${grant.value} tUSD to donor ${evidence.addresses.ngo} `));
+      const paid = findLine(result.output, (line) => line.startsWith(`Submitted by ${fresh}; returned ${grant.value} ${asset} to donor ${evidence.addresses.ngo} `));
       const funded = findLine(result.output, (line) => line.startsWith('faucet independent keeper tesSUCCESS '));
       requireProof(fresh && paid && funded && !Object.values(evidence.addresses).includes(fresh),
         'Keeper output did not confirm a freshly funded wallet returning the same NGO grant.');
@@ -432,9 +432,9 @@ export async function keeperScene(film, run, take, grant, evidence, connect) {
     `New wallet  ${receipt.fresh}`,
     `NGO donor   ${evidence.addresses.ngo}`,
     `EscrowCancel  tesSUCCESS · ledger ${receipt.ledgerIndex}`,
-    `Returned ${grant.value} tUSD to the NGO · API offline`,
+    `Returned ${grant.value} ${asset} to the NGO · API offline`,
   ] });
-  await film.shot(take, 'keeper', scene(16, `A new wallet returns ${grant.value} tUSD\nto the NGO with the API offline.`,
+  await film.shot(take, 'keeper', scene(16, `A new wallet returns ${grant.value} ${asset}\nto the NGO with the API offline.`,
     'A newly funded wallet submits the cancellation. The validated result sends the grant back to the NGO that created it.'));
 }
 
