@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReliefWindow | live pitch v8 · live deck (after the event)</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url("assets/inter-latin-600.woff2") format("woff2");
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url("assets/inter-latin-700.woff2") format("woff2");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url("assets/inter-latin-800.woff2") format("woff2");
+      font-weight: 800;
+    }
+    @font-face {
+      font-family: "DejaVu Sans Mono";
+      src: url("assets/DejaVuSansMono.ttf") format("truetype");
+    }
+
+    /* audit:contrast primary normal --text --page */
+    /* audit:contrast support normal --muted --page */
+    /* audit:contrast reversed normal --on-navy --navy */
+    /* audit:contrast reversed-secondary normal --light-text --navy */
+    /* audit:contrast panel normal --text --surface */
+    :root {
+      --navy: #082a4d;
+      --text: #0a1728;
+      --muted: #243d56;
+      --page: #ffffff;
+      --surface: #edf6fe;
+      --line: #a5bbce;
+      --on-navy: #ffffff;
+      --light-text: #d9eafa;
+      --mono: "DejaVu Sans Mono", monospace;
+      --width: 1920px;
+      --height: 1080px;
+      --gutter: 88px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, p, figure, dl, dd { margin: 0; }
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font: 600 34px/1.25 Inter, sans-serif;
+      font-synthesis: none;
+    }
+    main { width: var(--width); margin-inline: auto; }
+    .slide {
+      width: var(--width);
+      height: var(--height);
+      display: grid;
+      grid-template-rows: 64px minmax(0, 1fr);
+      grid-template-areas: "masthead" "content";
+      padding: 56px var(--gutter) 64px;
+      background: var(--page);
+    }
+    .masthead {
+      grid-area: masthead;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--line);
+      font-size: 30px;
+    }
+    .masthead strong { font-weight: 800; }
+    .masthead span { color: var(--muted); }
+    .split {
+      grid-area: content;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 896px;
+      align-items: center;
+      gap: 64px;
+      padding-top: 24px;
+    }
+    .copy { display: grid; gap: 36px; align-content: center; }
+    h1, h2 {
+      font-size: 86px;
+      font-weight: 800;
+      letter-spacing: -.048em;
+      line-height: 1.23;
+    }
+    h1 span, .copy h2 span { display: block; }
+    .copy p {
+      font-size: 38px;
+      line-height: 1.3;
+      color: var(--muted);
+      max-width: 660px;
+    }
+    .copy p::before {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 5px;
+      margin-bottom: 26px;
+      background: var(--navy);
+    }
+    .two-lines { display: grid; gap: 16px; }
+    .two-lines p + p::before { display: none; }
+    .no-wrap { white-space: nowrap; }
+    .screen {
+      width: max-content;
+      position: relative;
+      font-family: Inter, sans-serif;
+      font-synthesis: none;
+      forced-color-adjust: none;
+    }
+    .screen img { display: block; }
+    .screen-slot {
+      position: absolute;
+      white-space: pre;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+    .screen-slot[data-face="mono"] { font-family: var(--mono); }
+    .evidence { display: grid; align-content: center; gap: 24px; }
+    .approval-evidence {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .approval-note {
+      position: absolute;
+      width: calc(100% - var(--window-width) - 20px);
+      top: var(--seal-position);
+      right: 0;
+      transform: translateY(-50%);
+      font-size: 30px;
+      line-height: 1.24;
+      letter-spacing: -.018em;
+      color: var(--muted);
+    }
+    .approval-note::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      right: calc(100% + 4px);
+      top: 50%;
+      border-top: 2px solid var(--line);
+    }
+    .split-with-source { grid-template-rows: minmax(0, 1fr) auto; row-gap: 12px; }
+    .data-source {
+      grid-column: 1 / -1;
+      padding-top: 12px;
+      border-top: 2px solid var(--line);
+      color: var(--muted);
+      font-size: 29px;
+    }
+    .terms {
+      display: grid;
+      grid-template-columns: 1fr .74fr 1.3fr;
+      border-block: 2px solid var(--line);
+      color: var(--navy);
+    }
+    .terms div { padding: 24px 16px; }
+    .terms div + div { border-left: 2px solid var(--line); }
+    .terms dt { font-size: 30px; font-weight: 600; color: var(--muted); }
+    .terms dd { margin-top: 8px; font-size: 32px; font-weight: 800; }
+    .terms .date span { display: block; }
+    .terms .address { font-family: var(--mono); font-weight: 400; }
+
+    .architecture {
+      grid-area: content;
+      display: grid;
+      align-content: center;
+      gap: 24px;
+    }
+    .results { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+    .results col:first-child { width: 25%; }
+    .results col:last-child { width: 31%; }
+    .results thead th {
+      background: var(--navy);
+      color: var(--on-navy);
+      font-size: 30px;
+      font-weight: 700;
+      padding: 13px 20px;
+    }
+    .results tbody th, .results td {
+      border-bottom: 2px solid var(--line);
+      padding: 12px 20px;
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.2;
+      vertical-align: middle;
+    }
+    .results tbody th { color: var(--navy); }
+    .support { display: block; margin-top: 5px; color: var(--muted); font-size: 30px; font-weight: 600; }
+    .results td.how { color: var(--muted); font-size: 30px; font-weight: 600; }
+    .record { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; flex-direction: column; }
+    .record code { font: 400 30px/1.2 var(--mono); white-space: nowrap; }
+    .record span { color: var(--muted); font-size: 30px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .handoff { background: var(--navy); color: var(--on-navy); }
+    .handoff .masthead span, .handoff .copy p { color: var(--light-text); }
+    .handoff .copy p::before { background: var(--light-text); }
+    .handoff .copy h2 { font-size: 82px; }
+    .repository {
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+      color: var(--on-navy);
+    }
+    .repository img { display: block; }
+    .repository a {
+      color: inherit;
+      font-size: 30px;
+      text-underline-offset: .2em;
+    }
+    .repository a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
+
+    [data-format="4x3"] { --width: 1440px; --gutter: 56px; }
+    [data-format="4x3"] .slide {
+      grid-template-rows: 60px minmax(0, 1fr);
+      padding-block: 48px;
+    }
+    [data-format="4x3"] .split { grid-template-columns: minmax(0, 1fr) 824px; gap: 32px; }
+    [data-format="4x3"] .split .screen { zoom: .9196428571; }
+    [data-format="4x3"] .copy { gap: 28px; }
+    [data-format="4x3"] .copy h1 { font-size: 57px; }
+    [data-format="4x3"] .copy h2 { font-size: 65px; }
+    [data-format="4x3"] .handoff .copy h2 { font-size: 58px; }
+    [data-format="4x3"] .copy p { font-size: 35px; }
+    [data-format="4x3"] #solution .copy h2 { font-size: 58px; }
+    [data-format="4x3"] .evidence { gap: 20px; }
+    [data-format="4x3"] .terms { grid-template-columns: 1.12fr .74fr 1.18fr; }
+    [data-format="4x3"] .terms div { padding-inline: 12px; }
+    [data-format="4x3"] .architecture { gap: 20px; }
+    [data-format="4x3"] .architecture h2 { font-size: 72px; }
+    [data-format="4x3"] .results :is(th, td) { padding: 10px 14px; }
+    [data-format="4x3"] .results tbody :is(th, td) { font-size: 32px; }
+    [data-format="4x3"] .support { font-size: 29px; }
+    [data-format="4x3"] .payout-instruction {
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+
+
+    /* Slide 1: Kyojima in 3D (v9). */
+    #kyojima .k3d { display: block; width: 896px; height: auto; border-radius: 24px; }
+    [data-format="4x3"] #kyojima .k3d { width: 760px; }
+    [data-format="4x3"] #kyojima .split { grid-template-columns: minmax(0, 1fr) 760px; }
+    /* Slide 6: the resident screen (v9). */
+    #resident .resident-grid {
+      grid-area: content;
+      display: grid;
+      grid-template-columns: 1100px minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      column-gap: 56px;
+      row-gap: 20px;
+      align-items: center;
+    }
+    #resident .resident-shot { display: block; width: 1100px; height: auto; border-radius: 18px; box-shadow: 0 0 0 2px var(--line); }
+    #resident .resident-copy { display: grid; gap: 32px; align-content: center; }
+    #resident .resident-copy h2 { font-size: 64px; line-height: 1.23; }
+    #resident .resident-copy h2 span { display: block; }
+    #resident .foot { grid-column: 1 / -1; }
+    [data-format="4x3"] #resident .resident-grid { grid-template-columns: 820px minmax(0, 1fr); column-gap: 36px; }
+    [data-format="4x3"] #resident .resident-shot { width: 820px; }
+    [data-format="4x3"] #resident .resident-copy h2 { font-size: 50px; }
+    /* Slide 6 reuses the slide 4 table. Everything below is scoped to #resident. */
+    #resident .results col:first-child { width: 16%; }
+    #resident .results col:last-child { width: 17%; }
+    /* Row height held for a second sentence of the same size in the During cell. */
+    #resident .results .room { height: 196px; }
+    #resident .results .room > * { vertical-align: top; }
+    #resident .results .pair { display: block; min-height: 84px; }
+    #resident .next { color: var(--muted); font-size: 32px; font-weight: 600; line-height: 1.25; }
+    #resident .next strong { color: var(--navy); font-weight: 800; }
+    #resident .foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 48px;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 2px solid var(--line);
+    }
+    #resident .source { color: var(--muted); font-size: 29px; line-height: 1.25; }
+    #resident .repository {
+      grid-auto-flow: column;
+      justify-items: start;
+      align-items: center;
+      gap: 20px;
+      color: var(--navy);
+    }
+    #resident .repository img { width: 164px; height: 164px; }
+    [data-format="4x3"] #resident .repository { grid-auto-flow: row; justify-items: center; gap: 8px; }
+    [data-format="4x3"] #resident .next { font-size: 30px; }
+    [data-format="4x3"] #resident .results .pair { min-height: 76.8px; }
+
+    @media screen {
+      html { scroll-snap-type: y mandatory; }
+      main { zoom: var(--deck-zoom, 1); }
+      .slide { scroll-snap-align: start; }
+    }
+    @page { size: 1920px 1080px; margin: 0; }
+    @page projector { size: 1440px 1080px; margin: 0; }
+    @media print {
+      body { print-color-adjust: exact; }
+      .slide { break-inside: avoid; }
+      .slide + .slide { break-before: page; }
+      [data-format="4x3"] .slide { page: projector; }
+    }
+  
+    /* ===== live pitch layer (12/12) ===== */
+    html.live, html.live body { height: 100%; overflow: hidden; background: #000; }
+    html.live main { zoom: 1 !important; width: 1920px; margin: 0; }
+    #stage { display: none; }
+    html.live #stage { display: block; position: fixed; left: 0; top: 0; width: 1920px; height: 1080px;
+      transform-origin: 0 0; background: #061e38; overflow: hidden; }
+    #slidebox { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      transform-origin: 0 0; transform: translate(111px, -35.4px) scale(.8844); transition: transform .6s cubic-bezier(.3,.7,.2,1); }
+    html.full #slidebox { transform: none; }
+    #byline { display: none; font-weight: 500; color: #5b6b7d; }
+    html.at-ready #byline { display: inline; }
+    html.full #cap { transform: translateY(100%); }
+    #qaNext { display: none; position: absolute; top: 47px; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap;
+      padding: 9px 26px; border-radius: 999px; background: #0b3a66; color: #fff; font: 600 28px/1.25 Inter, sans-serif; }
+    html.at-s15.full:not(.helper-down) #qaNext { display: block; animation: qnin .5s ease; }
+    @keyframes qnin { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    #cue { position: absolute; left: 0; top: 0; width: 100%; height: 6px; background: #8fd0ff; transform-origin: left; opacity: 0; }
+    #cue.countdown { opacity: 1; animation: cue 7.5s linear forwards; }
+    @keyframes cue { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    @media (prefers-reduced-motion: reduce) { #slidebox, #cap { transition: none !important; } }
+    html.live .slide { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+    html.live .slide.cur { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+    html.live .slide [data-m] { transition: opacity .38s ease, transform .38s ease; }
+    html.live .slide [data-m]:not(.on) { opacity: 0; transform: translateY(14px); }
+    html.live .slide .k3d[data-m]:not(.on) { transform: scale(1.05); }
+    #cap { position: absolute; left: 0; bottom: 0; width: 1920px; height: 200px; padding: 0 150px;
+      display: flex; flex-direction: column; justify-content: center; background: #061e38; color: #fff;
+      border-top: 2px solid #1d4a75; transition: transform .6s cubic-bezier(.3,.7,.2,1); }
+    #capEn { font: 700 46px/1.22 Inter, sans-serif; letter-spacing: -.01em; text-wrap: balance; text-align: center; }
+    #capJa { display: none; margin-top: 8px; font: 600 30px/1.35 "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+      color: #cfe3f7; text-align: center; }
+    html.ja #capJa { display: block; }
+    html.ja #capEn { font-size: 40px; }
+    #cap .fade { animation: capin .22s ease; }
+    @keyframes capin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    #clock { display: none; position: absolute; right: 26px; bottom: 14px; font: 600 26px Inter, sans-serif; color: #8fb0cf; }
+    html.clock #clock { display: block; }
+    #vid { display: none; position: absolute; inset: 0; background: #000; z-index: 5; }
+    #vid video { width: 1920px; height: 1080px; display: block; }
+    html.demo #vid { display: block; }
+    #black { display: none; position: absolute; inset: 0; background: #000; z-index: 40; }
+    html.black #black { display: block; }
+    #helper, #cards { display: none; position: absolute; inset: 0; z-index: 20; }
+    html.helper #helper { display: block; background: #fff; }
+    #helper iframe { width: 100%; height: 100%; border: 0; }
+    #helperMsg { display: none; position: absolute; inset: 0; padding: 120px; background: #082a4d; color: #fff;
+      font: 700 44px/1.4 Inter, "Hiragino Sans", sans-serif; }
+    html.helper-down #helperMsg { display: block; }
+    html.cards #cards { display: grid; grid-template-columns: 640px 1fr; grid-template-rows: auto 1fr; background: #f4f8fc; }
+    #cards header { grid-column: 1 / -1; display: flex; gap: 24px; align-items: center; padding: 22px 32px; background: #082a4d; color: #fff; }
+    #cards header input { flex: 0 0 520px; font: 600 30px "Hiragino Sans", sans-serif; padding: 10px 16px; border-radius: 10px; border: 0; }
+    #repair { display: flex; gap: 22px; overflow: hidden; font: 600 22px/1.3 Inter, "Hiragino Sans", sans-serif; color: #d9eafa; }
+    #repair div span { display: block; color: #9fc0de; font-size: 18px; }
+    #cardList { overflow-y: auto; padding: 12px; border-right: 2px solid #c9d8e6; }
+    #cardList div { padding: 10px 14px; border-radius: 8px; font: 600 24px/1.3 "Hiragino Sans", sans-serif; color: #0a1728; cursor: pointer; }
+    #cardList div small { display: block; font: 500 19px Inter, sans-serif; color: #405a74; }
+    #cardList div.sel { background: #082a4d; color: #fff; }
+    #cardList div.sel small { color: #cfe3f7; }
+    #cardBody { padding: 40px 56px; overflow-y: auto; }
+    #cardQ { font: 700 34px/1.3 Inter, sans-serif; color: #405a74; }
+    #cardA { margin-top: 26px; font: 700 54px/1.3 Inter, sans-serif; color: #0a1728; }
+    #cardJa { margin-top: 26px; font: 600 30px/1.5 "Hiragino Sans", sans-serif; color: #243d56; }
+    .fx-flash { animation: fxflash 1.9s ease; }
+    @keyframes fxflash { 0% { background-color: rgba(255, 196, 0, 0); box-shadow: 0 0 0 0 rgba(255, 184, 0, 0); }
+      25% { background-color: rgba(255, 214, 90, .32); box-shadow: 0 0 0 6px rgba(255, 184, 0, .85); }
+      100% { background-color: rgba(255, 214, 90, 0); box-shadow: 0 0 0 0 rgba(255, 184, 0, 0); } }
+    .fx-ring { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border: 7px solid #ffb800;
+      border-radius: 50%; pointer-events: none; animation: fxring 1.1s ease-out 2 forwards; opacity: 0; }
+    @keyframes fxring { 0% { transform: scale(.45); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+    .fx-box { position: absolute; border: 6px solid #ffb800; border-radius: 16px; box-shadow: 0 0 26px rgba(255, 184, 0, .8);
+      pointer-events: none; animation: fxbox 2.8s ease forwards; opacity: 0; }
+    @keyframes fxbox { 0% { opacity: 0; } 15% { opacity: 1; } 72% { opacity: 1; } 100% { opacity: 0; } }
+    .fx-dot { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: #ffb800;
+      box-shadow: 0 0 20px #ffb800; pointer-events: none; }
+    .fx-sweep { position: absolute; pointer-events: none; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.38) 50%, rgba(255,255,255,0) 65%);
+      background-size: 260% 100%; animation: fxsweep 1.5s ease forwards; }
+    @keyframes fxsweep { from { background-position: 120% 0; } to { background-position: -40% 0; opacity: .2; } }
+    #helperClose { position: absolute; top: 10px; right: 14px; z-index: 2; width: 54px; height: 54px; border: 0; border-radius: 27px;
+      background: rgba(8, 42, 77, .85); color: #fff; font: 700 28px Inter, sans-serif; cursor: pointer; }
+    #cardsClose { margin-left: auto; flex: 0 0 54px; height: 54px; border: 0; border-radius: 27px; background: #1d4a75; color: #fff; font: 700 28px Inter, sans-serif; cursor: pointer; }
+
+  </style>
+<style>#pubHint{display:none;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:5;padding:10px 22px;border-radius:10px;background:rgba(8,42,77,.88);color:#fff;font:600 24px/1.5 Inter,sans-serif;text-align:center;white-space:nowrap}#pubHint a{color:#ffd166}html.at-ready #pubHint{display:block}#repair{display:none}</style>
+</head>
+<body>
+  <main aria-label="ReliefWindow pitch deck">
+    <section class="slide" id="kyojima" aria-labelledby="kyojima-title">
+      <div class="split split-with-source">
+        <div class="copy">
+          <h1 id="kyojima-title"><span>Public data</span> <span>decides which</span> <span>blocks pay.</span></h1>
+          <div class="two-lines">
+            <p>Kyojima, Tokyo: 36 blocks of <span class="no-wrap">about <span data-fact="blockSizeM"></span> m</span>, with their PLATEAU buildings.</p>
+            <p>A block opens at <span data-fact="cutoff"></span> points when <span class="no-wrap"><span data-fact="quorumRequired"></span> of <span data-fact="sourceCount"></span> sources</span> sign.</p>
+          </div>
+        </div>
+        <video class="k3d" src="screens/kyojima-3d-sway.mp4" poster="screens/kyojima-3d-sway-poster.png" muted loop playsinline autoplay preload="auto" disablepictureinpicture tabindex="-1" width="896" height="757"
+             aria-label="Kyojima in 3D from public data. Two blocks opened. One block stayed closed below 60 points, and one stayed closed at 77.4 points with only one of three source signatures. Resident 1 was paid 240 RLUSD and Resident 2 was paid 40 RLUSD."></video>
+        <p class="data-source">Data: Tokyo Metropolitan Government 2022 shaking estimate (CC BY) and PLATEAU (MLIT), processed by ReliefWindow. Scores: ReliefWindow.</p>
+      </div>
+      <header class="masthead"><strong>ReliefWindow</strong><span>XRPL Testnet</span></header>
+    </section>
+
+    <section class="slide" id="problem" aria-labelledby="problem-title">
+      <div class="split">
+        <div class="copy">
+          <h1 id="problem-title"><span>We can press Pay.</span> <span>We can't change</span> <span>who gets paid.</span></h1>
+          <p>That guarantee begins when the donor locks the grant.</p>
+        </div>
+        <div class="approval-evidence">
+          <figure class="screen" data-screen="window"
+                  aria-label="ReliefWindow dashboard window showing independent source keys, the operator’s empty key slot, and Pay on a rail to the fixed recipient."></figure>
+          <p class="approval-note">Approval gates claims only.</p>
+        </div>
+      </div>
+      <header class="masthead"><strong>ReliefWindow</strong><span>XRPL Testnet</span></header>
+    </section>
+
+    <section class="slide" id="solution" aria-labelledby="solution-title">
+      <div class="split">
+        <div class="copy">
+          <h2 id="solution-title">The donor's wallet locks the payment.</h2>
+          <div class="two-lines">
+            <p>Our software selects each resident's first valid claim.</p>
+            <p>XRPL Escrow fixes recipient, amount and return date.</p>
+          </div>
+        </div>
+        <div class="evidence">
+          <figure class="screen" data-screen="payment" aria-label="Dashboard Pay control connected by a fixed rail to the recipient."></figure>
+          <dl class="terms" aria-label="Fixed terms of the paid Government escrow">
+            <div><dt>Recipient address</dt><dd class="address" data-fact="escrowRecipientShort"></dd></div>
+            <div><dt>Amount</dt><dd><span data-fact="escrowAmount"></span> <span data-fact="asset"></span></dd></div>
+            <div><dt>Return date</dt><dd class="date"><span data-fact="escrowReturnDate"></span><span data-fact="escrowReturnTime"></span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <header class="masthead"><strong>ReliefWindow</strong><span>XRPL Testnet</span></header>
+    </section>
+
+    <section class="slide" id="architecture" aria-labelledby="architecture-title">
+      <div class="architecture">
+        <h2 id="architecture-title">From eligibility to return.</h2>
+        <table class="results" aria-label="ReliefWindow outcomes from the committed Testnet run">
+          <colgroup><col><col><col></colgroup>
+          <thead><tr><th scope="col">Stage</th><th scope="col">Testnet outcome</th><th scope="col">Ledger record</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Eligibility<span class="support">Block + credential</span></th>
+              <td>Closed-block claim refused</td>
+              <td><div class="record"><code data-fact="eligibilityResult"></code><span>Ledger <span data-fact="eligibilityLedger"></span></span></div></td>
+            </tr>
+            <tr>
+              <th scope="row">Payout<span class="support payout-instruction">Pay sends EscrowFinish</span></th>
+              <td><span data-fact="payoutAmount"></span> <span data-fact="asset"></span> paid to the resident
+                <span class="support">Operator's <span data-fact="asset"></span> balance stayed at <span data-fact="operatorBalance"></span></span></td>
+              <td><div class="record"><code data-fact="payoutResult"></code><span>Ledger <span data-fact="payoutLedger"></span></span></div></td>
+            </tr>
+            <tr>
+              <th scope="row">Donor tracking<span class="support">Escrows with memos</span></th>
+              <td>Totals checked for <span data-fact="donorCount"></span> donors</td>
+              <td><div class="record"><span>Snapshot <span data-fact="snapshotLedger"></span></span></div></td>
+            </tr>
+            <tr>
+              <th scope="row">Expiry and return<span class="support">CancelAfter + EscrowCancel</span></th>
+              <td><span data-fact="returnAmount"></span> <span data-fact="asset"></span> returned to Government
+                <span class="support">A separate wallet submitted the return</span></td>
+              <td><div class="record"><code data-fact="returnResult"></code><span>Ledger <span data-fact="returnLedger"></span></span></div></td>
+            </tr>
+            <tr class="repeat-hit">
+              <th scope="row">Repeat hit</th>
+              <td><span data-fact="repeatGov"></span> · <span data-fact="repeatPrefecture"></span> · <span data-fact="repeatNgo"></span> <span data-fact="asset"></span></td>
+              <td class="how">Cap counted from the ledger</td>
+            </tr>
+          </tbody>
+        </table>
+        <figure class="screen" data-screen="donor"
+                aria-label="Dashboard donor tabs with Government selected and locked, paid, returned, and still locked totals."></figure>
+      </div>
+      <header class="masthead"><strong>ReliefWindow</strong><span>XRPL Testnet</span></header>
+    </section>
+
+    <section class="slide handoff" id="video" aria-labelledby="video-title">
+      <div class="split">
+        <div class="copy">
+          <h2 id="video-title">Can pressing Pay change the destination?</h2>
+          <p>Watch for it in the demo.</p>
+        </div>
+        <div class="evidence">
+          <figure class="screen" data-screen="result"
+                  aria-label="Dashboard ledger row for the confirmed Pay transaction to the fixed resident."></figure>
+          <div class="repository">
+            <img src="assets/repository-qr.png" width="246" height="246" alt="QR code for the ReliefWindow repository">
+            <a href="https://github.com/Driedsandwich/ReliefWindow">https://github.com/Driedsandwich/ReliefWindow</a>
+          </div>
+        </div>
+      </div>
+      <header class="masthead"><strong>ReliefWindow</strong><span>XRPL Testnet</span></header>
+    </section>
+
+    <section class="slide" id="resident" aria-labelledby="resident-title">
+      <div class="resident-grid">
+        <img class="resident-shot" src="screens/resident-screen.png" width="1100" height="688"
+             alt="Resident screen from a recorded Testnet run: 40 RLUSD received, the 60 and 20 RLUSD grants returned to their donors after the return date, and four steps from the Ticket to the ledger result.">
+        <div class="resident-copy">
+          <h2 id="resident-title"><span>One resident.</span> <span>Three grants.</span> <span>Each on the ledger.</span></h2>
+          <p class="next"><strong>Next to build:</strong> a resident app · printed claims for shelters · cash-out to yen · a pilot with one city</p>
+        </div>
+        <div class="foot">
+          <p class="source">Recorded Testnet <span data-fact="asset"></span> run, <span class="no-wrap">11 December 2026</span>: <span class="no-wrap">docs/offline-claim/run</span>. The screen is <span class="no-wrap">docs/resident/index.html</span> in the repository.</p>
+          <div class="repository">
+            <img src="assets/repository-qr.png" width="164" height="164" alt="QR code for the ReliefWindow repository">
+            <a href="https://github.com/Driedsandwich/ReliefWindow">https://github.com/Driedsandwich/ReliefWindow</a>
+          </div>
+        </div>
+      </div>
+      <header class="masthead"><strong>ReliefWindow</strong><span>XRPL Testnet</span></header>
+    </section>
+  </main>
+
+  <template id="backup">
+    <section class="slide" aria-labelledby="backup-title">
+      <div class="split split-with-source">
+        <div class="copy">
+          <h2 id="backup-title">Where the scores come from</h2>
+          <div class="two-lines">
+            <p>Shaking: JMA 6.35 to 6.54 across 300 m.</p>
+            <p>Share of footprint without a <span class="no-wrap">fire-resistance</span> rating: 0 to 61%.</p>
+          </div>
+        </div>
+        <figure class="screen" data-screen="map"
+                aria-label="Six by six Kyojima dashboard map showing the public score grid and four demo blocks."></figure>
+        <p class="data-source">Footprint range covers blocks eligible for demo selection.</p>
+      </div>
+      <header class="masthead"><strong>ReliefWindow</strong><span>XRPL Testnet</span></header>
+    </section>
+  </template>
+
+  <!-- Offline projection copy generated by check_deck.py from the adjacent JSON files. -->
+  <script type="application/json" id="offline-data">[{"closedCell":{"value":"533946550907","file":"demo_report.json","pointer":"/audit/blockCards/3/cellId"},"blockSizeM":{"value":50,"file":"demo_report.json","pointer":"/audit/blockCards/3/cellSizeM"},"score":{"value":77.4,"file":"demo_report.json","pointer":"/audit/blockCards/3/scoreBps","derivation":"Divide by 100 to express normalized points."},"cutoff":{"value":60,"file":"demo_report.json","pointer":"/audit/blockCards/3/cutoffBps","derivation":"Divide by 100 to express normalized points."},"quorumRequired":{"value":2,"file":"demo_report.json","pointer":"/audit/blockCards/3/sourceQuorum/required"},"sourceCount":{"value":3,"file":"demo_report.json","pointer":"/audit/blockCards/3/inputs","derivation":"Count the independent source readings."},"soleSigner":{"value":"Shake","file":"demo_report.json","pointer":"/audit/blockCards/3/approvalAttempt/source","derivation":"Use the dashboard’s English label."},"asset":{"value":"RLUSD","file":"demo_report.json","pointer":"/asset/name"},"donorCount":{"value":3,"file":"demo_report.json","pointer":"/audit/perDonor","derivation":"Count the reconstructed donor summaries."},"snapshotLedger":{"value":391723,"file":"demo_report.json","pointer":"/audit/snapshot/index"},"govLocked":{"value":"160","file":"demo_report.json","pointer":"/audit/perDonor/0/locked"},"govPaid":{"value":"100","file":"demo_report.json","pointer":"/audit/perDonor/0/paid"},"govReturned":{"value":"60","file":"demo_report.json","pointer":"/audit/perDonor/0/returned"},"govStillLocked":{"value":"0","file":"demo_report.json","pointer":"/audit/perDonor/0/stillLocked"},"eligibilityResult":{"value":"tecNO_PERMISSION","file":"attacks_report.json","pointer":"/attacks/1/transaction/result"},"eligibilityLedger":{"value":391632,"file":"attacks_report.json","pointer":"/attacks/1/transaction/ledgerIndex"},"payoutResult":{"value":"tesSUCCESS","file":"attacks_report.json","pointer":"/attacks/6/transaction/result"},"payoutLedger":{"value":391662,"file":"attacks_report.json","pointer":"/attacks/6/transaction/ledgerIndex"},"payoutAmount":{"value":"100","file":"attacks_report.json","pointer":"/attacks/6/details/amount"},"operatorBalance":{"value":"0","file":"attacks_report.json","pointer":"/attacks/6/details/operatorAfter"},"repeatClaimResult":{"value":"tecBAD_CREDENTIALS","file":"attacks_report.json","pointer":"/attacks/2/transaction/result"},"repeatClaimLedger":{"value":391640,"file":"attacks_report.json","pointer":"/attacks/2/transaction/ledgerIndex"},"returnResult":{"value":"tesSUCCESS","file":"demo_report.json","pointer":"/transactions/89/result"},"returnLedger":{"value":391723,"file":"demo_report.json","pointer":"/transactions/89/ledgerIndex"},"returnAmount":{"value":"60","file":"demo_report.json","pointer":"/keeper/returned"},"escrowRecipientShort":{"value":"rB2v6o…jhC","file":"demo_report.json","pointer":"/escrows/0/destination","derivation":"First six and last three characters of the fixed recipient address."},"escrowAmount":{"value":100,"file":"demo_report.json","pointer":"/escrows/0/value"},"escrowReturnDate":{"value":"11 Dec 2026","file":"demo_report.json","pointer":"/escrows/0/cancelAfter","derivation":"Convert seconds since the Ripple epoch to UTC and display the date."},"escrowReturnTime":{"value":"04:24:52 UTC","file":"demo_report.json","pointer":"/escrows/0/cancelAfter","derivation":"Convert seconds since the Ripple epoch to UTC and display the time."},"closedIntensity":{"file":"demo_report.json","pointer":"/audit/blockCards/3/tokyoData/SHAKE/rawInput/intensity","derivation":"Show the three decimal places used by the dashboard.","value":"6.395"},"closedFootprintShare":{"file":"demo_report.json","pointer":"/audit/blockCards/3/tokyoData/FRAGILITY/rawInput/areasByClass","derivation":"Divide class 1003 by classes 1001–1003 combined and show as a percentage with two decimals.","value":"60.74%"},"repeatGov":{"value":80,"file":"docs/rlusd-repeat/run/demo_report.json","pointer":"/repeatEvent/donors/0/escrow/value"},"repeatPrefecture":{"value":10,"file":"docs/rlusd-repeat/run/demo_report.json","pointer":"/repeatEvent/donors/1/escrow/value"},"repeatNgo":{"value":10,"file":"docs/rlusd-repeat/run/demo_report.json","pointer":"/repeatEvent/donors/2/escrow/value"},"residentCredentialLedger":{"value":391616,"file":"docs/rlusd-full/run/demo_report.json","pointer":"/transactions/44/ledgerIndex"},"helperPayLedger":{"value":392147,"file":"docs/rlusd-repeat/run/demo_report.json","pointer":"/transactions/94/ledgerIndex"},"donorReturnLedger":{"value":392436,"file":"out/fv_demo_ev.json","pointer":"/perDonor/2/escrows/0/settlement/ledgerIndex"},"offlineClaimLedger":{"value":394324,"file":"docs/offline-claim/run/demo_report.json","pointer":"/transactions/54/ledgerIndex"}},{"window":{"width":700,"height":819.359375,"slots":[{"template":"{{quorumRequired}}-of-{{sourceCount}}\napproval","x":461.3515625,"y":490.9375,"width":124.640625,"font":"sans","size":31,"line":37.51,"weight":"700","tracking":"-0.93px","color":"rgb(10, 23, 40)","align":"center"}],"text":[{"text":"Window / Counter","slot":false,"px":40,"rects":[[180.9375,32,338.109375,49]],"contrast":14.66},{"text":"Shake key","slot":false,"px":34,"rects":[[270.4375,198.625,159.109375,41]],"contrast":18.01},{"text":"Fragility key","slot":false,"px":34,"rects":[[255.984375,258.625,188.03125,41]],"contrast":18.01},{"text":"Reports key","slot":false,"px":34,"rects":[[257.5,318.625,184.984375,41]],"contrast":18.01},{"text":"Operator: no approval key","slot":false,"px":34,"rects":[[150.03125,378.625,399.9375,41]],"contrast":11.19},{"text":"Signed readings","slot":false,"px":34,"rects":[[115.09375,526.734375,251.9375,41]],"contrast":14.5},{"text":"2-of-3\napproval","slot":true,"px":31,"rects":[[476.9140625,490.9375,93.515625,37],[461.3515625,528.4375,124.640625,37]],"contrast":18.01},{"text":"Pay","slot":false,"px":48,"rects":[[69.84375,715.359375,80.296875,59]],"contrast":11.58},{"text":"Fixed recipient","slot":false,"px":36,"rects":[[506.46875,701.09375,91.0625,44],[477.453125,745.359375,149.09375,44]],"contrast":18.01}],"sealCenter":0.6449398348557371},"payment":{"width":896,"height":200,"slots":[],"text":[{"text":"Pay","slot":false,"px":48,"rects":[[100.84375,70,80.296875,59]],"contrast":11.58},{"text":"Fixed recipient","slot":false,"px":36,"rects":[[678.46875,55.734375,91.0625,44],[649.453125,100,149.09375,44]],"contrast":18.01}]},"blocks":{"width":896,"height":829.1875,"slots":[{"template":"Score {{score}} · Cutoff {{cutoff}} · {{soleSigner}} signed alone","x":50,"y":493.265625,"width":796,"font":"sans","size":33,"line":42.9,"weight":"400","tracking":"normal","color":"rgb(10, 23, 40)","align":"start"}],"text":[{"text":"Kyojima block map (50 m mesh)","slot":false,"px":40,"rects":[[157.609375,19,580.78125,49]],"contrast":11.43},{"text":"Open","slot":false,"px":36,"rects":[[418,149,94.28125,44]],"contrast":16.48},{"text":"Closed","slot":false,"px":36,"rects":[[418,216.1875,122.78125,44]],"contrast":16.48},{"text":"Selected","slot":false,"px":36,"rects":[[418,283.375,154.375,44]],"contrast":16.48},{"text":"533946550907","slot":false,"px":32,"rects":[[418,330.5625,215.078125,37]],"contrast":16.48},{"text":"Why this block stayed closed","slot":false,"px":34,"rects":[[50,445.1875,475,41]],"contrast":18.01},{"text":"Score 77.4 · Cutoff 60 · Shake signed alone","slot":true,"px":33,"rects":[[50,494.265625,672.65625,40]],"contrast":18.01},{"text":"Scenario seismic intensity (JMA)","slot":false,"px":32,"rects":[[50,584.15625,495.578125,39]],"contrast":18.01},{"text":"6.395","slot":false,"px":32,"rects":[[754.671875,584.15625,91.328125,39]],"contrast":18.01},{"text":"Share of building footprint without a fire-resistance rating","slot":false,"px":32,"rects":[[50,624.46875,542.21875,39],[50,664.78125,316.390625,39]],"contrast":18.01},{"text":"60.74","slot":false,"px":32,"rects":[[722.171875,624.46875,91.328125,39]],"contrast":18.01},{"text":"%","slot":false,"px":32,"rects":[[813.5,624.46875,32.5,39]],"contrast":18.01},{"text":"Tokyo 2022 damage estimate · PLATEAU · Synthetic resident reports","slot":false,"px":31,"rects":[[50,712.09375,762.46875,37],[50,751.140625,232.5,37]],"contrast":11.19}]},"donor":{"width":1744,"height":144,"slots":[{"template":"{{govLocked}} {{asset}}","x":692,"y":32.640625,"width":255,"font":"sans","size":38,"line":39.52,"weight":"850","tracking":"-1.444px","color":"rgb(10, 23, 40)","align":"center"},{"template":"{{govPaid}} {{asset}}","x":949,"y":32.640625,"width":255,"font":"sans","size":38,"line":39.52,"weight":"850","tracking":"-1.444px","color":"rgb(10, 23, 40)","align":"center"},{"template":"{{govReturned}} {{asset}}","x":1206,"y":32.640625,"width":255,"font":"sans","size":38,"line":39.52,"weight":"850","tracking":"-1.444px","color":"rgb(10, 23, 40)","align":"center"},{"template":"{{govStillLocked}} {{asset}}","x":1463,"y":32.640625,"width":255,"font":"sans","size":38,"line":39.52,"weight":"850","tracking":"-1.444px","color":"rgb(10, 23, 40)","align":"center"}],"text":[{"text":"Donor","slot":false,"px":32,"rects":[[26,51.515625,90.015625,39]],"contrast":16.48},{"text":"Government","slot":false,"px":32,"rects":[[151.015625,51.59375,196.71875,39]],"contrast":14.5},{"text":"Prefecture","slot":false,"px":32,"rects":[[380.734375,51.59375,163.796875,39]],"contrast":18.01},{"text":"NGO","slot":false,"px":32,"rects":[[577.53125,51.59375,72.96875,39]],"contrast":18.01},{"text":"locked","slot":false,"px":30,"rects":[[771.1875,77.15625,96.609375,36]],"contrast":10.24},{"text":"160 RLUSD","slot":true,"px":38,"rects":[[720.65625,28.640625,197.6875,46]],"contrast":16.48},{"text":"paid","slot":false,"px":30,"rects":[[1045.046875,77.15625,62.90625,36]],"contrast":10.24},{"text":"100 RLUSD","slot":true,"px":38,"rects":[[977.65625,28.640625,197.6875,46]],"contrast":16.48},{"text":"returned","slot":false,"px":30,"rects":[[1270.890625,77.15625,125.203125,36]],"contrast":10.24},{"text":"60 RLUSD","slot":true,"px":38,"rects":[[1246.1875,28.640625,174.625,46]],"contrast":16.48},{"text":"still locked","slot":false,"px":30,"rects":[[1513.046875,77.15625,154.890625,36]],"contrast":10.24},{"text":"0 RLUSD","slot":true,"px":38,"rects":[[1514.71875,28.640625,151.546875,46]],"contrast":16.48}]},"donor-4x3":{"width":1328,"height":195.5,"slots":[{"template":"{{govLocked}} {{asset}}","x":26,"y":98.796875,"width":319,"font":"sans","size":38,"line":39.52,"weight":"850","tracking":"-1.444px","color":"rgb(10, 23, 40)","align":"center"},{"template":"{{govPaid}} {{asset}}","x":347,"y":98.796875,"width":317,"font":"sans","size":38,"line":39.52,"weight":"850","tracking":"-1.444px","color":"rgb(10, 23, 40)","align":"center"},{"template":"{{govReturned}} {{asset}}","x":666,"y":98.796875,"width":317,"font":"sans","size":38,"line":39.52,"weight":"850","tracking":"-1.444px","color":"rgb(10, 23, 40)","align":"center"},{"template":"{{govStillLocked}} {{asset}}","x":985,"y":98.796875,"width":317,"font":"sans","size":38,"line":39.52,"weight":"850","tracking":"-1.444px","color":"rgb(10, 23, 40)","align":"center"}],"text":[{"text":"Donor","slot":false,"px":32,"rects":[[26,30.921875,90.015625,39]],"contrast":16.48},{"text":"Government","slot":false,"px":32,"rects":[[151.015625,31,196.71875,39]],"contrast":14.5},{"text":"Prefecture","slot":false,"px":32,"rects":[[380.734375,31,163.796875,39]],"contrast":18.01},{"text":"NGO","slot":false,"px":32,"rects":[[577.53125,31,72.96875,39]],"contrast":18.01},{"text":"locked","slot":false,"px":30,"rects":[[137.1875,143.3125,96.609375,36]],"contrast":10.24},{"text":"160 RLUSD","slot":true,"px":38,"rects":[[86.65625,94.796875,197.6875,46]],"contrast":16.48},{"text":"paid","slot":false,"px":30,"rects":[[474.046875,143.3125,62.90625,36]],"contrast":10.24},{"text":"100 RLUSD","slot":true,"px":38,"rects":[[406.65625,94.796875,197.6875,46]],"contrast":16.48},{"text":"returned","slot":false,"px":30,"rects":[[761.890625,143.3125,125.203125,36]],"contrast":10.24},{"text":"60 RLUSD","slot":true,"px":38,"rects":[[737.1875,94.796875,174.625,46]],"contrast":16.48},{"text":"still locked","slot":false,"px":30,"rects":[[1066.046875,143.3125,154.890625,36]],"contrast":10.24},{"text":"0 RLUSD","slot":true,"px":38,"rects":[[1067.71875,94.796875,151.546875,46]],"contrast":16.48}]},"result":{"width":896,"height":401.046875,"slots":[{"template":"{{payoutResult}}","x":66,"y":294.25,"width":204.046875,"font":"mono","size":34,"line":40.8,"weight":"700","tracking":"normal","color":"rgb(10, 23, 40)","align":"start"},{"template":"Ledger {{payoutLedger}}","x":296.046875,"y":293.25,"width":245.984375,"font":"sans","size":34,"line":40.8,"weight":"580","tracking":"normal","color":"rgb(36, 61, 86)","align":"start"}],"text":[{"text":"Recorded Pay result","slot":false,"px":40,"rects":[[266.359375,19,363.28125,49]],"contrast":11.91},{"text":"Paid only to the fixed resident","slot":false,"px":52,"rects":[[46,125.1875,710.140625,63]],"contrast":18.01},{"text":"Operator presses Pay","slot":false,"px":34,"rects":[[46,211.453125,353.375,41]],"contrast":11.19},{"text":"tesSUCCESS","slot":true,"px":34,"rects":[[66,294.25,204.046875,39]],"contrast":16.48},{"text":"Ledger 391662","slot":true,"px":34,"rects":[[296.046875,292.25,245.984375,41]],"contrast":10.24}]},"map":{"width":896,"height":717.1875,"slots":[],"text":[{"text":"Kyojima block map (50 m mesh)","slot":false,"px":40,"rects":[[157.609375,19,580.78125,49]],"contrast":11.43},{"text":"Open","slot":false,"px":36,"rects":[[690,344,94.28125,44]],"contrast":16.48},{"text":"Closed","slot":false,"px":36,"rects":[[690,411.1875,122.78125,44]],"contrast":16.48}]}}]</script>
+  <script>
+    const read = (name) => fetch(name).then((response) => {
+      if (!response.ok) throw new Error(`Could not load ${name}`);
+      return response.json();
+    });
+
+    const parameters = new URLSearchParams(location.search);
+    if (parameters.get("view") === "backup") {
+      const main = document.querySelector("main");
+      main.setAttribute("aria-label", "ReliefWindow backup slide");
+      main.replaceChildren(document.querySelector("#backup").content.cloneNode(true));
+    } else if (parameters.get("format") === "4x3") {
+      document.documentElement.dataset.format = "4x3";
+      document.querySelector('[data-screen="donor"]').dataset.screen = "donor-4x3";
+    }
+
+    async function populate() {
+      const [facts, screens] = location.protocol === "file:" || true
+        ? JSON.parse(document.querySelector("#offline-data").textContent)
+        : await Promise.all([read("facts.json"), read("screens/manifest.json")]);
+      const fact = (key) => {
+        if (!Object.hasOwn(facts, key)) throw new Error(`Missing fact ${key}`);
+        return facts[key].value;
+      };
+      for (const target of document.querySelectorAll("[data-fact]")) target.textContent = fact(target.dataset.fact);
+      for (const figure of document.querySelectorAll("[data-screen]")) {
+        const name = figure.dataset.screen;
+        const screen = screens[name];
+        const img = document.createElement("img");
+        img.src = `screens/${name}${screen.slots.length ? "-base" : ""}.png`;
+        img.alt = "";
+        img.width = screen.width;
+        img.height = Math.round(screen.height);
+        figure.append(img);
+        if (name === "window") {
+          const approval = figure.parentElement;
+          approval.style.setProperty("--seal-position", `${100 * screen.sealCenter}%`);
+          approval.style.setProperty("--window-width", `${figure.getBoundingClientRect().width / parseFloat(
+            getComputedStyle(document.querySelector("main")).zoom)}px`);
+        }
+        for (const slot of screen.slots) {
+          const overlay = document.createElement("span");
+          overlay.className = "screen-slot";
+          overlay.dataset.face = slot.font;
+          overlay.textContent = slot.template.replace(/\{\{(\w+)\}\}/g, (_, key) => fact(key));
+          Object.assign(overlay.style, {
+            left: `${slot.x}px`, top: `${slot.y}px`, minWidth: `${slot.width}px`,
+            fontSize: `${slot.size}px`, lineHeight: `${slot.line}px`,
+            fontWeight: Number(slot.weight) >= 790 ? 800 : Number(slot.weight) >= 650 ? 700 : 600,
+            letterSpacing: slot.tracking, color: slot.color, textAlign: slot.align,
+          });
+          if (slot.font === "mono") overlay.style.fontWeight = 400;
+          figure.append(overlay);
+        }
+      }
+      await Promise.all([...document.images].map((img) => img.decode()));
+      await document.fonts.ready;
+      document.documentElement.dataset.ready = "true";
+    }
+    populate().catch((error) => {
+      document.documentElement.dataset.ready = "error";
+      throw error;
+    });
+  </script>
+  <div id="stage" aria-live="polite">
+    <div id="slidebox"></div>
+    <div id="cap"><div id="cue"></div><div id="capEn"></div><div id="capJa" lang="ja"></div><div id="clock">0:00</div></div>
+    <div id="qaNext">Next: Q&amp;A · each question appears on screen with an AI-assisted answer</div>
+    <div id="vid"><video id="demoVideo" src="demo.mp4" preload="auto" playsinline></video></div>
+    <div id="helper"><iframe id="helperFrame" title="Q&amp;A helper"></iframe><button id="helperClose" title="Close (H)">✕</button>
+      <div id="helperMsg" lang="en"></div></div>
+    <div id="cards" lang="ja">
+      <header><input id="cardFilter" placeholder="日本語で探す（例: 本人確認・現金化）" autocomplete="off"><div id="repair"></div><button id="cardsClose" title="Close (C)">✕</button></header>
+      <div id="cardList"></div>
+      <div id="cardBody"><div id="cardQ"></div><div id="cardA" lang="en"></div><div id="cardJa"></div></div>
+    </div>
+    <div id="black"></div>
+    <div id="pubHint">Press → or click to start · ← back · F full screen · C Q&amp;A cards · J Japanese captions · Shift+R restart<br><a href="https://github.com/Driedsandwich/ReliefWindow/tree/main/docs/pitch">Added after the event. The deck submitted to the judges is docs/pitch.</a></div>
+  </div>
+
+  <script type="application/json" id="live-data">{"steps": [{"id": "ready", "slide": "kyojima", "en": "", "ja": "", "show": [], "fx": []}, {"id": "s1", "slide": "kyojima", "en": "This is Kyojima, Tokyo, from public data: thirty-six blocks with their real buildings.", "ja": "これは公開データから作った東京の京島です。36 の街区と実際の建物です。", "show": [".k3d", ".two-lines p:nth-of-type(1)"], "fx": []}, {"id": "s2", "slide": "kyojima", "en": "Each block's score adds public shaking and fire-resistance data to resident reports.", "ja": "各街区の点数は、公開データの揺れと耐火性に住民の報告を足したものです。", "show": [".data-source"], "fx": [["sweep", ".k3d", 0]]}, {"id": "s3", "slide": "kyojima", "en": "A block opens only at sixty points or more, when two of three data sources sign on the ledger; our operator is not a signer.", "ja": "街区が開くのは 60 点以上に達し、三つのデータ源のうち二つが台帳の上で署名した時だけです。運営者は署名者ではありません。", "show": [".two-lines p:nth-of-type(2)"], "fx": [["flash", ".two-lines p:nth-of-type(2)", 150]]}, {"id": "s4", "slide": "problem", "en": "We can press Pay.", "ja": "私たちは Pay を押せます。", "show": ["h1 span:nth-of-type(1)", ".screen"], "fx": [["ring", ".screen", 110, 745, 350]]}, {"id": "s5", "slide": "problem", "en": "We can't change who gets paid.", "ja": "誰に支払うかは変えられません。", "show": ["h1 span:nth-of-type(2)", "h1 span:nth-of-type(3)"], "fx": [["box", ".screen", 462, 688, 182, 116, 150]]}, {"id": "s6", "slide": "problem", "en": "ReliefWindow runs on XRPL Testnet, with no real money.", "ja": "ReliefWindow は XRPL Testnet の上で動き、本物のお金は使いません。", "show": [".copy > p", ".approval-note"], "fx": [["flash", ".masthead span", 0]]}, {"id": "s7", "slide": "solution", "en": "Each grant is an escrow locked from the donor's own wallet; XRPL fixes the recipient, amount and return date.", "ja": "給付は、寄付者自身のウォレットからロックしたエスクローです。受取人と金額と戻る日は XRPL が固定します。", "show": [".two-lines p:nth-of-type(1)", ".screen", ".two-lines p:nth-of-type(2)@4400", ".terms > div:nth-of-type(1)@4600", ".terms > div:nth-of-type(2)@5300", ".terms > div:nth-of-type(3)@6000"], "fx": [["dot", ".screen", 255, 100, 625, 100, 900]]}, {"id": "s8", "slide": "architecture", "en": "A test resident with a residence credential claims from an approved block; the donor locks one hundred RLUSD for them.", "ja": "居住の資格を持つ試験の住民が、承認された街区から申請し、寄付者はその住民のために 100 RLUSD をロックします。", "show": ["thead", "tbody tr:nth-of-type(1)@120", "tbody tr:nth-of-type(2)@240", "tbody tr:nth-of-type(3)@360", "tbody tr:nth-of-type(4)@480", "tbody tr:nth-of-type(5)@600", ".screen@760"], "fx": [["flash", "tbody tr:nth-of-type(2)", 4200]]}, {"id": "s9", "slide": "architecture", "en": "In our test, a claim from a closed city block failed on the ledger.", "ja": "試験では、閉じた街区からの申請が台帳上で拒否されました。", "show": [], "fx": [["flash", "tbody tr:nth-of-type(1)", 100]]}, {"id": "s10", "slide": "video", "en": "Watch: can pressing Pay change the destination?", "ja": "見ていてください。Pay を押すと行き先は変わるでしょうか。", "show": [".copy > p@150", ".screen@300", ".repository@450"], "fx": []}, {"id": "demo", "slide": "video", "en": "", "ja": "", "show": [], "fx": []}, {"id": "s11", "slide": "resident", "en": "Slide six replays one recorded Testnet run.", "ja": "6 枚目は、記録した Testnet の回の再生です。", "show": [".resident-shot", ".foot"], "fx": []}, {"id": "s12", "slide": "resident", "en": "A shelter helper carried a resident's pre-signed claim; a wallet with no role pressed Pay, and the money went only to the resident.", "ja": "避難所の手伝いが、住民が前もって署名した申請を運びました。役の無いウォレットが Pay を押し、お金は住民にだけ届きました。", "show": ["h2 span:nth-of-type(1)", "h2 span:nth-of-type(2)@500", "h2 span:nth-of-type(3)@1000"], "fx": []}, {"id": "s13", "slide": "resident", "en": "Next: a resident app, printed claims for shelters and a one-city pilot.", "ja": "次に作るのは、住民のアプリと避難所で配る印刷の申請、そして一つの市での試行です。", "show": [".next"], "fx": [["flash", ".next", 100]]}, {"id": "s14", "slide": "resident", "en": "In one Testnet run, our script, as a shelter helper, sent a resident's signed claim, and only the resident was paid.", "ja": "ある Testnet の回で、避難所の手伝いの役をした私たちのスクリプトが住民の署名済みの申請を送り、お金は住民にだけ届きました。", "show": [".resident-shot", ".foot", "h2 span:nth-of-type(1)", "h2 span:nth-of-type(2)@400", "h2 span:nth-of-type(3)@800"], "fx": []}, {"id": "s15", "slide": "resident", "en": "Thank you.", "ja": "ありがとうございました。", "show": ["*"], "fx": [["flash", ".repository", 200]]}], "managed": {"kyojima": [".k3d", ".two-lines p:nth-of-type(1)", ".two-lines p:nth-of-type(2)", ".data-source"], "problem": ["h1 span:nth-of-type(1)", "h1 span:nth-of-type(2)", "h1 span:nth-of-type(3)", ".copy > p", ".screen", ".approval-note"], "solution": [".two-lines p:nth-of-type(1)", ".two-lines p:nth-of-type(2)", ".screen", ".terms > div:nth-of-type(1)", ".terms > div:nth-of-type(2)", ".terms > div:nth-of-type(3)"], "architecture": ["thead", "tbody tr:nth-of-type(1)", "tbody tr:nth-of-type(2)", "tbody tr:nth-of-type(3)", "tbody tr:nth-of-type(4)", "tbody tr:nth-of-type(5)", ".screen"], "video": [".copy > p", ".screen", ".repository"], "resident": [".resident-shot", "h2 span:nth-of-type(1)", "h2 span:nth-of-type(2)", "h2 span:nth-of-type(3)", ".next", ".foot"]}, "lines": {"addBy": 54, "fullBy": 144, "shortBy": 157}, "fallback": {"en": "Our software picks claims outside the ledger, before donors lock grants. Pay is our release button. Pay cannot change the recipient. Our test resident received one hundred RLUSD. Our operator's RLUSD balance stayed at zero.", "ja": "私たちのソフトは、寄付者がロックする前に台帳の外で申請を選びます。Pay は解除の釦で、受取人は変えられません。試験の住民は 100 RLUSD を受け取り、運営者の RLUSD は 0 のままでした。"}, "qa": {"cards": [{"id": "q01", "group": "M", "title_en": "AI = a formula", "title_ja": "AI は式", "question": "Where is the AI? Isn't this just a formula?", "also_asked": ["Your damage 'AI' is a fixed formula with three weights. Why call it AI-assisted?", "Is the damage oracle a trained model?"], "answer_en": "Yes, on purpose: a published formula, not a trained model. Score = 0.5 shaking + 0.3 fragility + 0.2 reports, so anyone can recompute why a block opened. Evidence cards show the score with each source left out.", "ja_gist": "はい、わざとです。学習したモデルではなく公開の式なので、街区が開いた訳を誰でも計算し直せます。"}, {"id": "q02", "group": "M", "title_en": "Block 0907 stayed closed", "title_ja": "0907 が閉じた訳", "question": "Why did block 0907 stay closed at 77.4?", "also_asked": ["What happens to residents in block 0907?", "Doesn't a high score open the block?"], "answer_en": "Only the shaking source signed. It scored 77.4, above our cutoff of 60, but the gate needs two of three signatures, so Testnet refused the approval: tefBAD_QUORUM. A high score alone cannot open a block; a second signature would.", "ja_gist": "署名が揺れの 1 つだけだったからです。77.4 点でも署名 2 つが要り、Testnet が承認を断りました。"}, {"id": "q03", "group": "M", "title_en": "Identity (KYC)", "title_ja": "本人確認", "question": "How do you verify identity (KYC)?", "also_asked": ["Who issues the resident credential?", "How do you know a wallet belongs to a real resident?"], "answer_en": "Not yet: this demo does no real identity check. Today an XRPL Credential, issued by our script to synthetic residents, ties a wallet to one block. The ledger checks it at every claim: ledger 391632 refused a closed block's claim.", "ja_gist": "まだです。本当の本人確認はせず、台本が合成の住民へ資格を出します。台帳は申請のたびに資格を確かめます。"}, {"id": "q04", "group": "M", "title_en": "Cash-out to yen", "title_ja": "円への現金化", "question": "How does a resident turn the grant into yen?", "also_asked": ["How do residents cash out?", "Which licensed party converts RLUSD to yen, and who carries the FX risk?", "How does she spend it at the supermarket this week?"], "answer_en": "Not yet: we have not built cash-out. Today Pay puts Testnet RLUSD, not real money, into the resident's own wallet; ledger 391662 shows 100 RLUSD arriving. Next: spending it or exchanging it for yen through a licensed service.", "ja_gist": "まだ作っていません。今は Testnet の RLUSD が住民自身のウォレットに入るまでで、次は免許のある業者で円へ。"}, {"id": "q05", "group": "M", "title_en": "Why XRPL", "title_ja": "なぜ XRPL か", "question": "Why XRPL?", "also_asked": ["Why use a blockchain at all?", "Approval, claim and escrow don't reference each other. On an EVM chain one contract could enforce it. Why XRPL?"], "answer_en": "Because the controls we need are built in: Credentials, two-of-three signatures at the gate, token escrow, Tickets and the AMM for RLUSD. One honest gap: an escrow cannot see block approval, so our public verifier checks that link afterwards.", "ja_gist": "必要な仕組みが台帳に元からあるからです。承認との結び付きだけは検証ツールが後で確かめます。"}, {"id": "q06", "group": "M", "title_en": "Trust the operator?", "title_ja": "運営者への信頼", "question": "Why should anyone trust you, the operator?", "also_asked": ["Who is the operator in a real disaster?", "If your scripts created every wallet, what did the refund prove?"], "answer_en": "You don't need to, for the payout: our operator can press Pay but cannot redirect it; its RLUSD balance stayed at zero. Limit: today our scripts sign every role in one test environment; independence depends on who controls the keys.", "ja_gist": "支払いに信頼は要らず Pay では行き先を変えられません。ただし今は全ての役を台本が署名します。"}, {"id": "q07", "group": "M", "title_en": "Claiming twice", "title_ja": "重複請求", "question": "How do you stop the same resident claiming twice?", "also_asked": ["Before the credential deletion validates, how many claims can one wallet land?", "Can a resident reuse a credential?"], "answer_en": "After deletion the ledger refuses it: ledger 391640, tecBAD_CREDENTIALS. Before the deletion validates, our app holds repeat claims off the ledger, and each donor locks one base grant per resident, tied to the earliest claim; the verifier checks that link.", "ja_gist": "削除後は台帳が拒否します（391640）。確定までは私たちのアプリが保留し、給付は住民ごとに 1 件です。"}, {"id": "q08", "group": "M", "title_en": "Partner and pilot cost", "title_ja": "実運用の相手と費用", "question": "Do you have a real city or NGO partner, and what would a pilot cost?", "also_asked": ["Even a letter of interest?", "Who would run the pilot?"], "answer_en": "Not yet: today it is a Testnet demo. Next: a one-city pilot with real enrollment, appeals and privacy safeguards. I don't have that number with me; what the ledger shows is a helper's Pay spending only its fee.", "ja_gist": "まだです。今は Testnet のデモで、次は 1 つの市での試行です。費用の数は手元にありません。"}, {"id": "q09", "group": "M", "title_en": "36 blocks = scale?", "title_ja": "36 街区の規模", "question": "Are 36 blocks enough to show it scales?", "also_asked": ["You paid two residents in a 300-metre square. What does day one look like for a whole ward?", "How big can this get?"], "answer_en": "No. Thirty-six blocks are one neighbourhood, and the ledger run used four: 90 attempts in 8 minutes 51 seconds, 80 succeeded and 8 were planned refusals. It shows the mechanism, not scale; a whole city is untested.", "ja_gist": "いいえ。36 街区は 1 つの地域で、台帳の回は 4 街区・8 分 51 秒で 90 件でした。市全体は未試験です。"}, {"id": "q10", "group": "M", "title_en": "Paper QR is used", "title_ja": "紙 QR は使用済み", "question": "Isn't the paper QR claim already used?", "also_asked": ["Does scanning the QR send money?"], "answer_en": "Yes, and the sheet says so. It replays the claim the ledger accepted on 394324; scanning re-checks it and sends nothing. A real sheet would carry an unused signed claim, never a secret key. No staff app yet.", "ja_gist": "はい、紙にもそう書いてあります。394324 で受理済みの申請の再生で、読み取っても何も送りません。"}, {"id": "q11", "group": "M", "title_en": "Wellbian and x402", "title_ja": "Wellbian と x402", "question": "What does x402 buy here, and did you pay Wellbian?", "also_asked": ["Who is Wellbian and how do you pay them?", "Isn't the paid x402 flow a loop to your own vendor?"], "answer_en": "No, nothing was paid to Wellbian. x402 pays our own weather vendor on Testnet, 0.001 RLUSD per reading, settled through t54. Wellbian gives hackathon teams free access; its live purchases are paid in XRP on mainnet, not Testnet.", "ja_gist": "Wellbian には払っていません。x402 は Testnet で自前の気象の売り手へ 1 読み 0.001 RLUSD を払う仕組みです。"}, {"id": "q12", "group": "M", "title_en": "Statutory amounts", "title_ja": "法令の額", "question": "Do the grant amounts follow Japan's relief laws?", "also_asked": ["In Japan the law sets the amount by house-damage grade. Which payment is this, and who decides the amount?"], "answer_en": "No. They are our demo rules in rules.json, by block tier, not the amounts in Japan's relief laws. Each donor publishes its rule, and the public verifier re-checks every grant amount against it.", "ja_gist": "いいえ。rules.json の街区の段ごとのデモの規則で、日本の法律の額ではありません。"}, {"id": "q13", "group": "S", "title_en": "Real damage or likely?", "title_ja": "点は実の被害か", "question": "Does the score show where damage happened, or only where it was likely?", "also_asked": ["Why not use AI on satellite images or photos?", "Who set the 0.5/0.3/0.2 weights and the 60-point line?"], "answer_en": "In this demo, where it was likely. Shaking is the Tokyo government's scenario estimate, not a real earthquake; reports are synthetic; we have no image, photo or satellite model. The weights and the 60-point cutoff are our own published rule.", "ja_gist": "このデモでは起きやすい所を示すだけです。揺れは都の想定で報告は合成、画像のモデルはありません。"}, {"id": "q14", "group": "S", "title_en": "Hurt, but block closed", "title_ja": "閉じた街区の被災者", "question": "My house collapsed but my block stayed closed. Where do I go to get paid?", "also_asked": ["A score under 60 means nobody in that block gets paid?", "What about blocks with too few buildings to be scored?"], "answer_en": "Not yet: today a closed or unscored block gets no grant, like the 56.6 block. Production needs a way for residents to correct mistakes or appeal, including residents of blocks below the cutoff; we have not built it.", "ja_gist": "まだです。今は閉じた街区や点の無い街区には給付がありません。訂正と不服の道は本番で要り、未着手です。"}, {"id": "q15", "group": "S", "title_en": "Resident reports", "title_ja": "住民の報告", "question": "Who collects resident reports, and what stops a street over-reporting to open its block?", "also_asked": ["Reports are a fifth of the score. Can they be gamed?"], "answer_en": "Not yet: reports are synthetic and our scripts sign for them. Reports weigh 0.2, and a block also needs two of three source signatures, so the report source alone cannot open it. We trust sources to report honestly.", "ja_gist": "まだ集めていません。報告は合成で重みは 0.2、開くには署名 2 つが要り、報告だけでは開けません。"}, {"id": "q16", "group": "S", "title_en": "Why Kyojima", "title_ja": "なぜ京島か", "question": "Why Kyojima?", "also_asked": ["Why a Tokyo earthquake?", "Why this neighbourhood?"], "answer_en": "We needed one small area where Tokyo's 50 m shaking data and PLATEAU building data both exist. In Kyojima, fire-resistant and other-class buildings mix block by block, so the score has something to separate.", "ja_gist": "都の 50 m の揺れと PLATEAU の建物の両方がそろう狭い地域が要りました。京島は耐火の建物とその他の区分の建物が街区ごとに混ざり、点で街区を分けられます。"}, {"id": "q17", "group": "S", "title_en": "Real vs synthetic", "title_ja": "本物と合成", "question": "Show me what's real. What is synthetic or scripted?", "also_asked": ["What actually happened live on Testnet?"], "answer_en": "Real: Testnet ledger behaviour, escrows, credentials, refusals and returns, plus public Tokyo scenario and PLATEAU data. Synthetic: residents, their reports, the second event and default weather; our scripts sign every role. No real money, no real identity.", "ja_gist": "本物は台帳の動きと公開データ。合成は住民・報告・2 度目の災害・天気で、役は全部台本が署名。"}, {"id": "q18", "group": "T", "title_en": "Issuer = root of trust?", "title_ja": "発行者が信頼の要か", "question": "Isn't the credential issuer the real root of trust? Who would issue it in a real city?", "also_asked": ["One issuer key can issue to any wallet and reissue after deletion.", "What would the issuer check before issuing?"], "answer_en": "Yes. Today the issuer is our script, checking no one's identity, and a still-valid or newly issued credential can allow another claim. Production needs an accountable credential issuer, a way to appeal, and privacy safeguards for residence data.", "ja_gist": "はい。今の発行者は台本で本人確認はしません。本番には責任を負う発行者と不服の道が要ります。"}, {"id": "q19", "group": "T", "title_en": "Two-of-three, one script", "title_ja": "鍵が 1 か所の 2/3", "question": "All keys come from one script. What does your two-of-three approval prove?", "also_asked": ["How would three separate organisations co-sign?"], "answer_en": "That the ledger enforces the quorum: a single-signature approval was refused, tefBAD_QUORUM. Not independence: our scripts sign for all three sources in one test environment. Real independence needs independent source operators and secure key storage.", "ja_gist": "台帳が署名 2 つを強制することは示せました。独立性は示せていません。鍵は今は全部私たちの台本です。"}, {"id": "q20", "group": "T", "title_en": "Two sources collude", "title_ja": "情報源の結託", "question": "If two sources collude or are hacked, what happens to the money?", "also_asked": ["What stops two sources from colluding?"], "answer_en": "They could wrongly open a block; the ledger cannot stop that. They still cannot redirect a locked grant, which goes only to its fixed recipient, within each donor's cap. The verifier rechecks signatures but cannot observe damage.", "ja_gist": "2 つが組めば街区を誤って開けます。ただしロック済みの給付の行き先は変えられず、寄付者ごとの上限の内です。"}, {"id": "q21", "group": "T", "title_en": "Close a block, recover keys", "title_ja": "街区を閉じる・鍵の復旧", "question": "How do you close a block again, or recover the gate if two source keys are lost?", "also_asked": ["Can an approval be revoked when the event is over?", "The gate's master key is disabled. What's the recovery path?"], "answer_en": "Not yet: we have not shown either on Testnet. What the ledger shows is the quorum itself: one signature was refused. Production needs independent source operators, secure key storage and recovery.", "ja_gist": "まだ示していません。台帳で示せたのは署名 2 つの強制までで、鍵の保管と復旧は本番で要る物です。"}, {"id": "q22", "group": "F", "title_en": "Locked to the wrong wallet", "title_ja": "誤った相手へのロック", "question": "What stops a grant being locked to the wrong wallet in the first place?", "also_asked": ["Who stops leakage before the money moves?", "If someone had sent Pay right after your forged escrow, where would the money be?", "Could a donor create an escrow for an unapproved block?"], "answer_en": "Approval controls the gate, not the money. In our tUSD test, a donor locked an escrow for a resident with no valid claim. The ledger accepted it, the verifier rejected the whole audit, and a keeper returned it after expiry.", "ja_gist": "承認が決めるのは門で、お金ではない。tUSD の試しで、正しい請求の無い住民への偽のエスクローは台帳に受け付けられたが、検証が監査ごと拒み、期限の後にキーパーが返した。"}, {"id": "q23", "group": "F", "title_en": "What Pay controls", "title_ja": "Pay が決める物", "question": "Is Pay automatic, and what does the Pay button actually control?", "also_asked": ["Anyone can finish a base grant. So what does the operator's Pay control?", "Who presses Pay?"], "answer_en": "Not automatic: our scripts send it. And Pay cannot choose the destination; any account may send EscrowFinish. The resident and a no-role helper have both pressed it. The real decision is the donor's lock.", "ja_gist": "自動ではなく行き先も決めません。誰が押しても同じ相手に届きます。決め手は寄付者のロックです。"}, {"id": "q24", "group": "F", "title_en": "Why not a database", "title_ja": "データベースで足りる？", "question": "Couldn't a database, an audit log and a bank transfer do this?", "also_asked": ["Is this just a database with blockchain added?", "Why does this beat paying to a registered bank account?"], "answer_en": "Not with the same guarantee. Unlike a recipient field in a private database, each escrow's recipient, amount and return date sit fixed on a public ledger anyone can check. Unpaid money returned even with our server stopped.", "ja_gist": "同じ保証はできません。受取人・金額・戻る日が公開の台帳で固定され、サーバーが止まっても戻りました。"}, {"id": "q25", "group": "F", "title_en": "Unpaid money, offline", "title_ja": "残ったお金・停止時", "question": "Does unpaid money go back to you? What if you go offline?", "also_asked": ["What happens if the operator goes offline?"], "answer_en": "No: it returns to the donor that created the escrow, never to us. A keeper returned 60 RLUSD to the Government after expiry; with our API stopped, a fresh wallet returned 50 RLUSD to the NGO.", "ja_gist": "いいえ、作った寄付者へ戻ります。API を止めた回でも新しいウォレットが NGO へ 50 返しました。"}, {"id": "q26", "group": "F", "title_en": "Return window", "title_ja": "戻る日の長さ", "question": "Your demo returns money after minutes. What's the real window, and what about someone in hospital for a month?", "also_asked": ["What happens if a resident's Pay arrives after a stranger's cancel?"], "answer_en": "I don't have a production window with me; in the video run it was 120 seconds. After the return date a keeper can return the grant to its donor, so a late claimant would need a new grant.", "ja_gist": "本番の期間は手元にありません。動画の回は 120 秒。期限後は寄付者へ戻り遅れた人には新しい給付が要ります。"}, {"id": "q27", "group": "F", "title_en": "Died, or wrong person", "title_ja": "死亡・相手違い", "question": "What if the recipient has died, or you locked it for the wrong person?", "also_asked": ["Payment to heirs or a guardian?", "A survivor who fled and needs a new wallet?"], "answer_en": "We can't redirect it: a locked grant can only be paid to that wallet or returned to its donor after the return date; the donor could then lock a new one. After payment, we have not built recovery.", "ja_gist": "行き先は変えられません。戻る日の後に寄付者へ戻し、組み直します。支払後の取り戻しは作っていません。"}, {"id": "q28", "group": "F", "title_en": "Who decides, who goes first", "title_ja": "誰に払うか・順番", "question": "Doesn't your software decide who gets paid? Is 'earliest valid claim' first come, first served?", "also_asked": ["When money runs short, who goes first?", "Could eligible residents go unfunded and still pass the audit?"], "answer_en": "Yes, off the ledger: it picks one claim per resident, the earliest valid one, and applies published tiers and caps. When money runs short, the verifier cannot judge who should be paid first.", "ja_gist": "はい、台帳の外で住民ごとに最初の有効な申請を選びます。資金不足の時の順番は検証ツールでは判断できません。"}, {"id": "q29", "group": "F", "title_en": "Where RLUSD comes from", "title_ja": "RLUSD の出どころ", "question": "How does the demo get RLUSD, and who issues it?", "also_asked": ["Do you mint or hold the RLUSD?"], "answer_en": "Each donor buys Testnet RLUSD from the ledger's XRP/RLUSD AMM with free Testnet XRP, then locks it from its own wallet. Ripple's Testnet issuer issues it, not us, and our operator's RLUSD balance stayed at zero.", "ja_gist": "各寄付者が台帳の交換プールで XRP から RLUSD を買い、自分のウォレットからロックします。発行は Ripple です。"}, {"id": "q30", "group": "F", "title_en": "Clawback and freeze", "title_ja": "取り戻しと凍結", "question": "Can the RLUSD issuer claw back or freeze a grant? Did you test tecFROZEN?", "also_asked": ["Did you run the deep freeze with your own tUSD issuer, or is it from the spec?"], "answer_en": "Not inside escrow: clawback cannot reach locked tokens, so a grant is only paid or returned. A deep freeze would make Pay fail with tecFROZEN, but it could still return; our README cites the XLS-85 spec, with no ledger number.", "ja_gist": "エスクローの中は取り戻せません。凍結で Pay は失敗しても戻せます。根拠は XLS-85 の仕様で台帳の番号はありません。"}, {"id": "q31", "group": "F", "title_en": "Household caps, four wallets", "title_ja": "世帯と上限", "question": "If a family of four has four wallets, do they get four grants?", "also_asked": ["Can one resident collect from every donor?", "What if the same household is hit twice?"], "answer_en": "Today, possibly: caps count one donor's grants to one wallet, not a whole household. Per wallet they work: in a second event, donors read earlier grants from the ledger and locked only 80, 10 and 10 RLUSD.", "ja_gist": "今はありえます。上限は寄付者ごと・ウォレットごとです。2 度目の災害では上限まで 80・10・10 でした。"}, {"id": "q32", "group": "F", "title_en": "Mainnet readiness", "title_ja": "メインネット", "question": "Does this work on mainnet today? Are Credentials and token escrow enabled there, and does the mainnet RLUSD issuer allow locking?", "also_asked": ["Which amendments do you depend on?"], "answer_en": "I don't have mainnet status with me; everything we show ran on Testnet. What the ledger shows is the Testnet RLUSD issuer allows its token in escrow. Production first needs a review of real asset and issuer support.", "ja_gist": "メインネットの状況は手元にありません。示したのは全て Testnet で、本物の資産の確認が先です。"}, {"id": "q33", "group": "R", "title_en": "No phone, no network", "title_ja": "電波が無い時", "question": "What if a survivor has no phone or no network?", "also_asked": ["How would a survivor actually use this?"], "answer_en": "A helper can carry their claim. In one Testnet run, a resident pre-signed a claim on a Ticket, then sent nothing; our script, as a shelter helper, sent it, and only the resident was paid. Carriers cannot change it.", "ja_gist": "手伝いの人が申請を運べます。住民が前もって署名し、手伝い役が送り、お金は住民にだけ届きました。"}, {"id": "q34", "group": "R", "title_en": "No smartphone, lost phone", "title_ja": "スマホが無い・失くした", "question": "For an 85-year-old with no smartphone, who holds her key? What if she loses her phone?", "also_asked": ["Do residents need a wallet and a working phone in the first hours?"], "answer_en": "Not solved yet: there is no resident app or wallet recovery today. Next we would build a simple resident wallet a city hands out, restorable after a lost phone. Today the ledger shows a helper-carried claim paying only the resident.", "ja_gist": "まだ解けていません。今は住民のアプリも復旧もなく、次は市が配る失くしても戻せるウォレットです。"}, {"id": "q35", "group": "R", "title_en": "Lost or copied claim", "title_ja": "申請の紙を失くしたら", "question": "A Ticket claim with no deadline never expires. If the paper is copied or lost, how does the resident stop it?", "also_asked": ["Can a carrier change a signed claim?"], "answer_en": "Not tested yet; we did not test longer gaps either. What the ledger shows: a carrier cannot change the gate, credential, amount or fee, and the grant still reaches only that resident. A real sheet holds no secret key.", "ja_gist": "まだ試していません。運ぶ人は中身を変えられず、お金はその住民にだけ届きます。紙に秘密鍵は載せません。"}, {"id": "q36", "group": "R", "title_en": "No trust line", "title_ja": "信頼線の無い住民", "question": "What happens when a helper presses Pay for a resident with no RLUSD trust line?", "also_asked": ["Did you test Pay to a destination without a line?"], "answer_en": "Not tested: in our RLUSD runs each resident opened a trust line first. I don't have that result code with me; what the ledger shows is a helper's Pay to such a resident spending only its fee.", "ja_gist": "試していません。RLUSD の回では住民は先に信頼線を開きました。結果の符号は手元にありません。"}, {"id": "q37", "group": "R", "title_en": "Privacy of residence", "title_ja": "住まいが知られる？", "question": "Does the public ledger reveal where residents live and what they received?", "also_asked": ["Couldn't a scammer see who just got paid and roughly where they live?", "Aren't you publishing forever which wallet lives in which block?"], "answer_en": "Partly, yes. A resident's credential type is RES: plus the block's 12-digit mesh code, so anyone who links that wallet to a person learns their block and amounts. Production needs privacy safeguards for residence data first.", "ja_gist": "一部はそうです。資格に街区の番号が入り、人と結び付くと街区と額が分かります。本番には守りが要ります。"}, {"id": "q38", "group": "W", "title_en": "Weather vendor lies", "title_ja": "気象の売り手がうそなら", "question": "What if the weather vendor lies? Who releases the top-ups?", "also_asked": ["What are weather top-ups?"], "answer_en": "Earthquake grants are unaffected; weather never opens a block and only adds optional top-ups, 20 RLUSD each in our run. Our buyer releases one only after two paid readings agree. We trust the vendor to report honestly.", "ja_gist": "地震の給付には響きません。気象は上乗せだけで、払った 2 つの読みが合った時だけ解きます。売り手は信頼です。"}, {"id": "q39", "group": "W", "title_en": "Rain check failed", "title_ja": "雨の確認が通らず", "question": "Wellbian's rain check failed in your live run. Doesn't that show the weather part doesn't work yet?", "also_asked": ["Is the weather data real?"], "answer_en": "No: it failed closed, as designed. In the separate Wellbian live run, with real Tokyo hours, Wellbian's own rain check did not pass, so rain did not count and both top-ups returned after expiry. Our main run uses synthetic weather.", "ja_gist": "いいえ、閉じる側に倒れました。実の時間で雨の確認が通らず上乗せは戻りました。主の回の天気は合成です。"}, {"id": "q40", "group": "W", "title_en": "Data licences", "title_ja": "データの利用条件", "question": "What are the licences behind your weather and map data?", "also_asked": ["Is Wellbian's data under your MIT License?"], "answer_en": "Wellbian's values derive from upstream sources including MET Norway (CC BY 4.0) and Deutscher Wetterdienst (GeoNutzV), and are not under our MIT License. Tokyo's shaking estimate is CC BY 4.0; PLATEAU uses compatible terms.", "ja_gist": "Wellbian の値は MET Norway などが元で MIT の外です。都の揺れは CC BY 4.0、PLATEAU も互換の条件です。"}, {"id": "q41", "group": "B", "title_en": "Fees, reserves, a whole city", "title_ja": "費用と準備金・市の規模", "question": "For 10,000 or 50,000 households, what are the fees, reserves and speed? Who pays residents' reserves?", "also_asked": ["How much XRP does each donor lock in owner reserve?"], "answer_en": "I don't have that number with me; what the ledger shows is one neighbourhood: 90 attempts in 8 minutes 51 seconds. Production needs a budget for ledger fees and account reserves; a whole city is untested.", "ja_gist": "その数は手元にありません。示せたのは 1 地域・8 分 51 秒で 90 件。本番には手数料と準備金の予算が要ります。"}, {"id": "q42", "group": "B", "title_en": "Customer and price", "title_ja": "誰が買い誰が払うか", "question": "Who is the customer, who pays, and what does it cost per household compared with a bank transfer?", "also_asked": ["Who would actually run this in a real city?"], "answer_en": "I don't have a price with me. What the ledger shows is the money path: donors, labelled Government, Prefecture and NGO, lock their own grants, and our operator's RLUSD balance stayed at zero. Production needs a fee and reserve budget.", "ja_gist": "価格の数は手元にありません。お金は寄付者が自分でロックし、運営者の残高はゼロのままでした。"}, {"id": "q43", "group": "B", "title_en": "First missing piece", "title_ja": "本番の前に要る物", "question": "If a city called next week, what's missing first? What's your 90-day plan?", "also_asked": ["Could a Japanese city use this now?", "What would make you stop?"], "answer_en": "First missing: an accountable credential issuer. Real funds also need independent source operators and keys, and a security, operations and compliance review; then a one-city pilot. I don't have a budget or dates with me.", "ja_gist": "最初に欠けるのは責任を負う発行者です。次に独立した情報源と鍵、安全と法令の確認、その後に 1 市の試行です。"}, {"id": "q44", "group": "B", "title_en": "Why pick us", "title_ja": "なぜ私たちか", "question": "Other teams show resident apps and offline vouchers. Why pick yours?", "also_asked": ["Why should you win?"], "answer_en": "For the guarantee underneath: once a donor locks a grant, nobody, including us, can change who gets paid. Our Testnet results are in the repo, and npm run verify rechecks them. Apps can sit on top.", "ja_gist": "土台の保証で選んでください。ロック後は私たちを含め誰も受取人を変えられず、結果は repo で検証し直せます。"}, {"id": "q45", "group": "S", "title_en": "Is the 3D map real?", "title_ja": "3D の地図は本物か", "question": "Is the 3D map real data?", "also_asked": ["Did the Tokyo government score these blocks?"], "answer_en": "Yes, the buildings are real PLATEAU data: 420 with heights in our 36 blocks. Scores are our own calculation, not Tokyo's or MLIT's.", "ja_gist": "はい、建物は PLATEAU の実データで、36 街区の高さのある 420 棟です。点は私たちの計算で、都や国交省の物ではありません。"}], "groups": {"M": {"en": "Must-have 12", "ja": "必ず聞かれる 12 題", "color": "#b42318"}, "S": {"en": "Score & data", "ja": "点とデータ", "color": "#1d4ed8"}, "T": {"en": "Trust & keys", "ja": "信頼と鍵", "color": "#047857"}, "F": {"en": "Money flow", "ja": "お金の流れ", "color": "#b45309"}, "R": {"en": "Residents", "ja": "住民", "color": "#7e22ce"}, "W": {"en": "Weather", "ja": "天気", "color": "#0e7490"}, "B": {"en": "Business & scale", "ja": "事業と規模", "color": "#475569"}}, "repair": [{"en": "Sorry, could you repeat the last part?", "ja": "最後の所をもう一度お願いします"}, {"en": "Could you say that a little more slowly, please?", "ja": "もう少しゆっくりお願いします"}, {"en": "Do you mean the damage score, or the payment?", "ja": "点の話か支払いの話かを確かめる"}, {"en": "Is that about today's Testnet demo, or about real use?", "ja": "今のデモの話か本番の話かを確かめる"}, {"en": "Do you mean identity, or eligibility for a block?", "ja": "本人確認か街区の資格かを確かめる"}, {"en": "Let me make sure I understood: you're asking about ...?", "ja": "聞き取れた語を入れて確かめる"}, {"en": "Could you give me one key word?", "ja": "キーワードを一つもらう"}, {"en": "I don't have that number with me; what the ledger shows is ...", "ja": "数が手元に無い時の返し（台帳の事実へ戻る）"}], "closing": {"en": "In one line: we can press Pay, but nobody, including us, can change who gets paid, and anyone can check it on the ledger.", "ja": "時間が無い時の締め: Pay は押せても誰に払うかは誰も変えられず、誰でも台帳で確かめられます。"}}, "helper": "", "kana": {"s1": "", "s2": "", "s3": "", "s4": "", "s5": "", "s6": "", "s7": "", "s8": "", "s9": "", "s10": "", "s11": "", "s12": "", "s13": "", "s14": "", "s15": "", "fallback": ""}}</script>
+  <script>
+(() => {
+  const D = JSON.parse(document.getElementById("live-data").textContent);
+  const root = document.documentElement;
+  const $ = (id) => document.getElementById(id);
+  const STEP = Object.fromEntries(D.steps.map((s) => [s.id, s]));
+  const SLIDES = ["kyojima", "problem", "solution", "architecture", "video", "resident"];
+  const BASE = ["ready", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"];
+  const vid = $("demoVideo");
+  let seq = BASE.slice(), idx = 0, t0 = null, timers = [], enterAt = {}, mode = "pitch", fslide = 0, fb = false, pw = null;
+  let cardView = [], cardSel = 0, demoGuard = 0, backInto = false, lastNav = { dir: 0, t: -1e9 }, qaFresh = false, qaTok = 0;
+  const AUTO_MS = 7500;  // 5 枚目の問いの後に動画を自動で始めるまで（本人が問いを読むと 7 秒かかった〈12/12 10:4x〉＋0.5 秒）
+
+  const sec = (id) => document.getElementById(id);
+  const elapsed = () => (t0 ? (performance.now() - t0) / 1000 : 0);
+  const fmt = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const managed = (slide) => [...sec(slide).querySelectorAll("[data-m]")];
+  const q = (slide, sel) => (sel === "*" ? managed(slide) : [...sec(slide).querySelectorAll(sel)]);
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    $("stage").style.transform = `translate(${(innerWidth - 1920 * s) / 2}px, ${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+
+  function onSlide(i) {
+    const sl = STEP[seq[i]].slide;
+    let j = i;
+    while (j > 0 && STEP[seq[j - 1]].slide === sl) j--;
+    return seq.slice(j, i + 1);
+  }
+
+  function addFx(parent, cls, style, life) {
+    const d = document.createElement("div");
+    d.className = cls;
+    Object.assign(d.style, style);
+    parent.appendChild(d);
+    setTimeout(() => d.remove(), life);
+    return d;
+  }
+
+  function runFx(slide, f) {
+    const host = sec(slide), kind = f[0], el = host.querySelector(f[1]);
+    if (!el) return;
+    if (kind === "flash") later(() => { el.classList.remove("fx-flash"); void el.offsetWidth; el.classList.add("fx-flash"); }, f[2]);
+    else if (kind === "ring") later(() => addFx(el, "fx-ring", { left: f[2] + "px", top: f[3] + "px" }, 2400), f[4]);
+    else if (kind === "box") later(() => addFx(el, "fx-box", { left: f[2] + "px", top: f[3] + "px", width: f[4] + "px", height: f[5] + "px" }, 3000), f[6]);
+    else if (kind === "dot") later(() => {
+      const [x1, y1, x2, y2] = f.slice(2, 6);
+      const dot = addFx(el, "fx-dot", { left: x1 + "px", top: y1 + "px" }, 2600);
+      dot.animate([{ left: x1 + "px", top: y1 + "px", opacity: 1 }, { left: x2 + "px", top: y2 + "px", opacity: 1, offset: 0.7 },
+        { left: x2 + "px", top: y2 + "px", opacity: 0 }], { duration: 2300, easing: "ease-in-out", fill: "forwards" });
+    }, f[6]);
+    else if (kind === "sweep") later(() => {
+      const r = el.getBoundingClientRect(), s = host.getBoundingClientRect(), k = r.width / el.offsetWidth;
+      addFx(host, "fx-sweep", { left: (r.left - s.left) / k + "px", top: (r.top - s.top) / k + "px",
+        width: el.offsetWidth + "px", height: el.offsetHeight + "px" }, 1700);
+    }, f[2]);
+  }
+
+  function caption(en, ja) {
+    const ce = $("capEn"), cj = $("capJa");
+    if (ce.textContent === en) return;
+    ce.textContent = en;
+    cj.textContent = ja;
+    ce.style.fontSize = en.length > 170 ? "36px" : "";
+    for (const x of [ce, cj]) { x.classList.remove("fade"); void x.offsetWidth; x.classList.add("fade"); }
+  }
+
+  function showSlide(name) {
+    for (const s of SLIDES) sec(s).classList.toggle("cur", s === name);
+    const bg = getComputedStyle(sec(name)).backgroundColor;  // 縮めた時の左右を今の枚の地の色で埋める（帯に見せない）
+    $("stage").style.backgroundColor = bg && bg !== "rgba(0, 0, 0, 0)" ? bg : "";
+  }
+
+  function apply() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    const id = seq[idx], st = STEP[id], back = backInto;
+    qaTok++;
+    root.classList.toggle("full", id === "ready");  // 字幕の無い時はスライドを全面に
+    root.classList.toggle("at-ready", id === "ready" && mode === "pitch");
+    root.classList.toggle("at-s15", id === "s15" && mode === "pitch");  // 礼の画面だけ「次は質疑」の 1 行（本人 12/12 09:3x）
+    if (id === "s15" && mode === "pitch") probeHelper();  // 補助が止まっていれば 1 行を出さない（→ はカードになるため）  // 最初の画面だけ発表者の名（本人の票 12/12 06:58 問2 b）
+    $("cue").classList.remove("countdown");
+    showSlide(st.slide);
+    const list = onSlide(idx);
+    const els = managed(st.slide);
+    els.forEach((e) => e.classList.remove("on"));
+    for (const k of list) {
+      for (const item of STEP[k].show) {
+        const [sel, d] = item.split("@");
+        const targets = q(st.slide, sel);
+        if (k === id && d) later(() => targets.forEach((e) => e.classList.add("on")), +d);
+        else targets.forEach((e) => e.classList.add("on"));
+      }
+    }
+    st.fx.forEach((f) => runFx(st.slide, f));
+    if (id === "demo") { if (backInto) showDemoEnd(); else { demoGuard = performance.now() + 2000; startDemo(); } } else stopDemo();
+    backInto = false;
+    caption(id === "demo" && fb ? D.fallback.en : st.en, id === "demo" && fb ? D.fallback.ja : st.ja);
+    if (id === "s10" && !back) {  // 問いの後は押さなくても動画へ（→ ならすぐ・← で止まる）
+      void $("cue").offsetWidth;
+      $("cue").classList.add("countdown");
+      later(() => {
+        if (mode === "pitch" && seq[idx] === "s10" && !["black", "helper", "cards"].some((c) => root.classList.contains(c))) next("auto");
+      }, AUTO_MS);
+    }
+    if (id === "s15") later(() => { if (mode === "pitch" && seq[idx] === "s15") { root.classList.add("full"); freshOnce(); } }, 4000);  // 礼の後は字幕を下げて QR まで全面に・ピッチ中に拾った自分の声をここで消す（後から聞いた審査員の問いは消さない）
+    renderPresenter();
+  }
+
+  function startDemo() {
+    fb = false;
+    root.classList.add("demo");
+    vid.currentTime = 0;
+    vid.muted = false;
+    const p = vid.play();
+    if (p) p.catch(() => { vid.muted = true; vid.play().catch(() => {}); renderPresenter(); });  // 音が断られたら消音で流し、M で音を出せる
+    later(() => {
+      if (seq[idx] === "demo" && (vid.error || vid.currentTime < 0.3)) {
+        fb = true;
+        vid.pause();
+        root.classList.remove("demo");
+        caption(D.fallback.en, D.fallback.ja);
+        renderPresenter();
+      }
+    }, 2500);
+  }
+  function showDemoEnd() {  // ← で動画へ戻った時は流し直さず最後の齣で止める
+    demoGuard = 0;
+    if (fb) { root.classList.remove("demo"); return; }
+    root.classList.add("demo");
+    vid.pause();
+    if (isFinite(vid.duration)) vid.currentTime = Math.max(0, vid.duration - 0.2);
+  }
+  function stopDemo() { root.classList.remove("demo"); if (!vid.paused) vid.pause(); }
+  vid.addEventListener("ended", () => { if (mode === "pitch" && seq[idx] === "demo") next("ended"); });
+
+  function plan6(e) {
+    e = Math.floor(e);  // 時計の表示（2:24 など）の秒で線を引く
+    return e <= D.lines.fullBy ? ["s11", "s12", "s13", "s15"] : e <= D.lines.shortBy ? ["s14", "s15"] : ["s15"];
+  }
+
+  function next(src) {
+    if (root.classList.contains("black")) { root.classList.remove("black"); return; }
+    if (mode === "free") { showFree(fslide + 1); return; }
+    const id = seq[idx];
+    if (id === "demo" && src !== "ended" && performance.now() < demoGuard) return;  // 二度押しで動画を飛ばさない
+    if (id === "ready" && t0 === null) t0 = performance.now();
+    if (idx === seq.length - 1) {
+      if (id === "s8") seq.push(...(Math.floor(enterAt.s8) <= D.lines.addBy ? ["s9"] : []), "s10", "demo");
+      else if (id === "demo") seq.push(...plan6(elapsed()));
+      else { if (id === "s15" && mode === "pitch") openQA(); return; }  // 礼の次の → で質疑の補助を映す
+    }
+    idx++;
+    enterAt[seq[idx]] = elapsed();
+    apply();
+    if (src === "auto") demoGuard = performance.now() + 7000;  // 押さずに始まった動画は、問いを読み終えて遅れて押した → で飛ばさない（問いから約 12 秒）
+  }
+  function prev() {
+    if (root.classList.contains("helper") || root.classList.contains("cards")) { toggle("helper", false); toggle("cards", false); return; }  // ← は先に補助とカードを閉じる
+    if (mode === "free") { showFree(fslide - 1); return; }
+    if (idx === 0) return;
+    idx--;
+    if (idx === 0) { t0 = null; enterAt = {}; seq = BASE.slice(); presClear(); }
+    else if (seq[idx] === "s8" || seq[idx] === "demo") seq = seq.slice(0, idx + 1);  // 先を足す段に着いた時だけ時計で引き直す
+    backInto = true;
+    apply();
+  }
+  function presClear() {
+    if (pw && !pw.closed) { pw.document.body.classList.remove("qa"); delete pw.document.body.dataset.autoqa; }
+  }
+  function reset() {
+    seq = BASE.slice(); idx = 0; t0 = null; enterAt = {}; mode = "pitch"; fb = false; qaFresh = false;
+    root.classList.remove("helper", "cards", "black");
+    presClear();
+    apply();
+  }
+  function showFree(i) {
+    mode = "free";
+    root.classList.remove("at-ready", "at-s15");
+    fslide = Math.max(0, Math.min(SLIDES.length - 1, i));
+    timers.forEach(clearTimeout);
+    timers = [];
+    stopDemo();
+    showSlide(SLIDES[fslide]);
+    managed(SLIDES[fslide]).forEach((e) => e.classList.add("on"));
+    root.classList.add("full");
+    $("cue").classList.remove("countdown");
+    caption("", "");
+    renderPresenter();
+  }
+
+  function openQA() {  // 何度押しても閉じない・補助が動いていなければ通信なしのカード
+    if (root.classList.contains("helper") || root.classList.contains("cards")) return;
+    const tok = qaTok, here = () => tok === qaTok && mode === "pitch" && seq[idx] === "s15";  // 返りを待つ間に段が動いたら開かない
+    const early = elapsed() - (enterAt.s15 ?? 0) < 4;
+    if (!here()) return;  // public build: no local helper, open the offline Q&A cards
+    toggle("cards", true); setTimeout(() => $("cardFilter").blur(), 60);  // 代わりのカードは探す欄に入らない（← で閉じられる）
+  }
+  function freshOnce() {  // 補助の /fresh を 1 回だけ（Shift+R でまた 1 回）
+    if (qaFresh) return Promise.resolve(false);
+    return Promise.resolve(false);  // public build: no local helper
+  }
+  function probeHelper() {
+    root.classList.add("helper-down"); return;  // public build: no local helper
+    Promise.reject()
+      .then(() => {
+        const was = root.classList.contains("helper-down");
+        root.classList.remove("helper-down");
+        if (was || !$("helperFrame").src) $("helperFrame").src = D.helper + "?view=proj";  // v8: the projected frame shows the jury view
+        if (pw && !pw.closed) { const f = pw.document.getElementById("pHelper"); if (f && (!f.src || was)) f.src = D.helper; }
+      })
+      .catch(() => root.classList.add("helper-down"));
+  }
+  function toggle(name, on) {
+    on = on ?? !root.classList.contains(name);
+    root.classList.toggle(name, on);
+    if (name === "helper" && on) { root.classList.remove("cards"); probeHelper(); }
+    if (name === "cards" && on) { root.classList.remove("helper"); renderCards(); setTimeout(() => $("cardFilter").focus(), 30); }
+    if (name === "cards" && !on) $("cardFilter").blur();
+    renderPresenter();
+  }
+
+  function renderCards() {
+    const v = $("cardFilter").value.trim().toLowerCase();
+    const terms = v ? v.split(/\s+/) : [];
+    cardView = D.qa.cards.map((c) => {
+      const hay = [c.title_ja, c.ja_gist, c.title_en, c.question, ...c.also_asked].join(" ").toLowerCase();
+      return { c, n: terms.filter((t) => hay.includes(t)).length };
+    }).filter((x) => !terms.length || x.n > 0).sort((a, b) => b.n - a.n).map((x) => x.c);
+    cardSel = Math.min(cardSel, Math.max(0, cardView.length - 1));
+    const list = $("cardList");
+    list.replaceChildren(...cardView.map((c, i) => {
+      const d = document.createElement("div");
+      d.className = i === cardSel ? "sel" : "";
+      d.textContent = c.title_ja;
+      const s = document.createElement("small");
+      s.textContent = c.question;
+      d.append(s);
+      d.onclick = (e) => { e.stopPropagation(); cardSel = i; renderCards(); };
+      return d;
+    }));
+    const c = cardView[cardSel];
+    $("cardQ").textContent = c ? c.question : "";
+    $("cardA").textContent = c ? c.answer_en : "";
+    $("cardJa").textContent = c ? c.ja_gist : "見つかりません。別の語で探してください。";
+    const sel = list.querySelector(".sel");
+    if (sel) sel.scrollIntoView({ block: "nearest" });
+  }
+  $("cardFilter").addEventListener("input", () => { cardSel = 0; renderCards(); });
+  $("cardsClose").addEventListener("click", (e) => { e.stopPropagation(); toggle("cards", false); });
+  $("helperClose").addEventListener("click", (e) => { e.stopPropagation(); toggle("helper", false); window.focus(); });
+  $("helperFrame").addEventListener("load", () => window.focus());
+  $("repair").replaceChildren(...D.qa.repair.slice(0, 3).map((p) => {
+    const d = document.createElement("div");
+    d.textContent = p.en;
+    const s = document.createElement("span");
+    s.textContent = p.ja;
+    d.append(s);
+    return d;
+  }));
+
+  function onKey(e) {
+    const k = e.key;
+    if (e.target && e.target.id === "cardFilter") {
+      if (k === "Escape") toggle("cards", false);
+      else if (k === "Enter") { e.preventDefault(); e.target.blur(); }
+      else if (k === "ArrowDown" || k === "ArrowUp") { e.preventDefault(); cardSel = Math.max(0, cardSel + (k === "ArrowDown" ? 1 : -1)); renderCards(); }
+      return;
+    }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const nav = ["ArrowRight", " ", "PageDown", "Enter", "ArrowDown", "ArrowLeft", "PageUp", "Backspace", "ArrowUp"].includes(k);
+    if (nav && e.repeat) { e.preventDefault(); return; }  // 長押しで文を飛ばさない
+    if (nav) {  // 同じ向きの 0.38 秒内の二度押しは 1 回に数える（リモコンのはね返り）
+      e.preventDefault();
+      const dir = ["ArrowRight", " ", "PageDown", "Enter", "ArrowDown"].includes(k) ? 1 : -1, now = performance.now();
+      if (dir === lastNav.dir && now - lastNav.t < 380) return;
+      lastNav = { dir, t: now };
+      if (dir > 0) next(); else prev();
+    }
+    else if (k >= "1" && k <= "6") showFree(+k - 1);
+    else if (k === "0") { if (mode === "free") { mode = "pitch"; apply(); } }
+    else if (k === "Escape") {
+      if (root.classList.contains("helper") || root.classList.contains("cards")) { toggle("helper", false); toggle("cards", false); }
+      else if (mode === "free") { mode = "pitch"; apply(); }
+    } else {
+      const c = k.toLowerCase();
+      if (c === "h") toggle("cards");
+      else if (c === "c") { e.preventDefault(); toggle("cards"); }
+      else if (c === "j") root.classList.toggle("ja");
+      else if (c === "t") root.classList.toggle("clock");
+      else if (c === "b" || c === ".") root.classList.toggle("black");
+      else if (c === "f") { if (!document.fullscreenElement) root.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); }
+      else if (c === "p") {}  // public build: no presenter window
+      else if (c === "m") { vid.muted = !vid.muted; renderPresenter(); }
+      else if (c === "r" && e.shiftKey) reset();  // 最初からは Shift+R だけ（R の誤押しで時計を戻さない）
+    }
+  }
+  addEventListener("keydown", onKey);
+
+  const PRES = `<style>
+    body{margin:0;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#0b1622;color:#fff;font-family:Inter,"Hiragino Sans",sans-serif}
+    #pTop{display:flex;gap:28px;align-items:baseline;padding:14px 24px;background:#082a4d}
+    #pClock{font:800 54px Inter,sans-serif}#pWhere{font-size:24px;color:#cfe3f7}#pHint{margin-left:auto;font-size:24px;color:#ffd166}
+    #pScript{flex:1;min-height:0;overflow:auto;padding:22px 28px}#pEn{font:700 46px/1.25 Inter,sans-serif}#pKana{margin-top:10px;font:600 30px/1.4 "Hiragino Sans",sans-serif;color:#9adaff}#pJa{margin-top:12px;font:600 28px/1.45 "Hiragino Sans",sans-serif;color:#cfe3f7}
+    #pNext{margin-top:22px;padding-top:14px;border-top:1px solid #2b4a68;font:600 26px/1.3 Inter,sans-serif;color:#8fb0cf}
+    #pRepair{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:10px 28px;font-size:17px;line-height:1.3;color:#9fc0de;border-top:1px solid #2b4a68}#pRepair b{color:#fff}#pRepair div:last-child{grid-column:1/-1}
+    #pQA{display:none;flex:1;min-height:0}#pQA iframe{width:100%;height:100%;border:0;background:#fff}
+    body.qa #pScript{display:none}body.qa #pQA{display:block}
+    #pKeys{padding:2px 12px 6px;text-align:right;font-size:14px;color:#6f8aa5}
+  </style>
+  <div id="pTop"><div id="pClock">0:00</div><div id="pWhere"></div><div id="pHint"></div></div>
+  <div id="pScript"><div id="pEn"></div><div id="pKana"></div><div id="pJa"></div><div id="pNext"></div></div>
+  <div id="pQA"><iframe id="pHelper" title="Q&A helper"></iframe></div>
+  <div id="pRepair"></div>
+  <div id="pKeys">→ 次 · ← 戻る · 1〜6 枚へ · 0 本編へ · H 補助 · C カード · Q 手元の質疑 · J 日本語 · B 黒 · M 動画の音 · Shift+R 最初から</div>`;
+
+  function openPresenter() {
+    if (pw && !pw.closed) { pw.focus(); return; }
+    pw = window.open("", "x240_presenter", "width=1280,height=820");
+    if (!pw) return;
+    pw.document.title = "X240 手元の窓（聴衆には出ない）";
+    pw.document.body.innerHTML = PRES;
+    pw.document.getElementById("pRepair").innerHTML = [...D.qa.repair, D.qa.closing]
+      .map((p) => `<div><b>${p.en.replace(/</g, "&lt;")}</b> ${p.ja.replace(/</g, "&lt;")}</div>`).join("");
+    pw.document.addEventListener("keydown", (e) => {
+      if (!e.metaKey && !e.ctrlKey && e.key.toLowerCase() === "q") { pw.document.body.classList.toggle("qa"); probeHelper(); renderPresenter(); return; }
+      onKey(e);
+    });
+    renderPresenter();
+  }
+
+  function peek() {
+    const id = seq[idx];
+    if (mode === "free") return ["", "（枚を全部表示中・0 で本編へ戻る）"];
+    if (idx < seq.length - 1) { const n = STEP[seq[idx + 1]]; return n.id === "demo" ? ["", $("cue").classList.contains("countdown") ? "約 5 秒で動画が自動で始まる（→ ですぐ・60 秒は話さない）" : "→ で動画（60 秒・話さない）"] : [n.en, ""]; }
+    if (id === "s8") return [Math.floor(enterAt.s8) <= D.lines.addBy ? STEP.s9.en : STEP.s10.en, Math.floor(enterAt.s8) <= D.lines.addBy ? "足す 1 文（時計に間に合った）" : "足す 1 文は無し（時計で外した）"];
+    if (id === "demo") return ["", fb ? "Fallback の字幕を読み、→ で 6 枚目" : vid.paused ? "動画は止めてある・→ で 6 枚目（流し直す時は ← で 5 枚目の問いへ戻って →）" : vid.muted ? "音が出ていない → M で音を出す" : "動画が終わると自動で 6 枚目（文は時計で決まる）"];
+    if (id === "s15") return ["", root.classList.contains("helper") ? "質疑の補助を映している（← で礼の画面へ戻る）" : root.classList.contains("cards") ? "補助が動いていないのでカード（← で礼の画面へ戻る）" : "→ で質疑の補助を映す（補助が動いていなければカード）"];
+    return ["", ""];
+  }
+
+  function renderPresenter() {
+    if (!pw || pw.closed) return;
+    const d = pw.document, id = seq[idx], st = STEP[id];
+    const [ne, hint] = peek();
+    d.getElementById("pWhere").textContent = mode === "free" ? `${fslide + 1} 枚目（全部表示）` :
+      `${SLIDES.indexOf(st.slide) + 1} 枚目 · ${id}`;
+    d.getElementById("pEn").textContent = id === "demo" && fb ? D.fallback.en : st.en || (id === "ready" ? "（押すと時計が始まり 1 文目）" : id === "demo" ? "（動画中・話さない）" : "");
+    d.getElementById("pKana").textContent = mode === "free" ? "" : id === "demo" ? (fb ? D.kana.fallback : "") : (D.kana[id] || "");  // 読みの目安
+    d.getElementById("pJa").textContent = id === "demo" && fb ? D.fallback.ja : st.ja;
+    d.getElementById("pNext").textContent = ne ? "次: " + ne : "";
+    d.getElementById("pHint").textContent = hint;
+    if (id === "s15" && !d.body.dataset.autoqa) { d.body.dataset.autoqa = "1"; d.body.classList.add("qa"); probeHelper(); }
+  }
+
+  setInterval(() => {
+    const t = fmt(elapsed());
+    $("clock").textContent = t;
+    if (pw && !pw.closed) pw.document.getElementById("pClock").textContent = t;
+  }, 250);
+
+  function setup() {
+    for (const [slide, sels] of Object.entries(D.managed)) for (const sel of sels) q(slide, sel).forEach((el) => { el.dataset.m = "1"; });
+    $("slidebox").appendChild(document.querySelector("main"));
+    const mh = document.querySelector("#kyojima header.masthead strong");
+    if (mh) { const by = document.createElement("span"); by.id = "byline"; by.textContent = " \u00b7 by Driedsandwich"; mh.append(by); }
+    $("slidebox").addEventListener("click", (e) => { if (e.target.closest("a")) e.preventDefault(); }, true);  // QR の横の URL を押しても頁を離れない
+    root.classList.add("live");
+    fit();
+    addEventListener("resize", fit);
+    $("stage").addEventListener("click", (e) => { if (!e.target.closest("#cards, #helper, a") ) next(); });  // 窓に当てるクリックで時計を始めない・URL を押しても進まない
+    apply();
+    window.liveDeck = { next, prev, reset, state: () => ({ seq: seq.slice(), idx, id: seq[idx], mode, fb, elapsed: elapsed(), enterAt: { ...enterAt } }),
+      setClock: (s) => { t0 = performance.now() - s * 1000; } };
+  }
+  (function waitReady() {
+    const r = root.dataset.ready;
+    if (r === "true" || r === "error") setup(); else setTimeout(waitReady, 50);
+  })();
+})();
+
+  </script>
+</body>
+</html>

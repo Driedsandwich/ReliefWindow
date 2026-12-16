@@ -15,6 +15,8 @@ Earthquake relief on the XRP Ledger: public data on Kyojima, Tokyo and synthetic
 
 [Demo video (4 min 56 s)](docs/demo.mp4) · [60-second cut](docs/demo_60s.mp4) ([Japanese subtitles](docs/demo_60s_ja.mp4)) · [Pitch slides (PDF)](docs/pitch/ReliefWindow_pitch_16x9.pdf) ([4:3](docs/pitch/ReliefWindow_pitch_4x3.pdf)) · [日本語の案内](README.ja.md)
 
+[Live pitch deck (HTML, added after the event)](https://driedsandwich.github.io/ReliefWindow/live-pitch/): the 3-minute pitch with English captions, the 60-second demo playing inside the deck, and offline Q&A cards. The deck submitted to the judges is the PDF above, and the code as submitted is on branch `public-1`.
+
 [![CI](https://github.com/Driedsandwich/ReliefWindow/actions/workflows/ci.yml/badge.svg)](https://github.com/Driedsandwich/ReliefWindow/actions/workflows/ci.yml)
 
 [![Kyojima in 3D, built from public 50 m data and PLATEAU buildings. In the RLUSD run two blocks opened. Two stayed closed: one scored below 60, and one scored 77.4 but only one of three sources signed. Resident 1's four grants, 240 RLUSD in all, each link to a ledger entry.](docs/media/kyojima-3d.gif)](docs/media/kyojima-3d.png)

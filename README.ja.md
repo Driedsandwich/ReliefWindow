@@ -18,6 +18,8 @@ XRP Ledger 上で動く地震被災者向けの給付の仕組みです。東京
 
 [デモ動画（4 分 56 秒・英語）](docs/demo.mp4) · [60 秒版](docs/demo_60s.mp4)（[日本語字幕付き](docs/demo_60s_ja.mp4)） · [本編の日本語字幕（SRT）](docs/demo_captions.ja.srt) · [ピッチスライド（PDF・英語）](docs/pitch/ReliefWindow_pitch_16x9.pdf)
 
+[動く発表資料（HTML・大会の後に追加）](https://driedsandwich.github.io/ReliefWindow/live-pitch/)：英語字幕つきの 3 分のピッチで、60 秒のデモ動画が資料の中で流れます。通信なしで引ける質疑カードもあります。審査に提出した資料は上の PDF で、提出時点のコードはブランチ `public-1` にあります。
+
 [![京島の 3D 表示（公開の 50 m データと PLATEAU の建物データから作成）。RLUSD 実行回では 2 街区が開いた。閉じた 2 街区のうち 1 つは 60 点未満で、もう 1 つは 77.4 点だったが署名が 3 つ中 1 つにとどまった。住民 1 への 4 件の給付（合計 240 RLUSD）は、いずれも台帳記録へのリンク付き](docs/media/kyojima-3d-ja.gif)](docs/media/kyojima-3d-ja.png)
 
 **京島の 3D 表示（公開データから世帯への給付まで）。** 各街区は 50 m 区画です。公開データによる点数は東京都の揺れ想定と PLATEAU の建物データから私たちが算出し、実行で使った 4 街区には合成の住民報告も加えました。耐火区分が分かる建物が 5 棟未満の街区は採点対象外です。街区の色は、RLUSD 実行回で台帳上に確定した結果を示します。最高得点の街区にいる住民 1 は、3 者すべてから合計 240 RLUSD を受け取りました（政府 100 RLUSD・県 70 RLUSD と天候による上乗せ 20 RLUSD・NGO 50 RLUSD）。点数表示では、計算式の 3 要素を各街区の柱に積み上げています（下から公開データの揺れ想定と耐火区分の無い建物の割合、その上に斜線で合成の住民報告）。開いた 2 街区では、サイドパネルの「Testnet で確かめる」ボタンを押すと、承認・請求・全支払いの記録を XRPL Testnet からその場で取得できます。[3D 画面を開く](https://driedsandwich.github.io/ReliefWindow/kyojima-3d/?lang=ja)（単一ファイルで動作する [docs/kyojima-3d/index.html](docs/kyojima-3d/index.html)・ドラッグで回転し街区をクリック・日本語ボタンで切替可能）· [点数の 3 層](docs/media/kyojima-3d-score-ja.png) · [住民画面](https://driedsandwich.github.io/ReliefWindow/resident/?lang=ja) · [紙の請求（QR）](https://driedsandwich.github.io/ReliefWindow/paper-claim/) · [ダッシュボード画面](docs/screens/08-japanese-1280x800.png)
