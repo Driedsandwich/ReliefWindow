@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | T1 | Done | The dashboard and API distinguish submit-only responses from validated transactions. Japanese line boxes, contrast, builds, and screenshots were checked. |
 | T2 | Done | A live Testnet retry using a deleted credential failed with `tecBAD_CREDENTIALS` in a validated ledger. The issuer must retire it promptly and leave it retired. |
-| T3 | Done | The Compose ownership workaround is under [Run](../README.md#run). |
+| T3 | Done | The Compose ownership workaround is under [Run](../README.md#run-it). |
 
 ## Submit-only responses
 
