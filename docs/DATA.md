@@ -1,6 +1,6 @@
 # Kyojima block data
 
-**Rule version `tokyo-open-v1`.** The [bundled data](../data/tokyo/kyojima-cells.json) covers a nominal 300 m × 300 m area in Kyojima, Sumida-ku. Shaking comes from the Tokyo Metropolitan Government's 2022 都心東部直下地震 scenario. Building footprint and fire-resistance class come from PLATEAU’s 2025 Sumida-ku CityGML. Resident reports are synthetic. [Source notes and attribution](../_tokyo/SOURCES.md)
+**Rule version `tokyo-open-v1`.** The [bundled data](../data/tokyo/kyojima-cells.json) covers a nominal 300 m × 300 m area in Kyojima, Sumida-ku. Shaking comes from the Tokyo Metropolitan Government's 2022 都心東部直下地震 scenario. Building footprint and fire-resistance class come from PLATEAU’s 2025 Sumida-ku CityGML. Resident reports are synthetic.
 
 ## Scoring and selection
 

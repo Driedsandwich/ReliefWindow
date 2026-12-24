@@ -15,9 +15,12 @@ code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 .mast{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:1.1rem;padding:.35rem 1.25rem;background:var(--band);color:var(--on-band)}
 .brand{font-weight:850;font-size:1.9rem;letter-spacing:-.045em;line-height:1}
 .ctx{font-weight:690;font-size:1.05rem;letter-spacing:-.01em;padding-left:1.1rem;border-left:1px solid #5c7894}
-.lang{display:inline-flex;border:1px solid #5c7894;border-radius:.43rem;overflow:hidden}
+.lang{display:inline-flex;border:1px solid #5c7894;border-radius:.43rem}
 .lang button{border:0;padding:.32rem .8rem;background:var(--band);color:var(--on-band);font:inherit;font-weight:650;font-size:.9rem;cursor:pointer}
 .lang button+button{border-left:1px solid #5c7894}
+.lang button:first-child{border-radius:.36rem 0 0 .36rem}
+.lang button:last-child{border-radius:0 .36rem .36rem 0}
+.lang button:focus-visible{position:relative;outline-color:#fff}
 .lang button[aria-pressed="true"]{background:var(--surface);color:var(--text);font-weight:790}
 .paper{color:var(--on-band);font-weight:700;font-size:.9rem;white-space:nowrap}
 .paper:focus-visible{outline-color:#fff}
@@ -106,8 +109,8 @@ footer li::before{content:"* ";}
   <a class="paper" href="../paper-claim/"><span data-t="paper">Paper claim sheet</span> ↗</a>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button></div>
 </header>
-<section class="hero">
-  <h1><span data-t="hero">Signed in advance. Paid only to the resident.</span></h1>
+<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title"><span data-t="hero">Signed in advance. Paid only to the resident.</span></h1>
   <p><span data-t="sub">A shelter helper carried the signed claim. A wallet with no role pressed Pay. The ledger decided where the money went.</span></p>
 </section>
 <main>
@@ -283,8 +286,11 @@ footer li::before{content:"* ";}
     var btn = document.getElementById('livebtn');
     var done = false;
     var ws;
+    var out = document.getElementById('live');
+    out.tabIndex = -1;
     btn.hidden = true;
     liveState = { s: 'wait' }; renderLive();
+    out.focus();
     function finish(st) {
       if (done) return;
       done = true; clearTimeout(timer);
