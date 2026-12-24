@@ -109,9 +109,9 @@ a{{color:#064793}}
 </style>
 </head>
 <body>
-<article class="sheet">
+<main class="sheet">
   <header class="top">
-    <div class="brand">ReliefWindow</div>
+    <h1 class="brand">ReliefWindow</h1>
     <div class="kind">Paper claim sheet · XRPL Testnet<br>紙の請求シート</div>
   </header>
   <section class="used">
@@ -137,7 +137,7 @@ a{{color:#064793}}
   </dl>
   <p class="url">Link in the QR · QR のリンク<code><a href="{e(url)}">{e(url)}</a></code></p>
   <p class="foot">Source: {RUN_REL} → offlineClaim.signedClaim (the same hex the resident screen embeds). Built by scripts/paper-claim.py with segno.</p>
-</article>
+</main>
 </body>
 </html>
 '''

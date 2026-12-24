@@ -10,6 +10,7 @@
   * { box-sizing:border-box; }
   html, body { margin:0; height:100%; background:radial-gradient(120% 90% at 30% 20%, var(--bg1), var(--bg0)); color:var(--ink);
     font:15px/1.45 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; overflow:hidden; }
+  main { display:contents; }
   canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none; }
   canvas:active { cursor:grabbing; }
   .title { position:absolute; left:28px; top:22px; max-width:min(640px, calc(100vw - 452px)); pointer-events:none; }
@@ -57,7 +58,7 @@
   .legend { position:absolute; left:20px; bottom:56px; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--dim); max-width:800px; pointer-events:none; background:rgba(8,16,36,.82); padding:6px 10px; border-radius:9px; }
   .src { position:absolute; left:28px; right:420px; bottom:10px; font-size:10px; line-height:1.35; color:#7c8db3; pointer-events:none; }
   .controls { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; pointer-events:auto; }
-  .controls button, .controls a { font:inherit; font-size:13px; color:var(--ink); background:#15244a; border:1px solid var(--line);
+  .controls button, .controls a, .controls select { font:inherit; font-size:13px; color:var(--ink); background:#15244a; border:1px solid var(--line);
     padding:6px 11px; border-radius:9px; cursor:pointer; text-decoration:none; }
   .controls button[aria-pressed="true"] { background:#2b4a8f; border-color:#6f95e6; }
   .hint { margin-top:8px; font-size:12px; color:#7c8db3; }
@@ -81,6 +82,7 @@
 </style>
 </head>
 <body>
+<main>
 <canvas id="c"></canvas>
 <div class="title">
   <div class="brand" id="brand"></div>
@@ -89,9 +91,10 @@
   <div class="controls" id="controls"></div>
   <div class="hint" id="hint"></div>
 </div>
-<aside class="panel" id="panel"></aside>
+<div class="panel" id="panel"></div>
 <div class="legend" id="legend"></div>
 <div class="src" id="src"></div>
+</main>
 <script>
 const D = /*__DATA__*/null;
 const q = new URLSearchParams(location.search);
@@ -107,7 +110,8 @@ const TT = {
     single: (n) => `only ${n} of 3 sources signed`,
     singleNote: (s, n) => `Scored ${s}, above the cutoff of 60, but only ${n} of 3 sources signed. The Testnet server refused that approval before it reached the ledger (tefBAD_QUORUM), so the block stayed closed to claims.`,
     modeB: 'Buildings (PLATEAU)', modeS: 'Score columns', spin: 'Rotate', ja: '日本語', en: 'English',
-    hint: 'Drag to turn · click a block',
+    hint: 'Drag to turn · click a block, or choose one from the list',
+    pickBlock: 'Block shown', view: 'Map of 36 city blocks. The list of blocks below gives the same information.',
     open: 'OPEN', closed: 'CLOSED', notRun: 'Not in this run', noScore: 'Too few buildings to score',
     high: 'high grant', medium: 'medium grant', low: 'no grant',
     block: 'Block', score: 'damage score / 100', cut: 'opens at 60 with 2 of 3 source signatures',
@@ -138,7 +142,8 @@ const TT = {
     single: (n) => `署名は 3 つのうち ${n} つ`,
     singleNote: (s, n) => `${s} 点で 60 点を超えたが、署名した源は 3 つのうち ${n} つだけ。Testnet のサーバーがその承認を台帳に入る前に断り（tefBAD_QUORUM）、この街区は請求に対して閉じたまま。`,
     modeB: '建物（PLATEAU）', modeS: '点の柱', spin: '回す', ja: '日本語', en: 'English',
-    hint: 'ドラッグで回す・街区を押す',
+    hint: 'ドラッグで回す・街区を押すか、一覧から選ぶ',
+    pickBlock: '表示する街区', view: '36 街区の地図。下の街区の一覧から同じ内容を読めます。',
     open: '開いた', closed: '閉じた', notRun: 'この回では未判定', noScore: '建物が少なく点を出さない',
     high: '高い給付', medium: '中の給付', low: '給付なし',
     block: '街区', score: '被害の点数 / 100', cut: '60 点以上で 3 つの源のうち 2 つが署名すると開く',
@@ -460,17 +465,30 @@ function panel() {
   const lb = document.getElementById('liveBtn');
   if (lb) lb.onclick = checkLive;
 }
+// the same words as the labels on the map, for the list of blocks
+function blockLabel(b) {
+  const s = status(b), name = `${T.block} ${b.id}`;
+  if (b.demo) return `${name} · ${b.demo.ledger.opened ? T.open : T.closed} ${fmt(b.demo.score)}`;
+  return `${name} · ${s === 'none' ? T.noScore : `${T.notRun} ${fmt(b.publicPoints)}`}`;
+}
 function chrome() {
   document.getElementById('brand').textContent = T.brand;
   document.getElementById('h1').textContent = T.h1;
   document.getElementById('sub').textContent = mode === 'score' ? T.sub : T.subB;
   document.getElementById('hint').textContent = T.hint;
   document.getElementById('src').textContent = T.src;
+  cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', T.view);
   const other = lang === 'ja' ? 'en' : 'ja';
+  // the controls are rebuilt below; remember which one had the keyboard
+  const had = document.activeElement?.closest?.('#controls') ? document.activeElement.id : '';
   document.getElementById('controls').innerHTML =
     `<button id="mB" aria-pressed="${mode === 'buildings'}">${T.modeB}</button><button id="mS" aria-pressed="${mode === 'score'}">${T.modeS}</button>`
     + `<button id="sp" aria-pressed="${spin}">${T.spin}</button><button id="lg">${T[other]}</button>`
-    + (mode === 'score' ? `<button id="pl">${T.play}</button>` : '');
+    + (mode === 'score' ? `<button id="pl">${T.play}</button>` : '')
+    + `<select id="blk" aria-label="${T.pickBlock}">${D.blocks.map((b) => `<option value="${b.id}">${blockLabel(b)}</option>`).join('')}</select>`;
+  document.getElementById('blk').value = selected;
+  document.getElementById('blk').onchange = (e) => { selected = e.target.value; draw(); };
+  if (had) document.getElementById(had)?.focus();
   document.getElementById('mB').onclick = () => { anim = null; stage = 3; mode = 'buildings'; chrome(); draw(); };
   document.getElementById('mS').onclick = () => { const was = mode; mode = 'score'; chrome(); draw(); if (was !== 'score') play(); };
   if (mode === 'score') document.getElementById('pl').onclick = () => play();
@@ -505,7 +523,7 @@ function play() {
   };
   requestAnimationFrame(step);
 }
-function draw() { render(); panel(); }
+function draw() { render(); panel(); document.getElementById('blk').value = selected; }
 function loop() { if (!spin) return; yaw += 0.004; render(); requestAnimationFrame(loop); }
 
 let drag = null;
